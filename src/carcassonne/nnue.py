@@ -26,7 +26,7 @@ import numpy as np
 from numba import njit
 
 from .fast import NT, SC_DRAW, SC_END, SC_N, SC_SUP0, end_points, find, popcnt
-from .fast_eval import NF, eval_value, features, min_fit
+from .fast_eval import NF, eval_value, features, features_with, min_fit
 
 TAG = -27027.0  # パラメータ配列の先頭の目印
 MODE = -2  # `fast_eval.load_eval` が返す mode
@@ -207,10 +207,6 @@ def _acc(p, H, nt, tok, n, a):
 def nnue_value(S, T, P, me, f, p):
     """NNUE 風の評価値（me 視点の終局得点差の予測）。f には今の38特徴を書く（呼び出し側の作業用）。"""
     H, H2, nt = int(p[1]), int(p[2]), int(p[3])
-    features(S, T, P, me, f)
-    v = 0.0
-    for q in range(NF):
-        v += p[HEAD + q] * f[q]
     tok = np.empty(MAXTOK, np.int64)
     am = np.empty(H, np.float64)
     at = np.empty(H, np.float64)
@@ -219,11 +215,47 @@ def nnue_value(S, T, P, me, f, p):
     end_points(S, T, P, pts)
     mf = np.empty(NN, np.int32)
     min_fit(S, T, P, mf)
+    features_with(S, T, P, me, f, pts, mf)
+    v = 0.0
+    for q in range(NF):
+        v += p[HEAD + q] * f[q]
     n = tokens_with(S, T, P, me, tok, pts, mf)
     _acc(p, H, nt, tok, n, am)
     n = tokens_with(S, T, P, 1 - me, tok, pts, mf)
     _acc(p, H, nt, tok, n, at)
     return v + _head(p, H, H2, nt, am, at) - _head(p, H, H2, nt, at, am)
+
+
+@njit(cache=True)
+def evaluate_both(S, T, P, f, w, mode):
+    """両方の視点の評価 (0 視点, 1 視点)。NNUE 風では得点見込み・トークン・網を1回ずつで済ませる
+    （網の補正は視点を替えると符号が反転するので、0 視点の補正を 1 視点では引く）。"""
+    if mode != MODE:
+        return evaluate(S, T, P, 0, f, w, mode), evaluate(S, T, P, 1, f, w, mode)
+    p = w
+    H, H2, nt = int(p[1]), int(p[2]), int(p[3])
+    tok = np.empty(MAXTOK, np.int64)
+    a0 = np.empty(H, np.float64)
+    a1 = np.empty(H, np.float64)
+    NN = NT * P
+    pts = np.zeros(NN, np.int32)
+    end_points(S, T, P, pts)
+    mf = np.empty(NN, np.int32)
+    min_fit(S, T, P, mf)
+    l0 = 0.0
+    features_with(S, T, P, 0, f, pts, mf)
+    for q in range(NF):
+        l0 += p[HEAD + q] * f[q]
+    l1 = 0.0
+    features_with(S, T, P, 1, f, pts, mf)
+    for q in range(NF):
+        l1 += p[HEAD + q] * f[q]
+    n = tokens_with(S, T, P, 0, tok, pts, mf)
+    _acc(p, H, nt, tok, n, a0)
+    n = tokens_with(S, T, P, 1, tok, pts, mf)
+    _acc(p, H, nt, tok, n, a1)
+    d = _head(p, H, H2, nt, a0, a1) - _head(p, H, H2, nt, a1, a0)
+    return l0 + d, l1 - d
 
 
 @njit(cache=True)

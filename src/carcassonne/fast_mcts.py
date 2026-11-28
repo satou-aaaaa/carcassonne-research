@@ -36,7 +36,7 @@ from .fast import (
     seed_rng,
 )
 from .fast_eval import NF, load_eval
-from .nnue import evaluate
+from .nnue import evaluate, evaluate_both
 from .state import Move, State
 
 
@@ -387,8 +387,7 @@ def run_tree(
                     W, T, P, meeple_prob, depth, stamp, stamp_box, out_cell, out_g, free, rec, farm
                 )
             if wsc[SC_OVER] == 0:
-                v0 = evaluate(W, T, P, 0, fbuf, eval_w, eval_mode)
-                v1m = evaluate(W, T, P, 1, fbuf, eval_w, eval_mode)
+                v0, v1m = evaluate_both(W, T, P, fbuf, eval_w, eval_mode)
             else:
                 v0 = float(wsc[SC_S0] - wsc[SC_S1])
                 v1m = -v0

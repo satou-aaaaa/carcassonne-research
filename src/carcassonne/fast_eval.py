@@ -154,15 +154,21 @@ FEATURE_NAMES = (
 @njit(cache=True)
 def features(S, T, P, me, out):
     """局面の特徴量を `out[:NF]` に書く（`me` 視点。正が me に有利）。"""
-    sc = S[10]
-    out[:] = 0.0
-    sign0 = 1.0 if me == 0 else -1.0
-    out[0] = sign0 * (sc[SC_S0] - sc[SC_S1])
     NN = NT * P
     pts = np.zeros(NN, np.int32)
     end_points(S, T, P, pts)
     mf = np.empty(NN, np.int32)
     min_fit(S, T, P, mf)
+    features_with(S, T, P, me, out, pts, mf)
+
+
+@njit(cache=True)
+def features_with(S, T, P, me, out, pts, mf):
+    """`features` の本体（各根の得点見込み pts と合う残りタイル数 mf を計算済みで受け取る。`nnue` と共用）。"""
+    sc = S[10]
+    out[:] = 0.0
+    sign0 = 1.0 if me == 0 else -1.0
+    out[0] = sign0 * (sc[SC_S0] - sc[SC_S1])
     out[34] = field_open_cities(S, T, P, me, mf)
     parent, meep, tg, npc = S[3], S[9], S[1], T[1]
     for t in range(sc[SC_N]):
