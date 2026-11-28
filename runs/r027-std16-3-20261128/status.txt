@@ -1,0 +1,5 @@
+finished: 2026-11-28T23:50Z
+exit_code: 0
+commit: cc99419754156586d49efe30abd3514629e3424f
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46198545022
+command: BASE=standard A=eval=models/nnue_standard.npy,sims=1250,rsel=0.5,rk=6,rr=2,rb=1 B=rsel=0.5,rk=6,rr=2,rb=1 START=29575 SEEDS=25 bash scripts/sweeps/r019.sh
