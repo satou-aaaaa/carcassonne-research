@@ -1,0 +1,5 @@
+finished: 2026-11-28T15:37Z
+exit_code: 0
+commit: d9cfb6ce43d81e5d7b03a2b16016b12dcea29397
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46135966760
+command: python scripts/rank_learn.py gen --level standard --games 3000 --minutes 300 --seed 35 --out $RESEARCH_OUT/d4.npz
