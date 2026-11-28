@@ -1,0 +1,235 @@
+seed 34002 対局 1/1 済み
+seed 34000 対局 1/1 済み
+seed 34003 対局 1/1 済み
+seed 34001 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 4局 284局面 兄弟つき 283局面 421秒
+seed 34004 対局 1/1 済み
+seed 34005 対局 1/1 済み
+seed 34007 対局 1/1 済み
+seed 34006 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 8局 568局面 兄弟つき 566局面 807秒
+seed 34010 対局 1/1 済み
+seed 34009 対局 1/1 済み
+seed 34008 対局 1/1 済み
+seed 34011 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 12局 851局面 兄弟つき 849局面 1172秒
+seed 34014 対局 1/1 済み
+seed 34015 対局 1/1 済み
+seed 34012 対局 1/1 済み
+seed 34013 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 16局 1134局面 兄弟つき 1132局面 1520秒
+seed 34018 対局 1/1 済み
+seed 34019 対局 1/1 済み
+seed 34017 対局 1/1 済み
+seed 34016 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 20局 1418局面 兄弟つき 1416局面 1861秒
+seed 34022 対局 1/1 済み
+seed 34023 対局 1/1 済み
+seed 34021 対局 1/1 済み
+seed 34020 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 24局 1702局面 兄弟つき 1700局面 2208秒
+seed 34024 対局 1/1 済み
+seed 34026 対局 1/1 済み
+seed 34025 対局 1/1 済み
+seed 34027 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 28局 1986局面 兄弟つき 1984局面 2595秒
+seed 34031 対局 1/1 済み
+seed 34029 対局 1/1 済み
+seed 34028 対局 1/1 済み
+seed 34030 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 32局 2268局面 兄弟つき 2266局面 2922秒
+seed 34035 対局 1/1 済み
+seed 34032 対局 1/1 済み
+seed 34034 対局 1/1 済み
+seed 34033 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 36局 2552局面 兄弟つき 2549局面 3289秒
+seed 34037 対局 1/1 済み
+seed 34036 対局 1/1 済み
+seed 34038 対局 1/1 済み
+seed 34039 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 40局 2835局面 兄弟つき 2832局面 3654秒
+seed 34041 対局 1/1 済み
+seed 34043 対局 1/1 済み
+seed 34042 対局 1/1 済み
+seed 34040 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 44局 3119局面 兄弟つき 3115局面 4081秒
+seed 34045 対局 1/1 済み
+seed 34046 対局 1/1 済み
+seed 34044 対局 1/1 済み
+seed 34047 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 48局 3402局面 兄弟つき 3398局面 4500秒
+seed 34049 対局 1/1 済み
+seed 34048 対局 1/1 済み
+seed 34050 対局 1/1 済み
+seed 34051 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 52局 3686局面 兄弟つき 3681局面 4822秒
+seed 34053 対局 1/1 済み
+seed 34055 対局 1/1 済み
+seed 34052 対局 1/1 済み
+seed 34054 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 56局 3969局面 兄弟つき 3964局面 5187秒
+seed 34058 対局 1/1 済み
+seed 34057 対局 1/1 済み
+seed 34056 対局 1/1 済み
+seed 34059 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 60局 4253局面 兄弟つき 4247局面 5616秒
+seed 34061 対局 1/1 済み
+seed 34062 対局 1/1 済み
+seed 34060 対局 1/1 済み
+seed 34063 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 64局 4537局面 兄弟つき 4531局面 6030秒
+seed 34065 対局 1/1 済み
+seed 34064 対局 1/1 済み
+seed 34066 対局 1/1 済み
+seed 34067 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 68局 4821局面 兄弟つき 4813局面 6387秒
+seed 34069 対局 1/1 済み
+seed 34068 対局 1/1 済み
+seed 34071 対局 1/1 済み
+seed 34070 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 72局 5105局面 兄弟つき 5096局面 6697秒
+seed 34073 対局 1/1 済み
+seed 34072 対局 1/1 済み
+seed 34075 対局 1/1 済み
+seed 34074 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 76局 5389局面 兄弟つき 5379局面 7045秒
+seed 34078 対局 1/1 済み
+seed 34077 対局 1/1 済み
+seed 34076 対局 1/1 済み
+seed 34079 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 80局 5673局面 兄弟つき 5663局面 8000秒
+seed 34082 対局 1/1 済み
+seed 34083 対局 1/1 済み
+seed 34080 対局 1/1 済み
+seed 34081 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 84局 5957局面 兄弟つき 5947局面 8329秒
+seed 34084 対局 1/1 済み
+seed 34085 対局 1/1 済み
+seed 34087 対局 1/1 済み
+seed 34086 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 88局 6241局面 兄弟つき 6231局面 8696秒
+seed 34091 対局 1/1 済み
+seed 34090 対局 1/1 済み
+seed 34088 対局 1/1 済み
+seed 34089 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 92局 6524局面 兄弟つき 6514局面 9065秒
+seed 34094 対局 1/1 済み
+seed 34092 対局 1/1 済み
+seed 34093 対局 1/1 済み
+seed 34095 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 96局 6808局面 兄弟つき 6798局面 9421秒
+seed 34098 対局 1/1 済み
+seed 34096 対局 1/1 済み
+seed 34097 対局 1/1 済み
+seed 34099 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 100局 7092局面 兄弟つき 7082局面 9752秒
+seed 34100 対局 1/1 済み
+seed 34103 対局 1/1 済み
+seed 34102 対局 1/1 済み
+seed 34101 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 104局 7375局面 兄弟つき 7365局面 10094秒
+seed 34106 対局 1/1 済み
+seed 34105 対局 1/1 済み
+seed 34107 対局 1/1 済み
+seed 34104 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 108局 7658局面 兄弟つき 7648局面 10413秒
+seed 34111 対局 1/1 済み
+seed 34109 対局 1/1 済み
+seed 34108 対局 1/1 済み
+seed 34110 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 112局 7942局面 兄弟つき 7932局面 10808秒
+seed 34115 対局 1/1 済み
+seed 34112 対局 1/1 済み
+seed 34113 対局 1/1 済み
+seed 34114 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 116局 8226局面 兄弟つき 8216局面 11234秒
+seed 34119 対局 1/1 済み
+seed 34117 対局 1/1 済み
+seed 34118 対局 1/1 済み
+seed 34116 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 120局 8509局面 兄弟つき 8498局面 11570秒
+seed 34123 対局 1/1 済み
+seed 34122 対局 1/1 済み
+seed 34120 対局 1/1 済み
+seed 34121 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 124局 8793局面 兄弟つき 8782局面 11990秒
+seed 34127 対局 1/1 済み
+seed 34126 対局 1/1 済み
+seed 34124 対局 1/1 済み
+seed 34125 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 128局 9077局面 兄弟つき 9066局面 12315秒
+seed 34129 対局 1/1 済み
+seed 34128 対局 1/1 済み
+seed 34130 対局 1/1 済み
+seed 34131 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 132局 9361局面 兄弟つき 9350局面 12709秒
+seed 34135 対局 1/1 済み
+seed 34132 対局 1/1 済み
+seed 34133 対局 1/1 済み
+seed 34134 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 136局 9645局面 兄弟つき 9634局面 13127秒
+seed 34138 対局 1/1 済み
+seed 34139 対局 1/1 済み
+seed 34137 対局 1/1 済み
+seed 34136 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 140局 9929局面 兄弟つき 9918局面 13551秒
+seed 34141 対局 1/1 済み
+seed 34142 対局 1/1 済み
+seed 34140 対局 1/1 済み
+seed 34143 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 144局 10213局面 兄弟つき 10201局面 13930秒
+seed 34145 対局 1/1 済み
+seed 34147 対局 1/1 済み
+seed 34144 対局 1/1 済み
+seed 34146 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 148局 10497局面 兄弟つき 10485局面 14251秒
+seed 34151 対局 1/1 済み
+seed 34150 対局 1/1 済み
+seed 34149 対局 1/1 済み
+seed 34148 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 152局 10781局面 兄弟つき 10768局面 14632秒
+seed 34155 対局 1/1 済み
+seed 34152 対局 1/1 済み
+seed 34154 対局 1/1 済み
+seed 34153 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 156局 11065局面 兄弟つき 11052局面 15221秒
+seed 34158 対局 1/1 済み
+seed 34157 対局 1/1 済み
+seed 34159 対局 1/1 済み
+seed 34156 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 160局 11349局面 兄弟つき 11336局面 15582秒
+seed 34163 対局 1/1 済み
+seed 34160 対局 1/1 済み
+seed 34161 対局 1/1 済み
+seed 34162 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 164局 11633局面 兄弟つき 11620局面 15956秒
+seed 34164 対局 1/1 済み
+seed 34165 対局 1/1 済み
+seed 34167 対局 1/1 済み
+seed 34166 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 168局 11917局面 兄弟つき 11904局面 16356秒
+seed 34168 対局 1/1 済み
+seed 34171 対局 1/1 済み
+seed 34169 対局 1/1 済み
+seed 34170 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 172局 12201局面 兄弟つき 12187局面 16749秒
+seed 34172 対局 1/1 済み
+seed 34175 対局 1/1 済み
+seed 34174 対局 1/1 済み
+seed 34173 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 176局 12485局面 兄弟つき 12471局面 17152秒
+seed 34177 対局 1/1 済み
+seed 34176 対局 1/1 済み
+seed 34179 対局 1/1 済み
+seed 34178 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 180局 12769局面 兄弟つき 12755局面 17510秒
+seed 34183 対局 1/1 済み
+seed 34180 対局 1/1 済み
+seed 34182 対局 1/1 済み
+seed 34181 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 184局 13052局面 兄弟つき 13038局面 17880秒
+seed 34184 対局 1/1 済み
+seed 34185 対局 1/1 済み
+seed 34186 対局 1/1 済み
+seed 34187 対局 1/1 済み
+/home/runner/work/_temp/out/r027-gen-3-20261128/d3.npz: 188局 13336局面 兄弟つき 13322局面 18236秒
