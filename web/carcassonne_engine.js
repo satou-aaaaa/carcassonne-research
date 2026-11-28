@@ -17,6 +17,10 @@
   const MEEPLES = 7;
   const NF = 38; // 特徴量数（fast_eval.NF）
   const NN_STRUCT = 9216, NN_MAXTOK = 160; // NNUE 風の評価のトークン（nnue.N_STRUCT・MAXTOK）
+  // 得点の見込みの段（nnue._val_bucket）
+  function nnValBucket(v) {
+    return v < 2 ? 0 : v < 4 ? 1 : v < 6 ? 2 : v < 9 ? 3 : v < 13 ? 4 : v < 18 ? 5 : v < 25 ? 6 : 7;
+  }
   const HARD = 3; // fast_eval.HARD
   const SC_N = 0, SC_PL = 1, SC_S0 = 2, SC_S1 = 3, SC_SUP0 = 4, SC_OVER = 6, SC_DRAW = 7, SC_CUR = 8, SC_DISC = 9, SC_NFR = 10;
   const SC_LEN = 11;
@@ -680,7 +684,6 @@
       const P = this.P, sc = S.sc, parent = S.parent, meep = S.meep, pts = this.pts, mf = this.mf;
       const left = NT - 1 - sc[SC_DRAW];
       const ph = left >= 54 ? 0 : left >= 36 ? 1 : left >= 18 ? 2 : 3;
-      const vb = v => (v < 2 ? 0 : v < 4 ? 1 : v < 6 ? 2 : v < 9 ? 3 : v < 13 ? 4 : v < 18 ? 5 : v < 25 ? 6 : 7);
       let n = 0;
       for (let t = 0; t < sc[SC_N]; t++) {
         for (let i = 0; i < this.npc[S.tg[t]]; i++) {
@@ -700,7 +703,7 @@
           }
           const ob = k <= 1 ? Math.min(S.opn[nd], 4) - 1 : 0;
           const fb = k === 2 ? 2 : mf[nd] === 0 ? 0 : mf[nd] <= 3 ? 1 : 2;
-          if (n < NN_MAXTOK - 2) out[n++] = ((((k * 6 + own) * 8 + vb(v)) * 4 + ob) * 3 + fb) * 4 + ph;
+          if (n < NN_MAXTOK - 2) out[n++] = ((((k * 6 + own) * 8 + nnValBucket(v)) * 4 + ob) * 3 + fb) * 4 + ph;
         }
       }
       const mys = Math.min(sc[SC_SUP0 + me], 7), ths = Math.min(sc[SC_SUP0 + 1 - me], 7);
@@ -710,27 +713,40 @@
     }
 
     nnAcc(nn, tok, n, a) {
-      const H = nn.H, E = nn.E;
-      for (let i = 0; i < H; i++) a[i] = nn.b0[i];
+      const H = nn.H, E = nn.E, b0 = nn.b0;
+      for (let i = 0; i < H; i++) a[i] = b0[i];
       for (let q = 0; q < n; q++) {
         const base = tok[q] * H;
         for (let i = 0; i < H; i++) a[i] += E[base + i];
       }
     }
 
+    // g(x, y) = w2 · crelu(W1 · crelu([x, y]) + b1) + b2（nnue._head。0 になる入力は飛ばし、W1 は行の順に読む）
     nnHead(nn, ax, ay) {
       const H = nn.H, H2 = nn.H2, W1 = nn.W1;
-      let v = nn.b2;
-      for (let j = 0; j < H2; j++) {
-        let z = nn.b1[j];
-        for (let i = 0; i < H; i++) {
-          const x = Math.min(Math.max(ax[i], 0), 1);
-          if (x !== 0) z += x * W1[i * H2 + j];
-          const y = Math.min(Math.max(ay[i], 0), 1);
-          if (y !== 0) z += y * W1[(H + i) * H2 + j];
+      if (!this.nnZ || this.nnZ.length !== H2) this.nnZ = new Float64Array(H2);
+      const z = this.nnZ;
+      const b1 = nn.b1;
+      for (let j = 0; j < H2; j++) z[j] = b1[j];
+      for (let i = 0; i < H; i++) {
+        let x = ax[i];
+        if (x > 0) {
+          if (x > 1) x = 1;
+          const o = i * H2;
+          for (let j = 0; j < H2; j++) z[j] += x * W1[o + j];
         }
-        z = Math.min(Math.max(z, 0), 1);
-        v += z * nn.w2[j];
+        let y = ay[i];
+        if (y > 0) {
+          if (y > 1) y = 1;
+          const o = (H + i) * H2;
+          for (let j = 0; j < H2; j++) z[j] += y * W1[o + j];
+        }
+      }
+      let v = nn.b2;
+      const w2 = nn.w2;
+      for (let j = 0; j < H2; j++) {
+        const q = z[j];
+        if (q > 0) v += (q > 1 ? 1 : q) * w2[j];
       }
       return v;
     }

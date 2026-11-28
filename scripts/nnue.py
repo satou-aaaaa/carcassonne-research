@@ -216,7 +216,7 @@ def fit(a) -> None:
 
 
 def finalize(a) -> None:
-    """公開用に小さくする: 埋め込みの行のうち最大の絶対値が --prune 以下の行を0にし、残りを 1/512 刻み（int8）に丸める。
+    """公開用に小さくする: 埋め込みの行のうち最大の絶対値が --prune 以下の行を0にし、残りを 1/256 刻み（int8）に丸める。
     丸めた値をそのまま保存するので、Python とブラウザ版（int8 で配る）の値は一致する。"""
     from carcassonne.nnue import pack, unpack
 
@@ -231,7 +231,7 @@ def finalize(a) -> None:
     )
 
 
-QSCALE = 512.0  # 公開用の埋め込みの刻み（`finalize`、build_play_page.py が int8 で配る）
+QSCALE = 256.0  # 公開用の埋め込みの刻み（`finalize`、build_play_page.py が int8 で配る）
 
 
 def main() -> None:
