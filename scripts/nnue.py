@@ -215,6 +215,25 @@ def fit(a) -> None:
     print(f"保存: {a.out}（検証R² {best[0]:.4f}）")
 
 
+def finalize(a) -> None:
+    """公開用に小さくする: 埋め込みの行のうち最大の絶対値が --prune 以下の行を0にし、残りを 1/512 刻み（int8）に丸める。
+    丸めた値をそのまま保存するので、Python とブラウザ版（int8 で配る）の値は一致する。"""
+    from carcassonne.nnue import pack, unpack
+
+    p = np.load(a.src)
+    lin, E, b0, W1, b1, w2, b2 = unpack(p)
+    keep = np.abs(E).max(1) > a.prune
+    q = np.clip(np.round(E * QSCALE), -127, 127)
+    E2 = np.where(keep[:, None], q / QSCALE, 0.0)
+    np.save(a.out, pack(lin, E2, b0, W1, b1, w2, b2))
+    print(
+        f"{a.out}: 使う行 {keep.sum()}/{len(E)}、埋め込みの丸めの最大誤差 {np.abs(E2 - E)[keep].max():.4f}"
+    )
+
+
+QSCALE = 512.0  # 公開用の埋め込みの刻み（`finalize`、build_play_page.py が int8 で配る）
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -235,8 +254,12 @@ def main() -> None:
     s.add_argument("--lr", type=float, default=1e-3)
     s.add_argument("--l2", type=float, default=1e-4)
     s.add_argument("--seed", type=int, default=0)
+    s = sub.add_parser("finalize")
+    s.add_argument("--src", required=True)
+    s.add_argument("--out", required=True)
+    s.add_argument("--prune", type=float, default=0.02)
     a = ap.parse_args()
-    {"build": build, "fit": fit}[a.cmd](a)
+    {"build": build, "fit": fit, "finalize": finalize}[a.cmd](a)
 
 
 if __name__ == "__main__":
