@@ -148,15 +148,23 @@ if (args.cmd === "games") {
     eng.rng.seed(seed);
     const deck = eng.shuffledDeck(seed);
     const S = eng.newGame(deck);
-    const history = [], vals = [];
+    const history = [], vals = [], both = [];
     for (let i = 0; i < args.plies && !S.sc[C.SC_OVER]; i++) {
       vals.push([eng.nnueValue(S, 0, w, fbuf), eng.nnueValue(S, 1, w, fbuf)]);
+      both.push(eng.nnueBoth(S, w, fbuf));
       const m = eng.randomMove(S, 0.6);
       history.push(mv(m));
       eng.applyMove(S, m[0], m[1], m[2]);
     }
     const cands = S.sc[C.SC_OVER] ? [] : eng.legalMoves(S).slice(0, 2);
-    out.push({ deck, history, vals, cands, reply2: cands.length ? eng.nextTileValue(S, cands, w, 2, 2) : [] });
+    const reply2 = cands.length ? eng.nextTileValue(S, cands, w, 2, 2) : [];
+    // 探索（選び直しつき）が NNUE 風の評価で合法な手を返す
+    let legal = true;
+    if (!S.sc[C.SC_OVER]) {
+      const m = eng.search(S, { sims: 200, c: 0.5, scale: 30, meepleProb: 0.3, w, nn, rsel: 0.5, rk: 6, rr: 2, rb: 1 });
+      legal = eng.legalMoves(S).some(x => x[0] === m[0] && x[1] === m[1] && x[2] === m[2]);
+    }
+    out.push({ deck, history, vals, both, cands, reply2, legal });
   }
   console.log(JSON.stringify(out));
 } else if (args.cmd === "endgame") {

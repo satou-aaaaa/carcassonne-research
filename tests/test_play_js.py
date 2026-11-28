@@ -131,6 +131,8 @@ def test_nnue_matches_python(tmp_path):
     f = np.zeros(NF)
     n_checked = 0
     for r in res:
+        assert r["legal"]
+        np.testing.assert_allclose(r["both"], r["vals"], atol=1e-9)
         S = fast.new_game(r["deck"])
         for (x, y, ti, vi, piece), (v0, v1) in zip(r["history"], r["vals"], strict=True):
             assert v0 == pytest.approx(nnue_value(S, fast.T, fast.P, 0, f, p), abs=1e-6)

@@ -751,6 +751,25 @@
       return v + this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
     }
 
+    // 両方の視点の評価（nnue.evaluate_both。網の補正は視点で符号が反転するので1回で済ませる）
+    nnueBoth(S, w, fbuf) {
+      const nn = this.nn;
+      if (!this.nnTok || this.nnA.length !== nn.H) { this.nnTok = new Int32Array(NN_MAXTOK); this.nnA = new Float64Array(nn.H); this.nnB = new Float64Array(nn.H); }
+      this.endPoints(S, this.pts);
+      this.minFit(S, this.mf);
+      let l0 = 0, l1 = 0;
+      this.featuresFrom(S, 0, fbuf);
+      for (let q = 0; q < NF; q++) l0 += w[q] * fbuf[q];
+      this.featuresFrom(S, 1, fbuf);
+      for (let q = 0; q < NF; q++) l1 += w[q] * fbuf[q];
+      let n = this.nnTokens(S, 0, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnA);
+      n = this.nnTokens(S, 1, this.nnTok);
+      this.nnAcc(nn, this.nnTok, n, this.nnB);
+      const d = this.nnHead(nn, this.nnA, this.nnB) - this.nnHead(nn, this.nnB, this.nnA);
+      return [l0 + d, l1 - d];
+    }
+
     // ---- 探索（fast_mcts.run_tree / search_stats / search） ------------------
 
     // 根局面 S から決定化MCTSを1本の木で行い、根の候補ごとの訪問数と報酬和を返す。
@@ -847,7 +866,7 @@
         if (useEval && wsc[SC_OVER] === 0) {
           if (depth > 0) this.rollout(W, mp, depth, null, true);
           if (wsc[SC_OVER] === 0) {
-            if (this.nn) { v0 = this.nnueValue(W, 0, ew, fbuf); v1m = this.nnueValue(W, 1, ew, fbuf); }
+            if (this.nn) [v0, v1m] = this.nnueBoth(W, ew, fbuf);
             else { this.featuresBoth(W, fbuf, fbuf1); v0 = dot(fbuf); v1m = dot(fbuf1); }
           }
           else { v0 = wsc[SC_S0] - wsc[SC_S0 + 1]; v1m = -v0; }
