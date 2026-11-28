@@ -1,0 +1,2 @@
+A=fmcts:sims=2000,eval=models/eval_champion.npy,eg=3,eval=models/nnue_standard.npy,sims=1250,rsel=0.5,rk=6,rr=2,rb=1  B=fmcts:sims=2000,eval=models/eval_champion.npy,eg=3,rsel=0.5,rk=6,rr=2,rb=1
+50局 Aの勝率 0.490 [0.357, 0.624] 平均得点差 +1.10±2.62
