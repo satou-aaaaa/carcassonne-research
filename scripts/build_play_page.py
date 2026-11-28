@@ -74,7 +74,7 @@ LEVELS = {
         "egMs": 3000,
     },
     "standard": {
-        "label": "標準（探索を減らし、NNUE 風の評価で補った版。1手1秒ほど）",
+        "label": "標準（NNUE 風の評価つきの軽い探索。1手1秒ほど）",
         "sims": STANDARD_SIMS,
         "nn": True,  # NNUE 風の評価（data.eval.nn、webplay.standard_eval と同じ値）
         "depth": 0,
@@ -86,7 +86,7 @@ LEVELS = {
 }
 LABELS_EN = {
     "strong": "Strongest (latest self-play AI {name}{adopted}; a few seconds per move)",
-    "standard": "Standard (lighter search with an NNUE-style evaluation; about a second per move)",
+    "standard": "Standard (lighter search with an NNUE-style evaluation; about 1 s per move)",
     "greedy": "Easy (practice opponent that only looks at immediate points)",
 }
 INJECT = """<style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
@@ -148,7 +148,7 @@ def nn_data() -> dict:
         raise SystemExit(
             "models/nnue_standard.npy は scripts/nnue.py finalize で丸めたものにしてください"
         )
-    r = lambda a: [round(float(x), 12) for x in np.ravel(a)]  # noqa: E731
+    r = lambda a: [round(float(x), 12) for x in np.ravel(a)]
     return {
         "H": int(E.shape[1]), "H2": int(W1.shape[1]), "nt": int(E.shape[0]), "scale": QSCALE,
         "rows": rows.tolist(), "e8": base64.b64encode(q.astype(np.int8).tobytes()).decode(),
