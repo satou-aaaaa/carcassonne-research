@@ -1,0 +1,5 @@
+finished: 2026-11-29T23:35Z
+exit_code: 0
+commit: 37dc069eba1c0564e9f75f1d3a54a86697c171bf
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46301703186
+command: BASE=strong A=eval=models/r026_td100.npy,rsel=0.8,rk=6,rr=2,rb=3 B=rsel=0.8,rk=6,rr=2,rb=3 START=23050 SEEDS=25 bash scripts/sweeps/r019.sh
