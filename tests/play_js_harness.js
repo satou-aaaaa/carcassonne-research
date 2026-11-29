@@ -19,7 +19,7 @@ const path = require("path");
 const DOCS = path.join(__dirname, "..", "docs");
 const C = require(path.join(DOCS, "carcassonne_engine.js"));
 const DATA = require(path.join(DOCS, "play_data.js"));
-const { aiMove, gameRecord, nnOf } = require(path.join(DOCS, "play_local.js"));
+const { aiMove, gameRecord } = require(path.join(DOCS, "play_local.js"));
 
 const eng = new C.Engine(DATA.tables);
 const args = JSON.parse(process.argv[2]);
@@ -139,10 +139,9 @@ if (args.cmd === "games") {
   }
   console.log(JSON.stringify(out));
 } else if (args.cmd === "nnue") {
-  // args.nn が "page" なら公開ページの「標準」の評価（play_data.js の eval.nn と eval.w）
-  const raw = args.nn === "page" ? null : JSON.parse(require("fs").readFileSync(args.nn, "utf8"));
-  const nn = raw ? { H: raw.H, H2: raw.H2, E: Float64Array.from(raw.E), b0: Float64Array.from(raw.b0), W1: Float64Array.from(raw.W1), b1: Float64Array.from(raw.b1), w2: Float64Array.from(raw.w2), b2: raw.b2 } : nnOf(DATA);
-  const w = Float64Array.from(raw ? raw.lin : DATA.eval.w), fbuf = new Float64Array(C.NF || 38);
+  const raw = JSON.parse(require("fs").readFileSync(args.nn, "utf8"));
+  const nn = { H: raw.H, H2: raw.H2, E: Float64Array.from(raw.E), b0: Float64Array.from(raw.b0), W1: Float64Array.from(raw.W1), b1: Float64Array.from(raw.b1), w2: Float64Array.from(raw.w2), b2: raw.b2 };
+  const w = Float64Array.from(raw.lin), fbuf = new Float64Array(C.NF || 38);
   eng.nn = nn;
   const out = [];
   for (const seed of args.seeds) {

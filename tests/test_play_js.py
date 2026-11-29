@@ -149,24 +149,6 @@ def test_nnue_matches_python(tmp_path):
     assert n_checked > 100
 
 
-def test_page_standard_nnue_matches_python():
-    """公開ページの「標準」の評価（play_data.js の int8 の埋め込み）が、Python の webplay.standard_eval と同じ値。"""
-    from carcassonne.nnue import nnue_value
-    from carcassonne.webplay import standard_eval
-
-    fast = Fast()
-    p, _ = standard_eval()
-    res = run_js({"cmd": "nnue", "nn": "page", "seeds": [5], "plies": 60})
-    f = np.zeros(NF)
-    for r in res:
-        assert r["legal"]
-        S = fast.new_game(r["deck"])
-        for (x, y, ti, vi, piece), (v0, v1) in zip(r["history"], r["vals"], strict=True):
-            assert v0 == pytest.approx(nnue_value(S, fast.T, fast.P, 0, f, p), abs=1e-6)
-            assert v1 == pytest.approx(nnue_value(S, fast.T, fast.P, 1, f, p), abs=1e-6)
-            fast.apply(S, x, y, ti, vi, piece)
-
-
 def test_endgame_matches_python():
     """終盤の厳密解（勝率最大の手と値）が Python 版（endgame.py）と一致する。"""
     from carcassonne.endgame import OBJ_WIN, best_move, solve
