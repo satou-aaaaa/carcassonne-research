@@ -59,7 +59,7 @@ def test_replay_and_learn(tmp_path):
     L = az.Learner(p, lr=3e-3)
     rng = np.random.default_rng(0)
     first = L.train(b, bs=16, rng=rng)
-    for _ in range(6):
+    for _ in range(20):
         last = L.train(b, bs=16, rng=rng)
     assert last[0] < first[0] and last[1] < first[1]
     q = L.packed()
@@ -145,3 +145,20 @@ def test_tree_reuse_keeps_subtree():
             assert int(sp.tree.a[4][r]) == before + 10
             assert sp.out_n[:k].sum() == before + 10 - 1  # 根を作ったときの1回は辺に乗らない
     assert reused >= 1
+
+
+def test_lazy_expansion_only_on_second_visit():
+    """配置の節点は、2回目に着いたときに展開する（1回だけの節点は辺を持たない）。根はすぐ展開する。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 5, sims_full=80, sims_fast=10)
+    S = fast.new_game(sp.deck())
+    k = sp.think(S, _p(), 80, 0.0)
+    ntype, _, _, ecnt, nvis = sp.tree.a[:5]
+    nn = int(sp.tree.meta[1])
+    root = int(sp.tree.meta[0])
+    assert ecnt[root] == k > 0
+    d = np.flatnonzero(ntype[:nn] == 0)
+    lazy = d[ecnt[d] < 0]
+    assert len(lazy) > 0
+    assert (nvis[lazy] <= 1).all()
+    assert (nvis[d[ecnt[d] >= 0]] >= 1).all()

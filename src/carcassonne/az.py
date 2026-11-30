@@ -318,6 +318,31 @@ def _softmax_inplace(x, o, n):
 
 
 @njit(cache=True)
+def _expand(
+    W, Y, T, P, mover, p, f, tok, am, at, opa, stamp, stamp_box, oc, og,
+    ea, eb, ep, en, ew, ech, o, EMAX,
+):  # fmt: skip
+    """W（手元のタイルが決まった局面）の配置を辺 o.. に並べ、方策の確率を入れる。戻り値は辺の数。"""
+    stamp_box[0] += 1
+    k = gen_placements(W, T, W[10][SC_CUR], stamp, stamp_box[0], oc, og, False)
+    k = min(k, EMAX - o - 16)
+    for j in range(k):
+        ea[o + j] = oc[j]
+        eb[o + j] = og[j]
+        en[o + j] = 0
+        ew[o + j] = 0.0
+        ech[o + j] = -1
+    copy_into(Y, W)
+    for j in range(k):  # after_logit は oc/og を書き換えることがあるので、写してから
+        ep[o + j] = after_logit(
+            W, Y, T, P, mover, ea[o + j], eb[o + j], -1, p, f, tok, am, at, opa,
+            stamp, stamp_box, oc, og,
+        )  # fmt: skip
+    _softmax_inplace(ep, o, k)
+    return k
+
+
+@njit(cache=True)
 def search_tree(
     root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
     out_cell, out_g, out_n, out_m, out_q,
@@ -377,7 +402,7 @@ def search_tree(
         leaf_v0 = 0.0
         while True:
             if node < 0:
-                # 新しい配置の節点を作り、展開して葉にする（価値は網）
+                # 新しい配置の節点を作って葉にする（価値は網）
                 new = nn
                 nn += 1
                 if root_node < 0:
@@ -389,33 +414,25 @@ def search_tree(
                 mover = W[10][SC_PL]
                 nmover[new] = mover
                 ktile[new] = W[10][SC_CUR]
-                stamp_box[0] += 1
-                k = gen_placements(W, T, W[10][SC_CUR], stamp, stamp_box[0], oc, og, False)
-                k = min(k, EMAX - ne - 16)
-                o = ne
-                for j in range(k):
-                    ea[o + j] = oc[j]
-                    eb[o + j] = og[j]
-                    en[o + j] = 0
-                    ew[o + j] = 0.0
-                    ech[o + j] = -1
-                copy_into(Y, W)
-                for j in range(k):  # after_logit は oc/og を書き換えることがあるので、写してから
-                    ep[o + j] = after_logit(
-                        W, Y, T, P, mover, ea[o + j], eb[o + j], -1, p, f, tok, am, at, opa,
-                        stamp, stamp_box, oc, og,
+                if new == root_node:
+                    # 根だけは作ったときに展開する。ほかは次に着いたとき（KataGo などと同じ遅い展開、結果は同じ）
+                    k = _expand(
+                        W, Y, T, P, mover, p, f, tok, am, at, opa, stamp, stamp_box, oc, og,
+                        ea, eb, ep, en, ew, ech, ne, EMAX,
                     )  # fmt: skip
-                _softmax_inplace(ep, o, k)
-                if new == root_node and noise_eps > 0.0 and k > 1:
-                    z = 0.0
-                    for j in range(k):
-                        gam[j] = np.random.gamma(noise_alpha, 1.0)
-                        z += gam[j]
-                    for j in range(k):
-                        ep[o + j] = (1 - noise_eps) * ep[o + j] + noise_eps * gam[j] / z
-                estart[new] = o
-                ecnt[new] = k
-                ne += k
+                    if noise_eps > 0.0 and k > 1:
+                        z = 0.0
+                        for j in range(k):
+                            gam[j] = np.random.gamma(noise_alpha, 1.0)
+                            z += gam[j]
+                        for j in range(k):
+                            ep[ne + j] = (1 - noise_eps) * ep[ne + j] + noise_eps * gam[j] / z
+                    estart[new] = ne
+                    ecnt[new] = k
+                    ne += k
+                else:
+                    estart[new] = 0
+                    ecnt[new] = -1  # まだ展開していない
                 if plen > 0:
                     # 親のミープルの辺の確率節点の鎖につなぐ
                     par_e = pe[plen - 1]
@@ -427,6 +444,22 @@ def search_tree(
                 pe[plen] = -1
                 plen += 1
                 break
+            if ecnt[node] < 0:
+                # 2回目に着いた配置の節点を、ここで展開する
+                k = _expand(
+                    W, Y, T, P, nmover[node], p, f, tok, am, at, opa, stamp, stamp_box, oc, og,
+                    ea, eb, ep, en, ew, ech, ne, EMAX,
+                )  # fmt: skip
+                if node == root_node and noise_eps > 0.0 and k > 1:
+                    z = 0.0
+                    for j in range(k):
+                        gam[j] = np.random.gamma(noise_alpha, 1.0)
+                        z += gam[j]
+                    for j in range(k):
+                        ep[ne + j] = (1 - noise_eps) * ep[ne + j] + noise_eps * gam[j] / z
+                estart[node] = ne
+                ecnt[node] = k
+                ne += k
             t = ntype[node]
             n_e = ecnt[node]
             o = estart[node]
