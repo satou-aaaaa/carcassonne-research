@@ -82,6 +82,13 @@ def test_cli(tmp_path):
     st = json.loads((root / "state.json").read_text(encoding="utf-8"))
     assert st["gen"] == 1 and st["games"] >= 1
     assert "世代 1" in (root / "progress.md").read_text(encoding="utf-8")
+    # 記録が無ければ世代を進めない（取り消した回）
+    r = subprocess.run(
+        [*run, "train", "--root", str(root), "--games", str(tmp_path / "none.npz")],
+        check=False, capture_output=True,
+    )  # fmt: skip
+    assert r.returncode != 0
+    assert json.loads((root / "state.json").read_text(encoding="utf-8"))["gen"] == 1
 
 
 def test_light_copy_same_as_full_copy():

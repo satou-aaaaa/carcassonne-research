@@ -89,7 +89,8 @@ jobs:
 
   train:
     needs: [prep, selfplay]
-    if: always() && needs.prep.result == 'success'
+    # 自己対戦の一部が落ちても学ぶ。取り消した回は学ばず、次の回も起こさない（0局で世代だけ進むのを防ぐ）
+    if: always() && needs.prep.result == 'success' && needs.selfplay.result != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 110
     # 学習役は1本ずつ（前の回の学習が終わってから、その網を元に学ぶ）

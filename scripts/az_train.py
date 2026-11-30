@@ -141,6 +141,9 @@ def train(a) -> None:
         print(f"Adam の状態を引き継ぎます（{L.step} 歩目から）", flush=True)
     rng = np.random.default_rng(a.seed)
     files = [f for f in a.games if Path(f).exists()]
+    if not files:
+        # 記録が1つも無いときは世代を進めない（2026-11-30 取り消した回が0局で世代を進めた）
+        raise SystemExit("学ぶ記録がありません")
     jobs = []
     for f in files:
         n = len(np.load(f)["z"])
