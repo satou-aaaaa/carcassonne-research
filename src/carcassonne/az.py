@@ -318,9 +318,10 @@ def _softmax_inplace(x, o, n):
 
 
 @njit(cache=True)
-def search(
+def search_tree(
     root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
     out_cell, out_g, out_n, out_m, out_q,
+    ntype, nmover, estart, ecnt, nvis, nw, ktile, sib, ea, eb, ep, en, ew, ech, meta,
 ):  # fmt: skip
     """根 root（手番側が指す局面）から sims 回の PUCT 探索をする。
 
@@ -334,41 +335,44 @@ def search(
     am = np.empty(H)
     at = np.empty(H)
     # 節点: 0 = 配置の節点（手元のタイルが決まった局面）、1 = ミープルの節点
-    NMAX = 2 * sims + 4
-    EMAX = NMAX * 64 + 4096
-    ntype = np.zeros(NMAX, np.int8)
-    nmover = np.zeros(NMAX, np.int8)
-    estart = np.zeros(NMAX, np.int32)
-    ecnt = np.zeros(NMAX, np.int32)
-    nvis = np.zeros(NMAX, np.int32)
-    nw = np.zeros(NMAX, np.float64)
-    ktile = np.zeros(NMAX, np.int16)
-    sib = np.full(NMAX, -1, np.int32)
-    ea = np.zeros(EMAX, np.int32)  # 配置: マス / ミープル: 断片（-1 = 置かない）
-    eb = np.zeros(EMAX, np.int16)  # 配置: 向きID
-    ep = np.zeros(EMAX, np.float64)
-    en = np.zeros(EMAX, np.int32)
-    ew = np.zeros(EMAX, np.float64)
-    ech = np.full(EMAX, -1, np.int32)
+    # 木は呼び出しをまたいで使う（AlphaZero と同じく、指した手の先の部分木を次の手の根にする）。
+    # meta = [根の節点（-1 なら新しく作る）, 使った節点の数, 使った辺の数]。入りきらないときは作り直す。
+    nn = meta[1]
+    ne = meta[2]
+    root_node = meta[0]
+    if nn + 2 * sims + 4 > len(ntype) or ne + (2 * sims + 4) * 64 + 4096 > len(ea):
+        nn = 0
+        ne = 0
+        root_node = -1
+    EMAX = len(ea)
     W = copy_state(root)
     copy_state(root)
     Y = copy_state(root)
-    nn = 0
-    ne = 0
     pe = np.zeros(4 * NT + 8, np.int32)  # 経路の辺
     pn = np.zeros(4 * NT + 8, np.int32)  # 経路の節点
 
     gam = np.zeros(MAXMOVES)
     placed = np.zeros(4 * NT + 8, np.int32)  # 前の反復で W の盤に置いたマス（戻す）
     npl = 0
-    for it in range(sims + 1):
+    if root_node >= 0 and noise_eps > 0.0 and ecnt[root_node] > 1:
+        # 引き継いだ根にも、自己対戦の本読みではディリクレ雑音を混ぜる
+        o = estart[root_node]
+        k = ecnt[root_node]
+        z = 0.0
+        for j in range(k):
+            gam[j] = np.random.gamma(noise_alpha, 1.0)
+            z += gam[j]
+        for j in range(k):
+            ep[o + j] = (1 - noise_eps) * ep[o + j] + noise_eps * gam[j] / z
+    first = 0 if root_node < 0 else 1
+    for it in range(first, sims + 1):
         copy_small(W, root)
         for q in range(npl):
             W[0][placed[q]] = root[0][placed[q]]
         npl = 0
         if it > 0:
             shuffle_rest(W)
-        node = 0 if it > 0 else -1  # -1: 新しい配置の節点を作る（最初の反復は根）
+        node = root_node if it > 0 else -1  # -1: 新しい配置の節点を作る（最初の反復は根）
         plen = 0
         leaf_v0 = 0.0
         while True:
@@ -376,7 +380,12 @@ def search(
                 # 新しい配置の節点を作り、展開して葉にする（価値は網）
                 new = nn
                 nn += 1
+                if root_node < 0:
+                    root_node = new
                 ntype[new] = 0
+                nvis[new] = 0
+                nw[new] = 0.0
+                sib[new] = -1
                 mover = W[10][SC_PL]
                 nmover[new] = mover
                 ktile[new] = W[10][SC_CUR]
@@ -397,7 +406,7 @@ def search(
                         stamp, stamp_box, oc, og,
                     )  # fmt: skip
                 _softmax_inplace(ep, o, k)
-                if new == 0 and noise_eps > 0.0 and k > 1:
+                if new == root_node and noise_eps > 0.0 and k > 1:
                     z = 0.0
                     for j in range(k):
                         gam[j] = np.random.gamma(noise_alpha, 1.0)
@@ -441,6 +450,9 @@ def search(
                     new = nn
                     nn += 1
                     ntype[new] = 1
+                    nvis[new] = 0
+                    nw[new] = 0.0
+                    sib[new] = -1
                     mover = W[10][SC_PL]
                     nmover[new] = mover
                     cell = ea[best]
@@ -499,8 +511,8 @@ def search(
             if e >= 0:
                 en[e] += 1
                 ew[e] += r
-    k = ecnt[0]
-    o = estart[0]
+    k = ecnt[root_node]
+    o = estart[root_node]
     for j in range(k):
         e = o + j
         out_cell[j] = ea[e]
@@ -513,8 +525,60 @@ def search(
             for jj in range(ecnt[m]):
                 e2 = estart[m] + jj
                 out_m[j, ea[e2] + 1] = en[e2]
-    out_q[0] = nw[0] / max(1, nvis[0])
+    out_q[0] = nw[root_node] / max(1, nvis[root_node])
+    meta[0] = root_node
+    meta[1] = nn
+    meta[2] = ne
     return k
+
+
+class Tree:
+    """`search_tree` の木（呼び出しをまたいで使う）。cap は節点の数の上限。"""
+
+    def __init__(self, cap: int):
+        self.a = (
+            np.zeros(cap, np.int8), np.zeros(cap, np.int8), np.zeros(cap, np.int32),
+            np.zeros(cap, np.int32), np.zeros(cap, np.int32), np.zeros(cap, np.float64),
+            np.zeros(cap, np.int16), np.full(cap, -1, np.int32),
+            np.zeros(cap * 64 + 8192, np.int32), np.zeros(cap * 64 + 8192, np.int16),
+            np.zeros(cap * 64 + 8192, np.float64), np.zeros(cap * 64 + 8192, np.int32),
+            np.zeros(cap * 64 + 8192, np.float64), np.full(cap * 64 + 8192, -1, np.int32),
+        )  # fmt: skip
+        self.meta = np.array([-1, 0, 0], np.int64)
+
+    def reset(self):
+        self.meta[:] = (-1, 0, 0)
+
+
+@njit(cache=True)
+def advance(meta, estart, ecnt, ech, ea, ktile, sib, j, piece, tile):
+    """根の j 番目の配置・ミープル piece を指し、次のタイル tile を引いたあとの局面を根にする（無ければ -1）。"""
+    r = meta[0]
+    new = -1
+    if r >= 0:
+        m = ech[estart[r] + j]
+        if m >= 0:
+            for q in range(ecnt[m]):
+                e2 = estart[m] + q
+                if ea[e2] == piece:
+                    ch = ech[e2]
+                    while ch >= 0 and ktile[ch] != tile:
+                        ch = sib[ch]
+                    new = ch
+                    break
+    meta[0] = new
+
+
+def search(
+    root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
+    out_cell, out_g, out_n, out_m, out_q,
+):  # fmt: skip
+    """木を引き継がない1回の探索（`search_tree` を新しい木で呼ぶ）。"""
+    t = Tree(2 * sims + 8)
+    return search_tree(
+        root, T, P, p, sims, cpuct, scale, fpu, noise_eps, noise_alpha, stamp, stamp_box, oc, og,
+        out_cell, out_g, out_n, out_m, out_q, *t.a, t.meta,
+    )  # fmt: skip
 
 
 # ---- 自己対戦（記録は小さく） -------------------------------------------------------
@@ -549,6 +613,8 @@ class SelfPlay:
         self.out_q = np.zeros(1)
         self.oc = np.zeros(n, np.int32)
         self.og = np.zeros(n, np.int16)
+        # 木は手をまたいで引き継ぐ（入りきらなくなったら作り直す。1手の最大の読みの4倍の大きさ）
+        self.tree = Tree(4 * (2 * max(sims_full, sims_fast) + 4))
 
     def deck(self):
         ts = self.fast.ts
@@ -560,12 +626,17 @@ class SelfPlay:
     def think(self, S, p, sims, noise_eps):
         _sims_full, _sims_fast, _p_full, _temp_moves, cpuct, scale, fpu, _, alpha = self.cfg
         sc = self.fast.scratch
-        k = search(
+        k = search_tree(
             S, self.fast.T, self.fast.P, p, sims, cpuct, scale, fpu, noise_eps, alpha,
             sc.stamp, sc.stamp_box, self.oc, self.og,
-            self.out_cell, self.out_g, self.out_n, self.out_m, self.out_q,
+            self.out_cell, self.out_g, self.out_n, self.out_m, self.out_q, *self.tree.a, self.tree.meta,
         )  # fmt: skip
         return k
+
+    def advance(self, j, piece, tile):
+        """指した手（根の j 番目の配置・ミープル piece）と次に引いたタイルの先を、次の手の根にする。"""
+        a = self.tree.a
+        advance(self.tree.meta, a[2], a[3], a[13], a[8], a[6], a[7], j, piece, tile)
 
     def pick(self, k, sample: bool):
         n = self.out_n[:k].astype(float)
@@ -588,6 +659,7 @@ class SelfPlay:
         fast = self.fast
         deck = self.deck()
         S = fast.new_game(deck)
+        self.tree.reset()
         sc = fast.scratch
         moves, full_t, pv, mv = [], [], [], []
         t = 0
@@ -604,6 +676,7 @@ class SelfPlay:
             apply_move(
                 S, fast.T, fast.P, cell, g, piece, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g
             )
+            self.advance(j, piece, int(S[10][SC_CUR]))
             t += 1
         return dict(  # noqa: C408
             deck=np.array(deck, np.int8), moves=np.array(moves, np.int32).reshape(-1, 3),
@@ -998,6 +1071,7 @@ class AZAgent:
         self.name = f"az:sims={self.sims}"
 
     def choose(self, S):
+        self.sp.tree.reset()  # 対戦では局面を毎回作り直すので、木は引き継がない
         k = self.sp.think(S, self.p, self.sims, 0.0)
         j, piece = self.sp.pick(k, sample=False)
         return int(self.sp.out_cell[j]), int(self.sp.out_g[j]), piece

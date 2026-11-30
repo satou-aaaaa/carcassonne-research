@@ -119,3 +119,29 @@ def test_light_copy_same_as_full_copy():
                                    sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g))  # fmt: skip
     assert light == full
     assert np.array_equal(Y[0], S[0])
+
+
+def test_tree_reuse_keeps_subtree():
+    """指した手の先の部分木を次の手の根として引き継ぐ（AlphaZero と同じ）。訪問数はそのまま足されていく。"""
+    from carcassonne.fast import apply_move
+
+    fast = Fast()
+    sp = az.SelfPlay(fast, 21, sims_full=60, sims_fast=10)
+    p = _p()
+    S = fast.new_game(sp.deck())
+    sc = fast.scratch
+    reused = 0
+    for _ in range(8):
+        k = sp.think(S, p, 60, 0.0)
+        j, piece = sp.pick(k, False)
+        apply_move(S, fast.T, fast.P, int(sp.out_cell[j]), int(sp.out_g[j]), piece,
+                   sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g)  # fmt: skip
+        sp.advance(j, piece, int(S[10][8]))
+        r = int(sp.tree.meta[0])
+        if r >= 0:
+            reused += 1
+            before = int(sp.tree.a[4][r])
+            k = sp.think(S, p, 10, 0.0)
+            assert int(sp.tree.a[4][r]) == before + 10
+            assert sp.out_n[:k].sum() == before + 10 - 1  # 根を作ったときの1回は辺に乗らない
+    assert reused >= 1
