@@ -84,17 +84,18 @@ jobs:
       group: az-train
       cancel-in-progress: false
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: 次の回をすぐ起こす（学習している間も自己対戦を進める）
         env:
           GH_TOKEN: ${{ github.token }}
           JOBS: ${{ inputs.jobs || '14' }}
           MINUTES: ${{ inputs.minutes || '50' }}
         run: |
-          waiting=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/az.yml/runs?per_page=30" \
+          source scripts/gh_retry.sh
+          waiting=$(ghr gh api "repos/$GITHUB_REPOSITORY/actions/workflows/az.yml/runs?per_page=30" \
             --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.status == \"queued\" or .status == \"pending\" or .status == \"waiting\" or .status == \"requested\")] | length")
           if [ "$waiting" -gt 0 ]; then echo "次の回はもう待っています（$waiting 件）"; exit 0; fi
-          gh workflow run az.yml --repo "$GITHUB_REPOSITORY" --ref main -f jobs="$JOBS" -f minutes="$MINUTES"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+          ghr gh workflow run az.yml --repo "$GITHUB_REPOSITORY" --ref main -f jobs="$JOBS" -f minutes="$MINUTES"
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version-file: .python-version
