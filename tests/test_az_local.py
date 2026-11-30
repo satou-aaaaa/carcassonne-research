@@ -33,10 +33,26 @@ def test_push_keeps_recent_rounds(tmp_path, monkeypatch):
     for i in range(6):
         npz = tmp_path / f"r{i}.npz"
         npz.write_bytes(bytes([i]) * 10)
-        m.push_result("pc1", npz, {"gen": 1, "id": str(i)})
+        m.push_result("pc1", [(npz, {"gen": 1, "id": str(i)})])
     names = subprocess.run(
         ["git", "-C", str(origin), "ls-tree", "--name-only", "az-extra-pc1:extra"],
         check=True, capture_output=True, text=True,
     ).stdout.split()  # fmt: skip
     assert len(names) == 2 * m.KEEP
     assert names[-1] == "pc1-2026113000" + f"{6:04d}" + ".npz"
+    # 大きな記録を分けた回（-p0, -p1）は1回として数え、まとめて残す・まとめて消す
+    for i in range(m.KEEP):
+        parts = []
+        for j in range(2):
+            f = tmp_path / f"s{i}{j}.npz"
+            f.write_bytes(bytes([i, j]) * 10)
+            parts.append((f, {"gen": 1, "id": f"{i}{j}"}))
+        m.push_result("pc1", parts)
+    names = subprocess.run(
+        ["git", "-C", str(origin), "ls-tree", "--name-only", "az-extra-pc1:extra"],
+        check=True, capture_output=True, text=True,
+    ).stdout.split()  # fmt: skip
+    assert len(names) == 4 * m.KEEP
+    assert all("-p" in n for n in names)
+    assert m._round_of("pc1-20261130000007-p1") == "pc1-20261130000007"
+    assert m._round_of("pc1-20261130000007") == "pc1-20261130000007"
