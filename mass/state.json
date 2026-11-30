@@ -1,0 +1,27 @@
+{
+ "round": 1,
+ "games": 22680,
+ "positions": 1586336,
+ "args": "--search --batch 8",
+ "history": [
+  {
+   "round": 1,
+   "time": "2026-11-30T07:32Z",
+   "jobs": 12,
+   "games": 22680,
+   "loss": 4.63,
+   "total_games": 22680,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4895,
+    "ci95": [
+     0.4585,
+     0.5205
+    ],
+    "diff": -0.08,
+    "diff_se": 0.69
+   }
+  }
+ ],
+ "used_extra": []
+}

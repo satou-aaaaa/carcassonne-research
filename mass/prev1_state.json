@@ -1,0 +1,133 @@
+{
+ "round": 7,
+ "games": 5499776,
+ "positions": 384621520,
+ "history": [
+  {
+   "round": 1,
+   "time": "2026-11-29T21:29Z",
+   "jobs": 10,
+   "games": 808480,
+   "loss": 11.19,
+   "total_games": 808480,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.462,
+    "ci95": [
+     0.4311,
+     0.4929
+    ],
+    "diff": -1.57,
+    "diff_se": 0.63
+   }
+  },
+  {
+   "round": 2,
+   "time": "2026-11-29T22:32Z",
+   "jobs": 10,
+   "games": 812896,
+   "loss": 11.18,
+   "total_games": 1621376,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4765,
+    "ci95": [
+     0.4455,
+     0.5075
+    ],
+    "diff": -1.84,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 3,
+   "time": "2026-11-29T23:34Z",
+   "jobs": 10,
+   "games": 795424,
+   "loss": 11.215,
+   "total_games": 2416800,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.458,
+    "ci95": [
+     0.4271,
+     0.4889
+    ],
+    "diff": -2.81,
+    "diff_se": 0.65
+   }
+  },
+  {
+   "round": 4,
+   "time": "2026-11-30T00:37Z",
+   "jobs": 10,
+   "games": 757920,
+   "loss": 11.157,
+   "total_games": 3174720,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.465,
+    "ci95": [
+     0.4341,
+     0.4959
+    ],
+    "diff": -1.99,
+    "diff_se": 0.67
+   }
+  },
+  {
+   "round": 5,
+   "time": "2026-11-30T01:39Z",
+   "jobs": 10,
+   "games": 749888,
+   "loss": 11.156,
+   "total_games": 3924608,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.457,
+    "ci95": [
+     0.4261,
+     0.4879
+    ],
+    "diff": -2.61,
+    "diff_se": 0.66
+   }
+  },
+  {
+   "round": 6,
+   "time": "2026-11-30T02:44Z",
+   "jobs": 10,
+   "games": 819040,
+   "loss": 11.202,
+   "total_games": 4743648,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.4495,
+    "ci95": [
+     0.4187,
+     0.4803
+    ],
+    "diff": -2.43,
+    "diff_se": 0.64
+   }
+  },
+  {
+   "round": 7,
+   "time": "2026-11-30T05:14Z",
+   "jobs": 10,
+   "games": 756128,
+   "loss": 11.138,
+   "total_games": 5499776,
+   "fast_vs_start": {
+    "games": 1000,
+    "win_rate": 0.438,
+    "ci95": [
+     0.4072,
+     0.4688
+    ],
+    "diff": -2.86,
+    "diff_se": 0.65
+   }
+  }
+ ]
+}
