@@ -184,6 +184,41 @@ def _mlp(p, oW, ob, ow, H, K, x, y):
 
 
 @njit(cache=True)
+def _mlp_pair(p, oW, ob, ow, H, K, x, y):
+    """g(x, y) − g(y, x) を1回の走査で（`_mlp` を2回呼ぶのと足し算の順まで同じなので、結果も完全に同じ）。"""
+    z1 = np.empty(K)
+    z2 = np.empty(K)
+    for j in range(K):
+        z1[j] = p[ob + j]
+        z2[j] = p[ob + j]
+    for i in range(H):
+        xi = min(x[i], 1.0)
+        yi = min(y[i], 1.0)
+        ot = oW + i * K
+        obt = oW + (H + i) * K
+        if xi > 0.0:
+            for j in range(K):
+                z1[j] += xi * p[ot + j]
+        if yi > 0.0:
+            for j in range(K):
+                z1[j] += yi * p[obt + j]
+        if yi > 0.0:
+            for j in range(K):
+                z2[j] += yi * p[ot + j]
+        if xi > 0.0:
+            for j in range(K):
+                z2[j] += xi * p[obt + j]
+    v1 = 0.0
+    v2 = 0.0
+    for j in range(K):
+        if z1[j] > 0.0:
+            v1 += min(z1[j], 1.0) * p[ow + j]
+        if z2[j] > 0.0:
+            v2 += min(z2[j], 1.0) * p[ow + j]
+    return v1 - v2
+
+
+@njit(cache=True)
 def evaluate(S, T, P, me, p, f, tok, am, at, want_policy):
     """(価値 V(S, me), 方策の頭 q(a_me, a_op)) を返す。want_policy=False なら q は0。"""
     H, H2, HP, oL, oE, ob0, oW1, ob1, ow2, _ob2, oWp, obp, owp, _opa = _offsets(p)
@@ -200,7 +235,7 @@ def evaluate(S, T, P, me, p, f, tok, am, at, want_policy):
     _acc(p, oE, ob0, H, tok, n, am)
     n = tokens_with(S, T, P, 1 - me, tok, pts, mf)
     _acc(p, oE, ob0, H, tok, n, at)
-    v += _mlp(p, oW1, ob1, ow2, H, H2, am, at) - _mlp(p, oW1, ob1, ow2, H, H2, at, am)
+    v += _mlp_pair(p, oW1, ob1, ow2, H, H2, am, at)
     q = 0.0
     if want_policy:
         q = _mlp(p, oWp, obp, owp, H, HP, am, at)
