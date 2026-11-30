@@ -719,9 +719,14 @@ def load_positions(fast, path, batch: Batch, games=None, rng=None):
                 b.Z[b.n] = z[gi]
                 visits = pv[poff[q] : poff[q + 1]].astype(float)
                 if len(visits) != k or visits.sum() <= 0:
-                    raise ValueError(
-                        f"記録の配置の数が合いません（局 {gi} 手 {t}: {len(visits)} と {k}）"
+                    # 記録と再生が食い違う局面は学びに使わない（1局面の不一致で学習役全体を止めない）
+                    print(
+                        f"記録の配置の数が合いません（局 {gi} 手 {t}: {len(visits)} と {k}）。飛ばします"
                     )
+                    apply_move(
+                        S, T, P, cell, g, piece, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g
+                    )
+                    continue
                 b.PI[b.r : b.r + k] = visits / visits.sum()
                 b.gstart.append(b.r)
                 b.gpos.append(b.n)
