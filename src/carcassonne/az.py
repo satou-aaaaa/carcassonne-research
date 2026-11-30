@@ -230,18 +230,39 @@ def is_last(S):
 
 
 @njit(cache=True)
+def copy_small(dst, src):
+    """盤（S[0]、145×145）以外を写す。盤は呼び出し側が、置いたマスだけ戻して同じに保つ（全部写すと遅い）。"""
+    dst[1][:] = src[1]
+    dst[2][:] = src[2]
+    dst[3][:] = src[3]
+    dst[4][:] = src[4]
+    dst[5][:] = src[5]
+    dst[6][:] = src[6]
+    dst[7][:] = src[7]
+    dst[8][:] = src[8]
+    dst[9][:] = src[9]
+    dst[10][:] = src[10]
+    dst[11][:] = src[11]
+
+
+@njit(cache=True)
 def after_logit(
     X, Y, T, P, mover, cell, g, piece, p, f, tok, am, at, opa, stamp, stamp_box, oc, og
 ):
-    """X から (cell, g, piece) を指した直後の局面の方策 logit（Y は作業用）。終局なら実際の点差を使う。"""
-    copy_into(Y, X)
+    """X から (cell, g, piece) を指した直後の局面の方策 logit（Y は作業用）。終局なら実際の点差を使う。
+
+    前提: Y の盤は X の盤と同じ（最初に copy_into(Y, X) しておく）。置いたマスは最後に戻すので、続けて呼べる。
+    """
+    copy_small(Y, X)
     if is_last(X):
         apply_move(Y, T, P, cell, g, piece, stamp, stamp_box, oc, og)
         d = float(Y[10][SC_S0] - Y[10][SC_S1])
         v = d if mover == 0 else -d
+        Y[0][cell] = X[0][cell]
         return p[opa] * v
     apply_nodraw(Y, T, P, cell, g, piece)
     v, q = evaluate(Y, T, P, mover, p, f, tok, am, at, True)
+    Y[0][cell] = X[0][cell]
     return p[opa] * v + q
 
 
@@ -303,8 +324,13 @@ def search(
     pn = np.zeros(4 * NT + 8, np.int32)  # 経路の節点
 
     gam = np.zeros(MAXMOVES)
+    placed = np.zeros(4 * NT + 8, np.int32)  # 前の反復で W の盤に置いたマス（戻す）
+    npl = 0
     for it in range(sims + 1):
-        copy_into(W, root)
+        copy_small(W, root)
+        for q in range(npl):
+            W[0][placed[q]] = root[0][placed[q]]
+        npl = 0
         if it > 0:
             shuffle_rest(W)
         node = 0 if it > 0 else -1  # -1: 新しい配置の節点を作る（最初の反復は根）
@@ -329,6 +355,7 @@ def search(
                     en[o + j] = 0
                     ew[o + j] = 0.0
                     ech[o + j] = -1
+                copy_into(Y, W)
                 for j in range(k):  # after_logit は oc/og を書き換えることがあるので、写してから
                     ep[o + j] = after_logit(
                         W, Y, T, P, mover, ea[o + j], eb[o + j], -1, p, f, tok, am, at, opa,
@@ -399,6 +426,7 @@ def search(
                     if cnt == 1:
                         ep[o2] = 1.0
                     else:
+                        copy_into(Y, W)
                         for j in range(cnt):
                             ep[o2 + j] = after_logit(
                                 W, Y, T, P, mover, cell, g, ea[o2 + j], p, f, tok, am, at, opa,
@@ -415,6 +443,8 @@ def search(
             pcell = ea[pe[plen - 2]]
             pg = eb[pe[plen - 2]]
             apply_move(W, T, P, pcell, pg, ea[best], stamp, stamp_box, oc, og)
+            placed[npl] = pcell
+            npl += 1
             if W[10][SC_OVER] != 0:
                 leaf_v0 = float(W[10][SC_S0] - W[10][SC_S1])
                 break
@@ -633,7 +663,7 @@ def extract(
     last = is_last(S)
     r = r0
     for j in range(k):
-        copy_into(Y, S)
+        copy_small(Y, S)  # 盤は置いたマスだけ戻す（下）
         if last:
             apply_move(Y, T, P, cells[j], gs[j], -1, stamp, stamp_box, oc, og)
             d = float(Y[10][SC_S0] - Y[10][SC_S1])
@@ -644,6 +674,7 @@ def extract(
         else:
             apply_nodraw(Y, T, P, cells[j], gs[j], -1)
             _write_after(Y, T, P, mover, f, tok, F, TK, NK, TV, TM, r)
+        Y[0][cells[j]] = S[0][cells[j]]
         r += 1
     pieces = np.zeros(MAXP, np.int64)
     cnt = 1
@@ -654,7 +685,7 @@ def extract(
                 pieces[cnt] = pi
                 cnt += 1
     for j in range(cnt):
-        copy_into(Y, S)
+        copy_small(Y, S)
         if last:
             apply_move(Y, T, P, chosen_cell, chosen_g, pieces[j], stamp, stamp_box, oc, og)
             d = float(Y[10][SC_S0] - Y[10][SC_S1])
@@ -665,6 +696,7 @@ def extract(
         else:
             apply_nodraw(Y, T, P, chosen_cell, chosen_g, pieces[j])
             _write_after(Y, T, P, mover, f, tok, F, TK, NK, TV, TM, r)
+        Y[0][chosen_cell] = S[0][chosen_cell]
         r += 1
     return k, cnt, pieces
 

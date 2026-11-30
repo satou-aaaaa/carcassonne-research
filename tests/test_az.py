@@ -82,3 +82,40 @@ def test_cli(tmp_path):
     st = json.loads((root / "state.json").read_text(encoding="utf-8"))
     assert st["gen"] == 1 and st["games"] >= 1
     assert "世代 1" in (root / "progress.md").read_text(encoding="utf-8")
+
+
+def test_light_copy_same_as_full_copy():
+    """盤を丸ごと写さず、置いたマスだけ戻す速い写し方でも、方策の値は毎回丸ごと写すのと同じ。"""
+    from carcassonne.fast import copy_state, gen_placements
+    from carcassonne.fast_mcts import copy_into
+
+    fast = Fast()
+    sp = az.SelfPlay(fast, 9, sims_full=8, sims_fast=4)
+    p = _p()
+    S = fast.new_game(sp.deck())
+    sc = fast.scratch
+    for _ in range(20):
+        k = sp.think(S, p, 4, 0.0)
+        j, pc = sp.pick(k, False)
+        fast_apply = (int(sp.out_cell[j]), int(sp.out_g[j]), pc)
+        from carcassonne.fast import apply_move
+
+        apply_move(S, fast.T, fast.P, *fast_apply, sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g)
+    sc.stamp_box[0] += 1
+    k = gen_placements(S, fast.T, S[10][8], sc.stamp, sc.stamp_box[0], sc.out_cell, sc.out_g, False)
+    cells, gs = sc.out_cell[:k].copy(), sc.out_g[:k].copy()
+    H = int(p[1])
+    args = (np.zeros(NF), np.empty(MAXTOK, np.int64), np.empty(H), np.empty(H), az._offsets(p)[13])
+    Y = copy_state(S)
+    mover = int(S[10][1])
+    light = []
+    for c, g in zip(cells, gs, strict=True):
+        light.append(az.after_logit(S, Y, fast.T, fast.P, mover, c, g, -1, p, *args,
+                                    sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g))  # fmt: skip
+    full = []
+    for c, g in zip(cells, gs, strict=True):
+        copy_into(Y, S)
+        full.append(az.after_logit(S, Y, fast.T, fast.P, mover, c, g, -1, p, *args,
+                                   sc.stamp, sc.stamp_box, sc.out_cell, sc.out_g))  # fmt: skip
+    assert light == full
+    assert np.array_equal(Y[0], S[0])
