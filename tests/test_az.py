@@ -162,3 +162,21 @@ def test_lazy_expansion_only_on_second_visit():
     assert len(lazy) > 0
     assert (nvis[lazy] <= 1).all()
     assert (nvis[d[ecnt[d] >= 0]] >= 1).all()
+
+
+def test_adam_state_round_trip(tmp_path):
+    """Adam の状態を保存して読み直すと、同じ続きの1歩になる（世代をまたいで学習を続ける）。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 3, sims_full=16, sims_fast=4, p_full=0.5)
+    p = _p()
+    az.save_games(tmp_path / "g.npz", [sp.play(p) for _ in range(2)], {})
+    b = az.Batch(200, 40000)
+    az.load_positions(fast, tmp_path / "g.npz", b)
+    A = az.Learner(p)
+    A.train(b, bs=16, rng=np.random.default_rng(0))
+    A.save_opt(tmp_path / "adam.npz")
+    B = az.Learner(A.packed())
+    assert B.load_opt(tmp_path / "adam.npz") and B.step == A.step > 0
+    A.train(b, bs=16, rng=np.random.default_rng(1))
+    B.train(b, bs=16, rng=np.random.default_rng(1))
+    assert np.allclose(A.packed(), B.packed())

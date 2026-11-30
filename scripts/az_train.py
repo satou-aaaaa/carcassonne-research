@@ -136,6 +136,9 @@ def train(a) -> None:
     root = Path(a.root)
     st = json.loads((root / "state.json").read_text(encoding="utf-8"))
     L = Learner(np.load(root / "current.npy"), lr=a.lr)
+    opt = root / "adam.npz"
+    if opt.exists() and L.load_opt(opt):
+        print(f"Adam の状態を引き継ぎます（{L.step} 歩目から）", flush=True)
     rng = np.random.default_rng(a.seed)
     files = [f for f in a.games if Path(f).exists()]
     jobs = []
@@ -177,6 +180,7 @@ def train(a) -> None:
             LV.append(lv)
             LP.append(lp)
     np.save(root / "current.npy", L.packed())
+    L.save_opt(opt)
     st["gen"] += 1
     st["games"] += ngames
     st["positions"] += npos

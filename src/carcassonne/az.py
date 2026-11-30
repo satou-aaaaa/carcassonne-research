@@ -966,6 +966,25 @@ class Learner:
     def packed(self):
         return pack(self.d)
 
+    def save_opt(self, path) -> None:
+        """Adam の状態（1次・2次の平均と歩数）を保存する。世代をまたいで引き継ぐ（AlphaZero・KataGo と同じく、学習は1本の続き）。"""
+        arrs = {f"m1_{k}": v for k, v in self.m1.items()} | {
+            f"m2_{k}": v for k, v in self.m2.items()
+        }
+        np.savez(path, step=np.array(self.step), **arrs)
+
+    def load_opt(self, path) -> bool:
+        """save_opt の状態を読む。網の形が変わっていたら読まずに False（新しく始める）。"""
+        z = np.load(path)
+        for k, v in self.d.items():
+            if z[f"m1_{k}"].shape != v.shape:
+                return False
+        for k in self.d:
+            self.m1[k] = z[f"m1_{k}"].astype(float)
+            self.m2[k] = z[f"m2_{k}"].astype(float)
+        self.step = int(z["step"])
+        return True
+
     def _value(self, F, M1, M2):
         d = self.d
         a1 = M1 @ d["E"] + d["b0"]
