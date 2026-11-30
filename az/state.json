@@ -1,0 +1,81 @@
+{
+ "gen": 6,
+ "games": 173408,
+ "positions": 3074655,
+ "history": [
+  {
+   "gen": 1,
+   "time": "2026-11-30T09:50Z",
+   "games": 40078,
+   "positions": 709830,
+   "value_mse": 229.5,
+   "policy_kl": 0.0467,
+   "pa": 0.4071,
+   "total_games": 40078,
+   "seconds": 469
+  },
+  {
+   "gen": 2,
+   "time": "2026-11-30T10:38Z",
+   "games": 36223,
+   "positions": 642595,
+   "value_mse": 234.2,
+   "policy_kl": 0.052,
+   "pa": 0.4649,
+   "total_games": 76301,
+   "seconds": 287
+  },
+  {
+   "gen": 3,
+   "time": "2026-11-30T11:38Z",
+   "games": 43120,
+   "positions": 765336,
+   "value_mse": 232.4,
+   "policy_kl": 0.0561,
+   "pa": 0.5145,
+   "total_games": 119421,
+   "seconds": 521
+  },
+  {
+   "gen": 4,
+   "time": "2026-11-30T12:39Z",
+   "games": 53987,
+   "positions": 956894,
+   "value_mse": 233.8,
+   "policy_kl": 0.0591,
+   "pa": 0.5654,
+   "total_games": 173408,
+   "seconds": 505
+  },
+  {
+   "gen": 5,
+   "time": "2026-11-30T13:22Z",
+   "games": 0,
+   "positions": 0,
+   "value_mse": null,
+   "policy_kl": null,
+   "win_ce": null,
+   "pa": 0.5654,
+   "total_games": 173408,
+   "seconds": 0
+  },
+  {
+   "gen": 6,
+   "time": "2026-11-30T13:29Z",
+   "games": 0,
+   "positions": 0,
+   "value_mse": null,
+   "policy_kl": null,
+   "win_ce": null,
+   "pa": 0.5654,
+   "total_games": 173408,
+   "seconds": 0
+  }
+ ],
+ "used": [
+  "24be835a254148ea9a7434d6adfa2060",
+  "d53ae0e479bc433b9a0f89eeb43ac9cf"
+ ],
+ "forked_from_gen": 4,
+ "last_run": "46427703179"
+}
