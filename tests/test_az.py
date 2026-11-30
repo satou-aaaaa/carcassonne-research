@@ -301,3 +301,18 @@ def test_az_lines_config():
         total += len(json.loads(o["shards"]))
     assert total <= 15  # 無料の同時実行20本から、学習役・判定・CI の分を残す
     assert m.outputs("main", jobs="3")["shards"] == "[0, 1, 2]"
+
+
+def test_load_positions_sample(tmp_path):
+    """sample=0.25 なら1局の記録した局面の約4分の1だけを学びに使う（局数を多く使うため）。"""
+    fast = Fast()
+    sp = az.SelfPlay(fast, 17, sims_full=8, sims_fast=8, p_full=1.0, gumbel_m=4)
+    p = _p()
+    games = [sp.play(p) for _ in range(2)]
+    az.save_games(tmp_path / "g.npz", games, {})
+    full = az.Batch(400, 80000)
+    az.load_positions(fast, tmp_path / "g.npz", full)
+    part = az.Batch(400, 80000)
+    assert az.load_positions(fast, tmp_path / "g.npz", part, sample=0.25) == 2
+    want = sum(max(1, round(len(g["full_t"]) * 0.25)) for g in games)
+    assert part.n == want < full.n
