@@ -15,6 +15,9 @@ on:
       jobs:
         description: "同時に回すジョブの数（1ジョブ68局、6本で408局）"
         default: "6"
+      cand:
+        description: "判定する重み（ブランチ mass-state の中のパス）。前の方式の重みを確かめ直すときは mass/prev1_current.npy など"
+        default: "mass/current.npy"
 
 concurrency:
   group: mass-gate
@@ -38,10 +41,15 @@ jobs:
         run: echo "shards=$(python3 -c "import json,os;print(json.dumps(list(range(int(os.environ['JOBS'])))))")" >> "$GITHUB_OUTPUT"
       - name: 判定する重みを取る（途中で mass-train が進めても、全ジョブが同じ重みを使うように）
         id: w
+        env:
+          CAND: ${{ inputs.cand || 'mass/current.npy' }}
         run: |
           if git fetch -q --depth 1 origin mass-state 2>/dev/null; then
             git archive FETCH_HEAD mass | tar x
-            mkdir -p gate && cp mass/current.npy gate/cand.npy && cp mass/state.json gate/state.json
+            mkdir -p gate && cp "$CAND" gate/cand.npy && cp mass/state.json gate/state.json
+            # 前の方式の重みなら、その方式の記録（回・累計）を表に出す
+            st="${CAND%current.npy}state.json"
+            [ "$CAND" != mass/current.npy ] && [ -f "$st" ] && cp "$st" gate/state.json || true
             echo "ok=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::mass-state がまだ無いので判定しません"
