@@ -6,7 +6,7 @@ satou「PC つけっぱにしているので、使ってもらっても大丈夫
 くり返し:
   1. ブランチ az-state から今の網（az/current.npy）と世代を取る
   2. `az_train.py selfplay` を --minutes 分回す（PC の全コア − --spare。10分ごとに最新の網を読み直す）
-  3. 記録をブランチ az-extra-<名前> に1コミットで置く（直近4回ぶんのファイルを残す。force push、履歴は増やさない）。
+  3. 記録をブランチ az-extra-<名前> に1コミットで置く（学習役がまだ使っていない回を直近 KEEP 回ぶん残し、使い終えた回は消す。force push、履歴は増やさない）。
      GitHub は1ファイル100MBまでなので、大きければ局の切れ目で分けて置く（Gumbel 型は全手を記録し、50分で約170MB）
 az.yml の学習役が、まだ使っていない記録を学びに混ぜる（`az_train.py extras`）。
 
@@ -46,7 +46,7 @@ def fetch_state(tmp: Path) -> dict:
     return st
 
 
-KEEP = 4  # ブランチに残す回数（学習役が取りに来るのが遅れても、前の回の記録を上書きで失わない）
+KEEP = 12  # ブランチに残す、学習役がまだ使っていない回の上限（20分ずつなら4時間ぶん）
 MAX_FILE = 60 * 1024 * 1024  # 1ファイルの上限（GitHub は100MBで push を断る。余裕をみて60MB）
 
 
@@ -56,9 +56,20 @@ def _round_of(stem: str) -> str:
     return head if head and tail.isdigit() else stem
 
 
+def _used_ids() -> set:
+    """学習役が使い終えた記録の id（ブランチ az-state の state.json）。読めなければ空（消さない側に倒す）。"""
+    try:
+        git("fetch", "-q", "origin", "+refs/heads/az-state:refs/remotes/origin/az-state")
+        return set(json.loads(git("show", "origin/az-state:az/state.json")).get("used", []))
+    except (subprocess.CalledProcessError, ValueError):
+        return set()
+
+
 def push_result(name: str, parts: list[tuple[Path, dict]]) -> None:
     """1回の記録（分けたときは複数）を extra/<name>-<時刻>[-p<i>].npz と .json にし、
-    直近 KEEP 回ぶん残したコミットにして az-extra-<name> に force push する。
+    学習役がまだ使っていない回（az-state の state.json の used に id が無いもの）を直近 KEEP 回ぶん残したコミットにして
+    az-extra-<name> に force push する。使い終えた回は消す（2026-12-01 回数だけで消していたら、学習役の間隔が
+    空いたときに使われる前の約12万局が消えた）。
 
     1つのファイルを毎回上書きすると、学習役（az.yml）が取りに来る前に次の回を置いたとき前の回が使われずに消える。
     学習役は id で使ったものを覚えているので、同じ記録を二度使うことはない。作業ツリーは触らない。
@@ -75,6 +86,15 @@ def push_result(name: str, parts: list[tuple[Path, dict]]) -> None:
             old = _round_of(fname.rsplit(".", 1)[0])
             if old == name or old.startswith(f"{name}-"):  # 前の版の名前（<name>.npz）も残す
                 keep.setdefault(old, []).append(f"{meta}\t{fname}")
+    used = _used_ids()
+    for old in list(keep):
+        ids = [
+            json.loads(git("cat-file", "blob", r.split()[2])).get("id")
+            for r in keep[old]
+            if r.endswith(".json")
+        ]
+        if ids and all(i in used for i in ids):
+            del keep[old]
     rows = [r for old in sorted(keep)[-(KEEP - 1) :] for r in keep[old]]
     for i, (npz, info) in enumerate(parts):
         s = stem if len(parts) == 1 else f"{stem}-p{i}"
