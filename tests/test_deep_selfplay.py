@@ -3,6 +3,7 @@
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -73,3 +74,27 @@ def test_dataset_from_selfplay(tmp_path):
         assert legal[loff[i] : loff[i + 1]].max() < t[i] * 56
     z = np.fromfile(out / "z.f32", np.float32)
     assert set(np.unique(z)) <= {-1.0, 0.0, 1.0}
+
+
+def test_game_stats_from_selfplay(tmp_path):
+    """自己対戦の記録をデータページ用の形に並べ直す（scripts/deep_game_stats.py）。得点の内訳が終局の点と合う。"""
+    sp = tmp_path / "sp.jsonl"
+    args = {
+        "games": 1,
+        "seed0": 3,
+        "full": 8,
+        "fast": 4,
+        "pFull": 0.5,
+        "fake": True,
+        "out": str(sp),
+    }
+    subprocess.run([NODE, str(ROOT / "scripts/deep_selfplay.mjs"), json.dumps(args)], check=True, timeout=600,
+                   capture_output=True, text=True)  # fmt: skip
+    out = tmp_path / "stats" / "selfplay.jsonl"
+    subprocess.run([sys.executable, str(ROOT / "scripts/deep_game_stats.py"), str(sp), str(sp), "--out", str(out)],
+                   check=True, timeout=600, capture_output=True, text=True)  # fmt: skip
+    rows = [json.loads(line) for line in out.read_text(encoding="utf-8").splitlines()]
+    assert len(rows) == 1  # 同じ山札は1回だけ
+    g = rows[0]
+    assert len(g["moves"]) == 71 and g["moves"][-1]["sc"] == g["scores"]
+    assert sum(g["scores"]) == sum(p * len(pl) for pl, _k, p, _e, _ in g["awards"])
