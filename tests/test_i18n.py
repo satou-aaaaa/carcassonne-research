@@ -27,7 +27,12 @@ EN_PAGES = JA_PAGES
 
 
 def _html_files(root: Path) -> list[str]:
-    skip = {"en", "human_games", "results"}
+    skip = {
+        "en",
+        "human_games",
+        "results",
+        "share",
+    }  # share/: Xのカード用の転送ページ（tests/test_share_cards.py）
     return sorted(
         str(p.relative_to(root))
         for p in root.rglob("*.html")

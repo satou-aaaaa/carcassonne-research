@@ -388,7 +388,18 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const u = new URL(await bx.getAttribute("href"));
     const t = u.searchParams.get("text") || "";
     if (u.origin !== "https://x.com" || u.pathname !== "/intent/tweet") problems.push(`シェアの行き先が X の投稿画面でない（${u.href.slice(0, 60)}）`);
-    if (!/^https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/(en\/)?play\.html$/.test(u.searchParams.get("url") || "")) problems.push("シェアに対戦ページのURLが入らない");
+    // リンクは結果×強さで画像が違うカードのページ（docs/share/、scripts/build_share_pages.py）。中身と画像があるかも確かめる
+    const su = u.searchParams.get("url") || "";
+    const want = await page.evaluate(() => `share/${shareResult(G.record.scores[G.record.human_seat] - G.record.scores[1 - G.record.human_seat])}-${G.record.level}.html`);
+    const sm = su.match(/^https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/((?:[a-z-]+\/)?share\/[a-z-]+\.html)$/);
+    if (!sm || !sm[1].endsWith(want)) problems.push(`シェアのリンクが結果に合うカードのページでない（${su}、${want} のはず）`);
+    else {
+      const res = await page.request.get(base + sm[1]);
+      const body = res.ok() ? await res.text() : "";
+      const im = body.match(/<meta property="og:image" content="https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/([^"]+)">/);
+      if (!im || !(await page.request.get(base + im[1])).ok()) problems.push(`カードのページ ${sm[1]} が無いか、画像が無い`);
+      if (body.includes('http-equiv="refresh"')) problems.push("カードのページに meta refresh がある（X が転送先の共通カードを出す）");
+    }
     if (!u.searchParams.get("hashtags") || u.searchParams.get("hashtags").includes("#")) problems.push("シェアのハッシュタグが無いか # 付き");
     if (!/\d+ − \d+/.test(t)) problems.push("シェアの文に点数が入らない");
     if (t.includes("{") || t.includes("rec=")) problems.push("シェアの文に棋譜が入っている");
@@ -410,7 +421,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       try { bragShare(); } finally { navigator.share = keep; }
       return got;
     });
-    if (!sh || !/play\.html$/.test(sh.url || "") || !/#/.test(sh.text || "")) problems.push("共有シートに対戦ページのURLかハッシュタグを渡さない");
+    if (!sh || sh.url !== su || !/#/.test(sh.text || "")) problems.push("共有シートにXと同じカードのリンクかハッシュタグを渡さない");
     if (shotDir) fs.writeFileSync(path.join(shotDir, `${file.replace(/\W+/g, "_")}_brag.png`), Buffer.from(img.src.split(",")[1], "base64"));
     if (await bx.isVisible()) {
       if (shotDir) await page.locator("#result").screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_result_mobile.png`) });
