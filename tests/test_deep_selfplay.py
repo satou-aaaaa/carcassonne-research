@@ -37,3 +37,39 @@ def test_selfplay_record_replays_in_python(tmp_path):
         assert st.over and list(st.scores) == g["scores"]
         assert g["targets"] and all(len(t["moves"]) == len(t["visits"]) for t in g["targets"])
         assert all(sum(t["visits"]) >= 16 for t in g["targets"])
+
+
+def test_dataset_from_selfplay(tmp_path):
+    """自己対戦の記録から学習用の配列を作る（scripts/deep_dataset.mjs）。形と目標の確率の和を確かめる。"""
+    import numpy as np
+
+    sp = tmp_path / "sp.jsonl"
+    args = {
+        "games": 1,
+        "seed0": 9,
+        "full": 16,
+        "fast": 8,
+        "pFull": 0.3,
+        "fake": True,
+        "out": str(sp),
+    }
+    subprocess.run([NODE, str(ROOT / "scripts/deep_selfplay.mjs"), json.dumps(args)], check=True, timeout=600,
+                   capture_output=True, text=True)  # fmt: skip
+    out = tmp_path / "ds"
+    subprocess.run([NODE, str(ROOT / "scripts/deep_dataset.mjs"), json.dumps({"inputs": [str(sp)], "out": str(out)})],
+                   check=True, timeout=600, capture_output=True, text=True)  # fmt: skip
+    idx = json.loads((out / "index.json").read_text(encoding="utf-8"))
+    game = json.loads(sp.read_text(encoding="utf-8").splitlines()[0])
+    n, t = idx["n"], np.array(idx["t"])
+    assert n == len(game["targets"]) > 0
+    assert np.fromfile(out / "tokens.f16", np.float16).size == int(t.sum()) * 88
+    assert np.fromfile(out / "coords.i16", np.int16).size == int(t.sum()) * 2
+    assert np.fromfile(out / "glob.f16", np.float16).size == n * 60
+    loff = np.fromfile(out / "loff.i32", np.int32)
+    legal, pi = np.fromfile(out / "legal.i32", np.int32), np.fromfile(out / "pi.f32", np.float32)
+    assert loff.size == n + 1 and loff[-1] == legal.size == pi.size
+    for i in range(n):
+        assert abs(pi[loff[i] : loff[i + 1]].sum() - 1) < 1e-5
+        assert legal[loff[i] : loff[i + 1]].max() < t[i] * 56
+    z = np.fromfile(out / "z.f32", np.float32)
+    assert set(np.unique(z)) <= {-1.0, 0.0, 1.0}
