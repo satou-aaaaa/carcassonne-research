@@ -61,14 +61,14 @@ const TYPES = {
   ".css": "text/css",
 };
 
-// 点検するページ（下のフォルダも見る）。古い URL の転送ページ（meta refresh）は除く
+// 点検するページ（下のフォルダも見る）。古い URL の転送ページ（meta refresh）と、X のカード用の転送ページ share/（exerciseEndGame で確かめる）は除く
 function listPages(prefix) {
   const out = [];
   const walk = (rel) => {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (r !== "en" && r !== "human_games" && r !== "results") walk(r + "/");
+        if (r !== "en" && r !== "human_games" && r !== "results" && r !== "share") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);
