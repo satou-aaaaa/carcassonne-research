@@ -1,0 +1,17 @@
+seed 231000 73-73 1422s targets 28
+seed 231001 97-119 1078s targets 18
+seed 231002 111-87 1031s targets 19
+seed 231003 110-72 860s targets 11
+seed 231004 70-66 1021s targets 16
+seed 231005 81-80 1045s targets 16
+seed 231006 49-91 1194s targets 19
+seed 231007 84-94 912s targets 13
+seed 231008 103-82 1193s targets 22
+seed 231009 79-77 1270s targets 22
+seed 231010 92-72 970s targets 13
+seed 231011 100-113 1117s targets 20
+seed 231012 78-99 1099s targets 18
+seed 231013 119-100 995s targets 14
+seed 231014 99-64 1060s targets 18
+seed 231015 89-95 937s targets 13
+seed 231016 103-102 1051s targets 19
