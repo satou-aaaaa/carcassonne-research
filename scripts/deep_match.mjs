@@ -1,5 +1,5 @@
-// 網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
 // シャラクソンヌ（web/deep/、docs/PLAY_DEEP.md）と対戦ページの「最強」（web/play_local.js の aiMove）を node で対戦させる。
+// 網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
 // 網は onnxruntime-node（CPU）で動かす。外から持ち込んだコードなので Actions（research-run.yml）でだけ動かす。
 //   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0  # CUDA 版の追加ダウンロードを飛ばす（CPU 版は同梱）
 //   node scripts/deep_match.mjs '{"games":14,"seed0":1000}'  # 結果は $RESEARCH_OUT/deep_match.jsonl
