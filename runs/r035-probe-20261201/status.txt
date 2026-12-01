@@ -1,0 +1,5 @@
+finished: 2026-12-01T12:30Z
+exit_code: 1
+commit: 1ed2189c6562afc757f8886780573cf49b74f751
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46646290881
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && node scripts/deep_probe.mjs && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx onnx2torch && python scripts/deep_torch.py $RESEARCH_OUT/probe.json --save $RESEARCH_OUT/model_torch.pt && rm -f $RESEARCH_OUT/probe.json
