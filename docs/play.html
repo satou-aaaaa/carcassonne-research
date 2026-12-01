@@ -1689,7 +1689,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `この手（${who}）: AIの最善手とほぼ同じ、いい手です。`;
   return now + `この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。`;
 }
-// 今の手の採点を頼む（最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;

@@ -1689,7 +1689,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `This move (${who}): about as good as the AI's best. Nice.`;
   return now + `This move (${who}): about ${a.loss.toFixed(0)} points worse than the AI's best by its estimate; ${ai}.`;
 }
-// 今の手の採点を頼む（最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
