@@ -2,7 +2,6 @@
  "強いAIに学ぶカルカソンヌ": "Carcassonne Lessons from a Strong AI",
  "<span class=\"eyebrow\">カルカソンヌ ・ 基本ルール ・ 2人対戦</span>": "<span class=\"eyebrow\">Carcassonne · Base game · Two players</span>",
  "強いAIは、<span class=\"accent\">どこに置いているか</span>": "Where a strong AI <span class=\"accent\">places its pieces</span>",
- "このプロジェクトでいま一番強いAI（{{ai_name}}{{ai_when}}。対戦ページの「最強」と同じAIです）同士を{{games_strong}}局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは{{same_as_greedy}}%だけでした。残りの{{differ_from_greedy}}%の手に、初心者がまねできるコツが詰まっています。": "We had this project's strongest AI ({{ai_name}}{{ai_when}}; the same AI as \"Strongest\" on the play page) play {{games_strong}} games against itself and recorded every move. For comparison we used \"an AI that just picks the move scoring the most points this turn\" (the greedy AI below). The strong AI chose the same move as the greedy AI only {{same_as_greedy}}% of the time. The other {{differ_from_greedy}}% of moves are full of tips a beginner can copy.",
  "強いAI同士 <b>{{games_strong}}</b>局": "Strong AI vs itself: <b>{{games_strong}}</b> games",
  "目先の点だけのAI同士 <b>{{games_greedy}}</b>局": "Greedy AI vs itself: <b>{{games_greedy}}</b> games",
  "1人あたり平均得点 <b>{{avg_score_strong}}</b>点（目先の点だけのAIは<b>{{avg_score_greedy}}</b>点）": "Average score per player: <b>{{avg_score_strong}}</b> (greedy AI: <b>{{avg_score_greedy}}</b>)",
@@ -71,5 +70,6 @@
  "強いAI": "Strong AI",
  "人（対戦ページの棋譜）": "Humans (play-page games)",
  "自分の最後の手番で、手持ちがあり置ける場所もあったのに、ミープルを置かなかった割合": "Share of players who, on their final turn, had a meeple and a place for it but did not place it",
- "強いAIは、対戦ページの「最強」と同じAI（{{ai_name}}{{ai_when}}。{{ai_method}}）です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。": "The strong AI is the same AI as \"Strongest\" on the play page ({{ai_name}}{{ai_when}}: {{ai_method}}). Each time the AI gets stronger, we replay the games and rebuild the numbers and diagrams on this page. It may have habits that differ from how strong human players play."
+ "強いAIは、対戦ページの「最強」と同じAI（{{ai_name}}{{ai_when}}。{{ai_method}}）です。AIが強くなるたびに対局を取り直し、このページの数字と図を作り直しています。人間の上級者の打ち方とは違う癖もあり得ます。": "The strong AI is the same AI as \"Strongest\" on the play page ({{ai_name}}{{ai_when}}: {{ai_method}}). Each time the AI gets stronger, we replay the games and rebuild the numbers and diagrams on this page. It may have habits that differ from how strong human players play.",
+ "いま一番強いAI（{{ai_name}}{{ai_when}}。対戦ページの「最強」と同じAIです）同士を{{games_strong}}局戦わせ、全部の手を記録しました。比べる相手は「その手番で一番点が増える手を選ぶだけのAI」（以下、目先の点だけのAI）です。強いAIがこのAIと同じ手を選んだのは{{same_as_greedy}}%だけでした。残りの{{differ_from_greedy}}%の手に、初心者がまねできるコツが詰まっています。": "We had the strongest AI available today ({{ai_name}}{{ai_when}}; the same AI as \"Strongest\" on the play page) play {{games_strong}} games against itself and recorded every move. For comparison we used \"an AI that just picks the move scoring the most points this turn\" (the greedy AI below). The strong AI chose the same move as the greedy AI only {{same_as_greedy}}% of the time. The other {{differ_from_greedy}}% of moves are full of tips a beginner can copy."
 }
