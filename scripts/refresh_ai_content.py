@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_tips_page
 
-from carcassonne.webplay import content_ai
+from carcassonne.webplay import content_ai as current_ai
 
 RESULTS = ROOT / "docs" / "results"
 SUMMARY = RESULTS / "habits_summary.json"
@@ -69,7 +69,7 @@ def blocked() -> dict | None:
 
 
 def is_stale() -> bool:
-    name = content_ai()["name"]
+    name = current_ai()["name"]
     have = content_ai()
     held = (blocked() or {}).get("ai", {}).get(
         "name"
@@ -85,7 +85,7 @@ def run(*args: str) -> None:
 def refresh(games: int, workers: int, habits: str | None = None) -> None:
     """habits: 取り終えた強いAIの対局の記録（record_habits.py の出力）。シャラクソンヌは1局が重い
     （CPU で1局1時間ほど）ので、Actions の並列（research-run.yml）で取った記録を渡す。"""
-    ai = content_ai()
+    ai = current_ai()
     runs = ROOT / "runs"
     runs.mkdir(exist_ok=True)
     rec = runs / "habits_strong.jsonl"
@@ -145,7 +145,7 @@ def main() -> None:
         print("fresh（作り直し不要）")
         return
     refresh(args.games, args.workers, args.habits)
-    print(f"作り直した: {content_ai()['name']}")
+    print(f"作り直した: {current_ai()['name']}")
 
 
 if __name__ == "__main__":
