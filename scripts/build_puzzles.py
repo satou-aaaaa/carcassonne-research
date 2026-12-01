@@ -90,12 +90,16 @@ def ai_note(puzzles: list[dict], lang: str = "ja") -> str:
     ):  # シャラクソンヌで確かめた（R-033）
         if lang == "en":
             return (
-                f"The answers were rechecked with the strongest AI on the play page, Sharakusonne ({by['name']}), "
+                f"The answers were rechecked with the strongest AI on the play page, Sharakusonne ({by['name']}"
+                + (f", adopted {by['date']}" if by.get("date") else "")
+                + "), "
                 "a deep-learning AI that thinks in chances to win rather than points; its estimate is shown for each option. "
                 "The predicted margins are from our earlier search AI. Problems where Sharakusonne picks another answer are removed until reviewed."
             )
         return (
-            f"答えは、対戦ページの「最強」と同じシャラクソンヌ（{by['name']}）で確かめ直したものです。"
+            f"答えは、対戦ページの「最強」と同じシャラクソンヌ（{by['name']}"
+            + (f"、{by['date']} 採用" if by.get("date") else "")
+            + "）で確かめ直したものです。"
             "シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。"
             "予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。"
         )
