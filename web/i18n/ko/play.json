@@ -11,7 +11,6 @@
  "新しい対局": "새 대국",
  "同じ山札で席替え再戦": "같은 타일 더미로 자리 바꿔 재대전",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">나</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
- "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "뽑은 타일(남은 타일 <span id=\"deckLeft\">-</span>장)",
  "回転<kbd class=\"kbd-only\">R</kbd>": "회전<kbd class=\"kbd-only\">R</kbd>",
  "取り消し<kbd class=\"kbd-only\">Esc</kbd>": "취소<kbd class=\"kbd-only\">Esc</kbd>",
  "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>": "확정<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>",
@@ -226,5 +225,11 @@
  "<i style=\"background:#ffd600\"></i>両方": "<i style=\"background:#ffd600\"></i>양쪽",
  "濃いほど自信あり": "진할수록 확신",
  "予測点差の推移（上が人のリード）": "예상 점수 차의 추이(위가 사람 리드)",
- "勝率の推移（上が人の有利）": "승률의 추이(위가 사람 유리)"
+ "勝率の推移（上が人の有利）": "승률의 추이(위가 사람 유리)",
+ "<span id=\"tileWho\">引いたタイル</span><span class=\"deck\">（残り山札 <span id=\"deckLeft\">-</span> 枚）</span>": "<span id=\"tileWho\">뽑은 타일</span><span class=\"deck\"> (타일 더미 <span id=\"deckLeft\">-</span>장 남음)</span>",
+ "引いたタイル": "뽑은 타일",
+ "あなたのタイル": "내 타일",
+ "考え中…": "생각 중…",
+ "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>생각 중…</span>",
+ "AIのタイル": "AI의 타일"
 }

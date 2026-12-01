@@ -11,7 +11,6 @@
  "新しい対局": "Nouvelle partie",
  "同じ山札で席替え再戦": "Revanche, mêmes tuiles, places inversées",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">Vous</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
- "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "Tuile piochée (<span id=\"deckLeft\">-</span> dans la pile)",
  "回転<kbd class=\"kbd-only\">R</kbd>": "Tourner<kbd class=\"kbd-only\">R</kbd>",
  "取り消し<kbd class=\"kbd-only\">Esc</kbd>": "Annuler<kbd class=\"kbd-only\">Esc</kbd>",
  "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>": "Valider<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>",
@@ -226,5 +225,11 @@
  "<i style=\"background:#ffd600\"></i>両方": "<i style=\"background:#ffd600\"></i>Les deux",
  "濃いほど自信あり": "plus foncé = plus sûr",
  "予測点差の推移（上が人のリード）": "Écart prévu au fil de la partie (haut = humain devant)",
- "勝率の推移（上が人の有利）": "Chances de victoire au fil de la partie (haut = humain devant)"
+ "勝率の推移（上が人の有利）": "Chances de victoire au fil de la partie (haut = humain devant)",
+ "<span id=\"tileWho\">引いたタイル</span><span class=\"deck\">（残り山札 <span id=\"deckLeft\">-</span> 枚）</span>": "<span id=\"tileWho\">Tuile piochée</span><span class=\"deck\"> (<span id=\"deckLeft\">-</span> restantes dans le sac)</span>",
+ "引いたタイル": "Tuile piochée",
+ "あなたのタイル": "Votre tuile",
+ "考え中…": "Réflexion…",
+ "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>Réflexion…</span>",
+ "AIのタイル": "Tuile de l’IA"
 }

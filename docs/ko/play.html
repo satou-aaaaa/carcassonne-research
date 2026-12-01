@@ -29,10 +29,16 @@
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
-  /* 右の欄: 「점수」「引いたタイル」「AIの見立て」をひとかたまりの操作欄に、記録（기보 로그・残りタイル）とルール・リンクはその下に控えめに */
+  /* 右の欄: 「점수」「뽑은 타일」「AIの見立て」をひとかたまりの操作欄に、記録（기보 로그・残りタイル）とルール・リンクはその下に控えめに */
   #scoreSec h2 { display:none; }
   #tileSec { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
   #tileSec h2 { margin-bottom:8px; }
+  /* 뽑은 타일が誰のものか: 手番の側の色の枠と見出し（「내 타일」／「AI의 타일」）。AI의 타일がまだ無いときは空の枠に「생각 중…」 */
+  #tileSec[data-who] { border-color:var(--who); box-shadow:inset 4px 0 0 var(--who); padding-left:14px; }
+  #tileSec[data-who] #tileWho { color:var(--who); font-weight:700; }
+  #curBox { position:relative; flex:none; line-height:0; }
+  #curWait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; line-height:1.3; font-size:12px; font-weight:600; color:var(--who, var(--muted)); border:2px dashed var(--who, var(--line)); border-radius:6px; text-align:center; }
+  #curWait[hidden] { display:none; }
   #remainSec > summary { font-size:13px; font-weight:600; color:var(--muted); }
   #remainSec[open] > summary { margin-bottom:4px; }
   .score { display:flex; gap:8px; }
@@ -99,7 +105,7 @@
   #replayBar[hidden] { display:none; }
   /* 再生中は置く・힌트・무르기のボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
-  /* 終局後（再生でないとき）は、空の「引いたタイル」と押せない힌트・무르기を隠し、結果の欄を上に寄せる */
+  /* 終局後（再生でないとき）は、空の「뽑은 타일」と押せない힌트・무르기を隠し、結果の欄を上に寄せる */
   body.over #tileSec > h2, body.over #tilebox, body.over #featInfo:empty { display:none; }
   #replayBar .row { align-items:center; justify-content:space-between; flex-wrap:nowrap; }
   #replayBar button { min-width:44px; min-height:40px; }
@@ -156,7 +162,7 @@
   #result .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   #result .share button { min-height:36px; }
   #result .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
-  /* ルール・サイト内リンクは右の欄の一番下にまとめる（PCでも점수・引いたタイルを欄の上に出す） */
+  /* ルール・サイト内リンクは右の欄の一番下にまとめる（PCでも점수・뽑은 타일を欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
   #home { font-size:12.5px; color:var(--muted); }
   #home nav { display:flex; flex-wrap:wrap; gap:0 12px; margin-bottom:2px; }
@@ -178,7 +184,7 @@
   }
   @media (max-width: 760px) {
     body { flex-direction:column; height:auto; }
-    /* 盤と操作欄（점수・引いたタイル）で1画面に収める。高さは操作欄に合わせて画面側で決める */
+    /* 盤と操作欄（점수・뽑은 타일）で1画面に収める。高さは操作欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
     #hint { position:static; max-width:none; border-radius:0; border-width:0 0 1px; padding:4px 10px; font-size:13px; line-height:1.45; height:calc(2.9em + 9px); flex:none; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
@@ -195,7 +201,7 @@
     #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
     #scoreSec { order:-3; } #tileSec { order:-2; } #result { order:-1; } #foot { order:10; }
-    /* 再生中は ◀ ▶ を점수のすぐ下に出し、盤と同じ1画面に収める（引いたタイルの欄は畳む） */
+    /* 再生中は ◀ ▶ を점수のすぐ下に出し、盤と同じ1画面に収める（뽑은 타일の欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
     #scoreSec h2, #coachBox { display:none; }
     .score b { font-size:18px; }
@@ -203,6 +209,7 @@
     .score small { display:inline; margin-right:4px; }
     /* スマホは枠を付けない（操作欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
+    #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
     #cur { width:76px !important; height:76px !important; }
     /* スマホでは회전・확정は盤の上（#tileBar）で行うので、操作欄の同じボタンは隠して盤を広く取る */
@@ -295,9 +302,9 @@ details.langs .langmenu a[aria-current] { font-weight: 700; box-shadow: inset 3p
     </details>
   </div>
   <div id="tileSec">
-    <h2>뽑은 타일(남은 타일 <span id="deckLeft">-</span>장)</h2>
+    <h2><span id="tileWho">뽑은 타일</span><span class="deck"> (타일 더미 <span id="deckLeft">-</span>장 남음)</span></h2>
     <div id="tilebox">
-      <canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas>
+      <div id="curBox"><canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas><span id="curWait" hidden>생각 중…</span></div>
       <div id="tileCtl">
         <div class="row dupctl">
           <button id="btnRot">회전<kbd class="kbd-only">R</kbd></button>
@@ -1289,11 +1296,18 @@ function refresh() {
   }
   log.scrollTop = log.scrollHeight;
   log.parentElement.hidden = !G.events.length;  // 空の기보 로그（対局の最初・再生の0手目）は場所を取らせない
-  // 引いたタイル（仮置き中はその向き、そうでなければ次に置くときの向き）
+  // 뽑은 타일（仮置き中はその向き、そうでなければ次に置くときの向き）
   const cc = $("cur").getContext("2d"); cc.clearRect(0, 0, 192, 192);
   const tileShown = G.current !== null && !inflight;
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
+  // 誰のタイルか（自分の番＝自分の色で「내 타일」、AIの番＝AIの色で「AI의 타일」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
+  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const ts = $("tileSec");
+  if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
+  else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
+  $("tileWho").textContent = who === null ? "뽑은 타일" : who === h ? "내 타일" : "AI의 타일";
+  $("curWait").hidden = who !== a || tileShown;  // AI의 타일がまだ見えないときだけ「생각 중…」
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
@@ -1555,7 +1569,7 @@ $("result").addEventListener("click", e => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 });
-// スマホ: 盤の高さを「画面 − 操作欄（점수・引いたタイル）」にする
+// スマホ: 盤の高さを「画面 − 操作欄（점수・뽑은 타일）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ送る）

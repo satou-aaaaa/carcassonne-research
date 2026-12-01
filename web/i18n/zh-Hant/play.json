@@ -11,7 +11,6 @@
  "新しい対局": "新對局",
  "同じ山札で席替え再戦": "同一牌堆交換座位再戰",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">你</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
- "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "抽到的板塊（牌堆剩 <span id=\"deckLeft\">-</span> 片）",
  "回転<kbd class=\"kbd-only\">R</kbd>": "旋轉<kbd class=\"kbd-only\">R</kbd>",
  "取り消し<kbd class=\"kbd-only\">Esc</kbd>": "取消<kbd class=\"kbd-only\">Esc</kbd>",
  "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>": "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>",
@@ -226,5 +225,11 @@
  "<i style=\"background:#ffd600\"></i>両方": "<i style=\"background:#ffd600\"></i>雙方",
  "濃いほど自信あり": "越深越有把握",
  "予測点差の推移（上が人のリード）": "預測分差的變化（上方為玩家領先）",
- "勝率の推移（上が人の有利）": "勝率的變化（上方為玩家有利）"
+ "勝率の推移（上が人の有利）": "勝率的變化（上方為玩家有利）",
+ "<span id=\"tileWho\">引いたタイル</span><span class=\"deck\">（残り山札 <span id=\"deckLeft\">-</span> 枚）</span>": "<span id=\"tileWho\">抽到的板塊</span><span class=\"deck\">（牌堆剩餘 <span id=\"deckLeft\">-</span> 片）</span>",
+ "引いたタイル": "抽到的板塊",
+ "あなたのタイル": "你的板塊",
+ "考え中…": "思考中…",
+ "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>思考中…</span>",
+ "AIのタイル": "AI的板塊"
 }

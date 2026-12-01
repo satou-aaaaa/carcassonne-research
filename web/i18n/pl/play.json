@@ -11,7 +11,6 @@
  "新しい対局": "Nowa partia",
  "同じ山札で席替え再戦": "Rewanż: te same płytki, zamiana miejsc",
  "<span class=\"corner\"></span><small id=\"nameMe\">あなた</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>": "<span class=\"corner\"></span><small id=\"nameMe\">Ty</small><b id=\"scMe\">0</b><span class=\"pr\" id=\"prMe\"></span><span class=\"mp\" id=\"spMe\"></span>",
- "引いたタイル（残り山札 <span id=\"deckLeft\">-</span> 枚）": "Dobrana płytka (w stosie zostało: <span id=\"deckLeft\">-</span>)",
  "回転<kbd class=\"kbd-only\">R</kbd>": "Obróć<kbd class=\"kbd-only\">R</kbd>",
  "取り消し<kbd class=\"kbd-only\">Esc</kbd>": "Anuluj<kbd class=\"kbd-only\">Esc</kbd>",
  "確定<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>": "Zatwierdź<kbd class=\"kbd-only\" style=\"color:inherit\">Enter</kbd>",
@@ -226,5 +225,11 @@
  "<i style=\"background:#ffd600\"></i>両方": "<i style=\"background:#ffd600\"></i>Obaj",
  "濃いほど自信あり": "ciemniej = pewniej",
  "予測点差の推移（上が人のリード）": "Przewidywana różnica w trakcie gry (w górę = prowadzi człowiek)",
- "勝率の推移（上が人の有利）": "Szansa na wygraną w trakcie gry (w górę = przewaga człowieka)"
+ "勝率の推移（上が人の有利）": "Szansa na wygraną w trakcie gry (w górę = przewaga człowieka)",
+ "<span id=\"tileWho\">引いたタイル</span><span class=\"deck\">（残り山札 <span id=\"deckLeft\">-</span> 枚）</span>": "<span id=\"tileWho\">Dobrana płytka</span><span class=\"deck\"> (w worku zostało <span id=\"deckLeft\">-</span>)</span>",
+ "引いたタイル": "Dobrana płytka",
+ "あなたのタイル": "Twoja płytka",
+ "考え中…": "Myślę…",
+ "<span id=\"curWait\" hidden>考え中…</span>": "<span id=\"curWait\" hidden>Myślę…</span>",
+ "AIのタイル": "Płytka SI"
 }
