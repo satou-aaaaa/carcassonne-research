@@ -1,0 +1,14 @@
+seed 191000 82-92 1555s targets 23
+seed 191001 50-70 1222s targets 18
+seed 191002 89-80 1242s targets 18
+seed 191003 91-100 1433s targets 21
+seed 191004 68-92 1293s targets 16
+seed 191005 118-80 1166s targets 17
+seed 191006 122-76 1325s targets 19
+seed 191007 85-84 1267s targets 20
+seed 191008 79-81 1091s targets 13
+seed 191009 89-66 1114s targets 14
+seed 191010 103-82 1178s targets 17
+seed 191011 79-111 1208s targets 16
+seed 191012 99-57 1404s targets 19
+seed 191013 84-64 1408s targets 21
