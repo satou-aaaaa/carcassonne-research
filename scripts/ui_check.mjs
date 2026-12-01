@@ -246,7 +246,7 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   // 自分の番は自分の色の枠と「あなたのタイル」、AIが考えている間は AI の色と「AIのタイル」
   const who = await page.evaluate(() => {
     const ts = $("tileSec"), me = ts.dataset.who, t1 = $("tileWho").textContent;
-    inflight = {}; refresh(); const ai = ts.dataset.who, t2 = $("tileWho").textContent; inflight = null; refresh();
+    const p = G.placements[0]; inflight = {x: p.x, y: p.y, v: p.v, t: G.current, piece: null}; refresh(); const ai = ts.dataset.who, t2 = $("tileWho").textContent; inflight = null; refresh();
     return { me, ai, same: t1 === t2 };
   });
   if (who.me !== "me" || who.ai !== "ai" || who.same) moveProblems.push(`引いたタイルが自分のものか AI のものか見分けられない（自分の番 ${who.me}、AIの番 ${who.ai}）`);
