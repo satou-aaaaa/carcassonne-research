@@ -1,106 +1,107 @@
-"""R-035 の下調べ: シャラクソンヌの網（docs/deep/model.onnx）を PyTorch で学べる形に直せるかを確かめる。
+"""R-035 の下調べ: PyTorch で組み直した網（scripts/deep_net.py）が元の model.onnx と同じ答えを出すか、
+学べるか、書き出した ONNX が元と同じに動くかを確かめる。外のライブラリなので Actions でだけ動かす。
 
-    pip install torch onnx onnx2torch onnxruntime
+    pip install torch onnx onnxruntime
     node scripts/deep_probe.mjs '{"out":"out/probe.json"}'
-    python scripts/deep_torch.py out/probe.json --save out/model_torch.pt
-
-onnx2torch で変換し、deep_probe.mjs が書き出した局面で onnxruntime（node）の出力と比べる。
-学べるか（重みが requires_grad で、逆伝播が通るか）と、1歩の時間も測る。外のライブラリなので Actions でだけ動かす。
+    python scripts/deep_torch.py out/probe.json --export out/model_rt.onnx
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def inputs(p, torch, batch=1):
+    t = p["t"]
+    return (
+        torch.tensor(p["tokens"], dtype=torch.float32).view(1, t, 88).repeat(batch, 1, 1),
+        torch.tensor(p["coords"], dtype=torch.int32).view(1, t, 2).repeat(batch, 1, 1),
+        torch.tensor([p["nTokens"]] * batch, dtype=torch.int32),
+        torch.tensor(p["globals"], dtype=torch.float32).view(1, 60).repeat(batch, 1),
+    )
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("probe")
-    ap.add_argument("--save")
+    ap.add_argument("--export")
     args = ap.parse_args()
     import numpy as np
-    import onnx
     import torch
-    from onnx2torch import convert
+    from deep_net import export_onnx, load_onnx
 
-    m = onnx.load(str(ROOT / "docs/deep/model.onnx"))
-    print("opset", [(o.domain, o.version) for o in m.opset_import])
-    print(
-        "inputs",
-        [
-            (i.name, [d.dim_value or d.dim_param for d in i.type.tensor_type.shape.dim])
-            for i in m.graph.input
-        ],
-    )
-    print(
-        "outputs",
-        [
-            (o.name, [d.dim_value or d.dim_param for d in o.type.tensor_type.shape.dim])
-            for o in m.graph.output
-        ],
-    )
-    print(
-        "initializers",
-        len(m.graph.initializer),
-        "dtypes",
-        sorted({i.data_type for i in m.graph.initializer}),
-    )
-    ops = {}
-    for n in m.graph.node:
-        ops[n.op_type] = ops.get(n.op_type, 0) + 1
-    print("ops", ops)
-    net = convert(m).float()
-    n_params = sum(p.numel() for p in net.parameters())
-    print("torch params", n_params, "buffers", sum(b.numel() for b in net.buffers()))
+    net = load_onnx(str(ROOT / "docs/deep/model.onnx")).eval()
+    print("params", sum(p.numel() for p in net.parameters()))
     probe = json.loads(Path(args.probe).read_text(encoding="utf-8"))
-    print("valueMap", probe["valueMap"])
-    worst_p = worst_v = 0.0
+    worst_p = worst_v = worst_lp = 0.0
     for p in probe["positions"]:
-        t = p["t"]
-        x = (
-            torch.tensor(p["tokens"], dtype=torch.float32).view(1, t, 88),
-            torch.tensor(p["coords"], dtype=torch.int32).view(1, t, 2),
-            torch.tensor([p["nTokens"]], dtype=torch.int32),
-            torch.tensor(p["globals"], dtype=torch.float32).view(1, 60),
-        )
         with torch.no_grad():
-            pol, val = net(*x)
-        worst_p = max(worst_p, float((pol.flatten() - torch.tensor(p["policy"])).abs().max()))
+            pol, val = net(*inputs(p, torch))
+        ref = torch.tensor(p["policy"]).view_as(pol)
+        worst_p = max(worst_p, float((pol - ref).abs().max()))
         worst_v = max(worst_v, float((val.flatten() - torch.tensor(p["value"])).abs().max()))
-    print(f"max |torch - ort|: policy {worst_p:.2e} value {worst_v:.2e}")
-    # 学べるか: 重みの数と、適当な目標での1歩
-    params = [q for q in net.parameters() if q.dtype.is_floating_point]
-    print("trainable tensors", len(params), "elements", sum(q.numel() for q in params))
-    if not params:  # 重みが定数（buffer）になっているときは、学べる形に直す必要がある
-        print("NO TRAINABLE PARAMETERS")
-    p = probe["positions"][0]
-    t, B = p["t"], 64
-    x = (
-        torch.tensor(p["tokens"], dtype=torch.float32).view(1, t, 88).repeat(B, 1, 1),
-        torch.tensor(p["coords"], dtype=torch.int32).view(1, t, 2).repeat(B, 1, 1),
-        torch.tensor([p["nTokens"]] * B, dtype=torch.int32),
-        torch.tensor(p["globals"], dtype=torch.float32).view(1, 60).repeat(B, 1),
+        ids = torch.tensor(p["legalIds"])  # 合法手だけの確率で比べる（読みで使うのはここだけ）
+        lp, lr = pol.flatten()[ids].log_softmax(0), ref.flatten()[ids].log_softmax(0)
+        worst_lp = max(worst_lp, float((lp.exp() - lr.exp()).abs().max()))
+    print(
+        f"max |torch - ort|: policy logit {worst_p:.2e} legal prob {worst_lp:.2e} value {worst_v:.2e}"
     )
-    if params:
-        opt = torch.optim.SGD(params, lr=1e-4)
-        for k in range(3):
-            t0 = time.time()
-            pol, val = net(*x)
-            loss = pol.float().pow(2).mean() + val.float().pow(2).mean()
-            opt.zero_grad()
-            loss.backward()
-            g = sum(float(q.grad.abs().sum()) for q in params if q.grad is not None)
-            opt.step()
-            print(f"step {k}: batch {B} x {t} tokens {time.time() - t0:.2f}s grad|sum| {g:.3e}")
-    if args.save:
-        torch.save(net, args.save)
-        print("saved", args.save, Path(args.save).stat().st_size)
-    np.set_printoptions(precision=3)
+    net.fused = True
+    with torch.no_grad():
+        a = net(*inputs(probe["positions"][3], torch))
+    net.fused = False
+    with torch.no_grad():
+        b = net(*inputs(probe["positions"][3], torch))
+    print(f"fused attention diff {float((a[0] - b[0]).abs().max()):.2e}")
+    # 学べるか（逆伝播と1歩の時間、CPU）
+    p, B = probe["positions"][0], 32
+    x = inputs(p, torch, B)
+    opt = torch.optim.AdamW(net.parameters(), lr=1e-6)
+    net.train()
+    net.fused = True
+    for k in range(3):
+        t0 = time.time()
+        pol, val = net(*x)
+        loss = pol.pow(2).mean() + val.pow(2).mean()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+        print(
+            f"step {k}: batch {B} x {p['t']} tokens {time.time() - t0:.2f}s loss {float(loss):.3f}"
+        )
+    if args.export:
+        import onnxruntime as ort
+
+        net = load_onnx(str(ROOT / "docs/deep/model.onnx"))
+        export_onnx(net, args.export)
+        print(
+            "exported",
+            args.export,
+            Path(args.export).stat().st_size,
+            "bytes (元",
+            (ROOT / "docs/deep/model.onnx").stat().st_size,
+            ")",
+        )
+        sess = ort.InferenceSession(args.export, providers=["CPUExecutionProvider"])
+        worst_p = worst_v = 0.0
+        for p in probe["positions"]:
+            feed = {
+                k: v.numpy()
+                for k, v in zip(
+                    ["tokens", "coords", "n_tokens", "globals"], inputs(p, torch), strict=True
+                )
+            }
+            pol, val = sess.run(["policy", "value"], feed)
+            worst_p = max(worst_p, float(np.abs(pol.ravel() - np.array(p["policy"])).max()))
+            worst_v = max(worst_v, float(np.abs(val.ravel() - np.array(p["value"])).max()))
+        print(f"exported onnx vs original: policy {worst_p:.2e} value {worst_v:.2e}")
 
 
 if __name__ == "__main__":
