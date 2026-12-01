@@ -20,44 +20,53 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-WIDTH, LAYERS, HEADS, MLP = 384, 8, 8, 1536
+WIDTH, LAYERS, HEADS, MLP = 384, 8, 8, 1536  # MLP は幅の4倍
 TOKEN_DIM, GLOBAL_DIM, ACTIONS = 88, 60, 56
 REL_RANGE = 7  # 位置の差は -7〜7 に丸める
 REL_N = (2 * REL_RANGE + 1) ** 2  # 225（226番目は全体トークンとの間）
 
 
 class Block(nn.Module):
-    def __init__(self) -> None:
+    def __init__(self, width: int = WIDTH, heads: int = HEADS) -> None:
         super().__init__()
-        self.norm1 = nn.LayerNorm(WIDTH)
-        self.qkv = nn.Linear(WIDTH, 3 * WIDTH)
-        self.proj = nn.Linear(WIDTH, WIDTH)
-        self.norm2 = nn.LayerNorm(WIDTH)
-        self.mlp = nn.Sequential(nn.Linear(WIDTH, MLP), nn.GELU(), nn.Linear(MLP, WIDTH))
+        self.heads = heads
+        self.norm1 = nn.LayerNorm(width)
+        self.qkv = nn.Linear(width, 3 * width)
+        self.proj = nn.Linear(width, width)
+        self.norm2 = nn.LayerNorm(width)
+        self.mlp = nn.Sequential(
+            nn.Linear(width, 4 * width), nn.GELU(), nn.Linear(4 * width, width)
+        )
 
     def forward(self, h: torch.Tensor, bias: torch.Tensor, fused: bool) -> torch.Tensor:
         n, T, C = h.shape
-        qkv = self.qkv(self.norm1(h)).view(n, T, 3, HEADS, C // HEADS).permute(2, 0, 3, 1, 4)
+        qkv = (
+            self.qkv(self.norm1(h))
+            .view(n, T, 3, self.heads, C // self.heads)
+            .permute(2, 0, 3, 1, 4)
+        )
         q, k, v = qkv[0], qkv[1], qkv[2]
         if fused:  # 学習用（GPU で速い）。計算は下と同じ
             o = F.scaled_dot_product_attention(q, k, v, attn_mask=bias)
         else:  # ONNX に書き出すとき
-            a = (q @ k.transpose(-1, -2)) * (C // HEADS) ** -0.5 + bias
+            a = (q @ k.transpose(-1, -2)) * (C // self.heads) ** -0.5 + bias
             o = a.softmax(-1) @ v
         h = h + self.proj(o.transpose(1, 2).reshape(n, T, C))
         return h + self.mlp(self.norm2(h))
 
 
 class SharakuNet(nn.Module):
-    def __init__(self) -> None:
+    """既定は元の網と同じ大きさ（幅384・8層・頭8）。小さな網（蒸留の生徒など）は width・layers を変える。"""
+
+    def __init__(self, width: int = WIDTH, layers: int = LAYERS, heads: int = HEADS) -> None:
         super().__init__()
-        self.token_embed = nn.Sequential(nn.Linear(TOKEN_DIM, WIDTH), nn.LayerNorm(WIDTH))
-        self.global_embed = nn.Sequential(nn.Linear(GLOBAL_DIM, WIDTH), nn.LayerNorm(WIDTH))
-        self.relative_bias = nn.Embedding(REL_N + 1, HEADS)
-        self.blocks = nn.ModuleList(Block() for _ in range(LAYERS))
-        self.norm = nn.LayerNorm(WIDTH)
-        self.policy_head = nn.Linear(WIDTH, ACTIONS)
-        self.value_head = nn.Sequential(nn.Linear(WIDTH, WIDTH), nn.GELU(), nn.Linear(WIDTH, 1))
+        self.token_embed = nn.Sequential(nn.Linear(TOKEN_DIM, width), nn.LayerNorm(width))
+        self.global_embed = nn.Sequential(nn.Linear(GLOBAL_DIM, width), nn.LayerNorm(width))
+        self.relative_bias = nn.Embedding(REL_N + 1, heads)
+        self.blocks = nn.ModuleList(Block(width, heads) for _ in range(layers))
+        self.norm = nn.LayerNorm(width)
+        self.policy_head = nn.Linear(width, ACTIONS)
+        self.value_head = nn.Sequential(nn.Linear(width, width), nn.GELU(), nn.Linear(width, 1))
         self.fused = False
 
     def forward(self, tokens, coords, n_tokens, globals_):

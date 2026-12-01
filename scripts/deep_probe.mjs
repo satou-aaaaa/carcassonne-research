@@ -1,6 +1,7 @@
 // R-035 の下調べ: 網の価値の出力の意味（logit → [-1, 1]）と、学習用の入力の作り方を確かめ、
 // Python（scripts/deep_torch.py）と突き合わせるための局面と網の出力を書き出す。Actions でだけ動かす。
 //   node scripts/deep_probe.mjs '{"out":"out/probe.json","positions":24}'
+import { fileURLToPath } from "node:url";
 import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
@@ -11,7 +12,7 @@ const api = require("../web/carcassonne_engine.js");
 const data = require("../docs/play_data.js");
 const args = { out: `${process.env.RESEARCH_OUT || "out"}/probe.json`, positions: 24, ...JSON.parse(process.argv[2] || "{}") };
 const cc = await loadCcarcassonne();
-const session = await ort.InferenceSession.create(new URL("../docs/deep/model.onnx", import.meta.url).pathname);
+const session = await ort.InferenceSession.create(fileURLToPath(new URL("../docs/deep/model.onnx", import.meta.url)));
 const engine = new api.Engine(data.tables);
 const obs = new cc.Observer();
 const out = { valueMap: [], positions: [] };

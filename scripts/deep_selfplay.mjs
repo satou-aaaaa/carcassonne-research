@@ -1,5 +1,5 @@
 // シャラクソンヌ同士の自己対戦（R-035）。記録は学習（網を強くする）とデータのページの集計の両方に使う。
-// 網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
+// 網は "model" で差し替えられる（既定は docs/deep/model.onnx）。網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
 // AlphaZero / KataGo の標準どおり、根にディリクレの揺らぎを入れ、序盤は訪問数に比例して手を選ぶ（温度1）。
 // 読む量は KataGo の playout cap randomization: 手の pFull の割合だけ full 回読んで学習に使い、残りは fast 回で速く進める。
 // 網は onnxruntime-node（CPU、外から持ち込むライブラリなので Actions でだけ入れる:
@@ -8,6 +8,7 @@
 // 1局を1行の JSON で out に足す:
 //   {seed, deck, moves: [[x, y, 種別, 向き, 断片|null]...], scores, model,
 //    targets: [{ply, moves: [packMove...], visits: [...], value}]}（full で読んだ手だけ。moves は ccarcassonne の手の番号）
+import { fileURLToPath } from "node:url";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -31,7 +32,7 @@ if (args.fake) {
 } else {
   const ort = require("onnxruntime-node");
   const opts = { executionProviders: args.ep ? [args.ep, "cpu"] : ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
-  const session = await ort.InferenceSession.create(new URL("../docs/deep/model.onnx", import.meta.url).pathname, opts);
+  const session = await ort.InferenceSession.create(args.model || fileURLToPath(new URL("../docs/deep/model.onnx", import.meta.url)), opts);
   infer = async (b) => {
     const out = await session.run({
       tokens: new ort.Tensor("float32", b.tokens, [b.n, b.t, 88]), coords: new ort.Tensor("int32", b.coords, [b.n, b.t, 2]),

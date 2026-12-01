@@ -7,6 +7,7 @@
 // 席は局ごとに入れ替える（seed が偶数ならシャラクソンヌが先手）。
 // 網どうし（R-035 の採用判定）: '{"model":"out/train/model.onnx","opponentModel":"docs/deep/model.onnx","maxSims":800,"maxMs":600000}'
 //   model（既定は docs/deep/model.onnx）が「deep」側、opponentModel を渡すと相手も同じ探索の網になる。探索数をそろえて比べる。
+import { fileURLToPath } from "node:url";
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createRequire } from "node:module";
@@ -36,7 +37,7 @@ const makeInfer = async (path) => {
   };
 };
 const engine = new api.Engine(data.tables);
-const modelPath = args.model || new URL("../docs/deep/model.onnx", import.meta.url).pathname;
+const modelPath = args.model || fileURLToPath(new URL("../docs/deep/model.onnx", import.meta.url));
 const deep = new DeepPlayer({ cc, api, engine: new api.Engine(data.tables), search: model.search, infer: await makeInfer(modelPath) });
 const rival = args.opponentModel
   ? new DeepPlayer({ cc, api, engine: new api.Engine(data.tables), search: model.search, infer: await makeInfer(args.opponentModel) })
