@@ -586,11 +586,13 @@ async function main() {
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
   if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
   const only = args.filter((a) => a.endsWith(".html"));
+  // --langs ja,en: 点検する言語を絞る（tests/test_ui.py は日英だけ。CI の ui ジョブは全言語）
+  const langs = args.includes("--langs") ? args[args.indexOf("--langs") + 1].split(",") : null;
   const pages = only.length
     ? only
     : [
-        ...listPages(""),
-        ...LANG_DIRS.flatMap((d) => listPages(d + "/")),
+        ...(!langs || langs.includes("ja") ? listPages("") : []),
+        ...LANG_DIRS.filter((d) => !langs || langs.includes(d)).flatMap((d) => listPages(d + "/")),
       ];
 
   const { chromium } = loadPlaywright();
