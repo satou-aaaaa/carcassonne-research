@@ -1,0 +1,5 @@
+finished: 2026-12-01T18:14Z
+exit_code: 0
+commit: 2f5a5d173debfd7ae95387e6276f5d145e06e391
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46705352592
+command: git fetch -q --depth=1 origin research-results && mkdir -p sp && for i in $(seq 0 14); do for j in 0 1 2 3; do git show FETCH_HEAD:runs/r035-sp-$i-20261201/sp$j.jsonl > sp/$i-$j.jsonl; done; done && node scripts/deep_dataset.mjs "{\"inputs\":[$(ls sp/*.jsonl | sed "s/.*/\"&\"/" | paste -sd,)],\"out\":\"ds\"}" && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx && python scripts/deep_train.py --data ds --out $RESEARCH_OUT/train --epochs 2 --lr 1e-5 --batch 64 --minutes 300 && rm -f $RESEARCH_OUT/train/ckpt.pt
