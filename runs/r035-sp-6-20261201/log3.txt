@@ -1,0 +1,16 @@
+seed 163000 76-71 1212s targets 21
+seed 163001 96-94 1130s targets 19
+seed 163002 80-86 1061s targets 15
+seed 163003 81-64 1033s targets 16
+seed 163004 73-79 1211s targets 22
+seed 163005 108-86 1051s targets 17
+seed 163006 103-98 1296s targets 23
+seed 163007 80-89 1108s targets 20
+seed 163008 85-46 1075s targets 15
+seed 163009 89-104 1074s targets 17
+seed 163010 85-83 1093s targets 14
+seed 163011 70-79 1122s targets 19
+seed 163012 106-121 1250s targets 22
+seed 163013 99-93 1351s targets 26
+seed 163014 109-69 941s targets 16
+seed 163015 112-89 1008s targets 17
