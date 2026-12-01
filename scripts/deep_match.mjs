@@ -1,6 +1,6 @@
 // シャラクソンヌ（web/deep/、docs/PLAY_DEEP.md）と対戦ページの「最強」（web/play_local.js の aiMove）を node で対戦させる。
 // 網は onnxruntime-node（CPU）で動かす。外から持ち込んだコードなので Actions（research-run.yml）でだけ動かす。
-//   npm i --no-save onnxruntime-node@1.22.0
+//   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0  # CUDA 版の追加ダウンロードを飛ばす（CPU 版は同梱）
 //   node scripts/deep_match.mjs '{"games":14,"seed0":1000}'  # 結果は $RESEARCH_OUT/deep_match.jsonl
 // 1局ごとに1行の JSON（山札の種・シャラクソンヌの席・点・手ごとの探索数と時間）を out に足す。
 // 席は局ごとに入れ替える（seed が偶数ならシャラクソンヌが先手）。
