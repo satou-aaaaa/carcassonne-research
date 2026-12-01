@@ -1,0 +1,770 @@
+== initializers
+network.policy_head.bias [56] float32
+network.value_head.2.bias [1] float32 = [0.03399556875228882]
+network.token_embed.0.bias_fp16 [384] float16
+network.token_embed.1.weight_fp16 [384] float16
+network.token_embed.1.bias_fp16 [384] float16
+network.global_embed.0.weight_fp16 [384, 60] float16
+network.global_embed.0.bias_fp16 [384] float16
+network.global_embed.1.weight_fp16 [384] float16
+network.global_embed.1.bias_fp16 [384] float16
+network.relative_bias.weight_fp16 [226, 8] float16
+network.blocks.0.norm1.weight_fp16 [384] float16
+network.blocks.0.norm1.bias_fp16 [384] float16
+network.blocks.0.qkv.bias_fp16 [1152] float16
+network.blocks.0.proj.bias_fp16 [384] float16
+network.blocks.0.norm2.weight_fp16 [384] float16
+network.blocks.0.norm2.bias_fp16 [384] float16
+network.blocks.0.mlp.0.bias_fp16 [1536] float16
+network.blocks.0.mlp.2.bias_fp16 [384] float16
+network.blocks.1.norm1.weight_fp16 [384] float16
+network.blocks.1.norm1.bias_fp16 [384] float16
+network.blocks.1.qkv.bias_fp16 [1152] float16
+network.blocks.1.proj.bias_fp16 [384] float16
+network.blocks.1.norm2.weight_fp16 [384] float16
+network.blocks.1.norm2.bias_fp16 [384] float16
+network.blocks.1.mlp.0.bias_fp16 [1536] float16
+network.blocks.1.mlp.2.bias_fp16 [384] float16
+network.blocks.2.norm1.weight_fp16 [384] float16
+network.blocks.2.norm1.bias_fp16 [384] float16
+network.blocks.2.qkv.bias_fp16 [1152] float16
+network.blocks.2.proj.bias_fp16 [384] float16
+network.blocks.2.norm2.weight_fp16 [384] float16
+network.blocks.2.norm2.bias_fp16 [384] float16
+network.blocks.2.mlp.0.bias_fp16 [1536] float16
+network.blocks.2.mlp.2.bias_fp16 [384] float16
+network.blocks.3.norm1.weight_fp16 [384] float16
+network.blocks.3.norm1.bias_fp16 [384] float16
+network.blocks.3.qkv.bias_fp16 [1152] float16
+network.blocks.3.proj.bias_fp16 [384] float16
+network.blocks.3.norm2.weight_fp16 [384] float16
+network.blocks.3.norm2.bias_fp16 [384] float16
+network.blocks.3.mlp.0.bias_fp16 [1536] float16
+network.blocks.3.mlp.2.bias_fp16 [384] float16
+network.blocks.4.norm1.weight_fp16 [384] float16
+network.blocks.4.norm1.bias_fp16 [384] float16
+network.blocks.4.qkv.bias_fp16 [1152] float16
+network.blocks.4.proj.bias_fp16 [384] float16
+network.blocks.4.norm2.weight_fp16 [384] float16
+network.blocks.4.norm2.bias_fp16 [384] float16
+network.blocks.4.mlp.0.bias_fp16 [1536] float16
+network.blocks.4.mlp.2.bias_fp16 [384] float16
+network.blocks.5.norm1.weight_fp16 [384] float16
+network.blocks.5.norm1.bias_fp16 [384] float16
+network.blocks.5.qkv.bias_fp16 [1152] float16
+network.blocks.5.proj.bias_fp16 [384] float16
+network.blocks.5.norm2.weight_fp16 [384] float16
+network.blocks.5.norm2.bias_fp16 [384] float16
+network.blocks.5.mlp.0.bias_fp16 [1536] float16
+network.blocks.5.mlp.2.bias_fp16 [384] float16
+network.blocks.6.norm1.weight_fp16 [384] float16
+network.blocks.6.norm1.bias_fp16 [384] float16
+network.blocks.6.qkv.bias_fp16 [1152] float16
+network.blocks.6.proj.bias_fp16 [384] float16
+network.blocks.6.norm2.weight_fp16 [384] float16
+network.blocks.6.norm2.bias_fp16 [384] float16
+network.blocks.6.mlp.0.bias_fp16 [1536] float16
+network.blocks.6.mlp.2.bias_fp16 [384] float16
+network.blocks.7.norm1.weight_fp16 [384] float16
+network.blocks.7.norm1.bias_fp16 [384] float16
+network.blocks.7.qkv.bias_fp16 [1152] float16
+network.blocks.7.proj.bias_fp16 [384] float16
+network.blocks.7.norm2.weight_fp16 [384] float16
+network.blocks.7.norm2.bias_fp16 [384] float16
+network.blocks.7.mlp.0.bias_fp16 [1536] float16
+network.blocks.7.mlp.2.bias_fp16 [384] float16
+network.norm.weight_fp16 [384] float16
+network.norm.bias_fp16 [384] float16
+network.value_head.0.weight_fp16 [384, 384] float16
+network.value_head.0.bias_fp16 [384] float16
+network.value_head.2.weight_fp16 [1, 384] float16
+onnx::MatMul_752_fp16 [88, 384] float16
+onnx::MatMul_760_fp16 [384, 1152] float16
+onnx::MatMul_777_fp16 [384, 384] float16
+onnx::MatMul_778_fp16 [384, 1536] float16
+onnx::MatMul_779_fp16 [1536, 384] float16
+onnx::MatMul_780_fp16 [384, 1152] float16
+onnx::MatMul_781_fp16 [384, 384] float16
+onnx::MatMul_782_fp16 [384, 1536] float16
+onnx::MatMul_783_fp16 [1536, 384] float16
+onnx::MatMul_784_fp16 [384, 1152] float16
+onnx::MatMul_785_fp16 [384, 384] float16
+onnx::MatMul_786_fp16 [384, 1536] float16
+onnx::MatMul_787_fp16 [1536, 384] float16
+onnx::MatMul_788_fp16 [384, 1152] float16
+onnx::MatMul_789_fp16 [384, 384] float16
+onnx::MatMul_790_fp16 [384, 1536] float16
+onnx::MatMul_791_fp16 [1536, 384] float16
+onnx::MatMul_792_fp16 [384, 1152] float16
+onnx::MatMul_793_fp16 [384, 384] float16
+onnx::MatMul_794_fp16 [384, 1536] float16
+onnx::MatMul_795_fp16 [1536, 384] float16
+onnx::MatMul_796_fp16 [384, 1152] float16
+onnx::MatMul_797_fp16 [384, 384] float16
+onnx::MatMul_798_fp16 [384, 1536] float16
+onnx::MatMul_799_fp16 [1536, 384] float16
+onnx::MatMul_800_fp16 [384, 1152] float16
+onnx::MatMul_801_fp16 [384, 384] float16
+onnx::MatMul_802_fp16 [384, 1536] float16
+onnx::MatMul_803_fp16 [1536, 384] float16
+onnx::MatMul_804_fp16 [384, 1152] float16
+onnx::MatMul_805_fp16 [384, 384] float16
+onnx::MatMul_806_fp16 [384, 1536] float16
+onnx::MatMul_807_fp16 [1536, 384] float16
+onnx::MatMul_812_fp16 [384, 56] float16
+== nodes
+Cast ['network.token_embed.0.bias_fp16'] -> ['network.token_embed.0.bias'] to=1
+Cast ['network.token_embed.1.weight_fp16'] -> ['network.token_embed.1.weight'] to=1
+Cast ['network.token_embed.1.bias_fp16'] -> ['network.token_embed.1.bias'] to=1
+Cast ['network.global_embed.0.weight_fp16'] -> ['network.global_embed.0.weight'] to=1
+Cast ['network.global_embed.0.bias_fp16'] -> ['network.global_embed.0.bias'] to=1
+Cast ['network.global_embed.1.weight_fp16'] -> ['network.global_embed.1.weight'] to=1
+Cast ['network.global_embed.1.bias_fp16'] -> ['network.global_embed.1.bias'] to=1
+Cast ['network.relative_bias.weight_fp16'] -> ['network.relative_bias.weight'] to=1
+Cast ['network.blocks.0.norm1.weight_fp16'] -> ['network.blocks.0.norm1.weight'] to=1
+Cast ['network.blocks.0.norm1.bias_fp16'] -> ['network.blocks.0.norm1.bias'] to=1
+Cast ['network.blocks.0.qkv.bias_fp16'] -> ['network.blocks.0.qkv.bias'] to=1
+Cast ['network.blocks.0.proj.bias_fp16'] -> ['network.blocks.0.proj.bias'] to=1
+Cast ['network.blocks.0.norm2.weight_fp16'] -> ['network.blocks.0.norm2.weight'] to=1
+Cast ['network.blocks.0.norm2.bias_fp16'] -> ['network.blocks.0.norm2.bias'] to=1
+Cast ['network.blocks.0.mlp.0.bias_fp16'] -> ['network.blocks.0.mlp.0.bias'] to=1
+Cast ['network.blocks.0.mlp.2.bias_fp16'] -> ['network.blocks.0.mlp.2.bias'] to=1
+Cast ['network.blocks.1.norm1.weight_fp16'] -> ['network.blocks.1.norm1.weight'] to=1
+Cast ['network.blocks.1.norm1.bias_fp16'] -> ['network.blocks.1.norm1.bias'] to=1
+Cast ['network.blocks.1.qkv.bias_fp16'] -> ['network.blocks.1.qkv.bias'] to=1
+Cast ['network.blocks.1.proj.bias_fp16'] -> ['network.blocks.1.proj.bias'] to=1
+Cast ['network.blocks.1.norm2.weight_fp16'] -> ['network.blocks.1.norm2.weight'] to=1
+Cast ['network.blocks.1.norm2.bias_fp16'] -> ['network.blocks.1.norm2.bias'] to=1
+Cast ['network.blocks.1.mlp.0.bias_fp16'] -> ['network.blocks.1.mlp.0.bias'] to=1
+Cast ['network.blocks.1.mlp.2.bias_fp16'] -> ['network.blocks.1.mlp.2.bias'] to=1
+Cast ['network.blocks.2.norm1.weight_fp16'] -> ['network.blocks.2.norm1.weight'] to=1
+Cast ['network.blocks.2.norm1.bias_fp16'] -> ['network.blocks.2.norm1.bias'] to=1
+Cast ['network.blocks.2.qkv.bias_fp16'] -> ['network.blocks.2.qkv.bias'] to=1
+Cast ['network.blocks.2.proj.bias_fp16'] -> ['network.blocks.2.proj.bias'] to=1
+Cast ['network.blocks.2.norm2.weight_fp16'] -> ['network.blocks.2.norm2.weight'] to=1
+Cast ['network.blocks.2.norm2.bias_fp16'] -> ['network.blocks.2.norm2.bias'] to=1
+Cast ['network.blocks.2.mlp.0.bias_fp16'] -> ['network.blocks.2.mlp.0.bias'] to=1
+Cast ['network.blocks.2.mlp.2.bias_fp16'] -> ['network.blocks.2.mlp.2.bias'] to=1
+Cast ['network.blocks.3.norm1.weight_fp16'] -> ['network.blocks.3.norm1.weight'] to=1
+Cast ['network.blocks.3.norm1.bias_fp16'] -> ['network.blocks.3.norm1.bias'] to=1
+Cast ['network.blocks.3.qkv.bias_fp16'] -> ['network.blocks.3.qkv.bias'] to=1
+Cast ['network.blocks.3.proj.bias_fp16'] -> ['network.blocks.3.proj.bias'] to=1
+Cast ['network.blocks.3.norm2.weight_fp16'] -> ['network.blocks.3.norm2.weight'] to=1
+Cast ['network.blocks.3.norm2.bias_fp16'] -> ['network.blocks.3.norm2.bias'] to=1
+Cast ['network.blocks.3.mlp.0.bias_fp16'] -> ['network.blocks.3.mlp.0.bias'] to=1
+Cast ['network.blocks.3.mlp.2.bias_fp16'] -> ['network.blocks.3.mlp.2.bias'] to=1
+Cast ['network.blocks.4.norm1.weight_fp16'] -> ['network.blocks.4.norm1.weight'] to=1
+Cast ['network.blocks.4.norm1.bias_fp16'] -> ['network.blocks.4.norm1.bias'] to=1
+Cast ['network.blocks.4.qkv.bias_fp16'] -> ['network.blocks.4.qkv.bias'] to=1
+Cast ['network.blocks.4.proj.bias_fp16'] -> ['network.blocks.4.proj.bias'] to=1
+Cast ['network.blocks.4.norm2.weight_fp16'] -> ['network.blocks.4.norm2.weight'] to=1
+Cast ['network.blocks.4.norm2.bias_fp16'] -> ['network.blocks.4.norm2.bias'] to=1
+Cast ['network.blocks.4.mlp.0.bias_fp16'] -> ['network.blocks.4.mlp.0.bias'] to=1
+Cast ['network.blocks.4.mlp.2.bias_fp16'] -> ['network.blocks.4.mlp.2.bias'] to=1
+Cast ['network.blocks.5.norm1.weight_fp16'] -> ['network.blocks.5.norm1.weight'] to=1
+Cast ['network.blocks.5.norm1.bias_fp16'] -> ['network.blocks.5.norm1.bias'] to=1
+Cast ['network.blocks.5.qkv.bias_fp16'] -> ['network.blocks.5.qkv.bias'] to=1
+Cast ['network.blocks.5.proj.bias_fp16'] -> ['network.blocks.5.proj.bias'] to=1
+Cast ['network.blocks.5.norm2.weight_fp16'] -> ['network.blocks.5.norm2.weight'] to=1
+Cast ['network.blocks.5.norm2.bias_fp16'] -> ['network.blocks.5.norm2.bias'] to=1
+Cast ['network.blocks.5.mlp.0.bias_fp16'] -> ['network.blocks.5.mlp.0.bias'] to=1
+Cast ['network.blocks.5.mlp.2.bias_fp16'] -> ['network.blocks.5.mlp.2.bias'] to=1
+Cast ['network.blocks.6.norm1.weight_fp16'] -> ['network.blocks.6.norm1.weight'] to=1
+Cast ['network.blocks.6.norm1.bias_fp16'] -> ['network.blocks.6.norm1.bias'] to=1
+Cast ['network.blocks.6.qkv.bias_fp16'] -> ['network.blocks.6.qkv.bias'] to=1
+Cast ['network.blocks.6.proj.bias_fp16'] -> ['network.blocks.6.proj.bias'] to=1
+Cast ['network.blocks.6.norm2.weight_fp16'] -> ['network.blocks.6.norm2.weight'] to=1
+Cast ['network.blocks.6.norm2.bias_fp16'] -> ['network.blocks.6.norm2.bias'] to=1
+Cast ['network.blocks.6.mlp.0.bias_fp16'] -> ['network.blocks.6.mlp.0.bias'] to=1
+Cast ['network.blocks.6.mlp.2.bias_fp16'] -> ['network.blocks.6.mlp.2.bias'] to=1
+Cast ['network.blocks.7.norm1.weight_fp16'] -> ['network.blocks.7.norm1.weight'] to=1
+Cast ['network.blocks.7.norm1.bias_fp16'] -> ['network.blocks.7.norm1.bias'] to=1
+Cast ['network.blocks.7.qkv.bias_fp16'] -> ['network.blocks.7.qkv.bias'] to=1
+Cast ['network.blocks.7.proj.bias_fp16'] -> ['network.blocks.7.proj.bias'] to=1
+Cast ['network.blocks.7.norm2.weight_fp16'] -> ['network.blocks.7.norm2.weight'] to=1
+Cast ['network.blocks.7.norm2.bias_fp16'] -> ['network.blocks.7.norm2.bias'] to=1
+Cast ['network.blocks.7.mlp.0.bias_fp16'] -> ['network.blocks.7.mlp.0.bias'] to=1
+Cast ['network.blocks.7.mlp.2.bias_fp16'] -> ['network.blocks.7.mlp.2.bias'] to=1
+Cast ['network.norm.weight_fp16'] -> ['network.norm.weight'] to=1
+Cast ['network.norm.bias_fp16'] -> ['network.norm.bias'] to=1
+Cast ['network.value_head.0.weight_fp16'] -> ['network.value_head.0.weight'] to=1
+Cast ['network.value_head.0.bias_fp16'] -> ['network.value_head.0.bias'] to=1
+Cast ['network.value_head.2.weight_fp16'] -> ['network.value_head.2.weight'] to=1
+Cast ['onnx::MatMul_752_fp16'] -> ['onnx::MatMul_752'] to=1
+Cast ['onnx::MatMul_760_fp16'] -> ['onnx::MatMul_760'] to=1
+Cast ['onnx::MatMul_777_fp16'] -> ['onnx::MatMul_777'] to=1
+Cast ['onnx::MatMul_778_fp16'] -> ['onnx::MatMul_778'] to=1
+Cast ['onnx::MatMul_779_fp16'] -> ['onnx::MatMul_779'] to=1
+Cast ['onnx::MatMul_780_fp16'] -> ['onnx::MatMul_780'] to=1
+Cast ['onnx::MatMul_781_fp16'] -> ['onnx::MatMul_781'] to=1
+Cast ['onnx::MatMul_782_fp16'] -> ['onnx::MatMul_782'] to=1
+Cast ['onnx::MatMul_783_fp16'] -> ['onnx::MatMul_783'] to=1
+Cast ['onnx::MatMul_784_fp16'] -> ['onnx::MatMul_784'] to=1
+Cast ['onnx::MatMul_785_fp16'] -> ['onnx::MatMul_785'] to=1
+Cast ['onnx::MatMul_786_fp16'] -> ['onnx::MatMul_786'] to=1
+Cast ['onnx::MatMul_787_fp16'] -> ['onnx::MatMul_787'] to=1
+Cast ['onnx::MatMul_788_fp16'] -> ['onnx::MatMul_788'] to=1
+Cast ['onnx::MatMul_789_fp16'] -> ['onnx::MatMul_789'] to=1
+Cast ['onnx::MatMul_790_fp16'] -> ['onnx::MatMul_790'] to=1
+Cast ['onnx::MatMul_791_fp16'] -> ['onnx::MatMul_791'] to=1
+Cast ['onnx::MatMul_792_fp16'] -> ['onnx::MatMul_792'] to=1
+Cast ['onnx::MatMul_793_fp16'] -> ['onnx::MatMul_793'] to=1
+Cast ['onnx::MatMul_794_fp16'] -> ['onnx::MatMul_794'] to=1
+Cast ['onnx::MatMul_795_fp16'] -> ['onnx::MatMul_795'] to=1
+Cast ['onnx::MatMul_796_fp16'] -> ['onnx::MatMul_796'] to=1
+Cast ['onnx::MatMul_797_fp16'] -> ['onnx::MatMul_797'] to=1
+Cast ['onnx::MatMul_798_fp16'] -> ['onnx::MatMul_798'] to=1
+Cast ['onnx::MatMul_799_fp16'] -> ['onnx::MatMul_799'] to=1
+Cast ['onnx::MatMul_800_fp16'] -> ['onnx::MatMul_800'] to=1
+Cast ['onnx::MatMul_801_fp16'] -> ['onnx::MatMul_801'] to=1
+Cast ['onnx::MatMul_802_fp16'] -> ['onnx::MatMul_802'] to=1
+Cast ['onnx::MatMul_803_fp16'] -> ['onnx::MatMul_803'] to=1
+Cast ['onnx::MatMul_804_fp16'] -> ['onnx::MatMul_804'] to=1
+Cast ['onnx::MatMul_805_fp16'] -> ['onnx::MatMul_805'] to=1
+Cast ['onnx::MatMul_806_fp16'] -> ['onnx::MatMul_806'] to=1
+Cast ['onnx::MatMul_807_fp16'] -> ['onnx::MatMul_807'] to=1
+Cast ['onnx::MatMul_812_fp16'] -> ['onnx::MatMul_812'] to=1
+Constant [] -> ['/Constant_output_0'] value=0.0625
+Mul ['tokens', '/Constant_output_0'] -> ['/Mul_output_0'] 
+MatMul ['/Mul_output_0', 'onnx::MatMul_752'] -> ['/token_embed/token_embed.0/MatMul_output_0'] 
+Add ['network.token_embed.0.bias', '/token_embed/token_embed.0/MatMul_output_0'] -> ['/token_embed/token_embed.0/Add_output_0'] 
+LayerNormalization ['/token_embed/token_embed.0/Add_output_0', 'network.token_embed.1.weight', 'network.token_embed.1.bias'] -> ['/token_embed/token_embed.1/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+Constant [] -> ['/Constant_1_output_0'] value=0.0625
+Mul ['globals', '/Constant_1_output_0'] -> ['/Mul_1_output_0'] 
+Gemm ['/Mul_1_output_0', 'network.global_embed.0.weight', 'network.global_embed.0.bias'] -> ['/global_embed/global_embed.0/Gemm_output_0'] alpha=1.0 beta=1.0 transB=1
+LayerNormalization ['/global_embed/global_embed.0/Gemm_output_0', 'network.global_embed.1.weight', 'network.global_embed.1.bias'] -> ['/global_embed/global_embed.1/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+Constant [] -> ['/Constant_2_output_0'] value=0
+Constant [] -> ['/Constant_3_output_0'] value=1
+Constant [] -> ['/Constant_4_output_0'] value=[1]
+Unsqueeze ['/global_embed/global_embed.1/LayerNormalization_output_0', '/Constant_4_output_0'] -> ['/Unsqueeze_output_0'] 
+Concat ['/token_embed/token_embed.1/LayerNormalization_output_0', '/Unsqueeze_output_0'] -> ['/Concat_output_0'] axis=1
+Shape ['/Concat_output_0'] -> ['/Shape_output_0'] 
+Constant [] -> ['/Constant_5_output_0'] value=0
+Gather ['/Shape_output_0', '/Constant_5_output_0'] -> ['/Gather_output_0'] axis=0
+Shape ['/Concat_output_0'] -> ['/Shape_1_output_0'] 
+Constant [] -> ['/Constant_6_output_0'] value=1
+Gather ['/Shape_1_output_0', '/Constant_6_output_0'] -> ['/Gather_1_output_0'] axis=0
+Shape ['/Concat_output_0'] -> ['/Shape_2_output_0'] 
+Constant [] -> ['/Constant_7_output_0'] value=2
+Gather ['/Shape_2_output_0', '/Constant_7_output_0'] -> ['/Gather_2_output_0'] axis=0
+Cast ['coords'] -> ['/Cast_output_0'] to=7
+Constant [] -> ['/Constant_8_output_0'] value=[1]
+Unsqueeze ['/Cast_output_0', '/Constant_8_output_0'] -> ['/Unsqueeze_1_output_0'] 
+Constant [] -> ['/Constant_9_output_0'] value=[2]
+Unsqueeze ['/Cast_output_0', '/Constant_9_output_0'] -> ['/Unsqueeze_2_output_0'] 
+Sub ['/Unsqueeze_1_output_0', '/Unsqueeze_2_output_0'] -> ['/Sub_output_0'] 
+Constant [] -> ['/Constant_10_output_0'] value=-7
+Constant [] -> ['/Constant_11_output_0'] value=7
+Clip ['/Sub_output_0', '/Constant_10_output_0', '/Constant_11_output_0'] -> ['/Clip_output_0'] 
+Gather ['/Clip_output_0', '/Constant_2_output_0'] -> ['/Gather_3_output_0'] axis=3
+Constant [] -> ['/Constant_12_output_0'] value=7
+Add ['/Gather_3_output_0', '/Constant_12_output_0'] -> ['/Add_output_0'] 
+Constant [] -> ['/Constant_13_output_0'] value=15
+Mul ['/Add_output_0', '/Constant_13_output_0'] -> ['/Mul_2_output_0'] 
+Gather ['/Clip_output_0', '/Constant_3_output_0'] -> ['/Gather_4_output_0'] axis=3
+Add ['/Mul_2_output_0', '/Gather_4_output_0'] -> ['/Add_1_output_0'] 
+Constant [] -> ['/Constant_14_output_0'] value=7
+Add ['/Add_1_output_0', '/Constant_14_output_0'] -> ['/Add_2_output_0'] 
+Constant [] -> ['/Constant_15_output_0'] value=[2]
+Constant [] -> ['/Constant_16_output_0'] value=[0, 1, 0, 1]
+ConstantOfShape ['/Constant_15_output_0'] -> ['/ConstantOfShape_output_0'] value=[0]
+Concat ['/Constant_16_output_0', '/ConstantOfShape_output_0'] -> ['/Concat_1_output_0'] axis=0
+Constant [] -> ['/Constant_17_output_0'] value=[-1, 2]
+Reshape ['/Concat_1_output_0', '/Constant_17_output_0'] -> ['/Reshape_output_0'] allowzero=0
+Constant [] -> ['/Constant_18_output_0'] value=[0]
+Constant [] -> ['/Constant_19_output_0'] value=[-1]
+Constant [] -> ['/Constant_20_output_0'] value=[-9223372036854775807]
+Constant [] -> ['/Constant_21_output_0'] value=[-1]
+Slice ['/Reshape_output_0', '/Constant_19_output_0', '/Constant_20_output_0', '/Constant_18_output_0', '/Constant_21_output_0'] -> ['/Slice_output_0'] 
+Transpose ['/Slice_output_0'] -> ['/Transpose_output_0'] perm=[1, 0]
+Constant [] -> ['/Constant_22_output_0'] value=[-1]
+Reshape ['/Transpose_output_0', '/Constant_22_output_0'] -> ['/Reshape_1_output_0'] allowzero=0
+Cast ['/Reshape_1_output_0'] -> ['/Cast_1_output_0'] to=7
+Constant [] -> ['/Constant_23_output_0'] value=225
+Pad ['/Add_2_output_0', '/Cast_1_output_0', '/Constant_23_output_0'] -> ['/Pad_output_0'] mode=constant
+Constant [] -> ['/relative_bias/Constant_output_0'] value=-1
+Gather ['network.relative_bias.weight', '/Pad_output_0'] -> ['/relative_bias/Gather_output_0'] 
+Transpose ['/relative_bias/Gather_output_0'] -> ['/Transpose_1_output_0'] perm=[0, 3, 1, 2]
+Cast ['/Gather_1_output_0'] -> ['/Cast_2_output_0'] to=7
+Constant [] -> ['/Constant_24_output_0'] value=0
+Constant [] -> ['/Constant_25_output_0'] value=1
+Range ['/Constant_24_output_0', '/Cast_2_output_0', '/Constant_25_output_0'] -> ['/Range_output_0'] 
+Constant [] -> ['/Constant_26_output_0'] value=[0]
+Unsqueeze ['/Range_output_0', '/Constant_26_output_0'] -> ['/Unsqueeze_3_output_0'] 
+Constant [] -> ['/Constant_27_output_0'] value=[1]
+Unsqueeze ['n_tokens', '/Constant_27_output_0'] -> ['/Unsqueeze_4_output_0'] 
+Cast ['/Unsqueeze_4_output_0'] -> ['/Cast_3_output_0'] to=7
+GreaterOrEqual ['/Unsqueeze_3_output_0', '/Cast_3_output_0'] -> ['/GreaterOrEqual_output_0'] 
+Constant [] -> ['/Constant_28_output_0'] value=1
+Sub ['/Gather_1_output_0', '/Constant_28_output_0'] -> ['/Sub_1_output_0'] 
+Equal ['/Unsqueeze_3_output_0', '/Sub_1_output_0'] -> ['/Equal_output_0'] 
+Not ['/Equal_output_0'] -> ['/Not_output_0'] 
+And ['/GreaterOrEqual_output_0', '/Not_output_0'] -> ['/And_output_0'] 
+Constant [] -> ['/Constant_29_output_0'] value=[1]
+Unsqueeze ['/And_output_0', '/Constant_29_output_0'] -> ['/Unsqueeze_5_output_0'] 
+Constant [] -> ['/Constant_30_output_0'] value=[2]
+Unsqueeze ['/Unsqueeze_5_output_0', '/Constant_30_output_0'] -> ['/Unsqueeze_6_output_0'] 
+Cast ['/Unsqueeze_6_output_0'] -> ['/Cast_4_output_0'] to=1
+Constant [] -> ['/Constant_31_output_0'] value=-30000.0
+Mul ['/Cast_4_output_0', '/Constant_31_output_0'] -> ['/Mul_3_output_0'] 
+Add ['/Transpose_1_output_0', '/Mul_3_output_0'] -> ['/Add_3_output_0'] 
+Constant [] -> ['/Constant_32_output_0'] value=8
+Div ['/Gather_2_output_0', '/Constant_32_output_0'] -> ['/Div_output_0'] 
+Cast ['/Div_output_0'] -> ['/Cast_5_output_0'] to=7
+Cast ['/Cast_5_output_0'] -> ['/Cast_6_output_0'] to=7
+LayerNormalization ['/Concat_output_0', 'network.blocks.0.norm1.weight', 'network.blocks.0.norm1.bias'] -> ['/norm1/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1/LayerNormalization_output_0', 'onnx::MatMul_760'] -> ['/qkv/MatMul_output_0'] 
+Add ['network.blocks.0.qkv.bias', '/qkv/MatMul_output_0'] -> ['/qkv/Add_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_231'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_231'] -> ['/Unsqueeze_7_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_233'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_233'] -> ['/Unsqueeze_8_output_0'] 
+Constant [] -> ['/Constant_33_output_0'] value=[3]
+Constant [] -> ['/Constant_34_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_239'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_239'] -> ['/Unsqueeze_9_output_0'] 
+Concat ['/Unsqueeze_7_output_0', '/Unsqueeze_8_output_0', '/Constant_33_output_0', '/Constant_34_output_0', '/Unsqueeze_9_output_0'] -> ['/Concat_2_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_242'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_242'] -> ['/Unsqueeze_10_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_244'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_244'] -> ['/Unsqueeze_11_output_0'] 
+Constant [] -> ['/Constant_35_output_0'] value=[3]
+Constant [] -> ['/Constant_36_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_250'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_250'] -> ['/Unsqueeze_12_output_0'] 
+Concat ['/Unsqueeze_10_output_0', '/Unsqueeze_11_output_0', '/Constant_35_output_0', '/Constant_36_output_0', '/Unsqueeze_12_output_0'] -> ['/Concat_3_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_253'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_253'] -> ['/Unsqueeze_13_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_255'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_255'] -> ['/Unsqueeze_14_output_0'] 
+Constant [] -> ['/Constant_37_output_0'] value=[3]
+Constant [] -> ['/Constant_38_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_261'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_261'] -> ['/Unsqueeze_15_output_0'] 
+Concat ['/Unsqueeze_13_output_0', '/Unsqueeze_14_output_0', '/Constant_37_output_0', '/Constant_38_output_0', '/Unsqueeze_15_output_0'] -> ['/Concat_4_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_264'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_264'] -> ['/Unsqueeze_16_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_266'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_266'] -> ['/Unsqueeze_17_output_0'] 
+Constant [] -> ['/Constant_39_output_0'] value=[3]
+Constant [] -> ['/Constant_40_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_272'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_272'] -> ['/Unsqueeze_18_output_0'] 
+Concat ['/Unsqueeze_16_output_0', '/Unsqueeze_17_output_0', '/Constant_39_output_0', '/Constant_40_output_0', '/Unsqueeze_18_output_0'] -> ['/Concat_5_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_275'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_275'] -> ['/Unsqueeze_19_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_277'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_277'] -> ['/Unsqueeze_20_output_0'] 
+Constant [] -> ['/Constant_41_output_0'] value=[3]
+Constant [] -> ['/Constant_42_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_283'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_283'] -> ['/Unsqueeze_21_output_0'] 
+Concat ['/Unsqueeze_19_output_0', '/Unsqueeze_20_output_0', '/Constant_41_output_0', '/Constant_42_output_0', '/Unsqueeze_21_output_0'] -> ['/Concat_6_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_286'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_286'] -> ['/Unsqueeze_22_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_288'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_288'] -> ['/Unsqueeze_23_output_0'] 
+Constant [] -> ['/Constant_43_output_0'] value=[3]
+Constant [] -> ['/Constant_44_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_294'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_294'] -> ['/Unsqueeze_24_output_0'] 
+Concat ['/Unsqueeze_22_output_0', '/Unsqueeze_23_output_0', '/Constant_43_output_0', '/Constant_44_output_0', '/Unsqueeze_24_output_0'] -> ['/Concat_7_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_297'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_297'] -> ['/Unsqueeze_25_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_299'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_299'] -> ['/Unsqueeze_26_output_0'] 
+Constant [] -> ['/Constant_45_output_0'] value=[3]
+Constant [] -> ['/Constant_46_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_305'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_305'] -> ['/Unsqueeze_27_output_0'] 
+Concat ['/Unsqueeze_25_output_0', '/Unsqueeze_26_output_0', '/Constant_45_output_0', '/Constant_46_output_0', '/Unsqueeze_27_output_0'] -> ['/Concat_8_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_308'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_308'] -> ['/Unsqueeze_28_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_310'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_310'] -> ['/Unsqueeze_29_output_0'] 
+Constant [] -> ['/Constant_47_output_0'] value=[3]
+Constant [] -> ['/Constant_48_output_0'] value=[8]
+Constant [] -> ['onnx::Unsqueeze_316'] value=[0]
+Unsqueeze ['/Cast_6_output_0', 'onnx::Unsqueeze_316'] -> ['/Unsqueeze_30_output_0'] 
+Concat ['/Unsqueeze_28_output_0', '/Unsqueeze_29_output_0', '/Constant_47_output_0', '/Constant_48_output_0', '/Unsqueeze_30_output_0'] -> ['/Concat_9_output_0'] axis=0
+Reshape ['/qkv/Add_output_0', '/Concat_2_output_0'] -> ['/Reshape_2_output_0'] allowzero=0
+Transpose ['/Reshape_2_output_0'] -> ['/Transpose_2_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_49_output_0'] value=[1, 1, 1]
+Split ['/Transpose_2_output_0', '/Constant_49_output_0'] -> ['/Split_output_0', '/Split_output_1', '/Split_output_2'] axis=0
+Constant [] -> ['/Constant_50_output_0'] value=[0]
+Squeeze ['/Split_output_0', '/Constant_50_output_0'] -> ['/Squeeze_output_0'] 
+Constant [] -> ['/Constant_51_output_0'] value=[0]
+Squeeze ['/Split_output_1', '/Constant_51_output_0'] -> ['/Squeeze_1_output_0'] 
+Constant [] -> ['/Constant_52_output_0'] value=[0]
+Squeeze ['/Split_output_2', '/Constant_52_output_0'] -> ['/Squeeze_2_output_0'] 
+Transpose ['/Squeeze_1_output_0'] -> ['/Transpose_3_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_output_0', '/Transpose_3_output_0'] -> ['/MatMul_output_0'] 
+Cast ['/Cast_6_output_0'] -> ['/Cast_7_output_0'] to=1
+Constant [] -> ['/Constant_53_output_0'] value=-0.5
+Pow ['/Cast_7_output_0', '/Constant_53_output_0'] -> ['/Pow_output_0'] 
+Mul ['/MatMul_output_0', '/Pow_output_0'] -> ['/Mul_4_output_0'] 
+Add ['/Mul_4_output_0', '/Add_3_output_0'] -> ['/Add_4_output_0'] 
+Softmax ['/Add_4_output_0'] -> ['/Softmax_output_0'] axis=-1
+MatMul ['/Softmax_output_0', '/Squeeze_2_output_0'] -> ['/MatMul_1_output_0'] 
+Transpose ['/MatMul_1_output_0'] -> ['/Transpose_4_output_0'] perm=[0, 2, 1, 3]
+Constant [] -> ['onnx::Unsqueeze_341'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_341'] -> ['/Unsqueeze_31_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_343'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_343'] -> ['/Unsqueeze_32_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_345'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_345'] -> ['/Unsqueeze_33_output_0'] 
+Concat ['/Unsqueeze_31_output_0', '/Unsqueeze_32_output_0', '/Unsqueeze_33_output_0'] -> ['/Concat_10_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_348'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_348'] -> ['/Unsqueeze_34_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_350'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_350'] -> ['/Unsqueeze_35_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_352'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_352'] -> ['/Unsqueeze_36_output_0'] 
+Concat ['/Unsqueeze_34_output_0', '/Unsqueeze_35_output_0', '/Unsqueeze_36_output_0'] -> ['/Concat_11_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_355'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_355'] -> ['/Unsqueeze_37_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_357'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_357'] -> ['/Unsqueeze_38_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_359'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_359'] -> ['/Unsqueeze_39_output_0'] 
+Concat ['/Unsqueeze_37_output_0', '/Unsqueeze_38_output_0', '/Unsqueeze_39_output_0'] -> ['/Concat_12_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_362'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_362'] -> ['/Unsqueeze_40_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_364'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_364'] -> ['/Unsqueeze_41_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_366'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_366'] -> ['/Unsqueeze_42_output_0'] 
+Concat ['/Unsqueeze_40_output_0', '/Unsqueeze_41_output_0', '/Unsqueeze_42_output_0'] -> ['/Concat_13_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_369'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_369'] -> ['/Unsqueeze_43_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_371'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_371'] -> ['/Unsqueeze_44_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_373'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_373'] -> ['/Unsqueeze_45_output_0'] 
+Concat ['/Unsqueeze_43_output_0', '/Unsqueeze_44_output_0', '/Unsqueeze_45_output_0'] -> ['/Concat_14_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_376'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_376'] -> ['/Unsqueeze_46_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_378'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_378'] -> ['/Unsqueeze_47_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_380'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_380'] -> ['/Unsqueeze_48_output_0'] 
+Concat ['/Unsqueeze_46_output_0', '/Unsqueeze_47_output_0', '/Unsqueeze_48_output_0'] -> ['/Concat_15_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_383'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_383'] -> ['/Unsqueeze_49_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_385'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_385'] -> ['/Unsqueeze_50_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_387'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_387'] -> ['/Unsqueeze_51_output_0'] 
+Concat ['/Unsqueeze_49_output_0', '/Unsqueeze_50_output_0', '/Unsqueeze_51_output_0'] -> ['/Concat_16_output_0'] axis=0
+Constant [] -> ['onnx::Unsqueeze_390'] value=[0]
+Unsqueeze ['/Gather_output_0', 'onnx::Unsqueeze_390'] -> ['/Unsqueeze_52_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_392'] value=[0]
+Unsqueeze ['/Gather_1_output_0', 'onnx::Unsqueeze_392'] -> ['/Unsqueeze_53_output_0'] 
+Constant [] -> ['onnx::Unsqueeze_394'] value=[0]
+Unsqueeze ['/Gather_2_output_0', 'onnx::Unsqueeze_394'] -> ['/Unsqueeze_54_output_0'] 
+Concat ['/Unsqueeze_52_output_0', '/Unsqueeze_53_output_0', '/Unsqueeze_54_output_0'] -> ['/Concat_17_output_0'] axis=0
+Reshape ['/Transpose_4_output_0', '/Concat_10_output_0'] -> ['/Reshape_3_output_0'] allowzero=0
+MatMul ['/Reshape_3_output_0', 'onnx::MatMul_777'] -> ['/proj/MatMul_output_0'] 
+Add ['network.blocks.0.proj.bias', '/proj/MatMul_output_0'] -> ['/proj/Add_output_0'] 
+Add ['/Concat_output_0', '/proj/Add_output_0'] -> ['/Add_5_output_0'] 
+LayerNormalization ['/Add_5_output_0', 'network.blocks.0.norm2.weight', 'network.blocks.0.norm2.bias'] -> ['/norm2/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2/LayerNormalization_output_0', 'onnx::MatMul_778'] -> ['/mlp/mlp.0/MatMul_output_0'] 
+Add ['network.blocks.0.mlp.0.bias', '/mlp/mlp.0/MatMul_output_0'] -> ['/mlp/mlp.0/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0/Add_output_0', '/mlp/mlp.1/Constant_output_0'] -> ['/mlp/mlp.1/Div_output_0'] 
+Erf ['/mlp/mlp.1/Div_output_0'] -> ['/mlp/mlp.1/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1/Erf_output_0', '/mlp/mlp.1/Constant_1_output_0'] -> ['/mlp/mlp.1/Add_output_0'] 
+Mul ['/mlp/mlp.0/Add_output_0', '/mlp/mlp.1/Add_output_0'] -> ['/mlp/mlp.1/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1/Mul_output_0', '/mlp/mlp.1/Constant_2_output_0'] -> ['/mlp/mlp.1/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1/Mul_1_output_0', 'onnx::MatMul_779'] -> ['/mlp/mlp.2/MatMul_output_0'] 
+Add ['network.blocks.0.mlp.2.bias', '/mlp/mlp.2/MatMul_output_0'] -> ['/mlp/mlp.2/Add_output_0'] 
+Add ['/Add_5_output_0', '/mlp/mlp.2/Add_output_0'] -> ['/Add_6_output_0'] 
+LayerNormalization ['/Add_6_output_0', 'network.blocks.1.norm1.weight', 'network.blocks.1.norm1.bias'] -> ['/norm1_1/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_1/LayerNormalization_output_0', 'onnx::MatMul_780'] -> ['/qkv_1/MatMul_output_0'] 
+Add ['network.blocks.1.qkv.bias', '/qkv_1/MatMul_output_0'] -> ['/qkv_1/Add_output_0'] 
+Reshape ['/qkv_1/Add_output_0', '/Concat_3_output_0'] -> ['/Reshape_4_output_0'] allowzero=0
+Transpose ['/Reshape_4_output_0'] -> ['/Transpose_5_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_54_output_0'] value=[1, 1, 1]
+Split ['/Transpose_5_output_0', '/Constant_54_output_0'] -> ['/Split_1_output_0', '/Split_1_output_1', '/Split_1_output_2'] axis=0
+Constant [] -> ['/Constant_55_output_0'] value=[0]
+Squeeze ['/Split_1_output_0', '/Constant_55_output_0'] -> ['/Squeeze_3_output_0'] 
+Constant [] -> ['/Constant_56_output_0'] value=[0]
+Squeeze ['/Split_1_output_1', '/Constant_56_output_0'] -> ['/Squeeze_4_output_0'] 
+Constant [] -> ['/Constant_57_output_0'] value=[0]
+Squeeze ['/Split_1_output_2', '/Constant_57_output_0'] -> ['/Squeeze_5_output_0'] 
+Transpose ['/Squeeze_4_output_0'] -> ['/Transpose_6_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_3_output_0', '/Transpose_6_output_0'] -> ['/MatMul_2_output_0'] 
+Mul ['/MatMul_2_output_0', '/Pow_output_0'] -> ['/Mul_5_output_0'] 
+Add ['/Mul_5_output_0', '/Add_3_output_0'] -> ['/Add_7_output_0'] 
+Softmax ['/Add_7_output_0'] -> ['/Softmax_1_output_0'] axis=-1
+MatMul ['/Softmax_1_output_0', '/Squeeze_5_output_0'] -> ['/MatMul_3_output_0'] 
+Transpose ['/MatMul_3_output_0'] -> ['/Transpose_7_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_7_output_0', '/Concat_11_output_0'] -> ['/Reshape_5_output_0'] allowzero=0
+MatMul ['/Reshape_5_output_0', 'onnx::MatMul_781'] -> ['/proj_1/MatMul_output_0'] 
+Add ['network.blocks.1.proj.bias', '/proj_1/MatMul_output_0'] -> ['/proj_1/Add_output_0'] 
+Add ['/Add_6_output_0', '/proj_1/Add_output_0'] -> ['/Add_8_output_0'] 
+LayerNormalization ['/Add_8_output_0', 'network.blocks.1.norm2.weight', 'network.blocks.1.norm2.bias'] -> ['/norm2_1/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_1/LayerNormalization_output_0', 'onnx::MatMul_782'] -> ['/mlp/mlp.0_1/MatMul_output_0'] 
+Add ['network.blocks.1.mlp.0.bias', '/mlp/mlp.0_1/MatMul_output_0'] -> ['/mlp/mlp.0_1/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_1/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_1/Add_output_0', '/mlp/mlp.1_1/Constant_output_0'] -> ['/mlp/mlp.1_1/Div_output_0'] 
+Erf ['/mlp/mlp.1_1/Div_output_0'] -> ['/mlp/mlp.1_1/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_1/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_1/Erf_output_0', '/mlp/mlp.1_1/Constant_1_output_0'] -> ['/mlp/mlp.1_1/Add_output_0'] 
+Mul ['/mlp/mlp.0_1/Add_output_0', '/mlp/mlp.1_1/Add_output_0'] -> ['/mlp/mlp.1_1/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_1/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_1/Mul_output_0', '/mlp/mlp.1_1/Constant_2_output_0'] -> ['/mlp/mlp.1_1/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_1/Mul_1_output_0', 'onnx::MatMul_783'] -> ['/mlp/mlp.2_1/MatMul_output_0'] 
+Add ['network.blocks.1.mlp.2.bias', '/mlp/mlp.2_1/MatMul_output_0'] -> ['/mlp/mlp.2_1/Add_output_0'] 
+Add ['/Add_8_output_0', '/mlp/mlp.2_1/Add_output_0'] -> ['/Add_9_output_0'] 
+LayerNormalization ['/Add_9_output_0', 'network.blocks.2.norm1.weight', 'network.blocks.2.norm1.bias'] -> ['/norm1_2/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_2/LayerNormalization_output_0', 'onnx::MatMul_784'] -> ['/qkv_2/MatMul_output_0'] 
+Add ['network.blocks.2.qkv.bias', '/qkv_2/MatMul_output_0'] -> ['/qkv_2/Add_output_0'] 
+Reshape ['/qkv_2/Add_output_0', '/Concat_4_output_0'] -> ['/Reshape_6_output_0'] allowzero=0
+Transpose ['/Reshape_6_output_0'] -> ['/Transpose_8_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_58_output_0'] value=[1, 1, 1]
+Split ['/Transpose_8_output_0', '/Constant_58_output_0'] -> ['/Split_2_output_0', '/Split_2_output_1', '/Split_2_output_2'] axis=0
+Constant [] -> ['/Constant_59_output_0'] value=[0]
+Squeeze ['/Split_2_output_0', '/Constant_59_output_0'] -> ['/Squeeze_6_output_0'] 
+Constant [] -> ['/Constant_60_output_0'] value=[0]
+Squeeze ['/Split_2_output_1', '/Constant_60_output_0'] -> ['/Squeeze_7_output_0'] 
+Constant [] -> ['/Constant_61_output_0'] value=[0]
+Squeeze ['/Split_2_output_2', '/Constant_61_output_0'] -> ['/Squeeze_8_output_0'] 
+Transpose ['/Squeeze_7_output_0'] -> ['/Transpose_9_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_6_output_0', '/Transpose_9_output_0'] -> ['/MatMul_4_output_0'] 
+Mul ['/MatMul_4_output_0', '/Pow_output_0'] -> ['/Mul_6_output_0'] 
+Add ['/Mul_6_output_0', '/Add_3_output_0'] -> ['/Add_10_output_0'] 
+Softmax ['/Add_10_output_0'] -> ['/Softmax_2_output_0'] axis=-1
+MatMul ['/Softmax_2_output_0', '/Squeeze_8_output_0'] -> ['/MatMul_5_output_0'] 
+Transpose ['/MatMul_5_output_0'] -> ['/Transpose_10_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_10_output_0', '/Concat_12_output_0'] -> ['/Reshape_7_output_0'] allowzero=0
+MatMul ['/Reshape_7_output_0', 'onnx::MatMul_785'] -> ['/proj_2/MatMul_output_0'] 
+Add ['network.blocks.2.proj.bias', '/proj_2/MatMul_output_0'] -> ['/proj_2/Add_output_0'] 
+Add ['/Add_9_output_0', '/proj_2/Add_output_0'] -> ['/Add_11_output_0'] 
+LayerNormalization ['/Add_11_output_0', 'network.blocks.2.norm2.weight', 'network.blocks.2.norm2.bias'] -> ['/norm2_2/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_2/LayerNormalization_output_0', 'onnx::MatMul_786'] -> ['/mlp/mlp.0_2/MatMul_output_0'] 
+Add ['network.blocks.2.mlp.0.bias', '/mlp/mlp.0_2/MatMul_output_0'] -> ['/mlp/mlp.0_2/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_2/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_2/Add_output_0', '/mlp/mlp.1_2/Constant_output_0'] -> ['/mlp/mlp.1_2/Div_output_0'] 
+Erf ['/mlp/mlp.1_2/Div_output_0'] -> ['/mlp/mlp.1_2/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_2/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_2/Erf_output_0', '/mlp/mlp.1_2/Constant_1_output_0'] -> ['/mlp/mlp.1_2/Add_output_0'] 
+Mul ['/mlp/mlp.0_2/Add_output_0', '/mlp/mlp.1_2/Add_output_0'] -> ['/mlp/mlp.1_2/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_2/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_2/Mul_output_0', '/mlp/mlp.1_2/Constant_2_output_0'] -> ['/mlp/mlp.1_2/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_2/Mul_1_output_0', 'onnx::MatMul_787'] -> ['/mlp/mlp.2_2/MatMul_output_0'] 
+Add ['network.blocks.2.mlp.2.bias', '/mlp/mlp.2_2/MatMul_output_0'] -> ['/mlp/mlp.2_2/Add_output_0'] 
+Add ['/Add_11_output_0', '/mlp/mlp.2_2/Add_output_0'] -> ['/Add_12_output_0'] 
+LayerNormalization ['/Add_12_output_0', 'network.blocks.3.norm1.weight', 'network.blocks.3.norm1.bias'] -> ['/norm1_3/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_3/LayerNormalization_output_0', 'onnx::MatMul_788'] -> ['/qkv_3/MatMul_output_0'] 
+Add ['network.blocks.3.qkv.bias', '/qkv_3/MatMul_output_0'] -> ['/qkv_3/Add_output_0'] 
+Reshape ['/qkv_3/Add_output_0', '/Concat_5_output_0'] -> ['/Reshape_8_output_0'] allowzero=0
+Transpose ['/Reshape_8_output_0'] -> ['/Transpose_11_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_62_output_0'] value=[1, 1, 1]
+Split ['/Transpose_11_output_0', '/Constant_62_output_0'] -> ['/Split_3_output_0', '/Split_3_output_1', '/Split_3_output_2'] axis=0
+Constant [] -> ['/Constant_63_output_0'] value=[0]
+Squeeze ['/Split_3_output_0', '/Constant_63_output_0'] -> ['/Squeeze_9_output_0'] 
+Constant [] -> ['/Constant_64_output_0'] value=[0]
+Squeeze ['/Split_3_output_1', '/Constant_64_output_0'] -> ['/Squeeze_10_output_0'] 
+Constant [] -> ['/Constant_65_output_0'] value=[0]
+Squeeze ['/Split_3_output_2', '/Constant_65_output_0'] -> ['/Squeeze_11_output_0'] 
+Transpose ['/Squeeze_10_output_0'] -> ['/Transpose_12_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_9_output_0', '/Transpose_12_output_0'] -> ['/MatMul_6_output_0'] 
+Mul ['/MatMul_6_output_0', '/Pow_output_0'] -> ['/Mul_7_output_0'] 
+Add ['/Mul_7_output_0', '/Add_3_output_0'] -> ['/Add_13_output_0'] 
+Softmax ['/Add_13_output_0'] -> ['/Softmax_3_output_0'] axis=-1
+MatMul ['/Softmax_3_output_0', '/Squeeze_11_output_0'] -> ['/MatMul_7_output_0'] 
+Transpose ['/MatMul_7_output_0'] -> ['/Transpose_13_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_13_output_0', '/Concat_13_output_0'] -> ['/Reshape_9_output_0'] allowzero=0
+MatMul ['/Reshape_9_output_0', 'onnx::MatMul_789'] -> ['/proj_3/MatMul_output_0'] 
+Add ['network.blocks.3.proj.bias', '/proj_3/MatMul_output_0'] -> ['/proj_3/Add_output_0'] 
+Add ['/Add_12_output_0', '/proj_3/Add_output_0'] -> ['/Add_14_output_0'] 
+LayerNormalization ['/Add_14_output_0', 'network.blocks.3.norm2.weight', 'network.blocks.3.norm2.bias'] -> ['/norm2_3/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_3/LayerNormalization_output_0', 'onnx::MatMul_790'] -> ['/mlp/mlp.0_3/MatMul_output_0'] 
+Add ['network.blocks.3.mlp.0.bias', '/mlp/mlp.0_3/MatMul_output_0'] -> ['/mlp/mlp.0_3/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_3/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_3/Add_output_0', '/mlp/mlp.1_3/Constant_output_0'] -> ['/mlp/mlp.1_3/Div_output_0'] 
+Erf ['/mlp/mlp.1_3/Div_output_0'] -> ['/mlp/mlp.1_3/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_3/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_3/Erf_output_0', '/mlp/mlp.1_3/Constant_1_output_0'] -> ['/mlp/mlp.1_3/Add_output_0'] 
+Mul ['/mlp/mlp.0_3/Add_output_0', '/mlp/mlp.1_3/Add_output_0'] -> ['/mlp/mlp.1_3/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_3/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_3/Mul_output_0', '/mlp/mlp.1_3/Constant_2_output_0'] -> ['/mlp/mlp.1_3/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_3/Mul_1_output_0', 'onnx::MatMul_791'] -> ['/mlp/mlp.2_3/MatMul_output_0'] 
+Add ['network.blocks.3.mlp.2.bias', '/mlp/mlp.2_3/MatMul_output_0'] -> ['/mlp/mlp.2_3/Add_output_0'] 
+Add ['/Add_14_output_0', '/mlp/mlp.2_3/Add_output_0'] -> ['/Add_15_output_0'] 
+LayerNormalization ['/Add_15_output_0', 'network.blocks.4.norm1.weight', 'network.blocks.4.norm1.bias'] -> ['/norm1_4/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_4/LayerNormalization_output_0', 'onnx::MatMul_792'] -> ['/qkv_4/MatMul_output_0'] 
+Add ['network.blocks.4.qkv.bias', '/qkv_4/MatMul_output_0'] -> ['/qkv_4/Add_output_0'] 
+Reshape ['/qkv_4/Add_output_0', '/Concat_6_output_0'] -> ['/Reshape_10_output_0'] allowzero=0
+Transpose ['/Reshape_10_output_0'] -> ['/Transpose_14_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_66_output_0'] value=[1, 1, 1]
+Split ['/Transpose_14_output_0', '/Constant_66_output_0'] -> ['/Split_4_output_0', '/Split_4_output_1', '/Split_4_output_2'] axis=0
+Constant [] -> ['/Constant_67_output_0'] value=[0]
+Squeeze ['/Split_4_output_0', '/Constant_67_output_0'] -> ['/Squeeze_12_output_0'] 
+Constant [] -> ['/Constant_68_output_0'] value=[0]
+Squeeze ['/Split_4_output_1', '/Constant_68_output_0'] -> ['/Squeeze_13_output_0'] 
+Constant [] -> ['/Constant_69_output_0'] value=[0]
+Squeeze ['/Split_4_output_2', '/Constant_69_output_0'] -> ['/Squeeze_14_output_0'] 
+Transpose ['/Squeeze_13_output_0'] -> ['/Transpose_15_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_12_output_0', '/Transpose_15_output_0'] -> ['/MatMul_8_output_0'] 
+Mul ['/MatMul_8_output_0', '/Pow_output_0'] -> ['/Mul_8_output_0'] 
+Add ['/Mul_8_output_0', '/Add_3_output_0'] -> ['/Add_16_output_0'] 
+Softmax ['/Add_16_output_0'] -> ['/Softmax_4_output_0'] axis=-1
+MatMul ['/Softmax_4_output_0', '/Squeeze_14_output_0'] -> ['/MatMul_9_output_0'] 
+Transpose ['/MatMul_9_output_0'] -> ['/Transpose_16_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_16_output_0', '/Concat_14_output_0'] -> ['/Reshape_11_output_0'] allowzero=0
+MatMul ['/Reshape_11_output_0', 'onnx::MatMul_793'] -> ['/proj_4/MatMul_output_0'] 
+Add ['network.blocks.4.proj.bias', '/proj_4/MatMul_output_0'] -> ['/proj_4/Add_output_0'] 
+Add ['/Add_15_output_0', '/proj_4/Add_output_0'] -> ['/Add_17_output_0'] 
+LayerNormalization ['/Add_17_output_0', 'network.blocks.4.norm2.weight', 'network.blocks.4.norm2.bias'] -> ['/norm2_4/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_4/LayerNormalization_output_0', 'onnx::MatMul_794'] -> ['/mlp/mlp.0_4/MatMul_output_0'] 
+Add ['network.blocks.4.mlp.0.bias', '/mlp/mlp.0_4/MatMul_output_0'] -> ['/mlp/mlp.0_4/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_4/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_4/Add_output_0', '/mlp/mlp.1_4/Constant_output_0'] -> ['/mlp/mlp.1_4/Div_output_0'] 
+Erf ['/mlp/mlp.1_4/Div_output_0'] -> ['/mlp/mlp.1_4/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_4/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_4/Erf_output_0', '/mlp/mlp.1_4/Constant_1_output_0'] -> ['/mlp/mlp.1_4/Add_output_0'] 
+Mul ['/mlp/mlp.0_4/Add_output_0', '/mlp/mlp.1_4/Add_output_0'] -> ['/mlp/mlp.1_4/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_4/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_4/Mul_output_0', '/mlp/mlp.1_4/Constant_2_output_0'] -> ['/mlp/mlp.1_4/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_4/Mul_1_output_0', 'onnx::MatMul_795'] -> ['/mlp/mlp.2_4/MatMul_output_0'] 
+Add ['network.blocks.4.mlp.2.bias', '/mlp/mlp.2_4/MatMul_output_0'] -> ['/mlp/mlp.2_4/Add_output_0'] 
+Add ['/Add_17_output_0', '/mlp/mlp.2_4/Add_output_0'] -> ['/Add_18_output_0'] 
+LayerNormalization ['/Add_18_output_0', 'network.blocks.5.norm1.weight', 'network.blocks.5.norm1.bias'] -> ['/norm1_5/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_5/LayerNormalization_output_0', 'onnx::MatMul_796'] -> ['/qkv_5/MatMul_output_0'] 
+Add ['network.blocks.5.qkv.bias', '/qkv_5/MatMul_output_0'] -> ['/qkv_5/Add_output_0'] 
+Reshape ['/qkv_5/Add_output_0', '/Concat_7_output_0'] -> ['/Reshape_12_output_0'] allowzero=0
+Transpose ['/Reshape_12_output_0'] -> ['/Transpose_17_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_70_output_0'] value=[1, 1, 1]
+Split ['/Transpose_17_output_0', '/Constant_70_output_0'] -> ['/Split_5_output_0', '/Split_5_output_1', '/Split_5_output_2'] axis=0
+Constant [] -> ['/Constant_71_output_0'] value=[0]
+Squeeze ['/Split_5_output_0', '/Constant_71_output_0'] -> ['/Squeeze_15_output_0'] 
+Constant [] -> ['/Constant_72_output_0'] value=[0]
+Squeeze ['/Split_5_output_1', '/Constant_72_output_0'] -> ['/Squeeze_16_output_0'] 
+Constant [] -> ['/Constant_73_output_0'] value=[0]
+Squeeze ['/Split_5_output_2', '/Constant_73_output_0'] -> ['/Squeeze_17_output_0'] 
+Transpose ['/Squeeze_16_output_0'] -> ['/Transpose_18_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_15_output_0', '/Transpose_18_output_0'] -> ['/MatMul_10_output_0'] 
+Mul ['/MatMul_10_output_0', '/Pow_output_0'] -> ['/Mul_9_output_0'] 
+Add ['/Mul_9_output_0', '/Add_3_output_0'] -> ['/Add_19_output_0'] 
+Softmax ['/Add_19_output_0'] -> ['/Softmax_5_output_0'] axis=-1
+MatMul ['/Softmax_5_output_0', '/Squeeze_17_output_0'] -> ['/MatMul_11_output_0'] 
+Transpose ['/MatMul_11_output_0'] -> ['/Transpose_19_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_19_output_0', '/Concat_15_output_0'] -> ['/Reshape_13_output_0'] allowzero=0
+MatMul ['/Reshape_13_output_0', 'onnx::MatMul_797'] -> ['/proj_5/MatMul_output_0'] 
+Add ['network.blocks.5.proj.bias', '/proj_5/MatMul_output_0'] -> ['/proj_5/Add_output_0'] 
+Add ['/Add_18_output_0', '/proj_5/Add_output_0'] -> ['/Add_20_output_0'] 
+LayerNormalization ['/Add_20_output_0', 'network.blocks.5.norm2.weight', 'network.blocks.5.norm2.bias'] -> ['/norm2_5/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_5/LayerNormalization_output_0', 'onnx::MatMul_798'] -> ['/mlp/mlp.0_5/MatMul_output_0'] 
+Add ['network.blocks.5.mlp.0.bias', '/mlp/mlp.0_5/MatMul_output_0'] -> ['/mlp/mlp.0_5/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_5/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_5/Add_output_0', '/mlp/mlp.1_5/Constant_output_0'] -> ['/mlp/mlp.1_5/Div_output_0'] 
+Erf ['/mlp/mlp.1_5/Div_output_0'] -> ['/mlp/mlp.1_5/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_5/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_5/Erf_output_0', '/mlp/mlp.1_5/Constant_1_output_0'] -> ['/mlp/mlp.1_5/Add_output_0'] 
+Mul ['/mlp/mlp.0_5/Add_output_0', '/mlp/mlp.1_5/Add_output_0'] -> ['/mlp/mlp.1_5/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_5/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_5/Mul_output_0', '/mlp/mlp.1_5/Constant_2_output_0'] -> ['/mlp/mlp.1_5/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_5/Mul_1_output_0', 'onnx::MatMul_799'] -> ['/mlp/mlp.2_5/MatMul_output_0'] 
+Add ['network.blocks.5.mlp.2.bias', '/mlp/mlp.2_5/MatMul_output_0'] -> ['/mlp/mlp.2_5/Add_output_0'] 
+Add ['/Add_20_output_0', '/mlp/mlp.2_5/Add_output_0'] -> ['/Add_21_output_0'] 
+LayerNormalization ['/Add_21_output_0', 'network.blocks.6.norm1.weight', 'network.blocks.6.norm1.bias'] -> ['/norm1_6/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_6/LayerNormalization_output_0', 'onnx::MatMul_800'] -> ['/qkv_6/MatMul_output_0'] 
+Add ['network.blocks.6.qkv.bias', '/qkv_6/MatMul_output_0'] -> ['/qkv_6/Add_output_0'] 
+Reshape ['/qkv_6/Add_output_0', '/Concat_8_output_0'] -> ['/Reshape_14_output_0'] allowzero=0
+Transpose ['/Reshape_14_output_0'] -> ['/Transpose_20_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_74_output_0'] value=[1, 1, 1]
+Split ['/Transpose_20_output_0', '/Constant_74_output_0'] -> ['/Split_6_output_0', '/Split_6_output_1', '/Split_6_output_2'] axis=0
+Constant [] -> ['/Constant_75_output_0'] value=[0]
+Squeeze ['/Split_6_output_0', '/Constant_75_output_0'] -> ['/Squeeze_18_output_0'] 
+Constant [] -> ['/Constant_76_output_0'] value=[0]
+Squeeze ['/Split_6_output_1', '/Constant_76_output_0'] -> ['/Squeeze_19_output_0'] 
+Constant [] -> ['/Constant_77_output_0'] value=[0]
+Squeeze ['/Split_6_output_2', '/Constant_77_output_0'] -> ['/Squeeze_20_output_0'] 
+Transpose ['/Squeeze_19_output_0'] -> ['/Transpose_21_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_18_output_0', '/Transpose_21_output_0'] -> ['/MatMul_12_output_0'] 
+Mul ['/MatMul_12_output_0', '/Pow_output_0'] -> ['/Mul_10_output_0'] 
+Add ['/Mul_10_output_0', '/Add_3_output_0'] -> ['/Add_22_output_0'] 
+Softmax ['/Add_22_output_0'] -> ['/Softmax_6_output_0'] axis=-1
+MatMul ['/Softmax_6_output_0', '/Squeeze_20_output_0'] -> ['/MatMul_13_output_0'] 
+Transpose ['/MatMul_13_output_0'] -> ['/Transpose_22_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_22_output_0', '/Concat_16_output_0'] -> ['/Reshape_15_output_0'] allowzero=0
+MatMul ['/Reshape_15_output_0', 'onnx::MatMul_801'] -> ['/proj_6/MatMul_output_0'] 
+Add ['network.blocks.6.proj.bias', '/proj_6/MatMul_output_0'] -> ['/proj_6/Add_output_0'] 
+Add ['/Add_21_output_0', '/proj_6/Add_output_0'] -> ['/Add_23_output_0'] 
+LayerNormalization ['/Add_23_output_0', 'network.blocks.6.norm2.weight', 'network.blocks.6.norm2.bias'] -> ['/norm2_6/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_6/LayerNormalization_output_0', 'onnx::MatMul_802'] -> ['/mlp/mlp.0_6/MatMul_output_0'] 
+Add ['network.blocks.6.mlp.0.bias', '/mlp/mlp.0_6/MatMul_output_0'] -> ['/mlp/mlp.0_6/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_6/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_6/Add_output_0', '/mlp/mlp.1_6/Constant_output_0'] -> ['/mlp/mlp.1_6/Div_output_0'] 
+Erf ['/mlp/mlp.1_6/Div_output_0'] -> ['/mlp/mlp.1_6/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_6/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_6/Erf_output_0', '/mlp/mlp.1_6/Constant_1_output_0'] -> ['/mlp/mlp.1_6/Add_output_0'] 
+Mul ['/mlp/mlp.0_6/Add_output_0', '/mlp/mlp.1_6/Add_output_0'] -> ['/mlp/mlp.1_6/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_6/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_6/Mul_output_0', '/mlp/mlp.1_6/Constant_2_output_0'] -> ['/mlp/mlp.1_6/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_6/Mul_1_output_0', 'onnx::MatMul_803'] -> ['/mlp/mlp.2_6/MatMul_output_0'] 
+Add ['network.blocks.6.mlp.2.bias', '/mlp/mlp.2_6/MatMul_output_0'] -> ['/mlp/mlp.2_6/Add_output_0'] 
+Add ['/Add_23_output_0', '/mlp/mlp.2_6/Add_output_0'] -> ['/Add_24_output_0'] 
+LayerNormalization ['/Add_24_output_0', 'network.blocks.7.norm1.weight', 'network.blocks.7.norm1.bias'] -> ['/norm1_7/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm1_7/LayerNormalization_output_0', 'onnx::MatMul_804'] -> ['/qkv_7/MatMul_output_0'] 
+Add ['network.blocks.7.qkv.bias', '/qkv_7/MatMul_output_0'] -> ['/qkv_7/Add_output_0'] 
+Reshape ['/qkv_7/Add_output_0', '/Concat_9_output_0'] -> ['/Reshape_16_output_0'] allowzero=0
+Transpose ['/Reshape_16_output_0'] -> ['/Transpose_23_output_0'] perm=[2, 0, 3, 1, 4]
+Constant [] -> ['/Constant_78_output_0'] value=[1, 1, 1]
+Split ['/Transpose_23_output_0', '/Constant_78_output_0'] -> ['/Split_7_output_0', '/Split_7_output_1', '/Split_7_output_2'] axis=0
+Constant [] -> ['/Constant_79_output_0'] value=[0]
+Squeeze ['/Split_7_output_0', '/Constant_79_output_0'] -> ['/Squeeze_21_output_0'] 
+Constant [] -> ['/Constant_80_output_0'] value=[0]
+Squeeze ['/Split_7_output_1', '/Constant_80_output_0'] -> ['/Squeeze_22_output_0'] 
+Constant [] -> ['/Constant_81_output_0'] value=[0]
+Squeeze ['/Split_7_output_2', '/Constant_81_output_0'] -> ['/Squeeze_23_output_0'] 
+Transpose ['/Squeeze_22_output_0'] -> ['/Transpose_24_output_0'] perm=[0, 1, 3, 2]
+MatMul ['/Squeeze_21_output_0', '/Transpose_24_output_0'] -> ['/MatMul_14_output_0'] 
+Mul ['/MatMul_14_output_0', '/Pow_output_0'] -> ['/Mul_11_output_0'] 
+Add ['/Mul_11_output_0', '/Add_3_output_0'] -> ['/Add_25_output_0'] 
+Softmax ['/Add_25_output_0'] -> ['/Softmax_7_output_0'] axis=-1
+MatMul ['/Softmax_7_output_0', '/Squeeze_23_output_0'] -> ['/MatMul_15_output_0'] 
+Transpose ['/MatMul_15_output_0'] -> ['/Transpose_25_output_0'] perm=[0, 2, 1, 3]
+Reshape ['/Transpose_25_output_0', '/Concat_17_output_0'] -> ['/Reshape_17_output_0'] allowzero=0
+MatMul ['/Reshape_17_output_0', 'onnx::MatMul_805'] -> ['/proj_7/MatMul_output_0'] 
+Add ['network.blocks.7.proj.bias', '/proj_7/MatMul_output_0'] -> ['/proj_7/Add_output_0'] 
+Add ['/Add_24_output_0', '/proj_7/Add_output_0'] -> ['/Add_26_output_0'] 
+LayerNormalization ['/Add_26_output_0', 'network.blocks.7.norm2.weight', 'network.blocks.7.norm2.bias'] -> ['/norm2_7/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+MatMul ['/norm2_7/LayerNormalization_output_0', 'onnx::MatMul_806'] -> ['/mlp/mlp.0_7/MatMul_output_0'] 
+Add ['network.blocks.7.mlp.0.bias', '/mlp/mlp.0_7/MatMul_output_0'] -> ['/mlp/mlp.0_7/Add_output_0'] 
+Constant [] -> ['/mlp/mlp.1_7/Constant_output_0'] value=1.4142135381698608
+Div ['/mlp/mlp.0_7/Add_output_0', '/mlp/mlp.1_7/Constant_output_0'] -> ['/mlp/mlp.1_7/Div_output_0'] 
+Erf ['/mlp/mlp.1_7/Div_output_0'] -> ['/mlp/mlp.1_7/Erf_output_0'] 
+Constant [] -> ['/mlp/mlp.1_7/Constant_1_output_0'] value=1.0
+Add ['/mlp/mlp.1_7/Erf_output_0', '/mlp/mlp.1_7/Constant_1_output_0'] -> ['/mlp/mlp.1_7/Add_output_0'] 
+Mul ['/mlp/mlp.0_7/Add_output_0', '/mlp/mlp.1_7/Add_output_0'] -> ['/mlp/mlp.1_7/Mul_output_0'] 
+Constant [] -> ['/mlp/mlp.1_7/Constant_2_output_0'] value=0.5
+Mul ['/mlp/mlp.1_7/Mul_output_0', '/mlp/mlp.1_7/Constant_2_output_0'] -> ['/mlp/mlp.1_7/Mul_1_output_0'] 
+MatMul ['/mlp/mlp.1_7/Mul_1_output_0', 'onnx::MatMul_807'] -> ['/mlp/mlp.2_7/MatMul_output_0'] 
+Add ['network.blocks.7.mlp.2.bias', '/mlp/mlp.2_7/MatMul_output_0'] -> ['/mlp/mlp.2_7/Add_output_0'] 
+Add ['/Add_26_output_0', '/mlp/mlp.2_7/Add_output_0'] -> ['/Add_27_output_0'] 
+LayerNormalization ['/Add_27_output_0', 'network.norm.weight', 'network.norm.bias'] -> ['/norm/LayerNormalization_output_0'] axis=-1 epsilon=9.999999747378752e-06
+Constant [] -> ['/Constant_82_output_0'] value=[1]
+Constant [] -> ['/Constant_83_output_0'] value=[0]
+Constant [] -> ['/Constant_84_output_0'] value=[-1]
+Constant [] -> ['/Constant_85_output_0'] value=[1]
+Slice ['/norm/LayerNormalization_output_0', '/Constant_83_output_0', '/Constant_84_output_0', '/Constant_82_output_0', '/Constant_85_output_0'] -> ['/Slice_1_output_0'] 
+MatMul ['/Slice_1_output_0', 'onnx::MatMul_812'] -> ['/policy_head/MatMul_output_0'] 
+Add ['network.policy_head.bias', '/policy_head/MatMul_output_0'] -> ['policy'] 
+Gather ['/norm/LayerNormalization_output_0', '/relative_bias/Constant_output_0'] -> ['/Gather_5_output_0'] axis=1
+Gemm ['/Gather_5_output_0', 'network.value_head.0.weight', 'network.value_head.0.bias'] -> ['/value_head/value_head.0/Gemm_output_0'] alpha=1.0 beta=1.0 transB=1
+Constant [] -> ['/value_head/value_head.1/Constant_output_0'] value=1.4142135381698608
+Div ['/value_head/value_head.0/Gemm_output_0', '/value_head/value_head.1/Constant_output_0'] -> ['/value_head/value_head.1/Div_output_0'] 
+Erf ['/value_head/value_head.1/Div_output_0'] -> ['/value_head/value_head.1/Erf_output_0'] 
+Constant [] -> ['/value_head/value_head.1/Constant_1_output_0'] value=1.0
+Add ['/value_head/value_head.1/Erf_output_0', '/value_head/value_head.1/Constant_1_output_0'] -> ['/value_head/value_head.1/Add_output_0'] 
+Mul ['/value_head/value_head.0/Gemm_output_0', '/value_head/value_head.1/Add_output_0'] -> ['/value_head/value_head.1/Mul_output_0'] 
+Constant [] -> ['/value_head/value_head.1/Constant_2_output_0'] value=0.5
+Mul ['/value_head/value_head.1/Mul_output_0', '/value_head/value_head.1/Constant_2_output_0'] -> ['/value_head/value_head.1/Mul_1_output_0'] 
+Gemm ['/value_head/value_head.1/Mul_1_output_0', 'network.value_head.2.weight', 'network.value_head.2.bias'] -> ['/value_head/value_head.2/Gemm_output_0'] alpha=1.0 beta=1.0 transB=1
+Constant [] -> ['/Constant_86_output_0'] value=[1]
+Squeeze ['/value_head/value_head.2/Gemm_output_0', '/Constant_86_output_0'] -> ['value'] 

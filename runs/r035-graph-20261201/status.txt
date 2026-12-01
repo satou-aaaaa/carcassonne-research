@@ -1,0 +1,5 @@
+finished: 2026-12-01T12:40Z
+exit_code: 0
+commit: 1ed2189c6562afc757f8886780573cf49b74f751
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46648454420
+command: pip install -q onnx && python scripts/deep_graph.py > $RESEARCH_OUT/graph.txt
