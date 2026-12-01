@@ -73,7 +73,7 @@ jobs:
         run: |
           mkdir -p got
           kaggle kernels output satouaaaaa/carc-runner -p got -o || true
-          ls -la got | head -50
+          find got -maxdepth 2 | head -50
       - name: save to research-results
         if: always()
         env:
