@@ -1,0 +1,5 @@
+finished: 2026-12-01T12:51Z
+exit_code: 0
+commit: 1ed2189c6562afc757f8886780573cf49b74f751
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46649056279
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && node scripts/deep_probe.mjs && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx onnxruntime && python scripts/deep_torch.py $RESEARCH_OUT/probe.json --export $RESEARCH_OUT/rt.onnx && node scripts/deep_selfplay.mjs "{\"games\":2,\"full\":64,\"fast\":16,\"pFull\":0.5,\"threads\":4,\"out\":\"$RESEARCH_OUT/sp.jsonl\"}" && node scripts/deep_dataset.mjs "{\"inputs\":[\"$RESEARCH_OUT/sp.jsonl\"],\"out\":\"$RESEARCH_OUT/ds\"}" && python scripts/deep_train.py --data $RESEARCH_OUT/ds --out $RESEARCH_OUT/train --batch 16 --max-steps 20 --val-frac 0.2 && cat $RESEARCH_OUT/train/summary.json && rm -rf $RESEARCH_OUT/probe.json $RESEARCH_OUT/rt.onnx $RESEARCH_OUT/ds $RESEARCH_OUT/train/ckpt.pt $RESEARCH_OUT/train/model.onnx

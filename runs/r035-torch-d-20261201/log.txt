@@ -1,0 +1,77 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 24 packages in 4s
+
+8 packages are looking for funding
+  run `npm fund` for details
+valueMap [[-4,-0.9640275835990906],[-2,-0.7615941762924194],[-1,-0.46211716532707214],[-0.5,-0.24491865932941437],[0,0],[0.5,0.24491865932941437],[1,0.46211716532707214],[2,0.7615941762924194],[4,0.9640275835990906]]
+positions 24 t 64,96,96,128,32,64,96,128,128,64,96,96,128,32,64,96,96,128,64,64,96,128,160,64 legal==ids true
+nonzero tokens / total 670/5632 1128/8448 1474/8448 1878/11264 376/2816
+/home/runner/work/carcassonne-research/carcassonne-research/scripts/deep_torch.py:77: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  f"step {k}: batch {B} x {p['t']} tokens {time.time() - t0:.2f}s loss {float(loss):.3f}"
+[0;93m2026-12-01 12:48:26.336030696 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+params 14427209
+max |torch - ort|: policy logit 2.29e-05 legal prob 1.25e-06 value 2.15e-06
+fused attention diff 1.07e-05
+step 0: batch 32 x 64 tokens 0.92s loss 15.674
+step 1: batch 32 x 64 tokens 0.85s loss 15.578
+step 2: batch 32 x 64 tokens 0.82s loss 15.482
+exported /home/runner/work/_temp/out/r035-torch-d-20261201/rt.onnx 28934915 bytes (元 28920424 )
+exported onnx vs original: policy 1.24e-05 value 1.67e-06
+seed 0 82-54 90s targets 34
+seed 1 105-73 69s targets 37
+games 2 positions 71 mean t 79.8
+device cpu amp False positions 71 (val 14) steps 8
+val {'step': 0, 'policy_ce': np.float64(6.0733), 'policy_kl': np.float64(1.7434), 'value_mse': np.float64(0.0)}
+val {'step': 8, 'policy_ce': np.float64(6.0701), 'policy_kl': np.float64(1.7401), 'value_mse': np.float64(0.0)}
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+exported /home/runner/work/_temp/out/r035-torch-d-20261201/train/model.onnx
+{
+ "done": true,
+ "step": 8,
+ "total": 8,
+ "positions": 71,
+ "history": [
+  {
+   "step": 0,
+   "policy_ce": 6.0733,
+   "policy_kl": 1.7434,
+   "value_mse": 0.0
+  },
+  {
+   "step": 8,
+   "policy_ce": 6.0701,
+   "policy_kl": 1.7401,
+   "value_mse": 0.0
+  }
+ ],
+ "args": {
+  "data": [
+   "/home/runner/work/_temp/out/r035-torch-d-20261201/ds"
+  ],
+  "init": "/home/runner/work/carcassonne-research/carcassonne-research/docs/deep/model.onnx",
+  "out": "/home/runner/work/_temp/out/r035-torch-d-20261201/train",
+  "epochs": 2.0,
+  "batch": 16,
+  "lr": 2e-05,
+  "wd": 0.0001,
+  "value_weight": 1.0,
+  "val_frac": 0.2,
+  "minutes": 660,
+  "max_steps": 20,
+  "seed": 1
+ },
+ "device": "cpu"
+}
