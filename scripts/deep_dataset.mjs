@@ -2,7 +2,7 @@
 // 学習（scripts/deep_train.py）は Python なので、局面の符号化（ccarcassonne の WASM）はここで済ませる。
 //   node scripts/deep_dataset.mjs '{"inputs":["a.jsonl","b.jsonl"],"out":"data/ds","sym":true}'
 // 書き出すもの（out/ の下、すべて little endian）:
-//   index.json        {n, files, t: [...]}  局面ごとの t（トークン数、32 の倍数）
+//   index.json        {n, games, t: [...], g: [...]}  局面ごとの t（トークン数、32 の倍数）と対局の通し番号 g
 //   tokens.f16        各局面 t*88（半精度。値は 0/1 と小さな実数）
 //   coords.i16        各局面 t*2
 //   ntok.i32 / glob.f16（各局面 60）
@@ -53,7 +53,7 @@ function toHalf(arr) {
 let a = args.seed >>> 0;
 const rand = () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-const ts = [];
+const ts = [], gs = [];
 let loff = 0, games = 0;
 put("loff.i32", Int32Array.from([0]));
 for (const path of args.inputs) {
@@ -99,10 +99,10 @@ for (const path of args.inputs) {
       put("tokens.f16", s.tokens); put("coords.i16", s.coords); put("ntok.i32", Int32Array.from([s.ntok])); put("glob.f16", s.glob);
       put("legal.i32", s.legal); loff += s.legal.length; put("loff.i32", Int32Array.from([loff]));
       put("pi.f32", s.pi); put("z.f32", Float32Array.from([Math.sign(margin)])); put("margin.f32", Float32Array.from([margin]));
-      ts.push(s.t);
+      ts.push(s.t); gs.push(games - 1);
     }
   }
 }
 for (const fd of Object.values(files)) closeSync(fd);
-writeFileSync(`${args.out}/index.json`, JSON.stringify({ n: ts.length, games, t: ts, inputs: args.inputs, sym: args.sym }));
+writeFileSync(`${args.out}/index.json`, JSON.stringify({ n: ts.length, games, t: ts, g: gs, inputs: args.inputs, sym: args.sym }));
 console.log(`games ${games} positions ${ts.length} mean t ${(ts.reduce((s, x) => s + x, 0) / Math.max(1, ts.length)).toFixed(1)}`);

@@ -74,6 +74,7 @@ def test_dataset_from_selfplay(tmp_path):
         assert legal[loff[i] : loff[i + 1]].max() < t[i] * 56
     z = np.fromfile(out / "z.f32", np.float32)
     assert set(np.unique(z)) <= {-1.0, 0.0, 1.0}
+    assert idx["g"] == [0] * n  # 対局の通し番号（学習の検証用を対局ごとに分ける）
 
 
 def test_game_stats_from_selfplay(tmp_path):

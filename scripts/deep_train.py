@@ -38,7 +38,7 @@ class Dataset:
             t = np.array(idx["t"], dtype=np.int64)
             toff = np.concatenate([[0], np.cumsum(t)])
             self.parts.append({
-                "t": t, "toff": toff,
+                "t": t, "toff": toff, "g": np.array(idx.get("g", np.zeros(len(t))), dtype=np.int64),
                 "tokens": np.memmap(d / "tokens.f16", np.float16, "r"),
                 "coords": np.memmap(d / "coords.i16", np.int16, "r"),
                 "ntok": np.fromfile(d / "ntok.i32", np.int32),
@@ -52,6 +52,9 @@ class Dataset:
             [(k, i) for k, p in enumerate(self.parts) for i in range(len(p["t"]))], dtype=np.int64
         )
         self.t = np.array([self.parts[k]["t"][i] for k, i in self.index], dtype=np.int64)
+        self.game = np.array(
+            [k * 10**7 + self.parts[k]["g"][i] for k, i in self.index], dtype=np.int64
+        )
 
     def __len__(self) -> int:
         return len(self.index)
@@ -118,8 +121,8 @@ def batches(ds: Dataset, rows: np.ndarray, size: int, rng: np.random.Generator) 
         c = rows[s : s + chunk]
         c = c[np.argsort(ds.t[c], kind="stable")]
         out += [c[j : j + size] for j in range(0, len(c), size)]
-    rng.shuffle(out)
-    return out
+    order = rng.permutation(len(out))
+    return [out[i] for i in order]
 
 
 def main() -> None:
@@ -149,9 +152,14 @@ def main() -> None:
     )  # 1070 は半精度が遅い
     torch.set_num_threads(max(1, torch.get_num_threads()))
     ds = Dataset(args.data)
-    # 検証用は後ろの局面（ほぼ別の対局）
-    n_val = max(1, int(len(ds) * args.val_frac))
-    train_rows, val_rows = np.arange(len(ds) - n_val), np.arange(len(ds) - n_val, len(ds))
+    # 検証用は対局ごとに分ける（同じ対局の局面が両方に入らないように）
+    games = np.unique(ds.game)
+    val_games = np.random.default_rng(12345).permutation(games)[
+        : max(1, int(len(games) * args.val_frac))
+    ]
+    is_val = np.isin(ds.game, val_games)
+    train_rows, val_rows = np.flatnonzero(~is_val), np.flatnonzero(is_val)
+    n_val = len(val_rows)
     steps_per_epoch = (len(train_rows) + args.batch - 1) // args.batch
     total = int(steps_per_epoch * args.epochs)
     if args.max_steps:
