@@ -1,0 +1,17 @@
+seed 132000 91-60 1150s targets 16
+seed 132001 111-106 1285s targets 19
+seed 132002 97-116 1002s targets 13
+seed 132003 107-93 996s targets 15
+seed 132004 102-77 1066s targets 15
+seed 132005 97-92 1016s targets 17
+seed 132006 89-73 1166s targets 21
+seed 132007 78-64 1173s targets 20
+seed 132008 85-94 987s targets 16
+seed 132009 110-90 1199s targets 18
+seed 132010 96-80 927s targets 12
+seed 132011 95-95 852s targets 11
+seed 132012 106-86 1205s targets 21
+seed 132013 67-91 932s targets 15
+seed 132014 88-99 898s targets 10
+seed 132015 102-95 1244s targets 22
+seed 132016 65-71 1065s targets 17

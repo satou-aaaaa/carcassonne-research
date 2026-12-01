@@ -1,0 +1,17 @@
+seed 133000 98-81 929s targets 13
+seed 133001 84-90 1060s targets 16
+seed 133002 68-64 1208s targets 21
+seed 133003 80-86 1217s targets 19
+seed 133004 85-79 993s targets 13
+seed 133005 94-95 1143s targets 19
+seed 133006 84-101 1217s targets 23
+seed 133007 84-84 1008s targets 17
+seed 133008 75-82 920s targets 15
+seed 133009 54-91 1058s targets 18
+seed 133010 102-87 974s targets 14
+seed 133011 110-83 999s targets 15
+seed 133012 93-118 1111s targets 18
+seed 133013 87-112 1016s targets 16
+seed 133014 92-94 1223s targets 19
+seed 133015 113-105 1154s targets 19
+seed 133016 70-71 884s targets 16
