@@ -651,7 +651,8 @@ def check_lang(lang: str) -> list[str]:
                 continue
             ref = src[k] or k
             want = marks(ref)
-            if k not in en:  # 組み立てスクリプトの文: タグと差し込み口は日本語の鍵に合わせる（英語は参考）
+            # 組み立てスクリプトの文: タグと差し込み口は日本語の鍵に合わせる（英語は参考）
+            if k not in en:
                 want = [*marks(k)[:2], want[2]]
             if not v.strip():
                 probs.append(f"{name}: 空 {k!r}")
