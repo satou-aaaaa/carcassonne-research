@@ -1,0 +1,17 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+npm error code 1
+npm error path /home/runner/work/carcassonne-research/carcassonne-research/node_modules/onnxruntime-node
+npm error command failed
+npm error command sh -c node ./script/install
+npm error Downloading https://api.nuget.org/v3-flatcontainer/microsoft.ml.onnxruntime.gpu.linux/1.22.0/microsoft.ml.onnxruntime.gpu.linux.1.22.0.nupkg
+npm error /home/runner/work/carcassonne-research/carcassonne-research/node_modules/onnxruntime-node/script/install-utils.js:176
+npm error               throw new Error(`Failed to find ${pathInPackage} in NuGet package`);
+npm error                     ^
+npm error
+npm error Error: Failed to find runtimes/win-x64/native/libonnxruntime_providers_cuda.so in NuGet package
+npm error     at Object.download (/home/runner/work/carcassonne-research/carcassonne-research/node_modules/onnxruntime-node/script/install-utils.js:176:21)
+npm error     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+npm error     at async installPackages (/home/runner/work/carcassonne-research/carcassonne-research/node_modules/onnxruntime-node/script/install-utils.js:107:5)
+npm error
+npm error Node.js v24.22.3
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-01T04_37_47_248Z-debug-0.log
