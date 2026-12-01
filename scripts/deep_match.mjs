@@ -1,7 +1,7 @@
 // シャラクソンヌ（web/deep/、docs/PLAY_DEEP.md）と対戦ページの「最強」（web/play_local.js の aiMove）を node で対戦させる。
 // 網は onnxruntime-node（CPU）で動かす。外から持ち込んだコードなので Actions（research-run.yml）でだけ動かす。
 //   npm i --no-save onnxruntime-node@1.22.0
-//   node scripts/deep_match.mjs '{"games":14,"seed0":1000,"maxSims":3200,"maxMs":9000,"out":"out/deep.jsonl"}'
+//   node scripts/deep_match.mjs '{"games":14,"seed0":1000}'  # 結果は $RESEARCH_OUT/deep_match.jsonl
 // 1局ごとに1行の JSON（山札の種・シャラクソンヌの席・点・手ごとの探索数と時間）を out に足す。
 // 席は局ごとに入れ替える（seed が偶数ならシャラクソンヌが先手）。
 import { appendFileSync, mkdirSync } from "node:fs";
@@ -17,7 +17,7 @@ const local = require("../web/play_local.js");
 const data = require("../docs/play_data.js");
 const model = require("../docs/deep/model.json");
 
-const args = { games: 2, seed0: 0, maxSims: 3200, maxMs: 9000, threads: 0, out: "out/deep_match.jsonl", opponent: "strong", ...JSON.parse(process.argv[2] || "{}") };
+const args = { games: 2, seed0: 0, maxSims: 3200, maxMs: 9000, threads: 0, out: `${process.env.RESEARCH_OUT || "out"}/deep_match.jsonl`, opponent: "strong", ...JSON.parse(process.argv[2] || "{}") };
 const cc = await loadCcarcassonne();
 if (cc.fingerprint !== model.observation_fingerprint) throw new Error("observation fingerprint mismatch");
 const opts = { executionProviders: ["cpu"], graphOptimizationLevel: "all" };
