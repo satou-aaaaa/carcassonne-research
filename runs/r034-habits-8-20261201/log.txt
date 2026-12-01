@@ -1,0 +1,10 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 24 packages in 3s
+
+8 packages are looking for funding
+  run `npm fund` for details
+1/4 seed=32 scores=[70, 96]
+2/4 seed=33 scores=[97, 95]
+3/4 seed=34 scores=[85, 72]
+4/4 seed=35 scores=[92, 76]
