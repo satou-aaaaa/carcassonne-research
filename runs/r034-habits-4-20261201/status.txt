@@ -1,0 +1,5 @@
+finished: 2026-12-01T08:44Z
+exit_code: 0
+commit: 392a6eda027c6702d73e44aca2269fae35c114a9
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46593630591
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/record_habits.py deep --seeds 4 --start 16 --workers 4 --out $RESEARCH_OUT/habits_deep.jsonl
