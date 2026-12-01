@@ -1,0 +1,1 @@
+{"games": 31627, "seconds": 1208, "workers": 12, "cfg": {"sims_full": 32, "sims_fast": 32, "p_full": 1.0, "temp_moves": 8, "cpuct": 1.5, "scale": 20.0, "fpu": 0.1, "noise_eps": 0.25, "noise_alpha": 0.3, "gumbel_m": 16}, "gen": 17, "time": "2026-12-01T02:27:39Z", "id": "ccc58b8af85247d69006bf6e201a545c"}
