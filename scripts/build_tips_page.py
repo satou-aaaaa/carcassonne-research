@@ -373,6 +373,30 @@ def drop_missing_figures(tpl: str, ex: dict) -> str:
     )
 
 
+# コツ集を作ったAIの仕組みの説明（habits_summary.json の ai.kind。R-033 からシャラクソンヌ）
+AI_METHOD = {
+    "linear": {
+        "ja": "学習した評価関数＋モンテカルロ木探索12000回＋10手の先読み＋自分の次の手まで読む選び直し",
+        "en": "a learned evaluation function + 12,000 Monte Carlo tree search simulations + 10-move lookahead "
+        "+ a final check of the top candidates that reads the opponent's best reply and its own next move, "
+        "averaged over the tiles that could be drawn",
+    },
+    "deep": {
+        "ja": "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索3200回の AlphaZero 型",
+        "en": "a deep-learning AI made by kuboyoo: a Transformer network that outputs a policy and a value "
+        "+ 3,200 search simulations, AlphaZero style",
+    },
+}
+
+
+def ai_name(ai: dict, lang: str) -> str:
+    """コツ集に書くAIの名前（シャラクソンヌなら「シャラクソンヌ（網の名前）」）。"""
+    name = ai.get("name") or ("最強設定のAI" if lang == "ja" else "the strongest AI setting")
+    if ai.get("kind") == "deep":
+        return f"{'シャラクソンヌ' if lang == 'ja' else 'Sharakusonne'} {name}"
+    return name
+
+
 def _load(name: str) -> dict:
     for d in (ROOT / "runs", ROOT / "docs" / "results"):
         if (d / name).exists():
@@ -467,8 +491,9 @@ def main() -> None:
         "block_ratio": f"{blk_s / blk_g:.1f}" if blk_g else "何",
         "block_every": f"{1 / blk_s:.0f}" if blk_s else "—",
         "supply24_strong": f"{s['supply_curve']['24']:.1f}",
-        "ai_name": ai.get("name", "最強設定のAI"),
+        "ai_name": ai_name(ai, "ja"),
         "ai_when": f"、{ai['date']} 採用" if ai.get("date") else "",
+        "ai_method": AI_METHOD[ai.get("kind", "linear")]["ja"],
         "road_new": pct(s["road_meeple_new"]),
         "shared_share": pct(s["shared_points_share"]),
         "lead_C": f"{lead['C']:.0f}",
@@ -500,8 +525,9 @@ def main() -> None:
         **charts("en"),
         "site_nav": "__NAV__",
         "block_ratio": f"{blk_s / blk_g:.1f}" if blk_g else "many",
-        "ai_name": ai.get("name", "the strongest AI setting"),
+        "ai_name": ai_name(ai, "en"),
         "ai_when": f", adopted {ai['date']}" if ai.get("date") else "",
+        "ai_method": AI_METHOD[ai.get("kind", "linear")]["en"],
         "site_support": support_html("en"),
     }
     nums.update(captions(ex))
