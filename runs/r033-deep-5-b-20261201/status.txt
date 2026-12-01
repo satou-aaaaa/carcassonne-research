@@ -1,0 +1,5 @@
+finished: 2026-12-01T06:09Z
+exit_code: 0
+commit: e4da407b755904d985050fed93dfe5c3f8b69ae7
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46577144199
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && node scripts/deep_match.mjs '{"games":14,"seed0":1070}'
