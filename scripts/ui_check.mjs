@@ -409,19 +409,19 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const bottom = nav && nav.offsetParent ? nav.getBoundingClientRect().top : innerHeight;
     return r.top >= 0 && r.bottom <= bottom ? "ok" : `out:${Math.round(r.top)}`;
   });
-  let rec = await recAt();
+  let recPos = await recAt();
   // 小さいスマホ・PC の幅でも、終局時と同じ動き（showEnd）のあとに見えるか
-  for (const [w, hh] of rec === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
+  for (const [w, hh] of recPos === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
     await page.setViewportSize({ width: w, height: hh });
     await page.evaluate(() => { layoutMobile(); window.scrollTo(0, 0); showEnd(false); });
     await page.waitForTimeout(200);
     if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_rec_${w}.png`) });
     const k = await recAt();
-    if (k !== "ok") { rec = `${k} @${w}px`; break; }
+    if (k !== "ok") { recPos = `${k} @${w}px`; break; }
   }
-  if (rec === "none") problems.push("終局後に棋譜を送る欄（一番上）が出ない");
-  else if (rec === "terms") problems.push("棋譜を送る欄に、公開されること・規約の案内が無い");
-  else if (rec !== "ok") problems.push(`終局直後に棋譜を送るボタンが画面の外にある（${rec}）。スクロールせずに見える位置に出す`);
+  if (recPos === "none") problems.push("終局後に棋譜を送る欄（一番上）が出ない");
+  else if (recPos === "terms") problems.push("棋譜を送る欄に、公開されること・規約の案内が無い");
+  else if (recPos !== "ok") problems.push(`終局直後に棋譜を送るボタンが画面の外にある（${recPos}）。スクロールせずに見える位置に出す`);
   // 応援（Ko-fi）は得点表の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
   const kofi = await page.evaluate(() => { const k = document.getElementById("btnKofi"); return !k || !k.offsetParent ? "none" : /^https:\/\/ko-fi\.com\//.test(k.href) ? "ok" : "href"; });
   if (kofi === "none") problems.push("終局後に応援（Ko-fi）の1行が結果の欄に出ない");
