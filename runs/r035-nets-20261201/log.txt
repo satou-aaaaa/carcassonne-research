@@ -1,0 +1,29 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+net-384x4.onnx 7329353 params 14688452 bytes
+net-256x6.onnx 4860745 params 9769307 bytes
+net-256x4.onnx 3281225 params 6597316 bytes
+net-192x4.onnx 1859273 params 3755972 bytes
+net-128x4.onnx 838729 params 1717439 bytes
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 24 packages in 4s
+
+8 packages are looking for funding
+  run `npm fund` for details
+{"model":"docs/deep/model.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":28.28,"positions_per_sec":35}
+{"model":"docs/deep/model.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":173.19,"positions_per_sec":46}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-384x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":9.95,"positions_per_sec":100}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-384x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":70.04,"positions_per_sec":114}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x6.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":7.71,"positions_per_sec":130}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x6.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":55.07,"positions_per_sec":145}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":5.44,"positions_per_sec":184}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":37.2,"positions_per_sec":215}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-192x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":3.82,"positions_per_sec":262}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-192x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":22.09,"positions_per_sec":362}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-128x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":2.32,"positions_per_sec":432}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-128x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":12.65,"positions_per_sec":633}

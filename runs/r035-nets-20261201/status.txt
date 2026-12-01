@@ -1,0 +1,5 @@
+finished: 2026-12-01T15:38Z
+exit_code: 0
+commit: f5d8b414bff0b3c27df9d47f9919488c32b00b99
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46680565138
+command: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx && python scripts/deep_small_nets.py --out $RESEARCH_OUT/nets && npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && node scripts/deep_bench.mjs "{\"models\":[\"docs/deep/model.onnx\",\"$RESEARCH_OUT/nets/net-384x4.onnx\",\"$RESEARCH_OUT/nets/net-256x6.onnx\",\"$RESEARCH_OUT/nets/net-256x4.onnx\",\"$RESEARCH_OUT/nets/net-192x4.onnx\",\"$RESEARCH_OUT/nets/net-128x4.onnx\"],\"batch\":[1,8],\"seconds\":8}" | tee $RESEARCH_OUT/bench_cpu.jsonl

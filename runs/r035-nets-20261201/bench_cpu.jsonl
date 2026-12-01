@@ -1,0 +1,12 @@
+{"model":"docs/deep/model.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":28.28,"positions_per_sec":35}
+{"model":"docs/deep/model.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":173.19,"positions_per_sec":46}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-384x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":9.95,"positions_per_sec":100}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-384x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":70.04,"positions_per_sec":114}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x6.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":7.71,"positions_per_sec":130}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x6.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":55.07,"positions_per_sec":145}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":5.44,"positions_per_sec":184}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-256x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":37.2,"positions_per_sec":215}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-192x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":3.82,"positions_per_sec":262}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-192x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":22.09,"positions_per_sec":362}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-128x4.onnx","ep":"cpu","batch":1,"t":96,"ms_per_run":2.32,"positions_per_sec":432}
+{"model":"/home/runner/work/_temp/out/r035-nets-20261201/nets/net-128x4.onnx","ep":"cpu","batch":8,"t":96,"ms_per_run":12.65,"positions_per_sec":633}
