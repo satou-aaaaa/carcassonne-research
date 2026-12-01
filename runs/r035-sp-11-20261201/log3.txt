@@ -1,0 +1,15 @@
+seed 213000 96-89 1076s targets 11
+seed 213001 69-84 1272s targets 19
+seed 213002 77-85 1155s targets 14
+seed 213003 70-69 1597s targets 23
+seed 213004 96-80 1125s targets 14
+seed 213005 72-72 1160s targets 14
+seed 213006 70-81 1509s targets 24
+seed 213007 69-73 1088s targets 15
+seed 213008 115-91 1345s targets 22
+seed 213009 73-113 1300s targets 21
+seed 213010 84-87 1215s targets 16
+seed 213011 88-84 1144s targets 12
+seed 213012 92-86 1269s targets 20
+seed 213013 95-93 1191s targets 16
+seed 213014 98-81 1022s targets 16

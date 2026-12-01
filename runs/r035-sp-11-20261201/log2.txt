@@ -1,0 +1,15 @@
+seed 212000 64-107 1533s targets 24
+seed 212001 112-86 1258s targets 17
+seed 212002 104-65 1183s targets 15
+seed 212003 89-111 949s targets 11
+seed 212004 92-80 1290s targets 20
+seed 212005 94-95 1060s targets 11
+seed 212006 88-93 1373s targets 18
+seed 212007 71-97 1219s targets 15
+seed 212008 71-82 1224s targets 16
+seed 212009 86-73 1367s targets 22
+seed 212010 92-51 1375s targets 18
+seed 212011 91-76 1249s targets 17
+seed 212012 99-69 1063s targets 12
+seed 212013 87-91 1084s targets 16
+seed 212014 110-57 1092s targets 15
