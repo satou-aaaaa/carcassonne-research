@@ -126,7 +126,9 @@ def play_data(lang: str = "ja") -> dict:
     info = json.loads((ROOT / CHAMPION).read_text(encoding="utf-8"))
     levels = json.loads(json.dumps(LEVELS))
     adopted = f"、{info['date']} 採用" if info.get("date") else ""
-    levels["strong"]["label"] = f"強い（自己対戦で学んだ線形評価のAI {info['name']}{adopted}。1手数秒）"
+    levels["strong"]["label"] = (
+        f"強い（自己対戦で学んだ線形評価のAI {info['name']}{adopted}。1手数秒）"
+    )
     if lang == "en":
         adopted = f", adopted {info['date']}" if info.get("date") else ""
         for k, v in LABELS_EN.items():
