@@ -1,3 +1,4 @@
+// 網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
 // シャラクソンヌ同士の自己対戦（R-035）。記録は学習（網を強くする）とデータのページの集計の両方に使う。
 // AlphaZero / KataGo の標準どおり、根にディリクレの揺らぎを入れ、序盤は訪問数に比例して手を選ぶ（温度1）。
 // 読む量は KataGo の playout cap randomization: 手の pFull の割合だけ full 回読んで学習に使い、残りは fast 回で速く進める。
@@ -29,7 +30,7 @@ if (args.fake) {
   infer = (b) => ({ policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n) });
 } else {
   const ort = require("onnxruntime-node");
-  const opts = { executionProviders: ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
+  const opts = { executionProviders: args.ep ? [args.ep, "cpu"] : ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
   const session = await ort.InferenceSession.create(new URL("../docs/deep/model.onnx", import.meta.url).pathname, opts);
   infer = async (b) => {
     const out = await session.run({

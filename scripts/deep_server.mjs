@@ -24,7 +24,7 @@ if (args.fake) {
   infer = (b) => ({ policy: new Float32Array(b.n * b.t * 56), value: new Float32Array(b.n) });
 } else {
   const ort = require("onnxruntime-node");
-  const opts = { executionProviders: ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
+  const opts = { executionProviders: args.ep ? [args.ep, "cpu"] : ["cpu"], graphOptimizationLevel: "all", intraOpNumThreads: args.threads };
   const session = await ort.InferenceSession.create(new URL("../docs/deep/model.onnx", import.meta.url).pathname, opts);
   infer = async (b) => {
     const out = await session.run({

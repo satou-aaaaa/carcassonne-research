@@ -1,3 +1,4 @@
+// 網の実行役は "ep":"cuda" で GPU（onnxruntime-node は --ignore-scripts を付けずに入れると CUDA 版が入る）。既定は CPU。
 // シャラクソンヌ（web/deep/、docs/PLAY_DEEP.md）と対戦ページの「最強」（web/play_local.js の aiMove）を node で対戦させる。
 // 網は onnxruntime-node（CPU）で動かす。外から持ち込んだコードなので Actions（research-run.yml）でだけ動かす。
 //   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0  # CUDA 版の追加ダウンロードを飛ばす（CPU 版は同梱）
@@ -22,7 +23,7 @@ const model = require("../docs/deep/model.json");
 const args = { games: 2, seed0: 0, maxSims: 3200, maxMs: 9000, threads: 0, out: `${process.env.RESEARCH_OUT || "out"}/deep_match.jsonl`, opponent: "strong", ...JSON.parse(process.argv[2] || "{}") };
 const cc = await loadCcarcassonne();
 if (cc.fingerprint !== model.observation_fingerprint) throw new Error("observation fingerprint mismatch");
-const opts = { executionProviders: ["cpu"], graphOptimizationLevel: "all" };
+const opts = { executionProviders: args.ep ? [args.ep, "cpu"] : ["cpu"], graphOptimizationLevel: "all" };
 if (args.threads) opts.intraOpNumThreads = args.threads;
 const makeInfer = async (path) => {
   const session = await ort.InferenceSession.create(path, opts);
