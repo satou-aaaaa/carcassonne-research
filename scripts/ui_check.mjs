@@ -268,7 +268,10 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     if (bar.rot !== "none") moveProblems.push("ミープルの段でも回転ボタンが出ている");
     if (!bar.dock) moveProblems.push("ミープルの段で、置く場所のボタン（都市・道…・置かない）が出ない");
     if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_meeple_${vpName}.png`) });
-    await page.click("#tbOk");  // 置かない
+    // 置かない（ミープルの段に入って 0.35 秒は二度押し対策で受け付けないので待つ）
+    await page.waitForTimeout(400);
+    await page.click("#tbOk");
+    if (await page.evaluate(() => !!(pending && pending.stage === "meeple"))) moveProblems.push("ミープルの段で「置かない」を押しても手番が終わらない");
   }
   // AI の返し手を待つ（自分の番に戻り、置ける場所が出るまで）
   await page.waitForFunction(() => G && G.board.length >= 3 && myTurn(), null, { timeout: 30000 });
