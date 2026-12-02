@@ -1,0 +1,67 @@
+variant 0: --value-weight 0 --value-anchor 1
+games 2387 positions 169297 mean t 82.0
+device cpu amp False positions 169297 (val 8443) steps 2514
+val {'step': 0, 'policy_ce': np.float64(1.6593), 'policy_kl': np.float64(0.6078), 'value_mse': np.float64(0.6702), 'anchor_kl': np.float64(0.0), 'anchor_value': np.float64(0.0)}
+/home/runner/work/carcassonne-research/carcassonne-research/scripts/deep_train.py:260: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step}/{total} policy {float(p):.3f} value {float(v):.3f} "
+step 50/2514 policy 1.674 value 1.046 6.7min
+step 100/2514 policy 1.425 value 1.011 9.5min
+step 150/2514 policy 1.450 value 0.762 12.4min
+step 200/2514 policy 1.312 value 0.702 15.0min
+step 250/2514 policy 2.250 value 0.396 18.0min
+step 300/2514 policy 1.987 value 0.665 20.9min
+step 350/2514 policy 1.935 value 0.295 23.7min
+step 400/2514 policy 1.246 value 0.873 26.5min
+step 450/2514 policy 1.375 value 0.839 29.2min
+step 500/2514 policy 1.394 value 1.180 32.1min
+step 550/2514 policy 1.474 value 0.724 34.8min
+step 600/2514 policy 1.359 value 1.020 37.6min
+step 650/2514 policy 1.225 value 0.956 40.6min
+step 700/2514 policy 1.213 value 0.872 43.5min
+step 750/2514 policy 1.888 value 0.344 46.0min
+step 800/2514 policy 1.953 value 0.296 49.1min
+step 850/2514 policy 1.388 value 0.899 52.1min
+step 900/2514 policy 1.172 value 0.649 54.8min
+step 950/2514 policy 1.419 value 0.761 57.6min
+step 1000/2514 policy 1.392 value 0.732 60.7min
+val {'step': 1000, 'policy_ce': np.float64(1.5198), 'policy_kl': np.float64(0.4683), 'value_mse': np.float64(0.6683), 'anchor_kl': np.float64(0.1923), 'anchor_value': np.float64(0.0005)}
+step 1050/2514 policy 1.668 value 0.456 67.1min
+step 1100/2514 policy 1.255 value 0.887 69.7min
+step 1150/2514 policy 2.029 value 0.388 72.8min
+step 1200/2514 policy 2.152 value 0.450 75.7min
+step 1250/2514 policy 1.398 value 0.966 78.6min
+step 1300/2514 policy 2.157 value 0.477 81.6min
+step 1350/2514 policy 1.434 value 0.963 84.3min
+step 1400/2514 policy 1.392 value 0.646 87.0min
+step 1450/2514 policy 1.278 value 0.817 89.8min
+step 1500/2514 policy 1.405 value 0.950 92.5min
+step 1550/2514 policy 1.426 value 0.627 95.6min
+step 1600/2514 policy 1.925 value 0.495 98.4min
+step 1650/2514 policy 1.436 value 0.680 101.1min
+step 1700/2514 policy 1.467 value 1.063 104.2min
+step 1750/2514 policy 1.273 value 1.056 107.1min
+step 1800/2514 policy 1.248 value 0.924 109.7min
+step 1850/2514 policy 2.067 value 0.362 112.6min
+step 1900/2514 policy 1.389 value 0.896 115.3min
+step 1950/2514 policy 1.376 value 0.661 118.2min
+step 2000/2514 policy 1.970 value 0.232 121.1min
+val {'step': 2000, 'policy_ce': np.float64(1.5165), 'policy_kl': np.float64(0.4649), 'value_mse': np.float64(0.6676), 'anchor_kl': np.float64(0.1971), 'anchor_value': np.float64(0.0003)}
+step 2050/2514 policy 1.407 value 0.374 127.7min
+step 2100/2514 policy 1.245 value 0.916 130.8min
+step 2150/2514 policy 1.507 value 0.865 133.8min
+step 2200/2514 policy 1.217 value 1.101 136.7min
+step 2250/2514 policy 1.379 value 0.846 139.7min
+step 2300/2514 policy 1.552 value 0.654 142.5min
+step 2350/2514 policy 1.458 value 0.589 145.5min
+step 2400/2514 policy 1.343 value 0.645 148.6min
+step 2450/2514 policy 2.038 value 0.526 151.3min
+step 2500/2514 policy 1.448 value 1.012 153.7min
+val {'step': 2514, 'policy_ce': np.float64(1.5161), 'policy_kl': np.float64(0.4646), 'value_mse': np.float64(0.6675), 'anchor_kl': np.float64(0.1942), 'anchor_value': np.float64(0.0003)}
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+exported /home/runner/work/_temp/out/r035-train3-20261202-0/train/model.onnx

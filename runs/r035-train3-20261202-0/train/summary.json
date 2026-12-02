@@ -1,0 +1,59 @@
+{
+ "done": true,
+ "step": 2514,
+ "total": 2514,
+ "positions": 169297,
+ "history": [
+  {
+   "step": 0,
+   "policy_ce": 1.6593,
+   "policy_kl": 0.6078,
+   "value_mse": 0.6702,
+   "anchor_kl": 0.0,
+   "anchor_value": 0.0
+  },
+  {
+   "step": 1000,
+   "policy_ce": 1.5198,
+   "policy_kl": 0.4683,
+   "value_mse": 0.6683,
+   "anchor_kl": 0.1923,
+   "anchor_value": 0.0005
+  },
+  {
+   "step": 2000,
+   "policy_ce": 1.5165,
+   "policy_kl": 0.4649,
+   "value_mse": 0.6676,
+   "anchor_kl": 0.1971,
+   "anchor_value": 0.0003
+  },
+  {
+   "step": 2514,
+   "policy_ce": 1.5161,
+   "policy_kl": 0.4646,
+   "value_mse": 0.6675,
+   "anchor_kl": 0.1942,
+   "anchor_value": 0.0003
+  }
+ ],
+ "args": {
+  "data": [
+   "ds"
+  ],
+  "init": "/home/runner/work/carcassonne-research/carcassonne-research/docs/deep/model.onnx",
+  "out": "/home/runner/work/_temp/out/r035-train3-20261202-0/train",
+  "epochs": 1.0,
+  "batch": 64,
+  "lr": 2e-05,
+  "wd": 0.0001,
+  "value_weight": 0.0,
+  "anchor": 0.0,
+  "value_anchor": 1.0,
+  "val_frac": 0.05,
+  "minutes": 300.0,
+  "max_steps": 0,
+  "seed": 1
+ },
+ "device": "cpu"
+}
