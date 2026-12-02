@@ -117,12 +117,12 @@ a { color: var(--field); }
 :focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
 nav.site .groups { display: contents; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
-nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
 nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
@@ -131,7 +131,7 @@ nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px;
 nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }
@@ -140,7 +140,7 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -158,10 +158,10 @@ a.ucard .g b { color: var(--ink); font-weight: 700; }
 a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
 .crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
 h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
 h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
-.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
 .ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
 .ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
 .ugist > p.lead { margin: 0; max-width: none; }
@@ -172,11 +172,14 @@ details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; d
 details.umore > summary::-webkit-details-marker { display: none; }
 details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
 details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
 details.ufold { margin-top: 8px; }
 details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
 details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
-details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
 .ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
@@ -211,7 +214,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <li>チェス・囲碁・将棋ではAIが人間のトップを超えましたが、カルカソンヌでは公開された記録がまだありません。研究の余地が大きいゲームです。</li>
   </ul></div></div><details class="umore"><summary>くわしく見る</summary><div class="in"><p>カルカソンヌで1手に選べる手（タイルの置き場所と向き×ミープルの置き方）は平均約<b class="num">81</b>通り、多いときは444通りありました。置き場所と向きだけなら平均23通りです。1局の手を全部並べた「ゲーム木」の大きさは約10<sup>127</sup>で、チェスと同じくらい。引くタイルの分かれ道（平均17種類）も数えると約10<sup>209</sup>になります。</p>
   <div class="tablewrap wide"><table class="games cards"><thead><tr><th>ゲーム</th><th>先手の有利さ</th><th>運の要素</th><th>1手の選択肢</th><th>ゲーム木の大きさ</th><th>AIの到達点</th></tr></thead><tbody><tr class="me"><th>カルカソンヌ</th><td data-label="先手の有利さ"><span>先手の勝率 57.1%（このページの測定）</span></td><td data-label="運の要素"><span>引くタイルの順番（全員に見える）</span></td><td data-label="1手の選択肢"><span>約81（測定）</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>127</sup>（測定・山札の分岐を除く）</span></td><td data-label="AIの到達点"><span>人間のトップに勝ったという公開の記録はまだ無い</span></td></tr><tr><th>チェス</th><td data-label="先手の有利さ"><span>白（先手）の得点率 約55%（勝37.5%・引分34.9%・負27.6%） <a href="https://en.wikipedia.org/wiki/First-move_advantage_in_chess" class="src">[*]</a></span></td><td data-label="運の要素"><span>なし</span></td><td data-label="1手の選択肢"><span>35</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>123</sup></span></td><td data-label="AIの到達点"><span>1997年 Deep Blue が世界王者カスパロフに3½–2½ <a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" class="src">[*]</a></span></td></tr><tr><th>囲碁</th><td data-label="先手の有利さ"><span>黒（先手）に有利なので白にコミ6目半（日本）を足す。コミ5目半の時代、黒の勝率は51.855% <a href="https://en.wikipedia.org/wiki/Komi_(Go)" class="src">[*]</a></span></td><td data-label="運の要素"><span>なし</span></td><td data-label="1手の選択肢"><span>250</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>505</sup></span></td><td data-label="AIの到達点"><span>2016年 AlphaGo がイ・セドルに4勝1敗 <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" class="src">[*]</a></span></td></tr><tr><th>将棋</th><td data-label="先手の有利さ"><span>—</span></td><td data-label="運の要素"><span>なし</span></td><td data-label="1手の選択肢"><span>92</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>226</sup></span></td><td data-label="AIの到達点"><span>2017年 Ponanza が佐藤天彦名人に2連勝 <a href="https://en.wikipedia.org/wiki/Computer_shogi" class="src">[*]</a></span></td></tr><tr><th>オセロ</th><td data-label="先手の有利さ"><span>双方が最善なら引き分け（2023年に解明） <a href="https://arxiv.org/abs/2310.19387" class="src">[*]</a></span></td><td data-label="運の要素"><span>なし</span></td><td data-label="1手の選択肢"><span>10</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>58</sup></span></td><td data-label="AIの到達点"><span>2023年 完全に解かれた（引き分け） <a href="https://en.wikipedia.org/wiki/Reversi" class="src">[*]</a></span></td></tr><tr><th>チェッカー</th><td data-label="先手の有利さ"><span>双方が最善なら引き分け（2007年に解明） <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td><td data-label="運の要素"><span>なし</span></td><td data-label="1手の選択肢"><span>2.8</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>40</sup></span></td><td data-label="AIの到達点"><span>2007年 完全に解かれた（引き分け） <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td></tr><tr><th>バックギャモン</th><td data-label="先手の有利さ"><span>—</span></td><td data-label="運の要素"><span>サイコロ</span></td><td data-label="1手の選択肢"><span>250</span></td><td data-label="ゲーム木の大きさ"><span>10<sup>144</sup></span></td><td data-label="AIの到達点"><span>1990年代 TD-Gammon がニューラルネットで自己学習 <a href="https://en.wikipedia.org/wiki/Backgammon" class="src">[*]</a></span></td></tr><tr><th>ポーカー（2人）</th><td data-label="先手の有利さ"><span>—</span></td><td data-label="運の要素"><span>配られる札（相手の札は見えない）</span></td><td data-label="1手の選択肢"><span>—</span></td><td data-label="ゲーム木の大きさ"><span>—</span></td><td data-label="AIの到達点"><span>2017年 Libratus がトップのプロ4人に勝利 <a href="https://en.wikipedia.org/wiki/Libratus" class="src">[*]</a></span></td></tr></tbody></table></div>
-  <p class="note">[*] は出典です。1手の選択肢とゲーム木の大きさは Wikipedia「<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>」の表（10の何乗かを切り上げた目安）。数え方はゲームごとに違うので、桁の大きさの比較として見てください。チェスの先手の数字は chessgames.com の2015年のデータベース。</p></div></details></article><nav class="upager" aria-label="話題の一覧"><a class="pv" href="./luck.html"><span class="k">‹ 前へ</span>運と実力</a><a class="nx" href="./fair.html"><span class="k">次へ ›</span>先手の有利をなくすには</a><a class="up" href="../stats.html">≡ 一覧に戻る</a></nav>
+  <p class="note">[*] は出典です。1手の選択肢とゲーム木の大きさは Wikipedia「<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>」の表（10の何乗かを切り上げた目安）。数え方はゲームごとに違うので、桁の大きさの比較として見てください。チェスの先手の数字は chessgames.com の2015年のデータベース。</p></div></details></article><nav class="upager" aria-label="話題の一覧"><a class="pv" href="./luck.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> 前へ</span>運と実力</a><a class="nx" href="./fair.html"><span class="k">次へ <span class="arw" aria-hidden="true">›</span></span>先手の有利をなくすには</a><a class="up" href="../stats.html">≡ 一覧に戻る</a></nav>
 <div class="support">このサイトが役に立ったら、作者を応援できます。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fiで応援する</a><a class="terms" href="../../terms.html">利用規約・データの扱い</a></div>
 </div>
 </body>

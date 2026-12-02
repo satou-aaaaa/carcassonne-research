@@ -117,12 +117,12 @@ a { color: var(--field); }
 :focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
 nav.site .groups { display: contents; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
-nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
 nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
@@ -131,7 +131,7 @@ nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px;
 nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }
@@ -140,7 +140,7 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -158,10 +158,10 @@ a.ucard .g b { color: var(--ink); font-weight: 700; }
 a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
 .crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
 h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
 h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
-.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
 .ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
 .ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
 .ugist > p.lead { margin: 0; max-width: none; }
@@ -172,11 +172,14 @@ details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; d
 details.umore > summary::-webkit-details-marker { display: none; }
 details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
 details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
 details.ufold { margin-top: 8px; }
 details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
 details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
-details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
 .ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
@@ -211,7 +214,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <li>AI đã vượt qua những kỳ thủ giỏi nhất ở cờ vua, cờ vây và shogi, nhưng với Carcassonne thì chưa có ghi nhận công khai nào. Vẫn còn rất nhiều điều để nghiên cứu.</li>
   </ul></div></div><details class="umore"><summary>Xem chi tiết</summary><div class="in"><p>Một lượt Carcassonne có trung bình khoảng <b class="num">81</b> nước đi (vị trí và hướng mảnh × lựa chọn meeple), và tối đa 444. Chỉ tính vị trí và hướng mảnh thì là 23. Cây trò chơi (mọi chuỗi nước đi có thể có trong một ván) khoảng 10<sup>127</sup>, tương đương cờ vua. Thêm các nhánh từ việc rút mảnh (khoảng 17 loại mảnh) thì được khoảng 10<sup>209</sup>.</p>
   <div class="tablewrap wide"><table class="games cards"><thead><tr><th>Trò chơi</th><th>Lợi thế đi trước</th><th>Yếu tố may mắn</th><th>1 lựa chọn mỗi nước</th><th>Kích thước cây trò chơi</th><th>Thành tựu của AI</th></tr></thead><tbody><tr class="me"><th>Carcassonne</th><td data-label="Lợi thế đi trước"><span>Người đi trước đạt 57.1% (đo trên trang này)</span></td><td data-label="Yếu tố may mắn"><span>Thứ tự rút mảnh (ai cũng thấy)</span></td><td data-label="1 lựa chọn mỗi nước"><span>Khoảng 81 (đo được)</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>127</sup> (đo được, không tính nhánh rút mảnh)</span></td><td data-label="Thành tựu của AI"><span>Chưa có ghi nhận công khai nào về việc thắng kỳ thủ hàng đầu</span></td></tr><tr><th>Cờ vua</th><td data-label="Lợi thế đi trước"><span>Trắng (đi trước) đạt khoảng 55% điểm (thắng 37.5%, hòa 34.9%, thua 27.6%) <a href="https://en.wikipedia.org/wiki/First-move_advantage_in_chess" class="src">[*]</a></span></td><td data-label="Yếu tố may mắn"><span>Không có</span></td><td data-label="1 lựa chọn mỗi nước"><span>35</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>123</sup></span></td><td data-label="Thành tựu của AI"><span>Năm 1997, Deep Blue thắng nhà vô địch thế giới Kasparov 3½–2½ <a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" class="src">[*]</a></span></td></tr><tr><th>Cờ vây</th><td data-label="Lợi thế đi trước"><span>Đen (đi trước) có lợi nên Trắng được komi 6,5 điểm (Nhật Bản). Thời komi 5,5 điểm, Đen thắng 51.855% <a href="https://en.wikipedia.org/wiki/Komi_(Go)" class="src">[*]</a></span></td><td data-label="Yếu tố may mắn"><span>Không có</span></td><td data-label="1 lựa chọn mỗi nước"><span>250</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>505</sup></span></td><td data-label="Thành tựu của AI"><span>Năm 2016, AlphaGo thắng Lee Sedol 4–1 <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" class="src">[*]</a></span></td></tr><tr><th>Shogi</th><td data-label="Lợi thế đi trước"><span>—</span></td><td data-label="Yếu tố may mắn"><span>Không có</span></td><td data-label="1 lựa chọn mỗi nước"><span>92</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>226</sup></span></td><td data-label="Thành tựu của AI"><span>Năm 2017, Ponanza thắng Meijin Sato Amahiko 2 ván liên tiếp <a href="https://en.wikipedia.org/wiki/Computer_shogi" class="src">[*]</a></span></td></tr><tr><th>Othello</th><td data-label="Lợi thế đi trước"><span>Hòa nếu cả hai chơi hoàn hảo (giải được năm 2023) <a href="https://arxiv.org/abs/2310.19387" class="src">[*]</a></span></td><td data-label="Yếu tố may mắn"><span>Không có</span></td><td data-label="1 lựa chọn mỗi nước"><span>10</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>58</sup></span></td><td data-label="Thành tựu của AI"><span>Năm 2023, được giải hoàn toàn (hòa) <a href="https://en.wikipedia.org/wiki/Reversi" class="src">[*]</a></span></td></tr><tr><th>Cờ đam</th><td data-label="Lợi thế đi trước"><span>Hòa nếu cả hai chơi hoàn hảo (giải được năm 2007) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td><td data-label="Yếu tố may mắn"><span>Không có</span></td><td data-label="1 lựa chọn mỗi nước"><span>2.8</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>40</sup></span></td><td data-label="Thành tựu của AI"><span>Năm 2007, được giải hoàn toàn (hòa) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td></tr><tr><th>Backgammon</th><td data-label="Lợi thế đi trước"><span>—</span></td><td data-label="Yếu tố may mắn"><span>Xúc xắc</span></td><td data-label="1 lựa chọn mỗi nước"><span>250</span></td><td data-label="Kích thước cây trò chơi"><span>10<sup>144</sup></span></td><td data-label="Thành tựu của AI"><span>Thập niên 1990, TD-Gammon tự học bằng mạng nơ-ron <a href="https://en.wikipedia.org/wiki/Backgammon" class="src">[*]</a></span></td></tr><tr><th>Poker (2 người)</th><td data-label="Lợi thế đi trước"><span>—</span></td><td data-label="Yếu tố may mắn"><span>Bài được chia (không thấy bài đối thủ)</span></td><td data-label="1 lựa chọn mỗi nước"><span>—</span></td><td data-label="Kích thước cây trò chơi"><span>—</span></td><td data-label="Thành tựu của AI"><span>Năm 2017, Libratus thắng 4 tay chơi chuyên nghiệp hàng đầu <a href="https://en.wikipedia.org/wiki/Libratus" class="src">[*]</a></span></td></tr></tbody></table></div>
-  <p class="note">[*] dẫn đến nguồn. Số lựa chọn mỗi nước và kích thước cây trò chơi của các trò khác lấy từ bảng trong bài Wikipedia “<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” (lũy thừa của 10, làm tròn lên). Mỗi trò được đếm theo cách khác nhau, nên chỉ nên so sánh bậc độ lớn. Số liệu về nước đầu trong cờ vua lấy từ cơ sở dữ liệu chessgames.com (2015).</p></div></details></article><nav class="upager" aria-label="Các chủ đề"><a class="pv" href="./luck.html"><span class="k">‹ Trước</span>May mắn và kỹ năng</a><a class="nx" href="./fair.html"><span class="k">Tiếp ›</span>Cách xóa lợi thế đi trước</a><a class="up" href="../stats.html">≡ Về danh sách</a></nav>
+  <p class="note">[*] dẫn đến nguồn. Số lựa chọn mỗi nước và kích thước cây trò chơi của các trò khác lấy từ bảng trong bài Wikipedia “<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” (lũy thừa của 10, làm tròn lên). Mỗi trò được đếm theo cách khác nhau, nên chỉ nên so sánh bậc độ lớn. Số liệu về nước đầu trong cờ vua lấy từ cơ sở dữ liệu chessgames.com (2015).</p></div></details></article><nav class="upager" aria-label="Các chủ đề"><a class="pv" href="./luck.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Trước</span>May mắn và kỹ năng</a><a class="nx" href="./fair.html"><span class="k">Tiếp <span class="arw" aria-hidden="true">›</span></span>Cách xóa lợi thế đi trước</a><a class="up" href="../stats.html">≡ Về danh sách</a></nav>
 <div class="support">Nếu trang web này có ích, bạn có thể ủng hộ tác giả.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ủng hộ trên Ko-fi</a><a class="terms" href="../../terms.html">Điều khoản và dữ liệu</a></div>
 </div>
 </body>

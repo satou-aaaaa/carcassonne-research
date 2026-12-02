@@ -117,12 +117,12 @@ a { color: var(--field); }
 :focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
 nav.site .groups { display: contents; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
-nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
 nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
@@ -131,7 +131,7 @@ nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px;
 nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }
@@ -140,7 +140,7 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -158,10 +158,10 @@ a.ucard .g b { color: var(--ink); font-weight: 700; }
 a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
 .crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
 h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
 h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
-.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
 .ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
 .ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
 .ugist > p.lead { margin: 0; max-width: none; }
@@ -172,11 +172,14 @@ details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; d
 details.umore > summary::-webkit-details-marker { display: none; }
 details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
 details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
 details.ufold { margin-top: 8px; }
 details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
 details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
-details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
 .ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
@@ -211,7 +214,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <li>AI je nadmašio najbolje ljude u šahu, gou i šogiju, ali za Carcassonne još nema javnog zapisa o tome. Ostaje još mnogo za istražiti.</li>
   </ul></div></div><details class="umore"><summary>Pročitajte detalje</summary><div class="in"><p>Potez u Carcassonneu nudi u prosjeku oko <b class="num">81</b> mogućnosti (mjesto i okret pločice × izbor sljedbenika), a najviše 444. Računajući samo mjesto i okret pločice, to je 23. Stablo igre (svi mogući nizovi poteza u partiji) iznosi oko 10<sup>127</sup>, slično šahu. Dodamo li grananje zbog izvlačenja pločica (oko 17 vrsta pločica), dobivamo oko 10<sup>209</sup>.</p>
   <div class="tablewrap wide"><table class="games cards"><thead><tr><th>Igra</th><th>Prednost prvog igrača</th><th>Element sreće</th><th>Mogućnosti po potezu (1)</th><th>Veličina stabla igre</th><th>Dosezi AI-ja</th></tr></thead><tbody><tr class="me"><th>Carcassonne</th><td data-label="Prednost prvog igrača"><span>Uspješnost prvog igrača 57.1% (mjereno na ovoj stranici)</span></td><td data-label="Element sreće"><span>Redoslijed izvlačenja pločica (svi ga vide)</span></td><td data-label="Mogućnosti po potezu (1)"><span>Oko 81 (mjereno)</span></td><td data-label="Veličina stabla igre"><span>10<sup>127</sup> (mjereno, bez grananja zbog izvlačenja)</span></td><td data-label="Dosezi AI-ja"><span>Još nema javnog zapisa o pobjedi nad najboljim ljudima</span></td></tr><tr><th>Šah</th><td data-label="Prednost prvog igrača"><span>Bijeli (prvi) postiže oko 55% (pobjeda 37.5%, remi 34.9%, poraz 27.6%) <a href="https://en.wikipedia.org/wiki/First-move_advantage_in_chess" class="src">[*]</a></span></td><td data-label="Element sreće"><span>Nema</span></td><td data-label="Mogućnosti po potezu (1)"><span>35</span></td><td data-label="Veličina stabla igre"><span>10<sup>123</sup></span></td><td data-label="Dosezi AI-ja"><span>1997. Deep Blue pobjeđuje svjetskog prvaka Kasparova 3½–2½ <a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" class="src">[*]</a></span></td></tr><tr><th>Go</th><td data-label="Prednost prvog igrača"><span>Crni (prvi) ima prednost, pa bijeli dobiva komi od 6,5 bodova (Japan). Dok je komi bio 5,5, crni je pobjeđivao u 51.855% <a href="https://en.wikipedia.org/wiki/Komi_(Go)" class="src">[*]</a></span></td><td data-label="Element sreće"><span>Nema</span></td><td data-label="Mogućnosti po potezu (1)"><span>250</span></td><td data-label="Veličina stabla igre"><span>10<sup>505</sup></span></td><td data-label="Dosezi AI-ja"><span>2016. AlphaGo pobjeđuje Lee Sedola 4:1 <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" class="src">[*]</a></span></td></tr><tr><th>Šogi</th><td data-label="Prednost prvog igrača"><span>—</span></td><td data-label="Element sreće"><span>Nema</span></td><td data-label="Mogućnosti po potezu (1)"><span>92</span></td><td data-label="Veličina stabla igre"><span>10<sup>226</sup></span></td><td data-label="Dosezi AI-ja"><span>2017. Ponanza pobjeđuje meijina Amahika Satōa 2 puta zaredom <a href="https://en.wikipedia.org/wiki/Computer_shogi" class="src">[*]</a></span></td></tr><tr><th>Othello</th><td data-label="Prednost prvog igrača"><span>Neriješeno uz najbolju igru obiju strana (riješeno 2023.) <a href="https://arxiv.org/abs/2310.19387" class="src">[*]</a></span></td><td data-label="Element sreće"><span>Nema</span></td><td data-label="Mogućnosti po potezu (1)"><span>10</span></td><td data-label="Veličina stabla igre"><span>10<sup>58</sup></span></td><td data-label="Dosezi AI-ja"><span>2023. potpuno riješen (neriješeno) <a href="https://en.wikipedia.org/wiki/Reversi" class="src">[*]</a></span></td></tr><tr><th>Dama</th><td data-label="Prednost prvog igrača"><span>Neriješeno uz najbolju igru obiju strana (riješeno 2007.) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td><td data-label="Element sreće"><span>Nema</span></td><td data-label="Mogućnosti po potezu (1)"><span>2.8</span></td><td data-label="Veličina stabla igre"><span>10<sup>40</sup></span></td><td data-label="Dosezi AI-ja"><span>2007. potpuno riješena (neriješeno) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td></tr><tr><th>Backgammon</th><td data-label="Prednost prvog igrača"><span>—</span></td><td data-label="Element sreće"><span>Kocke</span></td><td data-label="Mogućnosti po potezu (1)"><span>250</span></td><td data-label="Veličina stabla igre"><span>10<sup>144</sup></span></td><td data-label="Dosezi AI-ja"><span>1990-ih TD-Gammon uči sam neuronskom mrežom <a href="https://en.wikipedia.org/wiki/Backgammon" class="src">[*]</a></span></td></tr><tr><th>Poker (2 igrača)</th><td data-label="Prednost prvog igrača"><span>—</span></td><td data-label="Element sreće"><span>Podijeljene karte (protivnikove karte nisu vidljive)</span></td><td data-label="Mogućnosti po potezu (1)"><span>—</span></td><td data-label="Veličina stabla igre"><span>—</span></td><td data-label="Dosezi AI-ja"><span>2017. Libratus pobjeđuje 4 vrhunskih profesionalaca <a href="https://en.wikipedia.org/wiki/Libratus" class="src">[*]</a></span></td></tr></tbody></table></div>
-  <p class="note">[*] vodi do izvora. Broj mogućnosti po potezu i veličina stabla igre za druge igre preuzeti su iz tablice u Wikipedijinu članku „<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” (potencije broja deset zaokružene naviše). Svaka se igra broji drukčije, pa uspoređujte samo red veličine. Podatak o prvom potezu u šahu potječe iz baze chessgames.com (2015.).</p></div></details></article><nav class="upager" aria-label="Teme"><a class="pv" href="./luck.html"><span class="k">‹ Natrag</span>Sreća i vještina</a><a class="nx" href="./fair.html"><span class="k">Dalje ›</span>Kako ukloniti prednost prvog igrača</a><a class="up" href="../stats.html">≡ Natrag na popis</a></nav>
+  <p class="note">[*] vodi do izvora. Broj mogućnosti po potezu i veličina stabla igre za druge igre preuzeti su iz tablice u Wikipedijinu članku „<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” (potencije broja deset zaokružene naviše). Svaka se igra broji drukčije, pa uspoređujte samo red veličine. Podatak o prvom potezu u šahu potječe iz baze chessgames.com (2015.).</p></div></details></article><nav class="upager" aria-label="Teme"><a class="pv" href="./luck.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Natrag</span>Sreća i vještina</a><a class="nx" href="./fair.html"><span class="k">Dalje <span class="arw" aria-hidden="true">›</span></span>Kako ukloniti prednost prvog igrača</a><a class="up" href="../stats.html">≡ Natrag na popis</a></nav>
 <div class="support">Ako vam je stranica pomogla, možete podržati autora.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podržite na Ko-fiju</a><a class="terms" href="../../terms.html">Uvjeti i podaci</a></div>
 </div>
 </body>

@@ -117,12 +117,12 @@ a { color: var(--field); }
 :focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
 nav.site .groups { display: contents; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
-nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
 nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
@@ -131,7 +131,7 @@ nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px;
 nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }
@@ -140,7 +140,7 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -158,10 +158,10 @@ a.ucard .g b { color: var(--ink); font-weight: 700; }
 a.ucard .ar { grid-row: span 2; grid-column: 3; grid-row-start: 1; align-self: center; color: var(--field); font-size: 22px; line-height: 1; }
 .crumbs { margin: 18px 0 0; font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
 .crumbs a { color: var(--muted); display: inline-flex; align-items: center; min-height: 32px; }
-.crumbs .pos { margin-left: auto; font-weight: 700; color: var(--field); }
+.crumbs .pos { margin-inline-start: auto; font-weight: 700; color: var(--field); }
 h1.uh1 { font-size: clamp(24px, 5vw, 30px); line-height: 1.35; margin: 6px 0 14px; display: flex; gap: 12px; align-items: baseline; }
 h1.uh1 .no, h1.uh1 .tag { font-family: var(--font-body, inherit); font-size: 13px; font-weight: 700; letter-spacing: .06em; color: var(--paper); background: var(--field); padding: 2px 8px; border-radius: 4px; flex: none; position: relative; top: -3px; }
-.ugist { border-left: 4px solid var(--field); background: var(--paper); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
+.ugist { border-inline-start: 4px solid var(--field); background: var(--paper); border-start-end-radius: 10px; border-end-end-radius: 10px; padding: 12px 16px 14px; display: grid; gap: 8px; margin: 0 0 14px; }
 .ugist > .k { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--field); }
 .ugist > p.gist { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; max-width: none; }
 .ugist > p.lead { margin: 0; max-width: none; }
@@ -172,11 +172,14 @@ details.umore > summary { cursor: pointer; list-style: none; min-height: 48px; d
 details.umore > summary::-webkit-details-marker { display: none; }
 details.umore > summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s; flex: none; }
 details.umore[open] > summary::before { transform: rotate(45deg); }
+/* 右から左の言語（ar・fa・ur）: 矢印の向きを左右反転 */
+html[dir="rtl"] details.umore:not([open]) > summary::before { transform: rotate(135deg); }
+html[dir="rtl"] .arw, html[dir="rtl"] a.ucard .ar, html[dir="rtl"] .crumbs > span[aria-hidden] { display: inline-block; transform: scaleX(-1); }
 details.umore > summary:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; border-radius: 10px; }
 details.ufold { margin-top: 8px; }
 details.ufold > summary .h2 { font-size: 18px; color: var(--ink); }
 details.umore > .in { padding: 4px 16px 16px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); border-top: 1px dashed var(--line); padding-top: 14px; }
-details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-left: 10px; border-left: 3px solid var(--line); margin: 8px 0 0; }
+details.umore h3, .ubody h3 { font-size: 15.5px; color: var(--muted); padding-inline-start: 10px; border-inline-start: 3px solid var(--line); margin: 8px 0 0; }
 .ubody { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
@@ -211,7 +214,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <li>اے آئی شطرنج، گو اور شوگی میں بہترین انسانوں سے آگے نکل چکی ہے، لیکن کارکاسون کے لیے ابھی اس کا کوئی عوامی ریکارڈ نہیں۔ ابھی بہت کچھ تحقیق کے لیے باقی ہے۔</li>
   </ul></div></div><details class="umore"><summary>تفصیل پڑھیں</summary><div class="in"><p>کارکاسون کی ایک باری میں اوسطاً تقریباً <b class="num">81</b> چالیں ہوتی ہیں (ٹائل کی جگہ اور رخ × میپل کا انتخاب)، اور زیادہ سے زیادہ 444۔ صرف ٹائل کی جگہ اور رخ گنیں تو 23۔ گیم ٹری (ایک کھیل کی تمام ممکنہ چالوں کے سلسلے) تقریباً 10<sup>127</sup> ہے، شطرنج جتنا۔ ٹائل نکلنے کی شاخیں (تقریباً 17 قسم کی ٹائلیں) شامل کریں تو تقریباً 10<sup>209</sup>۔</p>
   <div class="tablewrap wide"><table class="games cards"><thead><tr><th>کھیل</th><th>پہلے کھلاڑی کا فائدہ</th><th>قسمت کا عنصر</th><th>1 چال کے انتخاب</th><th>گیم ٹری کا سائز</th><th>اے آئی کی کامیابی</th></tr></thead><tbody><tr class="me"><th>کارکاسون</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>پہلے کھلاڑی کا اسکور 57.1% (اس صفحے کی پیمائش)</span></td><td data-label="قسمت کا عنصر"><span>ٹائلوں کے نکلنے کی ترتیب (سب کو نظر آتی ہے)</span></td><td data-label="1 چال کے انتخاب"><span>تقریباً 81 (پیمائش)</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>127</sup> (پیمائش، ٹائل نکلنے کی شاخوں کے بغیر)</span></td><td data-label="اے آئی کی کامیابی"><span>بہترین انسانوں کو ہرانے کا ابھی کوئی عوامی ریکارڈ نہیں</span></td></tr><tr><th>شطرنج</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>سفید (پہلا کھلاڑی) کا اسکور تقریباً 55% (جیت 37.5%، برابر 34.9%، ہار 27.6%) <a href="https://en.wikipedia.org/wiki/First-move_advantage_in_chess" class="src">[*]</a></span></td><td data-label="قسمت کا عنصر"><span>کوئی نہیں</span></td><td data-label="1 چال کے انتخاب"><span>35</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>123</sup></span></td><td data-label="اے آئی کی کامیابی"><span>1997 میں Deep Blue نے عالمی چیمپئن کاسپاروف کو 3½–2½ سے ہرایا <a href="https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov" class="src">[*]</a></span></td></tr><tr><th>گو</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>سیاہ (پہلا کھلاڑی) کو فائدہ ہے، اس لیے سفید کو 6.5 کی کومی ملتی ہے (جاپان)۔ 5.5 کومی کے دور میں سیاہ کی جیت کی شرح 51.855% تھی <a href="https://en.wikipedia.org/wiki/Komi_(Go)" class="src">[*]</a></span></td><td data-label="قسمت کا عنصر"><span>کوئی نہیں</span></td><td data-label="1 چال کے انتخاب"><span>250</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>505</sup></span></td><td data-label="اے آئی کی کامیابی"><span>2016 میں AlphaGo نے لی سیڈول کے خلاف 4 جیتے اور 1 ہارے <a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol" class="src">[*]</a></span></td></tr><tr><th>شوگی</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>—</span></td><td data-label="قسمت کا عنصر"><span>کوئی نہیں</span></td><td data-label="1 چال کے انتخاب"><span>92</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>226</sup></span></td><td data-label="اے آئی کی کامیابی"><span>2017 میں Ponanza نے میجن ساتو اماہیکو کو مسلسل 2 بار ہرایا <a href="https://en.wikipedia.org/wiki/Computer_shogi" class="src">[*]</a></span></td></tr><tr><th>اوتھیلو</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>دونوں بہترین کھیلیں تو برابر (2023 میں حل ہوا) <a href="https://arxiv.org/abs/2310.19387" class="src">[*]</a></span></td><td data-label="قسمت کا عنصر"><span>کوئی نہیں</span></td><td data-label="1 چال کے انتخاب"><span>10</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>58</sup></span></td><td data-label="اے آئی کی کامیابی"><span>2023 میں مکمل حل ہو گیا (برابر) <a href="https://en.wikipedia.org/wiki/Reversi" class="src">[*]</a></span></td></tr><tr><th>چیکرز</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>دونوں بہترین کھیلیں تو برابر (2007 میں حل ہوا) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td><td data-label="قسمت کا عنصر"><span>کوئی نہیں</span></td><td data-label="1 چال کے انتخاب"><span>2.8</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>40</sup></span></td><td data-label="اے آئی کی کامیابی"><span>2007 میں مکمل حل ہو گیا (برابر) <a href="https://en.wikipedia.org/wiki/Game_complexity" class="src">[*]</a></span></td></tr><tr><th>بیک گیمن</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>—</span></td><td data-label="قسمت کا عنصر"><span>پانسے</span></td><td data-label="1 چال کے انتخاب"><span>250</span></td><td data-label="گیم ٹری کا سائز"><span>10<sup>144</sup></span></td><td data-label="اے آئی کی کامیابی"><span>1990 کی دہائی میں TD-Gammon نے نیورل نیٹ ورک سے خود سیکھا <a href="https://en.wikipedia.org/wiki/Backgammon" class="src">[*]</a></span></td></tr><tr><th>پوکر (2 کھلاڑی)</th><td data-label="پہلے کھلاڑی کا فائدہ"><span>—</span></td><td data-label="قسمت کا عنصر"><span>بانٹے گئے پتے (حریف کے پتے نظر نہیں آتے)</span></td><td data-label="1 چال کے انتخاب"><span>—</span></td><td data-label="گیم ٹری کا سائز"><span>—</span></td><td data-label="اے آئی کی کامیابی"><span>2017 میں Libratus نے 4 چوٹی کے پیشہ ور کھلاڑیوں کو ہرایا <a href="https://en.wikipedia.org/wiki/Libratus" class="src">[*]</a></span></td></tr></tbody></table></div>
-  <p class="note">[*] ماخذ کا لنک ہے۔ دوسرے کھیلوں کے فی چال انتخاب اور گیم ٹری کا سائز Wikipedia کے “<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” کی جدول سے ہیں (دس کی طاقتیں اوپر کی طرف گول)۔ ہر کھیل مختلف طریقے سے گنا جاتا ہے، اس لیے صرف درجۂ بزرگی کا موازنہ کریں۔ شطرنج میں پہلی چال کا عدد chessgames.com ڈیٹابیس (2015) سے ہے۔</p></div></details></article><nav class="upager" aria-label="موضوعات"><a class="pv" href="./luck.html"><span class="k">‹ پچھلا</span>قسمت اور مہارت</a><a class="nx" href="./fair.html"><span class="k">اگلا ›</span>پہلے کھلاڑی کا فائدہ کیسے ختم کریں</a><a class="up" href="../stats.html">≡ فہرست پر واپس</a></nav>
+  <p class="note">[*] ماخذ کا لنک ہے۔ دوسرے کھیلوں کے فی چال انتخاب اور گیم ٹری کا سائز Wikipedia کے “<a href="https://en.wikipedia.org/wiki/Game_complexity">Game complexity</a>” کی جدول سے ہیں (دس کی طاقتیں اوپر کی طرف گول)۔ ہر کھیل مختلف طریقے سے گنا جاتا ہے، اس لیے صرف درجۂ بزرگی کا موازنہ کریں۔ شطرنج میں پہلی چال کا عدد chessgames.com ڈیٹابیس (2015) سے ہے۔</p></div></details></article><nav class="upager" aria-label="موضوعات"><a class="pv" href="./luck.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> پچھلا</span>قسمت اور مہارت</a><a class="nx" href="./fair.html"><span class="k">اگلا <span class="arw" aria-hidden="true">›</span></span>پہلے کھلاڑی کا فائدہ کیسے ختم کریں</a><a class="up" href="../stats.html">≡ فہرست پر واپس</a></nav>
 <div class="support">اگر یہ سائٹ آپ کے کام آئی تو آپ مصنف کی مدد کر سکتے ہیں۔<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi پر مدد کریں</a><a class="terms" href="../../terms.html">شرائط اور ڈیٹا پالیسی</a></div>
 </div>
 </body>
