@@ -1,0 +1,5 @@
+finished: 2026-12-02T22:25Z
+exit_code: 0
+commit: 250a6cda0f562b77a8021aee155f5f4edfe4161a
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46964414262
+command: S=${RESEARCH_OUT##*-}; IDX=$(echo 64 65 66 68 75 77 | cut -d" " -f$((S+1))); sed -n "$((IDX+1))p" data/human_games.jsonl > game.json && npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/deep_annotate.py game.json --sims 6400 --out $RESEARCH_OUT/g$IDX.jsonl
