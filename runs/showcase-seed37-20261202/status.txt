@@ -1,0 +1,5 @@
+finished: 2026-12-02T05:24Z
+exit_code: 0
+commit: 4f3f788465191e75acb533014ad579875524d8aa
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46810529305
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/deep_annotate.py data/showcase/seed37.json --out $RESEARCH_OUT/seed37.jsonl
