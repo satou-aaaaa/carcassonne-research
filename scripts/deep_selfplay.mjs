@@ -5,6 +5,7 @@
 // 網は onnxruntime-node（CPU、外から持ち込むライブラリなので Actions でだけ入れる:
 //   npm i --no-save --ignore-scripts onnxruntime-node@1.22.0）。
 //   node scripts/deep_selfplay.mjs '{"games":4,"seed0":0,"out":"out/sp.jsonl"}'
+// Gumbel AlphaZero（scripts/gumbel.mjs）: "gumbel":true で全部の手を gn 回（既定64）読み、候補は gm 手（既定16）。targets の visits は目標の方策（和が1）。
 // 1局を1行の JSON で out に足す:
 //   {seed, deck, moves: [[x, y, 種別, 向き, 断片|null]...], scores, model,
 //    targets: [{ply, moves: [packMove...], visits: [...], value}]}（full で読んだ手だけ。moves は ccarcassonne の手の番号）
@@ -13,6 +14,7 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { createRequire } from "node:module";
 import { loadCcarcassonne } from "../web/deep/ccarcassonne.mjs";
+import { gumbelMove } from "./gumbel.mjs";
 import { DeepPlayer } from "../web/deep/deep_player.mjs";
 
 const require = createRequire(import.meta.url);
@@ -20,7 +22,7 @@ const api = require("../web/carcassonne_engine.js");
 const data = require("../docs/play_data.js");
 const model = require("../docs/deep/model.json");
 const args = {
-  games: 2, seed0: 0, full: 800, fast: 160, pFull: 0.25, tempPlies: 12, threads: 1, fake: false, minutes: 0,
+  games: 2, seed0: 0, full: 800, fast: 160, pFull: 0.25, tempPlies: 12, threads: 1, fake: false, minutes: 0, gumbel: false, gn: 64, gm: 16,
   out: `${process.env.RESEARCH_OUT || "out"}/selfplay.jsonl`, ...JSON.parse(process.argv[2] || "{}"),
 };
 
@@ -44,6 +46,10 @@ if (args.fake) {
 const engine = new api.Engine(data.tables);
 const player = new DeepPlayer({ cc, api, engine, search: model.search, infer });
 const session = player.session;
+// Gumbel AlphaZero（"gumbel":true）: どの手も n 回だけ読み、目標の方策は補完した q で良くした方策（scripts/gumbel.mjs）
+const gctx = args.gumbel
+  ? { cc, session: new cc.SearchSession({ ...model.search, slots: args.gm, rootExpandAll: false }), evaluate: (b) => player.evaluate(b), observer: new cc.Observer() }
+  : null;
 mkdirSync(dirname(args.out), { recursive: true });
 
 // 再現できる乱数（mulberry32）
@@ -83,6 +89,13 @@ for (let k = 0; k < args.games; k++) {
     } else {
       const g = player.position(deck, history);
       const type = g.info().curType;
+      if (gctx) {
+        const r = await gumbelMove(gctx, g, { n: args.gn, m: args.gm, rand });
+        g.free();
+        const keep = Array.from(r.moves.keys()).filter((i) => r.pi[i] >= 1e-4);  // 小さい確率は捨てて記録を軽く（deep_dataset で和を1に直す）
+        targets.push({ ply, moves: keep.map((i) => r.moves[i]), visits: keep.map((i) => +r.pi[i].toFixed(5)), value: +r.value.toFixed(4) });
+        m = player.bridge.fromMove(r.move, type);
+      } else {
       const full = rand() < args.pFull;
       const r = await search(g, full ? args.full : args.fast, seed * 1000 + ply);
       g.free();
@@ -94,6 +107,7 @@ for (let k = 0; k < args.games; k++) {
       }
       if (full) targets.push({ ply, moves: Array.from(r.moves), visits: Array.from(r.visits), value: r.value });
       m = player.bridge.fromMove(r.moves[pick], type);
+      }
     }
     history.push(m);
     const [x, y] = api.xyOf(m[0]);
@@ -101,6 +115,6 @@ for (let k = 0; k < args.games; k++) {
     engine.applyMove(S, m[0], m[1], m[2]);
   }
   const scores = [S.sc[api.SC_S0], S.sc[api.SC_S0 + 1]];
-  appendFileSync(args.out, JSON.stringify({ seed, deck: Array.from(deck), moves, scores, model: model.name, full: args.full, fast: args.fast, targets }) + "\n");
+  appendFileSync(args.out, JSON.stringify({ seed, deck: Array.from(deck), moves, scores, model: model.name, full: args.full, fast: args.fast, gumbel: gctx ? { n: args.gn, m: args.gm } : undefined, targets }) + "\n");
   console.log(`seed ${seed} ${scores.join("-")} ${Math.round((Date.now() - tg) / 1000)}s targets ${targets.length}`);
 }

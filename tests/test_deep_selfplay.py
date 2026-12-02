@@ -99,3 +99,30 @@ def test_game_stats_from_selfplay(tmp_path):
     g = rows[0]
     assert len(g["moves"]) == 71 and g["moves"][-1]["sc"] == g["scores"]
     assert sum(g["scores"]) == sum(p * len(pl) for pl, _k, p, _e, _ in g["awards"])
+
+
+def test_gumbel_selfplay(tmp_path):
+    """Gumbel AlphaZero の自己対戦（scripts/gumbel.mjs）。全部の手が目標になり、目標の方策は和がほぼ1。"""
+    sp = tmp_path / "g.jsonl"
+    args = {
+        "games": 1,
+        "seed0": 11,
+        "fake": True,
+        "gumbel": True,
+        "gn": 16,
+        "gm": 8,
+        "out": str(sp),
+    }
+    subprocess.run([NODE, str(ROOT / "scripts/deep_selfplay.mjs"), json.dumps(args)], check=True, timeout=600,
+                   capture_output=True, text=True)  # fmt: skip
+    g = json.loads(sp.read_text(encoding="utf-8").splitlines()[0])
+    assert g["gumbel"] == {"n": 16, "m": 8}
+    st = State(g["deck"])
+    for x, y, ti, vi, piece in g["moves"]:
+        st.apply(Move(x, y, vi, piece))
+    assert st.over and list(st.scores) == g["scores"]
+    assert len(g["targets"]) >= len(g["moves"]) - 5  # 合法手が1つだけの手のほかは全部
+    assert all(0.98 <= sum(t["visits"]) <= 1.0001 for t in g["targets"])
+    out = tmp_path / "ds"
+    subprocess.run([NODE, str(ROOT / "scripts/deep_dataset.mjs"), json.dumps({"inputs": [str(sp)], "out": str(out)})],
+                   check=True, timeout=600, capture_output=True, text=True)  # fmt: skip
