@@ -182,7 +182,11 @@ def describe(st: State, move: Move, human: int) -> dict:
         "edges": "".join(v.edges),
         "meeple": None
         if move.piece is None
-        else {**meeple, "on": KIND[v.pieces[move.piece].kind], "side": piece_sides(v.pieces[move.piece])},
+        else {
+            **meeple,
+            "on": KIND[v.pieces[move.piece].kind],
+            "side": piece_sides(v.pieces[move.piece]),
+        },
         "joined": joined,
         "closed": closed,
         "monasteries": monas,
@@ -216,7 +220,9 @@ def build(rec: dict, annot: list[dict]) -> list[dict]:
                 row["ai_best"] = describe(st, bm, human)
                 # 回転や断片の番号が違うだけで盤の上では同じ結果の手（例: 対称なタイル）は「同じ手」とみなす
                 same = {k: val for k, val in row["ai_best"].items() if k != "edges"}
-                row["same_as_played"] = same == {k: val for k, val in row["move"].items() if k != "edges"}
+                row["same_as_played"] = same == {
+                    k: val for k, val in row["move"].items() if k != "edges"
+                }
             row["top"] = top
         for key in ("rank", "n_options", "loss", "win0", "net0", "after0"):
             if key in a:
