@@ -1,0 +1,128 @@
+     299 sp/g0.jsonl
+     300 sp/g1.jsonl
+     299 sp/g2.jsonl
+     299 sp/g3.jsonl
+     300 sp/g4.jsonl
+     291 sp/g5.jsonl
+     299 sp/g6.jsonl
+     300 sp/g7.jsonl
+    2387 total
+games 2387 positions 169297 mean t 82.0
+device cpu amp False positions 169297 (val 8443) steps 5028
+val {'step': 0, 'policy_ce': np.float64(1.6593), 'policy_kl': np.float64(0.6078), 'value_mse': np.float64(0.6702)}
+/home/runner/work/carcassonne-research/carcassonne-research/scripts/deep_train.py:230: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  print(f"step {step}/{total} policy {float(p):.3f} value {float(v):.3f} "
+step 50/5028 policy 1.678 value 1.045 4.7min
+step 100/5028 policy 1.438 value 1.001 7.1min
+step 150/5028 policy 1.457 value 0.751 9.6min
+step 200/5028 policy 1.323 value 0.720 11.8min
+step 250/5028 policy 2.247 value 0.386 14.4min
+step 300/5028 policy 1.980 value 0.603 16.9min
+step 350/5028 policy 1.928 value 0.268 19.3min
+step 400/5028 policy 1.251 value 0.827 21.7min
+step 450/5028 policy 1.380 value 0.783 24.1min
+step 500/5028 policy 1.393 value 1.035 26.7min
+step 550/5028 policy 1.479 value 0.724 29.0min
+step 600/5028 policy 1.361 value 0.954 31.5min
+step 650/5028 policy 1.229 value 0.891 34.1min
+step 700/5028 policy 1.216 value 0.799 36.5min
+step 750/5028 policy 1.887 value 0.339 38.6min
+step 800/5028 policy 1.945 value 0.260 41.3min
+step 850/5028 policy 1.388 value 0.898 43.8min
+step 900/5028 policy 1.176 value 0.690 46.1min
+step 950/5028 policy 1.421 value 0.724 48.4min
+step 1000/5028 policy 1.394 value 0.637 51.0min
+val {'step': 1000, 'policy_ce': np.float64(1.5211), 'policy_kl': np.float64(0.4695), 'value_mse': np.float64(0.6576)}
+step 1050/5028 policy 1.663 value 0.461 55.5min
+step 1100/5028 policy 1.260 value 0.835 57.7min
+step 1150/5028 policy 2.034 value 0.353 60.3min
+step 1200/5028 policy 2.144 value 0.422 62.8min
+step 1250/5028 policy 1.398 value 0.938 65.3min
+step 1300/5028 policy 2.151 value 0.404 67.8min
+step 1350/5028 policy 1.437 value 0.929 70.1min
+step 1400/5028 policy 1.391 value 0.599 72.4min
+step 1450/5028 policy 1.288 value 0.736 74.8min
+step 1500/5028 policy 1.405 value 0.853 77.1min
+step 1550/5028 policy 1.432 value 0.536 79.7min
+step 1600/5028 policy 1.932 value 0.437 82.1min
+step 1650/5028 policy 1.440 value 0.627 84.4min
+step 1700/5028 policy 1.468 value 0.985 87.0min
+step 1750/5028 policy 1.278 value 0.969 89.4min
+step 1800/5028 policy 1.249 value 0.915 91.7min
+step 1850/5028 policy 2.082 value 0.308 94.2min
+step 1900/5028 policy 1.390 value 0.744 96.5min
+step 1950/5028 policy 1.381 value 0.581 98.9min
+step 2000/5028 policy 1.976 value 0.170 101.4min
+val {'step': 2000, 'policy_ce': np.float64(1.5181), 'policy_kl': np.float64(0.4666), 'value_mse': np.float64(0.6613)}
+step 2050/5028 policy 1.411 value 0.343 106.2min
+step 2100/5028 policy 1.248 value 0.819 108.8min
+step 2150/5028 policy 1.502 value 0.645 111.4min
+step 2200/5028 policy 1.224 value 0.951 113.9min
+step 2250/5028 policy 1.381 value 0.791 116.3min
+step 2300/5028 policy 1.559 value 0.538 118.7min
+step 2350/5028 policy 1.467 value 0.512 121.3min
+step 2400/5028 policy 1.347 value 0.689 123.9min
+step 2450/5028 policy 2.037 value 0.424 126.2min
+step 2500/5028 policy 1.444 value 0.953 128.3min
+step 2550/5028 policy 1.288 value 0.661 130.6min
+step 2600/5028 policy 1.366 value 0.894 133.2min
+step 2650/5028 policy 1.202 value 0.791 135.6min
+step 2700/5028 policy 1.551 value 0.457 138.0min
+step 2750/5028 policy 1.228 value 0.759 140.6min
+step 2800/5028 policy 1.408 value 0.564 143.0min
+step 2850/5028 policy 1.170 value 0.877 145.3min
+step 2900/5028 policy 1.924 value 0.411 147.7min
+step 2950/5028 policy 1.282 value 0.352 150.2min
+step 3000/5028 policy 1.159 value 0.889 152.6min
+val {'step': 3000, 'policy_ce': np.float64(1.5197), 'policy_kl': np.float64(0.4682), 'value_mse': np.float64(0.6906)}
+step 3050/5028 policy 1.335 value 0.926 157.0min
+step 3100/5028 policy 1.562 value 0.869 159.2min
+step 3150/5028 policy 1.375 value 0.978 161.6min
+step 3200/5028 policy 1.427 value 0.498 164.3min
+step 3250/5028 policy 1.212 value 1.031 166.9min
+step 3300/5028 policy 1.375 value 0.792 169.2min
+step 3350/5028 policy 2.159 value 0.145 171.7min
+step 3400/5028 policy 2.386 value 0.133 174.2min
+step 3450/5028 policy 1.364 value 1.002 176.6min
+step 3500/5028 policy 1.355 value 0.741 178.9min
+step 3550/5028 policy 1.229 value 0.654 181.2min
+step 3600/5028 policy 1.501 value 0.869 183.6min
+step 3650/5028 policy 1.281 value 0.750 186.0min
+step 3700/5028 policy 2.095 value 0.361 188.2min
+step 3750/5028 policy 1.490 value 0.425 190.4min
+step 3800/5028 policy 1.350 value 0.974 192.9min
+step 3850/5028 policy 1.452 value 0.499 195.5min
+step 3900/5028 policy 1.356 value 0.810 198.0min
+step 3950/5028 policy 1.905 value 0.233 200.4min
+step 4000/5028 policy 2.095 value 0.238 202.8min
+val {'step': 4000, 'policy_ce': np.float64(1.5197), 'policy_kl': np.float64(0.4682), 'value_mse': np.float64(0.7207)}
+step 4050/5028 policy 1.201 value 0.950 207.3min
+step 4100/5028 policy 1.495 value 0.650 209.7min
+step 4150/5028 policy 1.444 value 0.943 211.8min
+step 4200/5028 policy 1.292 value 0.961 214.5min
+step 4250/5028 policy 1.335 value 0.311 216.8min
+step 4300/5028 policy 1.212 value 0.621 219.1min
+step 4350/5028 policy 2.064 value 0.298 221.6min
+step 4400/5028 policy 1.442 value 0.442 223.8min
+step 4450/5028 policy 1.229 value 0.994 225.8min
+step 4500/5028 policy 2.319 value 0.183 228.4min
+step 4550/5028 policy 1.231 value 0.601 231.1min
+step 4600/5028 policy 2.089 value 0.212 233.4min
+step 4650/5028 policy 1.364 value 0.909 235.7min
+step 4700/5028 policy 1.913 value 0.211 238.2min
+step 4750/5028 policy 1.384 value 0.915 240.7min
+step 4800/5028 policy 1.591 value 0.428 243.3min
+step 4850/5028 policy 1.445 value 0.526 245.8min
+step 4900/5028 policy 1.236 value 0.787 248.7min
+step 4950/5028 policy 1.451 value 0.286 251.0min
+step 5000/5028 policy 1.450 value 0.976 253.6min
+val {'step': 5000, 'policy_ce': np.float64(1.52), 'policy_kl': np.float64(0.4685), 'value_mse': np.float64(0.7329)}
+val {'step': 5028, 'policy_ce': np.float64(1.52), 'policy_kl': np.float64(0.4685), 'value_mse': np.float64(0.733)}
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/jit_utils.py:308: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_node_shape_type_inference(node, params_dict, opset_version)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:712: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/onnx/_internal/torchscript_exporter/utils.py:1185: UserWarning: Constant folding - Only steps=1 can be constant folded for opset >= 10 onnx::Slice op. Constant folding not applied. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/jit/passes/onnx/constant_fold.cpp:178.)
+  _C._jit_pass_onnx_graph_shape_type_inference(
+exported /home/runner/work/_temp/out/r035-train2-20261202/train/model.onnx

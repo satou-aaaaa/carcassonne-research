@@ -1,0 +1,5 @@
+finished: 2026-12-02T13:50Z
+exit_code: 0
+commit: 52a91bdc242996b0a3c30b178c02278a8cdc7830
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46851584824
+command: git fetch -q --depth=1 origin r035-pc-data && mkdir -p sp && for i in 0 1 2 3 4 5 6 7; do git show FETCH_HEAD:data/r035-gumbel-1/g$i.jsonl.gz | gunzip > sp/g$i.jsonl; done && wc -l sp/*.jsonl && node scripts/deep_dataset.mjs "{\"inputs\":[$(ls sp/*.jsonl | sed "s/.*/\"&\"/" | paste -sd,)],\"out\":\"ds\"}" && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx && python scripts/deep_train.py --data ds --out $RESEARCH_OUT/train --epochs 2 --lr 2e-5 --batch 64 --minutes 300 && rm -f $RESEARCH_OUT/train/ckpt.pt
