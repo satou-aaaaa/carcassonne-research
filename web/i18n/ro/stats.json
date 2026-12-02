@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Margine de oraș + curbă (stânga)",
  "1辺の都市＋カーブ道（右）": "Margine de oraș + curbă (dreapta)",
  "1辺の都市＋まっすぐな道": "Margine de oraș + drum drept",
- "4辺の都市（盾）": "Oraș pe patru laturi (scut)"
+ "4辺の都市（盾）": "Oraș pe patru laturi (scut)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Scorul primului jucător este <b class=\"num\">{{fp_score}}</b>. Motivul principal: pune o plăcuță în plus.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Media de puncte a unui jucător este <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> dintre partide se decid la 10 puncte sau mai puțin.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> din puncte vin din orașe, iar <b class=\"num\">{{end_share}}</b> se obțin abia la punctajul final.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Cine conduce la jumătatea partidei câștigă în <b class=\"num\">{{lead_half}}</b> din cazuri. Chiar și cu 15+ puncte în urmă, <b class=\"num\">{{comeback}}</b> au întors rezultatul.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "AI-ul puternic pune un omuleț de aproximativ <b class=\"num\">{{m_per_game}}</b> ori pe partidă. Secretul: termini zonele, îți iei omuleții înapoi și îi folosești din nou.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Cele mai valoroase plăcuțe de tras sunt <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Cu aceleași plăcuțe, același jucător câștigă doar în <b class=\"num\">{{same_winner}}</b> din cazuri. Totuși, pe multe partide decide îndemânarea.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "O tură oferă în medie aproximativ <b class=\"num\">{{legal}}</b> mutări. Arborele jocului e cam la fel de mare ca la șah.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Dă-i celui de-al doilea jucător 4 puncte la început sau scoate o plăcuță din sac, iar avantajul primului jucător aproape dispare.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "În <b class=\"num\">{{eg_settled}}</b> din pozițiile ultimelor 4 mutări, nicio plasare nu schimbă cine câștigă. Păstrează timpul de gândire pentru finalurile strânse."
 }

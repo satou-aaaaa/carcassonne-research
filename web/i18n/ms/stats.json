@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Sisi bandar + selekoh (kiri)",
  "1辺の都市＋カーブ道（右）": "Sisi bandar + selekoh (kanan)",
  "1辺の都市＋まっすぐな道": "Sisi bandar + jalan lurus",
- "4辺の都市（盾）": "Bandar empat sisi (perisai)"
+ "4辺の都市（盾）": "Bandar empat sisi (perisai)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Kadar kemenangan pemain pertama ialah <b class=\"num\">{{fp_score}}</b>. Sebab utamanya: pemain pertama meletakkan satu jubin lebih banyak.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Purata mata bagi setiap pemain ialah <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> permainan ditentukan dengan beza 10 mata atau kurang.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> mata datang daripada bandar, dan <b class=\"num\">{{end_share}}</b> hanya diperoleh semasa pengiraan mata akhir.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Pemain yang mendahului pada separuh permainan menang dalam <b class=\"num\">{{lead_half}}</b> permainan. Walaupun ketinggalan 15 mata atau lebih, <b class=\"num\">{{comeback}}</b> berjaya bangkit dan menang.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "AI kuat meletakkan meeple kira-kira <b class=\"num\">{{m_per_game}}</b> kali setiap permainan. Rahsianya: lengkapkan kawasan, dapatkan semula meeple dan gunakannya berulang kali.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Jubin yang paling menguntungkan untuk dicabut ialah <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Dengan jubin yang sama, pemain yang sama hanya menang dalam <b class=\"num\">{{same_winner}}</b> permainan. Namun, dalam banyak permainan, kemahiranlah yang menentukan.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Dalam satu giliran, secara purata terdapat kira-kira <b class=\"num\">{{legal}}</b> langkah yang boleh dipilih. Saiz pepohon permainannya lebih kurang sama dengan catur.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Jika pemain kedua diberi 4 mata pada permulaan, atau satu jubin dikeluarkan dari beg, kelebihan pemain pertama hampir hilang.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Dalam <b class=\"num\">{{eg_settled}}</b> kedudukan pada 4 langkah terakhir, di mana-mana pun jubin diletakkan, pemenangnya tidak berubah. Simpan masa berfikir untuk penghujung permainan yang sengit."
 }

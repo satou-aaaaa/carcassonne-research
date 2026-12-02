@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Bykant + sving (venstre)",
  "1辺の都市＋カーブ道（右）": "Bykant + sving (høyre)",
  "1辺の都市＋まっすぐな道": "Bykant + rett vei",
- "4辺の都市（盾）": "Firesidig by (våpenskjold)"
+ "4辺の都市（盾）": "Firesidig by (våpenskjold)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Startspillerens score er <b class=\"num\">{{fp_score}}</b>. Hovedgrunnen: startspilleren får legge én brikke mer.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Gjennomsnittlig poengsum per spiller er <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> av partiene avgjøres med 10 poeng eller mindre.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> av poengene kommer fra byer, og <b class=\"num\">{{end_share}}</b> får man først i sluttellingen.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Den som leder halvveis, vinner <b class=\"num\">{{lead_half}}</b> av gangene. Selv med 15+ poeng bak har <b class=\"num\">{{comeback}}</b> snudd partiet.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Den sterke KI-en setter en følgesvenn omtrent <b class=\"num\">{{m_per_game}}</b> ganger per parti. Trikset er å fullføre områder, få følgesvennene tilbake og bruke dem igjen.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "De mest verdifulle brikkene å trekke er <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Med de samme brikkene vinner samme spiller bare <b class=\"num\">{{same_winner}}</b> av gangene. Over mange partier avgjør likevel ferdighetene.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Et trekk har i snitt omtrent <b class=\"num\">{{legal}}</b> muligheter. Spilltreet er omtrent like stort som i sjakk.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Gi andrespilleren 4 poeng fra start, eller ta én brikke ut av posen, så forsvinner startspillerens fordel nesten helt.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "I <b class=\"num\">{{eg_settled}}</b> av stillingene i de siste 4 trekkene endrer ingen plassering hvem som vinner. Spar tenketiden til jevne sluttspill."
 }

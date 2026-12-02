@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Sisi kota + belokan (kiri)",
  "1辺の都市＋カーブ道（右）": "Sisi kota + belokan (kanan)",
  "1辺の都市＋まっすぐな道": "Sisi kota + jalan lurus",
- "4辺の都市（盾）": "Kota empat sisi (lambang)"
+ "4辺の都市（盾）": "Kota empat sisi (lambang)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Tingkat kemenangan pemain pertama adalah <b class=\"num\">{{fp_score}}</b>. Alasan utamanya: pemain pertama meletakkan satu ubin lebih banyak.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Rata-rata poin per pemain adalah <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> permainan ditentukan dengan selisih 10 poin atau kurang.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> poin berasal dari kota, dan <b class=\"num\">{{end_share}}</b> baru didapat pada penghitungan akhir.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Pemain yang unggul di pertengahan permainan menang dalam <b class=\"num\">{{lead_half}}</b> permainan. Bahkan saat tertinggal 15 poin atau lebih, <b class=\"num\">{{comeback}}</b> berhasil berbalik menang.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "AI kuat meletakkan meeple sekitar <b class=\"num\">{{m_per_game}}</b> kali per permainan. Kuncinya: selesaikan area, ambil kembali meeple, lalu pakai lagi berulang kali.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Ubin yang paling menguntungkan untuk diambil adalah <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Dengan ubin yang sama, pemain yang sama hanya menang dalam <b class=\"num\">{{same_winner}}</b> permainan. Namun dalam banyak permainan, kemampuanlah yang menentukan.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Dalam satu giliran rata-rata ada sekitar <b class=\"num\">{{legal}}</b> langkah yang bisa dipilih. Pohon permainannya kira-kira sebesar catur.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Jika pemain kedua diberi 4 poin di awal, atau satu ubin dikeluarkan dari kantong, keunggulan pemain pertama hampir hilang.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Pada <b class=\"num\">{{eg_settled}}</b> posisi dalam 4 langkah terakhir, di mana pun ubin diletakkan, pemenangnya tidak berubah. Simpan waktu berpikir untuk akhir permainan yang ketat."
 }

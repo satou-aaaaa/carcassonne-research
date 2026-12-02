@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Bykant + kurve (venstre)",
  "1辺の都市＋カーブ道（右）": "Bykant + kurve (højre)",
  "1辺の都市＋まっすぐな道": "Bykant + lige vej",
- "4辺の都市（盾）": "Firesidet by (våbenskjold)"
+ "4辺の都市（盾）": "Firesidet by (våbenskjold)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Startspillerens vinderprocent er <b class=\"num\">{{fp_score}}</b>. Hovedårsagen: startspilleren får lagt én brik mere.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Den gennemsnitlige score pr. spiller er <b class=\"num\">{{mean}}</b> point. <b class=\"num\">{{close10}}</b> af partierne afgøres med 10 point eller mindre.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> af pointene kommer fra byer, og <b class=\"num\">{{end_share}}</b> gives først ved slutoptællingen.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Den, der fører halvvejs, vinder <b class=\"num\">{{lead_half}}</b> af gangene. Selv med 15 point eller mere bagud blev <b class=\"num\">{{comeback}}</b> af partierne vendt til sejr.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Den stærke AI sætter en følger cirka <b class=\"num\">{{m_per_game}}</b> gange pr. parti. Tricket er at gøre områder færdige, få følgerne tilbage og bruge dem igen og igen.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "De mest værdifulde brikker at trække er <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Med samme bunke vinder den samme spiller kun <b class=\"num\">{{same_winner}}</b> af gangene. Over mange partier afgør dygtigheden dog udfaldet.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "En tur giver i gennemsnit cirka <b class=\"num\">{{legal}}</b> mulige træk. Spiltræet er omtrent lige så stort som i skak.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Giv spiller nr. 2 4 point fra start, eller fjern én brik fra posen, så forsvinder startspillerens fordel næsten helt.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "I <b class=\"num\">{{eg_settled}}</b> af stillingerne i de sidste 4 træk ændrer ingen placering, hvem der vinder. Gem betænkningstiden til tætte slutspil."
 }

@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Linnaserv + kurv (vasakule)",
  "1辺の都市＋カーブ道（右）": "Linnaserv + kurv (paremale)",
  "1辺の都市＋まっすぐな道": "Linnaserv + sirge tee",
- "4辺の都市（盾）": "Neljapoolne linn (vapp)"
+ "4辺の都市（盾）": "Neljapoolne linn (vapp)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Alustaja võiduprotsent on <b class=\"num\">{{fp_score}}</b>. Peamine põhjus: alustaja saab panna ühe plaadi rohkem.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Ühe mängija keskmine skoor on <b class=\"num\">{{mean}}</b> punkti. <b class=\"num\">{{close10}}</b> mängudest otsustatakse 10 punkti või väiksema vahega.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> punktidest tuleb linnadest ja <b class=\"num\">{{end_share}}</b> saadakse alles lõpparvestuses.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Mängu keskel juhtinud mängija võidab <b class=\"num\">{{lead_half}}</b> juhtudest. Isegi 15 või enama punktiga taga olles pöörati mäng <b class=\"num\">{{comeback}}</b> juhtudest.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Tugev TI paneb ühes mängus nupu umbes <b class=\"num\">{{m_per_game}}</b> korda. Nipp on alasid lõpetada, nupud tagasi saada ja neid ikka uuesti kasutada.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Kõige kasulikumad plaadid, mida tõmmata, on <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Sama plaatide järjekorra korral võidab sama mängija vaid <b class=\"num\">{{same_winner}}</b> juhtudest. Paljude mängude peale otsustab siiski oskus.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Ühel käigul on keskmiselt umbes <b class=\"num\">{{legal}}</b> võimalikku käiku. Mängupuu on umbes sama suur kui males.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Kui anda teisele mängijale alguses 4 punkti või eemaldada kotist üks plaat, kaob alustaja eelis peaaegu täielikult.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Viimase 4 käigu seisudest <b class=\"num\">{{eg_settled}}</b> puhul ei muuda ükski paigutus võitjat. Hoia mõtlemisaeg tasavägiste lõppmängude jaoks."
 }

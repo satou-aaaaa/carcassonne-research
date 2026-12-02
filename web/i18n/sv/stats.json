@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Stadskant + kurva (vänster)",
  "1辺の都市＋カーブ道（右）": "Stadskant + kurva (höger)",
  "1辺の都市＋まっすぐな道": "Stadskant + rak väg",
- "4辺の都市（盾）": "Stad på fyra sidor (vapensköld)"
+ "4辺の都市（盾）": "Stad på fyra sidor (vapensköld)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Startspelarens vinstandel är <b class=\"num\">{{fp_score}}</b>. Huvudskälet: startspelaren får lägga en bricka till.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Snittpoängen per spelare är <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> av partierna avgörs med 10 poäng eller mindre.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> av poängen kommer från städer, och <b class=\"num\">{{end_share}}</b> får man först vid den slutgiltiga poängräkningen.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Den som leder vid halvtid vinner <b class=\"num\">{{lead_half}}</b> av gångerna. Även med 15 poäng eller mer i underläge vändes <b class=\"num\">{{comeback}}</b> av partierna till vinst.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Den starka AI:n placerar en meeple ungefär <b class=\"num\">{{m_per_game}}</b> gånger per parti. Knepet är att avsluta element, få tillbaka meeples och använda dem om och om igen.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "De mest värdefulla brickorna att dra är <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Med samma hög vinner samma spelare bara <b class=\"num\">{{same_winner}}</b> av gångerna. Över många partier avgör ändå skickligheten.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Ett drag erbjuder i snitt ungefär <b class=\"num\">{{legal}}</b> möjligheter. Spelträdet är ungefär lika stort som i schack.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Ge andra spelaren 4 poäng från start, eller ta bort en bricka ur påsen, så försvinner startspelarens fördel nästan helt.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "I <b class=\"num\">{{eg_settled}}</b> av ställningarna under de 4 sista dragen ändrar ingen placering vem som vinner. Spara betänketiden till jämna slutspel."
 }

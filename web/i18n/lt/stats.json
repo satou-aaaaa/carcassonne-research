@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Miesto kraštas + posūkis (kairėn)",
  "1辺の都市＋カーブ道（右）": "Miesto kraštas + posūkis (dešinėn)",
  "1辺の都市＋まっすぐな道": "Miesto kraštas + tiesus kelias",
- "4辺の都市（盾）": "Keturių pusių miestas (herbas)"
+ "4辺の都市（盾）": "Keturių pusių miestas (herbas)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Pirmojo žaidėjo laimėjimų dalis: <b class=\"num\">{{fp_score}}</b>. Pagrindinė priežastis: jis padeda viena plytele daugiau.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Vidutinis vieno žaidėjo taškų skaičius: <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> partijų baigiasi ne didesniu nei 10 taškų skirtumu.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> taškų gaunama už miestus, o <b class=\"num\">{{end_share}}</b> skiriama tik žaidimo pabaigoje.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Žaidėjas, pirmaujantis žaidimo viduryje, laimi <b class=\"num\">{{lead_half}}</b> atvejų. Net atsilikus 15 ar daugiau taškų, laimėti pavyko <b class=\"num\">{{comeback}}</b> atvejų.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Stiprusis DI per partiją pastato žmogeliuką maždaug <b class=\"num\">{{m_per_game}}</b> kartų. Gudrybė: užbaigti objektus, atgauti žmogeliukus ir naudoti juos vėl ir vėl.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Vertingiausios plytelės, kurias galima ištraukti: <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Su tomis pačiomis plytelėmis tas pats žaidėjas laimi tik <b class=\"num\">{{same_winner}}</b> atvejų. Vis dėlto per daug partijų lemia meistriškumas.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Per vieną ėjimą vidutiniškai galima rinktis iš maždaug <b class=\"num\">{{legal}}</b> ėjimų. Žaidimo medis maždaug toks pat didelis kaip šachmatų.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Jei antrasis žaidėjas pradžioje gauna 4 taškus arba iš maišelio išimama viena plytelė, pirmojo žaidėjo pranašumas beveik išnyksta.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "<b class=\"num\">{{eg_settled}}</b> pozicijų per paskutinius 4 ėjimus joks padėjimas nepakeičia, kas laimės. Mąstymo laiką taupykite lygioms pabaigoms."
 }

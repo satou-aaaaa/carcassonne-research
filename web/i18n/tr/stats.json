@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Şehir kenarı + kıvrık yol (sol)",
  "1辺の都市＋カーブ道（右）": "Şehir kenarı + kıvrık yol (sağ)",
  "1辺の都市＋まっすぐな道": "Şehir kenarı + düz yol",
- "4辺の都市（盾）": "Dört kenarlı şehir (arma)"
+ "4辺の都市（盾）": "Dört kenarlı şehir (arma)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Başlayan oyuncunun kazanma oranı <b class=\"num\">{{fp_score}}</b>. Asıl neden: başlayan oyuncu bir karo fazla koyar.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Oyuncu başına ortalama puan <b class=\"num\">{{mean}}</b>. Oyunlarda sonuç <b class=\"num\">{{close10}}</b> oranında 10 puan veya daha az farkla belirlenir.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "Puanların <b class=\"num\">{{city_share}}</b> oranı şehirlerden gelir; <b class=\"num\">{{end_share}}</b> oranı ise ancak oyun sonunda kazanılır.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Oyunun yarısında önde olan, <b class=\"num\">{{lead_half}}</b> oranında kazanır. 15 puan veya daha fazla geride olanlar bile <b class=\"num\">{{comeback}}</b> oranında oyunu çevirmiştir.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Güçlü YZ bir oyunda yaklaşık <b class=\"num\">{{m_per_game}}</b> kez piyon koyar. Püf noktası, alanları tamamlayıp piyonları geri almak ve tekrar tekrar kullanmaktır.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Çekmesi en kazançlı karolar: <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Aynı desteyle bile aynı oyuncu yalnızca <b class=\"num\">{{same_winner}}</b> oranında kazanır. Yine de çok sayıda oyunda sonucu beceri belirler.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Bir hamlede ortalama yaklaşık <b class=\"num\">{{legal}}</b> seçenek vardır. Oyun ağacı satrançtakiyle aşağı yukarı aynı büyüklüktedir.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "İkinci oyuncuya başta 4 puan verirseniz ya da torbadan bir karo çıkarırsanız, başlayan oyuncunun avantajı neredeyse kaybolur.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Son 4 hamledeki konumların <b class=\"num\">{{eg_settled}}</b> oranında hiçbir yerleştirme kazananı değiştirmez. Düşünme sürenizi başa baş giden oyun sonlarına saklayın."
 }

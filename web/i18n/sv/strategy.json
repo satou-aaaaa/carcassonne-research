@@ -162,5 +162,15 @@
  "<b>クイズの実戦編に進む。</b>迷う局面で、点差で考える練習になります。": "<b>Gå vidare till de avancerade quizuppgifterna.</b> De tränar dig att tänka i poängskillnad i kluriga ställningar.",
  "<a href=\"quiz.html\">次の一手クイズ</a>\n    <a class=\"sub\" href=\"play.html\">AIと対戦</a>\n    <a class=\"sub\" href=\"ai_tips.html\">強いAIに学ぶコツ</a>": "<a href=\"quiz.html\">Quiz om nästa drag</a>\n    <a class=\"sub\" href=\"play.html\">Spela mot AI:n</a>\n    <a class=\"sub\" href=\"ai_tips.html\">Lärdomar från AI:n</a>",
  "このページについて": "Om sidan",
- "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "Sidan använder grundspelets nuvarande regler (72 brickor) och förutsätter två spelare. Antalet brickor och \"brickor som passar ett hål\" räknas från projektets brickdefinitioner (data/tiles.json). En bricka \"passar\" om någon vridning matchar kanttyperna (stad, väg, fält); om staden hänger ihop inne i hålet skiljs inte åt (scripts/build_strategy_page.py)."
+ "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "Sidan använder grundspelets nuvarande regler (72 brickor) och förutsätter två spelare. Antalet brickor och \"brickor som passar ett hål\" räknas från projektets brickdefinitioner (data/tiles.json). En bricka \"passar\" om någon vridning matchar kanttyperna (stad, väg, fält); om staden hänger ihop inne i hålet skiljs inte åt (scripts/build_strategy_page.py).",
+ "点差で考える、完成させて点を倍にする、ミープルを早く手元に戻す。この3つが土台です。": "Tänk i poängskillnad, avsluta element så att de blir värda dubbelt, och få snabbt tillbaka dina meeples. De tre är grunden.",
+ "小さな都市はすぐ閉じる、道は短いものだけ、修道院は埋まりやすい場所に、ミープルは少し残す、相手の得も見る。この5つです。": "Stäng små städer direkt, ta bara korta vägar, lägg kloster där de fylls, spara en eller två meeples och se vad motståndaren vinner. Det är de fem.",
+ "山札の中身は決まっています。どの形があと何枚残っているかを数えると、置き方が変わります。": "Högens innehåll är bestämt. Att räkna hur många brickor av varje form som är kvar ändrar var du lägger.",
+ "まわりにタイルが増えるほど、穴に合うタイルは減ります。合う枚数が少ない穴には、ミープルを置きすぎないようにしましょう。": "Ju fler brickor runt ett hål, desto färre brickor passar i det. Satsa inte för många meeples på hål som få brickor kan fylla.",
+ "序盤は土台を作り、中盤は相手と関わり、終盤は手元のミープルを使い切って点を取り切ります。": "Bygg en grund i öppningen, ta strid med motståndaren i mittspelet och använd i slutspelet dina meeples i handen för att ta hem varje poäng.",
+ "相手の大きな都市には隣から合流して分け合い、自分の都市は口を少なくして早めに閉じます。": "Anslut till motståndarens stora stad från sidan för att dela den, och ge dina egna städer få öppningar så att du kan avsluta dem tidigt.",
+ "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Bönder kommer aldrig tillbaka. Välj fält som gränsar till många städer som troligen blir avslutade, och ha få bönder.",
+ "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Att placera alla meeples tidigt, hoppa på långa vägar, avsluta motståndarens stad: vanliga misstag och hur du rättar dem.",
+ "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Vad orden på den här sidan betyder: bricka, meeple, öppning, majoritet med mera.",
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Öva i den här ordningen: nybörjarquizet, partier mot AI:n, AI-lärdomarna och sedan det avancerade quizet."
 }

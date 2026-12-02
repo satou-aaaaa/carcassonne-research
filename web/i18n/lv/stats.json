@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Pilsētas mala + līkums (pa kreisi)",
  "1辺の都市＋カーブ道（右）": "Pilsētas mala + līkums (pa labi)",
  "1辺の都市＋まっすぐな道": "Pilsētas mala + taisns ceļš",
- "4辺の都市（盾）": "Četrpusēja pilsēta (ģerbonis)"
+ "4辺の都市（盾）": "Četrpusēja pilsēta (ģerbonis)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Pirmā spēlētāja rezultāts ir <b class=\"num\">{{fp_score}}</b>. Galvenais iemesls: viņš var izlikt par vienu lauciņu vairāk.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Viena spēlētāja vidējais punktu skaits ir <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> spēļu izšķiras ar 10 vai mazāk punktu starpību.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> punktu nāk no pilsētām, un <b class=\"num\">{{end_share}}</b> tiek iegūti tikai beigu punktu skaitīšanā.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Spēlētājs, kas vadīja spēles vidū, uzvar <b class=\"num\">{{lead_half}}</b> gadījumu. Pat atpaliekot par 15 un vairāk punktiem, <b class=\"num\">{{comeback}}</b> gadījumu izdevās uzvarēt.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Spēcīgais MI vienā spēlē izliek sekotāju aptuveni <b class=\"num\">{{m_per_game}}</b> reizes. Gudrība ir pabeigt objektus, atgūt sekotājus un lietot tos atkal un atkal.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Visvērtīgākie lauciņi, ko izvilkt, ir <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Ar to pašu kavu tas pats spēlētājs uzvar tikai <b class=\"num\">{{same_winner}}</b> gadījumu. Tomēr daudzās spēlēs izšķir prasme.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Vienā gājienā vidēji ir ap <b class=\"num\">{{legal}}</b> iespējamo gājienu. Spēles koks ir aptuveni tikpat liels kā šahā.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Ja otrajam spēlētājam sākumā dod 4 punktus vai izņem no maisa vienu lauciņu, pirmā spēlētāja priekšrocība gandrīz izzūd.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "<b class=\"num\">{{eg_settled}}</b> pozīciju pēdējos 4 gājienos neviens izlikums nemaina uzvarētāju. Domāšanas laiku taupi ciešām beigu spēlēm."
 }

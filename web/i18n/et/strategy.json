@@ -162,5 +162,15 @@
  "<b>クイズの実戦編に進む。</b>迷う局面で、点差で考える練習になります。": "<b>Liigu edasi edasijõudnute ülesannete juurde.</b> Need õpetavad keerulistes seisudes punktivahes mõtlema.",
  "<a href=\"quiz.html\">次の一手クイズ</a>\n    <a class=\"sub\" href=\"play.html\">AIと対戦</a>\n    <a class=\"sub\" href=\"ai_tips.html\">強いAIに学ぶコツ</a>": "<a href=\"quiz.html\">Järgmise käigu viktoriin</a>\n    <a class=\"sub\" href=\"play.html\">Mängi TI vastu</a>\n    <a class=\"sub\" href=\"ai_tips.html\">TI õppetunnid</a>",
  "このページについて": "Sellest lehest",
- "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "See leht kasutab põhimängu kehtivaid reegleid (72 plaati) ja eeldab kahte mängijat. Plaatide arvud ja \"auku sobivad plaadid\" on loetud selle projekti plaatide määratlustest (data/tiles.json). Plaat \"sobib\", kui mingi pööre vastab servatüüpidele (linn, tee, põld); seda, kas linn augu sees ühendub, ei eristata (scripts/build_strategy_page.py)."
+ "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "See leht kasutab põhimängu kehtivaid reegleid (72 plaati) ja eeldab kahte mängijat. Plaatide arvud ja \"auku sobivad plaadid\" on loetud selle projekti plaatide määratlustest (data/tiles.json). Plaat \"sobib\", kui mingi pööre vastab servatüüpidele (linn, tee, põld); seda, kas linn augu sees ühendub, ei eristata (scripts/build_strategy_page.py).",
+ "点差で考える、完成させて点を倍にする、ミープルを早く手元に戻す。この3つが土台です。": "Mõtle punktivahes, lõpeta alasid, et nende väärtus kahekordistuks, ja saa nupud kiiresti tagasi. Need kolm on alus.",
+ "小さな都市はすぐ閉じる、道は短いものだけ、修道院は埋まりやすい場所に、ミープルは少し残す、相手の得も見る。この5つです。": "Sulge väikesed linnad kohe, kasuta ainult lühikesi teid, pane kloostrid kohtadesse, mis kiiresti täituvad, hoia nupp või kaks varus ja vaata, mida vastane võidab. Need on viis põhimõtet.",
+ "山札の中身は決まっています。どの形があと何枚残っているかを数えると、置き方が変わります。": "Koti sisu on ette teada. Kui loed, mitu igat kujuga plaati on alles, muutub see, kuhu sa paned.",
+ "まわりにタイルが増えるほど、穴に合うタイルは減ります。合う枚数が少ない穴には、ミープルを置きすぎないようにしましょう。": "Mida rohkem plaate on augu ümber, seda vähem plaate sinna sobib. Ära pane liiga palju nuppe aukudesse, mida vähesed plaadid täita saavad.",
+ "序盤は土台を作り、中盤は相手と関わり、終盤は手元のミープルを使い切って点を取り切ります。": "Ehita avamängus alus, keskmängus sekku vastase mängu ja lõppmängus kasuta varunupud ära, et võtta kõik punktid.",
+ "相手の大きな都市には隣から合流して分け合い、自分の都市は口を少なくして早めに閉じます。": "Liitu vastase suure linnaga kõrvalt, et seda jagada, ja hoia oma linnadel vähe avatud servi, et need varakult sulgeda.",
+ "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Talupojad ei tule kunagi tagasi. Vali põllud, mis puutuvad paljusid tõenäoliselt valmivaid linnu, ja hoia talupoegi vähe.",
+ "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Kõigi nuppude panemine kohe alguses, pikkadele teedele minek, vastase linna lõpetamine: levinud vead ja kuidas neid parandada.",
+ "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Sellel saidil kasutatavate sõnade tähendused: plaat, nupp, avatud serv, enamus ja muud.",
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Harjuta selles järjekorras: algajate ülesanded, mängud TI vastu, TI õppetunnid ja seejärel edasijõudnute ülesanded."
 }

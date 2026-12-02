@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Vora de ciutat + corba (esquerra)",
  "1辺の都市＋カーブ道（右）": "Vora de ciutat + corba (dreta)",
  "1辺の都市＋まっすぐな道": "Vora de ciutat + camí recte",
- "4辺の都市（盾）": "Ciutat de quatre costats (escut)"
+ "4辺の都市（盾）": "Ciutat de quatre costats (escut)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "El primer jugador obté un <b class=\"num\">{{fp_score}}</b> de victòries. La raó principal: col·loca una peça més.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "La puntuació mitjana per jugador és de <b class=\"num\">{{mean}}</b> punts. El <b class=\"num\">{{close10}}</b> de les partides es decideix per 10 punts o menys.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "El <b class=\"num\">{{city_share}}</b> dels punts surt de les ciutats, i el <b class=\"num\">{{end_share}}</b> només es puntua al recompte final.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Qui va davant a mitja partida guanya el <b class=\"num\">{{lead_half}}</b> de les vegades. Fins i tot amb 15 punts o més de desavantatge, el <b class=\"num\">{{comeback}}</b> de les partides es van remuntar.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "La IA forta col·loca un seguidor unes <b class=\"num\">{{m_per_game}}</b> vegades per partida. El truc és completar construccions, recuperar els seguidors i tornar-los a fer servir.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Les peces que més convé robar són <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Amb la mateixa pila, el mateix jugador guanya només el <b class=\"num\">{{same_winner}}</b> de les vegades. Tot i així, al llarg de moltes partides decideix l’habilitat.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Cada torn ofereix de mitjana unes <b class=\"num\">{{legal}}</b> jugades. L’arbre del joc és més o menys tan gran com el dels escacs.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Si doneu 4 punts al segon jugador d’entrada, o traieu una peça de la bossa, l’avantatge del primer jugador gairebé desapareix.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "En el <b class=\"num\">{{eg_settled}}</b> de les posicions de les 4 últimes jugades, cap col·locació canvia qui guanya. Reserveu el temps de reflexió per als finals ajustats."
 }

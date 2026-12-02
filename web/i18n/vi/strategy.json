@@ -162,5 +162,15 @@
  "<b>クイズの実戦編に進む。</b>迷う局面で、点差で考える練習になります。": "<b>Chuyển sang các bài câu đố nâng cao.</b> Chúng luyện cho bạn nghĩ theo chênh lệch điểm trong những thế cờ khó.",
  "<a href=\"quiz.html\">次の一手クイズ</a>\n    <a class=\"sub\" href=\"play.html\">AIと対戦</a>\n    <a class=\"sub\" href=\"ai_tips.html\">強いAIに学ぶコツ</a>": "<a href=\"quiz.html\">Đố nước đi tiếp</a>\n    <a class=\"sub\" href=\"play.html\">Đấu với AI</a>\n    <a class=\"sub\" href=\"ai_tips.html\">Bài học từ AI</a>",
  "このページについて": "Về trang này",
- "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "Trang này dùng luật hiện hành của bản cơ bản (72 mảnh) và giả định 2 người chơi. Số mảnh và \"số mảnh khớp với lỗ\" được đếm từ định nghĩa mảnh ghép của dự án này (data/tiles.json). Một mảnh được coi là \"khớp\" nếu có hướng xoay khớp loại cạnh (thành phố, đường, cánh đồng); không phân biệt thành phố có nối liền bên trong lỗ hay không (scripts/build_strategy_page.py)."
+ "基本セット（72枚）の現行ルールで、2人対戦を想定しています。タイルの枚数と「穴に合うタイルの枚数」は、このプロジェクトのタイル定義（data/tiles.json）から数えています。向きを回して辺の種類（都市・道・草原）が合えば「合う」としていて、都市が穴の中でつながるかどうかは区別していません（scripts/build_strategy_page.py）。": "Trang này dùng luật hiện hành của bản cơ bản (72 mảnh) và giả định 2 người chơi. Số mảnh và \"số mảnh khớp với lỗ\" được đếm từ định nghĩa mảnh ghép của dự án này (data/tiles.json). Một mảnh được coi là \"khớp\" nếu có hướng xoay khớp loại cạnh (thành phố, đường, cánh đồng); không phân biệt thành phố có nối liền bên trong lỗ hay không (scripts/build_strategy_page.py).",
+ "点差で考える、完成させて点を倍にする、ミープルを早く手元に戻す。この3つが土台です。": "Nghĩ theo chênh lệch điểm, hoàn thành công trình để nhân đôi điểm, và lấy meeple về sớm. Ba điều này là nền tảng.",
+ "小さな都市はすぐ閉じる、道は短いものだけ、修道院は埋まりやすい場所に、ミープルは少し残す、相手の得も見る。この5つです。": "Khép kín thành phố nhỏ ngay, chỉ đi đường ngắn, đặt tu viện ở chỗ dễ lấp đầy, giữ lại vài meeple, và xem cả lợi của đối thủ. Đó là năm điều.",
+ "山札の中身は決まっています。どの形があと何枚残っているかを数えると、置き方が変わります。": "Các mảnh trong túi là cố định. Đếm xem mỗi hình còn mấy mảnh sẽ làm thay đổi chỗ bạn đặt.",
+ "まわりにタイルが増えるほど、穴に合うタイルは減ります。合う枚数が少ない穴には、ミープルを置きすぎないようにしましょう。": "Càng nhiều mảnh xung quanh một ô trống, càng ít mảnh vừa với nó. Đừng đặt quá nhiều meeple vào những ô trống mà ít mảnh vừa được.",
+ "序盤は土台を作り、中盤は相手と関わり、終盤は手元のミープルを使い切って点を取り切ります。": "Khai cuộc thì xây nền, trung cuộc thì giao tranh với đối thủ, tàn cuộc thì dùng hết meeple trong tay để thu trọn điểm.",
+ "相手の大きな都市には隣から合流して分け合い、自分の都市は口を少なくして早めに閉じます。": "Nhập vào thành phố lớn của đối thủ từ bên cạnh để chia điểm, còn thành phố của mình thì giữ ít cửa mở để khép kín sớm.",
+ "農民は最後まで戻りません。完成しそうな都市にたくさん接する草原を選び、数は絞りましょう。": "Nông dân không quay về cho đến cuối ván. Hãy chọn cánh đồng giáp nhiều thành phố có khả năng hoàn thành, và giữ số lượng ít.",
+ "序盤にミープルを全部置く、長い道に乗せる、相手の都市を完成させる。よくある失敗と、その直し方です。": "Đặt hết meeple từ sớm, bám vào đường dài, hoàn thành thành phố cho đối thủ: những lỗi thường gặp và cách sửa.",
+ "タイル・ミープル・口・多数決など、このサイトで使う言葉の意味です。": "Ý nghĩa các từ dùng trên trang này: mảnh ghép, meeple, cửa mở, đa số và nhiều từ khác.",
+ "クイズの入門編、AIとの対戦、AIのコツ、クイズの実戦編の順に練習しましょう。": "Luyện tập theo thứ tự: câu đố cho người mới, đấu với AI, bài học từ AI, rồi câu đố nâng cao."
 }

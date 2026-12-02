@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Kaupunginreuna + kaarre (vasen)",
  "1辺の都市＋カーブ道（右）": "Kaupunginreuna + kaarre (oikea)",
  "1辺の都市＋まっすぐな道": "Kaupunginreuna + suora tie",
- "4辺の都市（盾）": "Nelisivuinen kaupunki (vaakunakilpi)"
+ "4辺の都市（盾）": "Nelisivuinen kaupunki (vaakunakilpi)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Aloittajan pistetulos on <b class=\"num\">{{fp_score}}</b>. Pääsyy: aloittaja saa asettaa yhden laatan enemmän.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Pelaajan keskimääräinen pistemäärä on <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> peleistä ratkeaa enintään 10 pisteen erolla.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "Pisteistä <b class=\"num\">{{city_share}}</b> tulee kaupungeista, ja <b class=\"num\">{{end_share}}</b> saadaan vasta loppupisteytyksessä.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Pelin puolivälissä johtava voittaa <b class=\"num\">{{lead_half}}</b> peleistä. Jopa 15+ pistettä jäljessä <b class=\"num\">{{comeback}}</b> on kääntänyt pelin voitoksi.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Vahva tekoäly asettaa seuraajan noin <b class=\"num\">{{m_per_game}}</b> kertaa pelissä. Niksi: saata alueet valmiiksi, saa seuraajat takaisin ja käytä ne uudelleen.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Arvokkaimmat nostettavat laatat ovat <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Samoilla laatoilla sama pelaaja voittaa vain <b class=\"num\">{{same_winner}}</b> peleistä. Monen pelin aikana taito kuitenkin ratkaisee.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Vuorossa on keskimäärin noin <b class=\"num\">{{legal}}</b> mahdollista siirtoa. Pelipuu on suunnilleen yhtä suuri kuin shakissa.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Anna toiselle pelaajalle 4 pistettä alussa tai poista pussista yksi laatta, niin aloittajan etu lähes katoaa.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Viimeisten 4 siirron asemista <b class=\"num\">{{eg_settled}}</b> on sellaisia, ettei mikään asettelu muuta voittajaa. Säästä miettimisaika tasaisiin loppupeleihin."
 }

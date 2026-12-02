@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Rub grada + zavoj (lijevo)",
  "1辺の都市＋カーブ道（右）": "Rub grada + zavoj (desno)",
  "1辺の都市＋まっすぐな道": "Rub grada + ravna cesta",
- "4辺の都市（盾）": "Grad na četiri strane (grb)"
+ "4辺の都市（盾）": "Grad na četiri strane (grb)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Postotak pobjeda prvog igrača je <b class=\"num\">{{fp_score}}</b>. Glavni razlog: postavlja jednu pločicu više.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Prosječan broj bodova po igraču je <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> partija odluči se razlikom od najviše 10 bodova.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> bodova dolazi od gradova, a <b class=\"num\">{{end_share}}</b> se dobiva tek u završnom bodovanju.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Igrač koji vodi na polovici igre pobjeđuje u <b class=\"num\">{{lead_half}}</b> slučajeva. Čak i uz zaostatak od 15 ili više bodova preokret uspije u <b class=\"num\">{{comeback}}</b> slučajeva.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Jaki AI postavi sljedbenika oko <b class=\"num\">{{m_per_game}}</b> puta po partiji. Trik je završavati dijelove, vraćati sljedbenike u zalihu i koristiti ih iznova.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Najvrjednije pločice za izvlačenje su <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "S istim pločicama isti igrač pobjeđuje samo u <b class=\"num\">{{same_winner}}</b> slučajeva. Ipak, kroz mnogo partija odlučuje vještina.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "U jednom potezu u prosjeku postoji oko <b class=\"num\">{{legal}}</b> mogućih poteza. Stablo igre otprilike je veliko kao u šahu.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Ako drugi igrač na početku dobije 4 boda ili se iz vrećice ukloni jedna pločica, prednost prvog igrača gotovo nestaje.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "U <b class=\"num\">{{eg_settled}}</b> pozicija u posljednja 4 poteza nijedno postavljanje ne mijenja pobjednika. Vrijeme za razmišljanje čuvajte za tijesne završnice."
 }

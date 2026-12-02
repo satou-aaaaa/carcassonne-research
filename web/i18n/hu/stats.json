@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Városszél + kanyar (balra)",
  "1辺の都市＋カーブ道（右）": "Városszél + kanyar (jobbra)",
  "1辺の都市＋まっすぐな道": "Városszél + egyenes út",
- "4辺の都市（盾）": "Négyoldalú város (címer)"
+ "4辺の都市（盾）": "Négyoldalú város (címer)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "A kezdőjátékos eredménye <b class=\"num\">{{fp_score}}</b>. A fő ok: eggyel több lapkát tesz le.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Egy játékos átlagos pontszáma <b class=\"num\">{{mean}}</b>. A játszmák <b class=\"num\">{{close10}}</b> része legfeljebb 10 pont különbséggel dől el.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "A pontok <b class=\"num\">{{city_share}}</b> része városokból jön, és <b class=\"num\">{{end_share}}</b> csak a játék végi értékeléskor.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Aki a játszma felénél vezet, az esetek <b class=\"num\">{{lead_half}}</b> részében nyer. Még 15+ pontos hátrányból is <b class=\"num\">{{comeback}}</b> fordított.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Az erős MI játszmánként kb. <b class=\"num\">{{m_per_game}}</b>-szor tesz le követőt. A trükk: zárd le a területeket, kapd vissza a követőket, és használd őket újra.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "A legértékesebb húzható lapkák: <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Ugyanazokkal a lapkákkal ugyanaz a játékos csak az esetek <b class=\"num\">{{same_winner}}</b> részében nyer. Sok játszma alatt viszont a tudás dönt.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Egy körben átlagosan kb. <b class=\"num\">{{legal}}</b> lépés közül lehet választani. A játékfa nagyjából akkora, mint a sakké.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Adj a második játékosnak 4 pontot az elején, vagy vegyél ki egy lapkát a pakliból, és a kezdőjátékos előnye szinte eltűnik.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Az utolsó 4 lépés állásainak <b class=\"num\">{{eg_settled}}</b> részében egyetlen lerakás sem változtat azon, ki nyer. A gondolkodási időt a szoros végjátékokra tartogasd."
 }

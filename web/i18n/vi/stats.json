@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Cạnh thành phố + đường cong (trái)",
  "1辺の都市＋カーブ道（右）": "Cạnh thành phố + đường cong (phải)",
  "1辺の都市＋まっすぐな道": "Cạnh thành phố + đường thẳng",
- "4辺の都市（盾）": "Thành phố 4 cạnh (huy hiệu)"
+ "4辺の都市（盾）": "Thành phố 4 cạnh (huy hiệu)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Tỉ lệ thắng của người đi trước là <b class=\"num\">{{fp_score}}</b>. Lý do chính: người đi trước được đặt nhiều hơn một mảnh.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Điểm trung bình mỗi người là <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> số ván được phân định với cách biệt từ 10 điểm trở xuống.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> số điểm đến từ thành phố, và <b class=\"num\">{{end_share}}</b> chỉ được tính khi tính điểm cuối ván.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Bên dẫn ở giữa ván thắng <b class=\"num\">{{lead_half}}</b> số lần. Ngay cả khi bị bỏ xa từ 15 điểm trở lên, vẫn có <b class=\"num\">{{comeback}}</b> số ván lội ngược dòng.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "AI mạnh đặt meeple khoảng <b class=\"num\">{{m_per_game}}</b> lần mỗi ván. Bí quyết là hoàn thành công trình, lấy meeple về và dùng lại nhiều lần.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Những mảnh có lợi nhất khi rút được là <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Dù cùng thứ tự mảnh, cùng một người thắng chỉ <b class=\"num\">{{same_winner}}</b> số lần. Nhưng qua nhiều ván, thực lực sẽ quyết định.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "Mỗi lượt có trung bình khoảng <b class=\"num\">{{legal}}</b> nước đi. Cây trò chơi lớn cỡ cờ vua.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Cho người đi sau 4 điểm ngay từ đầu, hoặc bớt một mảnh khỏi túi, thì chênh lệch giữa người đi trước và người đi sau gần như biến mất.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "Ở <b class=\"num\">{{eg_settled}}</b> số thế cờ trong 4 nước cuối, đặt ở đâu cũng không đổi người thắng. Hãy dành thời gian suy nghĩ cho những tàn cuộc sát nút."
 }

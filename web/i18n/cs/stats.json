@@ -192,5 +192,15 @@
  "1辺の都市＋カーブ道（左）": "Okraj města + zatáčka (vlevo)",
  "1辺の都市＋カーブ道（右）": "Okraj města + zatáčka (vpravo)",
  "1辺の都市＋まっすぐな道": "Okraj města + rovná cesta",
- "4辺の都市（盾）": "Město na čtyřech stranách (erb)"
+ "4辺の都市（盾）": "Město na čtyřech stranách (erb)",
+ "先手の勝率は<b class=\"num\">{{fp_score}}</b>。いちばんの理由は、先手が1枚多くタイルを置けることです。": "Úspěšnost začínajícího hráče je <b class=\"num\">{{fp_score}}</b>. Hlavní důvod: položí o jednu kartu víc.",
+ "1人の平均点は<b class=\"num\">{{mean}}</b>点。<b class=\"num\">{{close10}}</b>の対局は10点差以内で決まります。": "Průměrný počet bodů jednoho hráče je <b class=\"num\">{{mean}}</b>. <b class=\"num\">{{close10}}</b> partií se rozhodne o 10 bodů nebo méně.",
+ "点の<b class=\"num\">{{city_share}}</b>は都市から。ゲーム終了時に入る点も<b class=\"num\">{{end_share}}</b>あります。": "<b class=\"num\">{{city_share}}</b> bodů pochází z měst a <b class=\"num\">{{end_share}}</b> přibude až při závěrečném vyhodnocení.",
+ "折り返しでリードしていた側が勝つのは<b class=\"num\">{{lead_half}}</b>。15点以上負けていても<b class=\"num\">{{comeback}}</b>は逆転しています。": "Kdo vede v polovině hry, vyhraje v <b class=\"num\">{{lead_half}}</b> případů. I při ztrátě 15 a více bodů se <b class=\"num\">{{comeback}}</b> partií ještě otočí.",
+ "強いAIは1局に約<b class=\"num\">{{m_per_game}}</b>回ミープルを置きます。完成させて手元に戻し、何度も使うのがコツです。": "Silná AI položí figurku zhruba <b class=\"num\">{{m_per_game}}</b>× za partii. Trik je stavby uzavírat, figurky si vracet a používat je znovu.",
+ "引いていちばん得なのは<b>{{top_tiles}}</b>です。": "Nejcennější karty k tažení jsou <b>{{top_tiles}}</b>.",
+ "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "Při stejném pořadí karet vyhraje tentýž hráč jen v <b class=\"num\">{{same_winner}}</b> případů. Po mnoha partiích ale rozhodne dovednost.",
+ "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "V jednom tahu je v průměru asi <b class=\"num\">{{legal}}</b> možných tahů. Strom hry je zhruba tak velký jako u šachu.",
+ "後手に最初から4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Dejte druhému hráči na začátku 4 body, nebo odeberte ze sáčku jednu kartu, a výhoda začínajícího hráče téměř zmizí.",
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "V <b class=\"num\">{{eg_settled}}</b> pozic posledních 4 tahů žádné položení nezmění, kdo vyhraje. Čas na přemýšlení si šetřete na vyrovnané koncovky."
 }
