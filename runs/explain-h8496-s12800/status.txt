@@ -1,0 +1,5 @@
+finished: 2026-12-02T09:07Z
+exit_code: 0
+commit: c5c1ddc663bc30134d98c942934109046b4900b5
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46816760153
+command: git fetch -q --depth=1 origin claude/project-thread-woruqp && git checkout FETCH_HEAD -- scripts/deep_annotate.py && git fetch -q --depth=1 origin claude/project-thread-sznqzr && git checkout FETCH_HEAD -- web/deep/deep_player.mjs && npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && python scripts/deep_reads.py data/showcase/human_loss_84_96.json --out $RESEARCH_OUT/reads.jsonl && python scripts/deep_annotate.py data/showcase/human_loss_84_96.json --out $RESEARCH_OUT/annot.jsonl --sims 12800 --threads 4
