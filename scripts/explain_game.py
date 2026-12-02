@@ -111,6 +111,15 @@ def _neighbor_roots(st: State, pos, v, pi: int) -> set[int]:
     return out
 
 
+def piece_sides(p) -> str:
+    """断片がタイルのどちら側か（都市・道は接する辺、草原は接する半辺の辺）。"""
+    if p.kind in (CITY, ROAD):
+        return "・".join(SIDE[x] for x in p.sides)
+    if p.kind == FIELD:
+        return "・".join(dict.fromkeys(SIDE[h // 2] for h in p.halves))
+    return "中央"
+
+
 def describe(st: State, move: Move, human: int) -> dict:
     """st（手番側が move を指す前の局面）で move を指したら何が起きるか。st は変えない。"""
     me = st.player
@@ -171,7 +180,9 @@ def describe(st: State, move: Move, human: int) -> dict:
         "tile": TILE_JA.get(st.ts.types[ti].id, st.ts.types[ti].id),
         "at": [move.x, move.y],
         "edges": "".join(v.edges),
-        "meeple": None if move.piece is None else {**meeple, "on": KIND[v.pieces[move.piece].kind]},
+        "meeple": None
+        if move.piece is None
+        else {**meeple, "on": KIND[v.pieces[move.piece].kind], "side": piece_sides(v.pieces[move.piece])},
         "joined": joined,
         "closed": closed,
         "monasteries": monas,
@@ -203,6 +214,9 @@ def build(rec: dict, annot: list[dict]) -> list[dict]:
             if best != [x, y, v, p if p >= 0 else None] and best != [x, y, v, p]:
                 bm = Move(best[0], best[1], best[2], best[3] if best[3] is not None else None)
                 row["ai_best"] = describe(st, bm, human)
+                # 回転や断片の番号が違うだけで盤の上では同じ結果の手（例: 対称なタイル）は「同じ手」とみなす
+                same = {k: val for k, val in row["ai_best"].items() if k != "edges"}
+                row["same_as_played"] = same == {k: val for k, val in row["move"].items() if k != "edges"}
             row["top"] = top
         for key in ("rank", "n_options", "loss", "win0", "net0", "after0"):
             if key in a:
