@@ -6,7 +6,7 @@ CSS は各ページの色トークン（--paper, --ink, --muted, --line, --field
 
 from __future__ import annotations
 
-from i18n import lang_link
+from i18n import T, lang_link
 
 PAGES = [
     ("index.html", "トップ"),
@@ -36,12 +36,12 @@ PAGES_EN = [
 
 NAV_CSS = """
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
-nav.site .home { font-weight: 700; margin-right: 6px; color: var(--ink); text-decoration: none; }
+nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
 nav.site .groups { display: contents; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
-nav.site a.play { margin-left: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
+nav.site a.play { margin-inline-start: auto; color: var(--paper); background: var(--field); font-weight: 700; text-decoration: none; padding: 3px 14px; border-radius: 999px; }
 nav.site a.play:hover, nav.site a.play:focus-visible { outline: 2px solid var(--field); outline-offset: 2px; }
 nav.site a.play[aria-current] { outline: 2px solid var(--ink); outline-offset: 2px; }
 nav.site a.lang { border: 1px solid var(--line); border-radius: 999px; }
@@ -50,19 +50,36 @@ nav.site .sub a { color: var(--muted); text-decoration: none; padding: 3px 12px;
 nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border-color: var(--field); outline: none; }
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
-@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-right: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+@media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
-h1, h2, h3 { word-break: auto-phrase; }
+h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
+code { overflow-wrap: anywhere; }
 summary { padding-block: 6px; }
 /* 共通: ページ下の支援リンク（Ko-fi）。目立ちすぎないよう枠線だけのボタンにする */
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-left: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 """
 
 # 作者の Ko-fi ページ（2026-11-03 satou さん設定）。外部スクリプト・外部画像は読み込まない
 KOFI_URL = "https://ko-fi.com/satouaaaaa"
+
+# ご意見・不具合のお知らせ（2026-12-02）。satou さんのゲーム全部で使う共通の Google フォーム
+# 「ゲームの感想・不具合のお知らせ」。名前・メールは聞かない。「ゲーム」と「付属情報」の欄は事前入力する。
+FEEDBACK_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform"
+FEEDBACK_GAME = ("entry.443796210", "カルカソンヌ")  # 欄「ゲーム」
+FEEDBACK_INFO = "entry.1094269478"
+FEEDBACK_LABEL = "ご意見・不具合を送る（名前・メール不要）"  # web/play.html も同じ文  # 欄「付属情報（自動で入ります。消してもかまいません）」
+
+
+def feedback_url(info: str = "") -> str:
+    """共通フォームへのリンク（ゲーム名と付属情報を入れておく）。"""
+    from urllib.parse import quote
+
+    url = f"{FEEDBACK_FORM}?usp=pp_url&{FEEDBACK_GAME[0]}={quote(FEEDBACK_GAME[1])}"
+    return url + (f"&{FEEDBACK_INFO}={quote(info)}" if info else "")
 
 
 # 上のナビ（2026-11-24 整理）: サイトを「講座」「研究」「対戦」の3部にし、上のナビは
@@ -86,6 +103,23 @@ PLAY = "play.html"
 _CUR = ' aria-current="page"'
 
 
+def _tx(lang: str, ja: str, en: str) -> str:
+    """日本語・英語はそのまま、ほかの言語は対訳表 web/i18n/<言語>/site.json（鍵は日本語）。"""
+    if lang == "ja":
+        return ja
+    if lang == "en":
+        return en
+    return T(lang, "site")(ja)
+
+
+def _home(lang: str) -> str:
+    return _tx(lang, HOME["ja"], HOME["en"])
+
+
+def _sub(lang: str, page: str) -> str:
+    return _tx(lang, SUB["ja"][page], SUB["en"][page])
+
+
 def group_of(page: str) -> str | None:
     for hub, pages in GROUPS:
         if page == hub or page in pages:
@@ -96,8 +130,8 @@ def group_of(page: str) -> str | None:
 def nav_html(current: str, lang: str = "ja") -> str:
     """current はそのページの論理名（例 "rules.html"）。lang は "ja" か "en"。
     リンクは論理名で書く（i18n.relocate が置き場所に合わせて直す）。最後に、もう一方の言語へのリンク。"""
-    aria = "サイト内のページ" if lang == "ja" else "Site pages"
-    sub_aria = "この部のページ" if lang == "ja" else "Pages in this section"
+    aria = _tx(lang, "サイト内のページ", "Site pages")
+    sub_aria = _tx(lang, "この部のページ", "Pages in this section")
     cur_group = group_of(current)
     links = []
     for hub, _ in GROUPS:
@@ -108,13 +142,13 @@ def nav_html(current: str, lang: str = "ja") -> str:
     sub = ""
     if cur_group:
         tabs = "".join(
-            f'<a href="{pg}"{_CUR if pg == current else ""}>{SUB[lang][pg]}</a>'
+            f'<a href="{pg}"{_CUR if pg == current else ""}>{_sub(lang, pg)}</a>'
             for pg in [cur_group, *dict(GROUPS)[cur_group]]
         )
         sub = f'<div class="sub" role="group" aria-label="{sub_aria}">{tabs}</div>'
     return (
         f'<nav class="site" aria-label="{aria}">'
-        f'<a class="home" href="index.html">{HOME[lang]}</a>'
+        f'<a class="home" href="index.html">{_home(lang)}</a>'
         + "".join(links)
         + play
         + lang_link(current, lang, "p lang")
@@ -125,17 +159,27 @@ def nav_html(current: str, lang: str = "ja") -> str:
 
 def support_html(lang: str = "ja") -> str:
     """ページ下に置く支援リンク。全ページで同じものを使う（web/play.html は手で合わせる）。"""
-    text, label = (
-        ("このサイトが役に立ったら、作者を応援できます。", "Ko-fiで応援する")
-        if lang == "ja"
-        else ("If this site helped you, you can support the author.", "Support on Ko-fi")
+    text = _tx(
+        lang,
+        "このサイトが役に立ったら、作者を応援できます。",
+        "If this site helped you, you can support the author.",
     )
-    terms = "利用規約・データの扱い" if lang == "ja" else "Terms & data policy"
+    label = _tx(lang, "Ko-fiで応援する", "Support on Ko-fi")
+    terms = _tx(lang, "利用規約・データの扱い", "Terms & data policy")
+    # フォームは日本語だけなので、ほかの言語の訳ではそのことも書く（対訳表の値）
+    fb = _tx(
+        lang,
+        FEEDBACK_LABEL,
+        "Send feedback or report a bug (no name or email needed;"
+        " the form is in Japanese, but any language is fine)",
+    )
     return (
         f'<div class="support">{text}'
         f'<a class="kofi" href="{KOFI_URL}" target="_blank" rel="noopener">'
         f'<span aria-hidden="true">☕</span>{label}</a>'
-        f'<a class="terms" href="terms.html">{terms}</a></div>'
+        f'<span class="links"><a class="fb" href="{feedback_url(f"site {lang}").replace("&", "&amp;")}"'
+        f' target="_blank" rel="noopener">{fb}</a>'
+        f'<a class="terms" href="terms.html">{terms}</a></span></div>'
     )
 
 
@@ -197,7 +241,7 @@ nav.pagetoc a { display: inline-flex; align-items: center; min-height: 32px; pad
 nav.pagetoc a:hover, nav.pagetoc a:focus-visible { border-color: var(--field); outline: none; }
 @media (pointer: coarse) { nav.pagetoc a { min-height: 44px; } }
 section[id], [id="page-toc"] { scroll-margin-top: 12px; }
-a.totop { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
+a.totop { position: fixed; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 10px rgba(0,0,0,.15); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s, transform .2s, visibility .2s; }
 a.totop.on { opacity: 1; visibility: visible; transform: none; }
 a.totop:hover, a.totop:focus-visible { border-color: var(--field); outline: none; }
 @media print { a.totop { display: none; } }
@@ -236,14 +280,22 @@ def page_sections(html: str) -> list[tuple[str, str]]:
 
 
 def _title(page: str, lang: str) -> str:
-    return dict(PAGES if lang == "ja" else PAGES_EN)[page]
+    return _tx(lang, dict(PAGES)[page], dict(PAGES_EN)[page])
+
+
+def _words(lang: str) -> dict[str, str]:
+    return {k: _tx(lang, v, WORDS["en"][k]) for k, v in WORDS["ja"].items()}
+
+
+def _blurb(lang: str, page: str) -> str:
+    return _tx(lang, BLURB["ja"][page], BLURB["en"][page])
 
 
 def _card(page: str, lang: str, key: str, cls: str) -> str:
-    w = WORDS[lang]
+    w = _words(lang)
     return (
         f'<a class="{cls}" href="{page}"><span class="k">{w[key]}</span>'
-        f'<span class="t">{_title(page, lang)}</span><span class="d">{BLURB[lang][page]}</span></a>'
+        f'<span class="t">{_title(page, lang)}</span><span class="d">{_blurb(lang, page)}</span></a>'
     )
 
 
@@ -260,7 +312,7 @@ def next_read_html(page: str, lang: str) -> str:
         cards.append(_card(NEXT_EXTRA[page], lang, "next", "next"))
     if not cards:
         return ""
-    aria = WORDS[lang]["nav"]
+    aria = _words(lang)["nav"]
     return f'<nav class="nextread" aria-label="{aria}">' + "".join(cards) + "</nav>"
 
 
@@ -268,7 +320,7 @@ def enhance(html: str, page: str, lang: str) -> str:
     """長いページに目次・「目次へ」ボタン・「次に読む」を足す。何度かけても同じ結果になる。"""
     if page in NO_ENHANCE or 'id="page-aids"' in html:
         return html
-    w = WORDS[lang]
+    w = _words(lang)
     secs = page_sections(html)
     has_toc = False
     m = _re.search(r'<(nav|ul|ol)\b([^>]*)\bclass="toc"', html)
@@ -276,7 +328,7 @@ def enhance(html: str, page: str, lang: str) -> str:
         has_toc = True
         if "id=" not in m.group(2):
             html = html[: m.end()] + ' id="page-toc"' + html[m.end() :]
-    elif len(secs) >= TOC_MIN:
+    elif len(secs) >= TOC_MIN and 'class="ucards"' not in html:  # 分けた一覧ページはカードが目次
         if html.count("</header>") != 1:
             raise SystemExit(f"{page}: 目次を入れる </header> が1つではありません")
         items = "".join(f'<li><a href="#{sid}">{t}</a></li>' for sid, t in secs)

@@ -13,26 +13,68 @@
   }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.5 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:flex; }
-  #stage { flex:1; position:relative; min-width:0; }
-  canvas#board { width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
-  #hint { position:absolute; left:12px; top:12px; background:var(--panel); border:1px solid var(--line); padding:6px 10px; border-radius:8px; max-width:calc(100% - 200px); z-index:1; }
+  #stage { flex:1; position:relative; min-width:0; display:flex; flex-direction:column; }
+  canvas#board { width:100%; flex:1; min-height:0; display:block; cursor:grab; touch-action:none; }
+  /* 盤の上の手番の帯（誰の番か・次にやること・HintとUndo）。帯の上の線と札の色は手番の側の色 */
+  #turnBar { flex:none; display:flex; align-items:center; gap:10px; padding:8px 14px; min-height:58px; background:var(--panel); border-bottom:1px solid var(--line); border-top:4px solid var(--who, var(--line)); z-index:1; height:64px; }
+  #turnTag { flex:none; font-size:12.5px; font-weight:700; color:#fff; background:var(--who, var(--muted)); border-radius:4px; padding:2px 8px; white-space:nowrap; }
+  #turnTag[hidden] { display:none; }
+  /* 案内文は2行まで（行数で帯の高さが変わると盤が上下に動く） */
+  #hint { flex:1; min-width:0; font-size:14.5px; line-height:1.4; max-height:2.8em; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+  #turnActs { flex:none; display:flex; gap:8px; }
+  #turnActs button { min-height:40px; padding:6px 14px; }
+  /* 右上の盤のボタン（+−・Areas・読み・Fit board）に案内文が重ならないように、上の max-width はボタンの幅より広く空ける */
   #hint.busy::before { content:""; display:inline-block; width:10px; height:10px; margin-right:8px; border-radius:50%; border:2px solid var(--accent); border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
   @keyframes spin { to { transform:rotate(360deg); } }
-  #viewBtns { position:absolute; right:12px; top:12px; display:flex; gap:6px; z-index:1; }
+  #viewBtns { position:absolute; right:12px; bottom:12px; display:flex; gap:6px; z-index:1; }
   #viewBtns button { background:var(--panel); padding:4px 10px; }
   #viewBtns button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  /* 仮置きしたタイルのすぐ下に出す操作（Rotate・Cancel・Confirm）。盤から目と指を離さずに置ける */
+  /* 仮置きしたタイルのすぐ下に出すActions（Rotate・Cancel・Confirm）。盤から目と指を離さずに置ける */
   #tileBar { position:absolute; z-index:2; display:flex; gap:6px; padding:5px; background:var(--panel); border:1px solid var(--line); border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.25); }
   #tileBar[hidden] { display:none; }
-  #pieceDock { display:none; }
+  /* ミープル選びは盤の下の端に重ねた1行（PC もスマホも同じ場所） */
+  #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
+  #pieceDock:empty { display:none; }
+  #pieceDock button { flex:none; min-height:40px; font-size:14px; padding:4px 12px; white-space:nowrap; }
+  #stage:has(#pieceDock:not(:empty)) #viewBtns { display:none; }
   #tileBar button { min-width:40px; min-height:36px; font-size:15px; padding:4px 10px; }
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
-  /* 右の欄: 「Score」「引いたタイル」「AIの見立て」をひとかたまりの操作欄に、記録（Move log・残りタイル）とルール・リンクはその下に控えめに */
+  /* 右の欄: 「Score」「Tile drawn」「AIの見立て」をひとかたまりのActions欄に、記録（Move log・残りタイル）とRules・リンクはその下に控えめに */
   #scoreSec h2 { display:none; }
+  /* 対局者の札: 上が相手（AI）、下がYou（lichess と同じ並び）。Tile drawnは手番のHumanの札の中に出す */
+  .score { flex-direction:column; }
+  #boxAi { order:-1; }
+  .score > div { padding:10px 12px; border-radius:10px; min-height:96px; }
+  .score > div:has(#curBox) { padding-right:96px; }
+  .score b { font-size:26px; }
+  .score #curBox { position:absolute; right:10px; top:50%; transform:translateY(-50%); }
+  #curBox[hidden] { display:none; }
+  #cur { width:76px !important; height:76px !important; border-radius:4px; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+  /* Tile drawnの欄は「山札の残り」と特徴の説明だけ（Actionsは盤の上の帯と、仮置きしたタイルの下のバー） */
+  #tileSec, #tileSec[data-who] { border:0 !important; box-shadow:none !important; padding:0 !important; }
+  #tileWho, #tileCtl { display:none !important; }
+  #tileSec h2 { display:none; }
+  #tabDeck { font-size:12px; color:var(--muted); font-weight:normal; }
+  #featInfo:empty { display:none; }
+  /* 記録・残りタイル・Rulesはタブで1つずつ */
+  #infoTabs { display:flex; gap:2px; border-bottom:1px solid var(--line); }
+  #infoTabs button { border:0; border-radius:6px 6px 0 0; background:transparent; color:var(--muted); padding:8px 12px; font-size:13px; border-bottom:2px solid transparent; }
+  #infoTabs button[aria-selected="true"] { color:var(--ink); font-weight:600; border-bottom-color:var(--accent); }
+  #infoTabs button[hidden] { display:none; }
+  .tabPanel.off { display:none !important; }
+  .tabPanel > h2 { display:none; }
+  #rulesSec { font-size:12.5px; color:var(--muted); }
+  #botNav { display:none; }
   #tileSec { border:1px solid var(--line); border-radius:10px; padding:8px 10px; }
   #tileSec h2 { margin-bottom:8px; }
+  /* Tile drawnが誰のものか: 手番の側の色の枠と見出し（「Your tile」／「AI's tile」）。AI's tileがまだ無いときは空の枠に「Thinking…」 */
+  #tileSec[data-who] { border-color:var(--who); box-shadow:inset 4px 0 0 var(--who); padding-left:14px; }
+  #tileSec[data-who] #tileWho { color:var(--who); font-weight:700; }
+  #curBox { position:relative; flex:none; line-height:0; }
+  #curWait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; line-height:1.3; font-size:12px; font-weight:600; color:var(--who, var(--muted)); border:2px dashed var(--who, var(--line)); border-radius:6px; text-align:center; }
+  #curWait[hidden] { display:none; }
   #remainSec > summary { font-size:13px; font-weight:600; color:var(--muted); }
   #remainSec[open] > summary { margin-bottom:4px; }
   .score { display:flex; gap:8px; }
@@ -40,7 +82,7 @@
   .score .me { border-left:5px solid var(--p0); } .score .ai { border-left:5px solid var(--p1); }
   .score b { font-size:22px; }
   .score small { color:var(--muted); display:block; font-size:12px; }
-  .score .pr { color:var(--muted); font-size:12px; margin-left:4px; }
+  .score .pr { color:var(--muted); font-size:12px; margin-inline-start:4px; }
   .score .mp { display:block; height:14px; line-height:0; }
   .score .mp svg { width:12px; height:12px; margin-right:1px; }
   /* 欄の右上の角: Scoreの浮き上がり（+4 など）と「考え中」を横に並べる（同じ所に重ねると読めない。スマホは欄が低い） */
@@ -50,7 +92,7 @@
   .turn { outline:2px solid var(--accent); }
   /* AIの考え中: AIのScore欄の右上に回る印と「考え中」（スマホで盤の上の案内が見えなくても分かるように。欄の高さは変えない） */
   .score .think { display:none; background:var(--panel); font-size:12px; line-height:16px; font-weight:600; color:var(--accent); white-space:nowrap; }
-  .score .think::before { content:""; display:inline-block; width:9px; height:9px; margin-right:4px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
+  .score .think::before { content:""; display:inline-block; width:9px; height:9px; margin-inline-end:4px; border-radius:50%; border:2px solid currentColor; border-right-color:transparent; animation:spin .8s linear infinite; vertical-align:-1px; }
   .score .thinking .think { display:inline; }
   @media (prefers-reduced-motion: reduce) { .score .think::before, #hint.busy::before { animation-duration:2.4s; } }
   button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); cursor:pointer; }
@@ -58,20 +100,22 @@
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
   /* 対局中は「New game」を控えめな枠線のボタンにして、緑の「Confirm」と見分けやすくし、置き場所もMove logの下へ離す
-     （押し間違えると対局が消えるため。終局後・対局前は緑に戻して上に出す） */
-  body.playing #newRow { order:1; } body.playing #remainSec { order:2; }
+     （押し間違えると対局が消えるため。Game over後・対局前は緑に戻して上に出す） */
+  body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
   kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
   .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
   #tilebox { display:flex; gap:12px; align-items:flex-start; }
   #cur { flex:none; }
   #tileCtl { display:flex; flex-direction:column; gap:6px; min-width:0; flex:1; }
-  /* 操作のボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
+  /* Actionsのボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
   #tileCtl .row:not(#pieceBtns) { flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) > button { flex:1 1 0; white-space:nowrap; padding-inline:8px; }
+  /* 「Confirm（Monastery）」のように長くなるConfirmボタンは折り返し、欄からはみ出さない */
+  #tileCtl .row > #btnOk { white-space:normal; min-width:0; }
   #pieceBtns { gap:4px; min-height:29px; } #pieceBtns button { padding:3px 8px; font-size:13px; }
   #featInfo { font-size:12.5px; min-height:38px; color:var(--ink); margin-top:6px; }
   #featInfo:empty::before { content:"　"; }
-  #log { height:132px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
+  #log { height:180px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:6px 8px; font-size:12.5px; }
   #log div.p0 { color:var(--p0); } #log div.p1 { color:var(--p1); }
   #log div.coach { color:var(--coach); }
   #log div[data-x] { cursor:pointer; } #log div[data-x]:hover { text-decoration:underline; }
@@ -87,7 +131,9 @@
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
-  label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; }
+  /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
+  [hidden] { display:none !important; }
+  label.chk { display:flex; gap:6px; align-items:center; margin-top:10px; min-height:24px; }
   label.chk input { width:auto; flex:none; }
   #result { font-size:14px; padding:8px; border:2px solid var(--accent); border-radius:8px; }
   #result .title { font-size:15px; font-weight:600; margin-bottom:6px; }
@@ -99,7 +145,7 @@
   #replayBar[hidden] { display:none; }
   /* 再生中は置く・Hint・Undoのボタンを出さない（押せないボタンが並ぶだけになるため） */
   body.replaying #tileCtl { display:none; }
-  /* 終局後（再生でないとき）は、空の「引いたタイル」と押せないHint・Undoを隠し、結果の欄を上に寄せる */
+  /* Game over後（再生でないとき）は、空の「Tile drawn」と押せないHint・Undoを隠し、結果の欄を上に寄せる */
   body.over #tileSec > h2, body.over #tilebox, body.over #featInfo:empty { display:none; }
   #replayBar .row { align-items:center; justify-content:space-between; flex-wrap:nowrap; }
   #replayBar button { min-width:44px; min-height:40px; }
@@ -125,14 +171,35 @@
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
   /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
-  #readSec { font-size:13px; padding:6px 8px; border-left:4px solid var(--coach); background:var(--bg); border-radius:0 8px 8px 0; display:flex; flex-direction:column; gap:4px; }
+  /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
+  #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
+  #evalBar[hidden] { display:none; }
+  #evalBar .tr { flex:1; min-width:40px; height:14px; border-radius:7px; position:relative; overflow:hidden; background:var(--ai-c, #2f6fd6); }
+  #ebFill { position:absolute; top:0; bottom:0; inset-inline-start:0; width:50%; background:var(--me-c, #d64541); transition:width .4s; }
+  #evalBar .tr i { position:absolute; inset-inline-start:calc(50% - 1px); top:0; bottom:0; width:2px; background:#fff; }
+  #ebMe { color:var(--me-c); } #ebAi { color:var(--ai-c); }
+  #ebTag:empty { display:none; }
+  .rdTag { display:inline-block; padding:0 6px; border-radius:4px; color:#fff; font-size:12px; font-weight:600; line-height:1.6; white-space:nowrap; }
+  #readSec { font-size:13px; padding:8px 10px; border:1px solid var(--line); background:var(--panel); border-radius:8px; display:flex; flex-direction:column; gap:6px; }
   #readSec[hidden] { display:none; }
   #readLine b { font-size:14px; }
-  #readGraph { width:100%; height:40px; display:block; background:var(--panel); border-radius:4px; }
-  #readGraph:empty { display:none; }
-  #readGraph .zero { stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke; }
+  #readLine:empty { display:none; }
+  /* グラフは左が1手目（右から左に書く言語でも盤と同じく左から右）。目盛りの文字もグラフに合わせる */
+  #readGraphWrap, #readAxis { position:relative; direction:ltr; }
+  #readGraphWrap:has(#readGraph:empty), #readAxis.off { display:none; }
+  #readGraphWrap .lead { position:absolute; right:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
+  #readGraphWrap .up { top:3px; } #readGraphWrap .dn { bottom:3px; }
+  #readGraph { width:100%; height:72px; display:block; background:var(--bg); border-radius:4px; cursor:pointer; }
+  #readGraph .zero { stroke:var(--muted); stroke-width:1; stroke-dasharray:3 3; vector-effect:non-scaling-stroke; }
   #readGraph .line { fill:none; stroke:var(--ink); stroke-width:1.5; vector-effect:non-scaling-stroke; opacity:.75; }
   #readGraph .cur { stroke:var(--coach); stroke-width:2; vector-effect:non-scaling-stroke; }
+  #readAxis { display:flex; justify-content:space-between; gap:6px; font-size:12px; color:var(--muted); }
+  #readMove { padding:6px 8px; border-radius:6px; background:var(--bg); border-inline-start:4px solid var(--line); line-height:1.5; }
+  #readMove:empty { display:none; }
+  #readSum { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:12px; color:var(--muted); }
+  #readSum:empty { display:none; }
+  #readSum i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-inline-end:3px; vertical-align:-1px; }
+  #log .rdTag { margin-inline-start:6px; font-size:11px; }
   #readKey { display:flex; flex-wrap:wrap; gap:4px 10px; font-size:12px; color:var(--muted); }
   #readKey:empty { display:none; }
   #readKey i { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:3px; vertical-align:-1px; }
@@ -143,24 +210,69 @@
   #result .review li { display:flex; align-items:center; gap:8px; margin:4px 0; }
   #result .review li button { flex:none; min-height:36px; }
   #result .review .learn { margin-top:8px; font-size:12.5px; color:var(--muted); }
+  /* Game overしたら、次の対局の設定（Seat・AI strength）をその場に出す（「New game」を押さなくても選べる） */
+  #nextBox { border:2px solid var(--accent); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; font-size:13.5px; }
+  #nextBox[hidden] { display:none; }
+  body.over #btnNew { display:none; }  /* Game over後は「次の対局」の欄から始める（「More settings」で同じ窓も開ける） */
+  #nextBox .nrow { display:flex; gap:8px; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
-  #result details.fine { margin-top:4px; font-size:12.5px; }
+  #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
+  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg #nextBox { order:0; }
+  #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
+  #endHead { grid-column:1 / -1; padding-right:40px; }
+  #endHead .verdict { display:block; font-size:24px; font-weight:700; }
+  #endHead .sc { font-size:30px; font-weight:700; margin-right:8px; }
+  #endHead .sub { color:var(--muted); font-size:13px; }
+  /* Seatを入れ替えて同じ山札で再戦するボタン（2026-12 satou の依頼で目立たせた）: Game overの窓では「次の対局」のすぐ下に説明の1行つき */
+  #rematchBox { display:flex; flex-direction:column; gap:4px; }
+  #rematchBox[hidden] { display:none; }
+  #endRematch { font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rematchBox .note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.45; }
+  #pairSum { font-size:13px; font-weight:700; }
+  #pairSum:empty { display:none; }
+  #rpDeck { width:100%; font-weight:700; border:2px solid var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+  #rpDeck[hidden] { display:none; }
+  #btnRematch:not([hidden]) { font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar { flex:none; min-height:40px; padding:6px 14px; font-weight:700; border-color:var(--accent); color:var(--accent); }
+  #btnRematchBar[hidden] { display:none; }
+  #endActs { flex-wrap:nowrap; }
+  #endActs button { flex:1 1 0; min-width:0; }
+  #endKofi .kofi { display:flex; align-items:center; gap:8px; padding:6px 6px 6px 10px; background:var(--bg); border-radius:8px; font-size:13px; }
+  #endKofi .kofi .txt { flex:1 1 0; min-width:0; color:var(--muted); }
+  #endKofi .kofi .btnlike { display:inline-flex; align-items:center; min-height:36px; padding:0 12px; border-radius:6px; background:#ff5e5b; color:#fff; font-weight:600; text-decoration:none; white-space:nowrap; }
+  #endKofi .fbline { margin:6px 0 0; font-size:13px; }
+  #endKofi .fbline a { display:inline-flex; align-items:center; min-height:36px; color:var(--muted); }
+  #endKofi .kofi button { min-width:36px; min-height:36px; padding:0; background:transparent; border-color:transparent; color:var(--muted); }
+  #btnEndOpen { flex:none; min-height:40px; padding:6px 14px; }
+  #btnEndOpen[hidden] { display:none; }
+  #recPop { border:2px solid var(--accent); border-radius:10px; padding:10px 12px; background:color-mix(in srgb, var(--accent) 7%, var(--panel)); }
+  #recPop[hidden] { display:none; }
+  #recPop.fresh { animation:popIn .6s ease-out .2s both; }
+  #recPop .share { margin:0; padding:0; border:0; }
+  #recPop .share > b:first-child { font-size:15px; }
+  @keyframes popIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { #recPop.fresh { animation:none; } }
+  #result details.fine, #recPop details.fine { margin-top:4px; font-size:12.5px; }
   #result .brag { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
   #result .brag b { color:var(--ink); }
   #result .brag .row { margin:6px 0 4px; flex-wrap:wrap; }
   #result .brag button, #result .brag .btnlike { min-height:36px; }
   #result .brag .btnlike { display:inline-flex; align-items:center; padding:0 14px; border-radius:6px; background:#000; color:#fff; font-weight:bold; text-decoration:none; }
-  #result .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
-  #result .share b { color:var(--ink); }
-  #result .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
-  #result .share .row { margin:6px 0 4px; flex-wrap:wrap; }
-  #result .share button { min-height:36px; }
-  #result .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
-  /* ルール・サイト内リンクは右の欄の一番下にまとめる（PCでもScore・引いたタイルを欄の上に出す） */
+  .share { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); font-size:12.5px; color:var(--muted); line-height:1.5; }
+  .share b { color:var(--ink); }
+  .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
+  .share .row { margin:6px 0 4px; flex-wrap:wrap; }
+  .share button { min-height:36px; }
+  .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
+  /* Rules・サイト内リンクは右の欄の一番下にまとめる（PCでもScore・Tile drawnを欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
   #home { font-size:12.5px; color:var(--muted); }
   #home nav { display:flex; flex-wrap:wrap; gap:0 12px; margin-bottom:2px; }
-  #home a { color:inherit; display:inline-flex; align-items:center; min-height:28px; }
+  #home a { color:inherit; display:inline-flex; align-items:center; justify-content:center; min-height:28px; min-width:28px; }
   @media (pointer: coarse) { #home a { min-height:44px; } }
   summary { padding-block:6px; cursor:pointer; }
   .touch .kbd-only { display:none; }
@@ -174,60 +286,97 @@
     summary { padding-block:13px; } /* display を変えると開閉の三角が消えるので、余白で高さを取る */
     label.chk { min-height:44px; }
     label.chk input { width:20px; height:20px; }
-    #home a, #result .brag .btnlike { min-height:44px; }
+    #home a, #result .brag .btnlike, #endKofi .kofi .btnlike, #endKofi .kofi button, #endKofi .fbline a, .share button, #endActs button, #btnEndOpen { min-height:44px; }
+    #endKofi .kofi button, #endClose { min-width:44px; }
+
   }
   @media (max-width: 760px) {
+    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
+    #btnEndOpen { padding:4px 10px; font-size:13px; }
+    #btnRematchBar { display:none; }  /* スマホは帯が狭いので、Game overの窓と下のActions欄（#btnRematch）から */
     body { flex-direction:column; height:auto; }
-    /* 盤と操作欄（Score・引いたタイル）で1画面に収める。高さは操作欄に合わせて画面側で決める */
+    /* 盤とActions欄（Score・Tile drawn）で1画面に収める。高さはActions欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #hint { position:static; max-width:none; border-radius:0; border-width:0 0 1px; padding:4px 10px; font-size:13px; line-height:1.45; height:calc(2.9em + 9px); flex:none; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
-    canvas#board { flex:1; min-height:0; }
+    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* スマホは案内文を2行に収めるため札（Your turn）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
+    #turnTag { display:none !important; }
+    #turnActs { display:none; }
+    #hint { font-size:13px; line-height:1.45; height:2.9em; max-height:none; flex:1; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
     /* 盤の上のボタンは右下に縦に小さくまとめ、盤をふさがない（指で使う端末ではZoom in・Zoom outは2本指で行うので隠す） */
-    #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:column; align-items:stretch; gap:4px; }
+    #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
     #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
     .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
-    /* 再生中の操作欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
+    /* 再生中のActions欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
     #rpGraph { height:40px; }
     #rpNote { height:4.5em; overflow-y:auto; }
-    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #replayBar > .row:last-child { order:3; }
+    #rpEvalLbl { order:2; margin-top:0; font-size:12.5px; } #rpDeck { order:3; } #replayBar > .row:last-child { order:3; }
     aside { width:auto; border-left:0; border-top:1px solid var(--line); overflow:visible; padding:8px 10px; gap:8px; }
-    #scoreSec { order:-3; } #tileSec { order:-2; } #result { order:-1; } #foot { order:10; }
-    /* 再生中は ◀ ▶ をScoreのすぐ下に出し、盤と同じ1画面に収める（引いたタイルの欄は畳む） */
+    #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
+    /* 再生中は ◀ ▶ をScoreのすぐ下に出し、盤と同じ1画面に収める（Tile drawnの欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
     #scoreSec h2, #coachBox { display:none; }
+    /* スマホの札は横に2つ（左がYou、右がAI）。手番のHumanの札にタイルを出す */
+    .score { flex-direction:row; }
+    #boxAi { order:0; }
     .score b { font-size:18px; }
-    .score > div { padding:3px 8px; }
+    .score > div { padding:3px 8px; min-height:66px; }
+    .score > div:has(#curBox) { padding-right:70px; }
+    .score #curBox { right:4px; }
     .score small { display:inline; margin-right:4px; }
-    /* スマホは枠を付けない（操作欄が高くなると盤が狭くなる） */
+    /* スマホは枠を付けない（Actions欄が高くなると盤が狭くなる） */
     #tileSec { border:0; border-radius:0; padding:0; }
+    #tileSec[data-who] { padding-left:10px; }
     #tileSec h2 { margin-bottom:4px; }
-    #cur { width:76px !important; height:76px !important; }
-    /* スマホではRotate・Confirmは盤の上（#tileBar）で行うので、操作欄の同じボタンは隠して盤を広く取る */
+    #cur { width:60px !important; height:60px !important; }
+    /* スマホではRotate・Confirmは盤の上（#tileBar）で行うので、Actions欄の同じボタンは隠して盤を広く取る */
     .dupctl { display:none !important; }
-    #pieceBtns { display:none; }
-    #pieceDock { display:flex; position:absolute; left:0; right:0; bottom:0; z-index:2; gap:6px; padding:6px 8px; overflow-x:auto; background:color-mix(in srgb, var(--panel) 92%, transparent); border-top:1px solid var(--line); box-shadow:0 -2px 8px rgba(0,0,0,.12); }
-    #pieceDock:empty { display:none; }
-    #pieceDock button { flex:none; min-height:44px; font-size:14px; padding:4px 12px; white-space:nowrap; }
-    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルの操作バーやミープル選びと重ならないように） */
+    #pieceDock button { min-height:44px; }
+    /* 仮置き・ミープルを選ぶ間は、右下の盤のボタンを隠す（タイルのActionsバーやミープル選びと重ならないように） */
     #stage:has(#pieceDock:not(:empty)) #viewBtns, #stage:has(#tileBar:not([hidden])) #viewBtns { display:none; }
-    /* 細い画面でも「Hint」「Undo」を1行に並べ、操作欄を低くする */
+    /* 細い画面でも「Hint」「Undo」を1行に並べ、Actions欄を低くする */
     #tileCtl .row:not(#pieceBtns) { gap:6px; flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) button { padding:6px 9px; white-space:nowrap; }
-    #featInfo { height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; }
+    #featInfo, #featInfo:empty { display:block; height:54px; min-height:0; overflow-y:auto; font-size:12px; line-height:1.45; margin-top:2px; }
+    /* 下のボタン列（よく使うActions）。盤と札と同じ1画面に入れる（高さは layoutMobile で差し引く） */
+    #botNav { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:5; background:var(--panel); border-top:1px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+    #botNav button { flex:1; border:0; border-radius:0; background:transparent; padding:4px 0 6px; font-size:12px; color:var(--muted); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; }
+    #botNav button b { font-size:18px; line-height:1.2; font-weight:normal; color:var(--ink); }
+    #botNav button:disabled b { opacity:.45; }
+    aside { padding-bottom:calc(64px + env(safe-area-inset-bottom)); }
     /* 読みの欄は低く（盤を狭くしない） */
-    #readSec { padding:4px 8px; gap:2px; } #readGraph { height:28px; }
+    #readSec { padding:6px 8px; gap:4px; } #readGraph { height:56px; }
+    #evalBar { padding:3px 10px; font-size:12px; gap:6px; } #evalBar .tr { height:10px; }
   }
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Carcassonne Primer"><meta property="og:title" content="Play the AI | Carcassonne Primer"><meta property="og:description" content="Play two-player Carcassonne (base game) against a strong AI in your browser. Free, no sign-up. In beginner mode the AI grades each move, and after the game you can review your costliest moves."><meta property="og:url" content="https://satou-aaaaa.github.io/carcassonne-research/en/play.html"><meta property="og:image" content="https://satou-aaaaa.github.io/carcassonne-research/en/og-card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/play.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html">
-<script>(function(){var K="site-lang",cur="en",alt="../play.html",s=null;try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';var want=s||(/^ja\b/i.test(l)?'ja':'en');if(want!==cur){location.replace(alt+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}})})();</script>
+<link rel="alternate" hreflang="ja" href="https://satou-aaaaa.github.io/carcassonne-research/play.html"><link rel="alternate" hreflang="en" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html"><link rel="alternate" hreflang="de" href="https://satou-aaaaa.github.io/carcassonne-research/de/play.html"><link rel="alternate" hreflang="fr" href="https://satou-aaaaa.github.io/carcassonne-research/fr/play.html"><link rel="alternate" hreflang="es" href="https://satou-aaaaa.github.io/carcassonne-research/es/play.html"><link rel="alternate" hreflang="it" href="https://satou-aaaaa.github.io/carcassonne-research/it/play.html"><link rel="alternate" hreflang="pt" href="https://satou-aaaaa.github.io/carcassonne-research/pt/play.html"><link rel="alternate" hreflang="nl" href="https://satou-aaaaa.github.io/carcassonne-research/nl/play.html"><link rel="alternate" hreflang="pl" href="https://satou-aaaaa.github.io/carcassonne-research/pl/play.html"><link rel="alternate" hreflang="ru" href="https://satou-aaaaa.github.io/carcassonne-research/ru/play.html"><link rel="alternate" hreflang="zh-Hans" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hans/play.html"><link rel="alternate" hreflang="zh-Hant" href="https://satou-aaaaa.github.io/carcassonne-research/zh-hant/play.html"><link rel="alternate" hreflang="ko" href="https://satou-aaaaa.github.io/carcassonne-research/ko/play.html"><link rel="alternate" hreflang="cs" href="https://satou-aaaaa.github.io/carcassonne-research/cs/play.html"><link rel="alternate" hreflang="sk" href="https://satou-aaaaa.github.io/carcassonne-research/sk/play.html"><link rel="alternate" hreflang="ro" href="https://satou-aaaaa.github.io/carcassonne-research/ro/play.html"><link rel="alternate" hreflang="el" href="https://satou-aaaaa.github.io/carcassonne-research/el/play.html"><link rel="alternate" hreflang="hu" href="https://satou-aaaaa.github.io/carcassonne-research/hu/play.html"><link rel="alternate" hreflang="fi" href="https://satou-aaaaa.github.io/carcassonne-research/fi/play.html"><link rel="alternate" hreflang="nb" href="https://satou-aaaaa.github.io/carcassonne-research/nb/play.html"><link rel="alternate" hreflang="et" href="https://satou-aaaaa.github.io/carcassonne-research/et/play.html"><link rel="alternate" hreflang="lv" href="https://satou-aaaaa.github.io/carcassonne-research/lv/play.html"><link rel="alternate" hreflang="ca" href="https://satou-aaaaa.github.io/carcassonne-research/ca/play.html"><link rel="alternate" hreflang="uk" href="https://satou-aaaaa.github.io/carcassonne-research/uk/play.html"><link rel="alternate" hreflang="sv" href="https://satou-aaaaa.github.io/carcassonne-research/sv/play.html"><link rel="alternate" hreflang="da" href="https://satou-aaaaa.github.io/carcassonne-research/da/play.html"><link rel="alternate" hreflang="tr" href="https://satou-aaaaa.github.io/carcassonne-research/tr/play.html"><link rel="alternate" hreflang="bg" href="https://satou-aaaaa.github.io/carcassonne-research/bg/play.html"><link rel="alternate" hreflang="hr" href="https://satou-aaaaa.github.io/carcassonne-research/hr/play.html"><link rel="alternate" hreflang="lt" href="https://satou-aaaaa.github.io/carcassonne-research/lt/play.html"><link rel="alternate" hreflang="sl" href="https://satou-aaaaa.github.io/carcassonne-research/sl/play.html"><link rel="alternate" hreflang="sr" href="https://satou-aaaaa.github.io/carcassonne-research/sr/play.html"><link rel="alternate" hreflang="ar" href="https://satou-aaaaa.github.io/carcassonne-research/ar/play.html"><link rel="alternate" hreflang="hi" href="https://satou-aaaaa.github.io/carcassonne-research/hi/play.html"><link rel="alternate" hreflang="bn" href="https://satou-aaaaa.github.io/carcassonne-research/bn/play.html"><link rel="alternate" hreflang="id" href="https://satou-aaaaa.github.io/carcassonne-research/id/play.html"><link rel="alternate" hreflang="ms" href="https://satou-aaaaa.github.io/carcassonne-research/ms/play.html"><link rel="alternate" hreflang="vi" href="https://satou-aaaaa.github.io/carcassonne-research/vi/play.html"><link rel="alternate" hreflang="th" href="https://satou-aaaaa.github.io/carcassonne-research/th/play.html"><link rel="alternate" hreflang="fa" href="https://satou-aaaaa.github.io/carcassonne-research/fa/play.html"><link rel="alternate" hreflang="ur" href="https://satou-aaaaa.github.io/carcassonne-research/ur/play.html"><link rel="alternate" hreflang="x-default" href="https://satou-aaaaa.github.io/carcassonne-research/en/play.html">
+<script>(function(){var K="site-lang",cur="en",H={"ja": "../play.html", "de": "../de/play.html", "fr": "../fr/play.html", "es": "../es/play.html", "it": "../it/play.html", "pt": "../pt/play.html", "nl": "../nl/play.html", "pl": "../pl/play.html", "ru": "../ru/play.html", "zh-Hans": "../zh-hans/play.html", "zh-Hant": "../zh-hant/play.html", "ko": "../ko/play.html", "cs": "../cs/play.html", "sk": "../sk/play.html", "ro": "../ro/play.html", "el": "../el/play.html", "hu": "../hu/play.html", "fi": "../fi/play.html", "nb": "../nb/play.html", "et": "../et/play.html", "lv": "../lv/play.html", "ca": "../ca/play.html", "uk": "../uk/play.html", "sv": "../sv/play.html", "da": "../da/play.html", "tr": "../tr/play.html", "bg": "../bg/play.html", "hr": "../hr/play.html", "lt": "../lt/play.html", "sl": "../sl/play.html", "sr": "../sr/play.html", "ar": "../ar/play.html", "hi": "../hi/play.html", "bn": "../bn/play.html", "id": "../id/play.html", "ms": "../ms/play.html", "vi": "../vi/play.html", "th": "../th/play.html", "fa": "../fa/play.html", "ur": "../ur/play.html"},s=null;function pick(l){l=(l||'').toLowerCase();if(/^zh-(tw|hk|mo|hant)/.test(l))l='zh-hant';else if(/^zh/.test(l))l='zh-hans';else{l=l.split('-')[0];if(l==='no'||l==='nn')l='nb'}var c=[cur].concat(Object.keys(H));for(var i=0;i<c.length;i++)if(c[i].toLowerCase()===l)return c[i];return null}try{s=localStorage.getItem(K)}catch(e){}if(!/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)){var want=s&&(s===cur||H[s])?s:null;if(!want){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var j=0;j<ls.length&&!want;j++)want=pick(ls[j]);want=want||'en'}if(want!==cur&&H[want]){location.replace(H[want]+location.search+location.hash);return}}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-lang]');if(a)try{localStorage.setItem(K,a.getAttribute('data-lang'))}catch(e){}var d=document.querySelectorAll('details.langs[open]');for(var k=0;k<d.length;k++)if(!d[k].contains(e.target))d[k].open=false})})();</script>
+<style id="lang-menu">
+details.langs { position: relative; display: inline-block; }
+details.langs > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--line, #ccc); border-radius: 999px; color: var(--muted, #555); white-space: nowrap; }
+details.langs > summary::-webkit-details-marker { display: none; }
+details.langs > summary::after { content: "▾"; font-size: .8em; }
+details.langs > summary:hover, details.langs > summary:focus-visible { color: var(--ink, #222); border-color: var(--field, #6a8f3a); outline: none; }
+details.langs .langmenu { position: fixed; inset-inline: max(16px, calc(50vw - 23em)); top: max(16px, 8vh); z-index: 1000; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 2px; max-height: calc(100vh - 2 * max(16px, 8vh)); overflow-y: auto; overscroll-behavior: contain; padding: 6px; background: var(--paper, #fff); border: 1px solid var(--line, #ccc); border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.18); text-align: start; }
+details.langs .langmenu a { display: flex; align-items: center; min-height: 36px; padding: 2px 12px; border-radius: 8px; color: var(--ink, #222); text-decoration: none; font-size: 14px; }
+details.langs .langmenu a:hover, details.langs .langmenu a:focus-visible { background: var(--line, #eee); outline: none; }
+details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--line, #eee); }
+@media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
+html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
+</style>
 </head>
 <body>
 <div id="stage">
-  <div id="hint">Loading…</div>
-  <canvas id="board"></canvas>
+  <!-- 手番の帯: 誰の番か・次にやること・HintとUndo（Board Game Arena の上の帯と同じ役割） -->
+  <div id="turnBar"><span id="turnTag" hidden></span><div id="hint">Loading…</div><span id="turnActs">
+    <button id="btnHint" disabled title="Preview where the AI would place">Hint</button>
+    <button id="btnBack" disabled title="Undo your last move and the AI's reply">Undo</button>
+  </span><button type="button" id="btnRematchBar" hidden title="Same tile order, swap first/second player with the AI and play again"><span aria-hidden="true">🔁</span> Rematch, same tiles, seats swapped</button><button type="button" id="btnEndOpen" class="primary" hidden>Result & next game</button></div>
+  <div id="evalBar" hidden title="Sharakusonne's win chance (left: you, right: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
+  <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Zoom in" aria-label="Zoom in">+</button>
     <button id="btnZoomOut" title="Zoom out" aria-label="Zoom out">−</button>
@@ -245,7 +394,7 @@
 <aside>
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">New game</button>
-    <button id="btnRematch" hidden>Rematch, same tiles, seats swapped</button>
+    <button id="btnRematch" hidden title="Same tile order, swap first/second player with the AI and play again"><span aria-hidden="true">🔁</span> Rematch, same tiles, seats swapped</button>
     <button id="btnOpenRec" type="button" hidden title="Replay a finished game or a saved record move by move">Replay a game</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
@@ -261,6 +410,7 @@
     <div id="rpGraphBox"><div class="cap">Balance: projected margin for the human (if the game ended now). Tap to jump to that move</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Balance chart"></svg><span class="lead up" id="rpLeadUp">▲ Human ahead</span><span class="lead dn" id="rpLeadDn">▼ AI ahead</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Show the AI's evaluation of each move (where the AI would play and how many points were lost)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpDeck" hidden title="Play the same tile order as this record yourself (you choose your seat)"><span aria-hidden="true">🔁</span> Play this draw pile</button>
     <div class="row"><button type="button" id="rpLink" title="Copy a link anyone can use to replay this game">Copy replay link</button><button type="button" id="rpClose">Stop replay</button></div>
   </div>
   <div id="result" hidden></div>
@@ -272,20 +422,26 @@
     </div>
   </div>
   <div id="readSec" hidden>
+    <div><b>Win chance over the game</b> (Sharakusonne's reading)</div>
     <div id="readLine" aria-live="polite"></div>
-    <svg id="readGraph" viewBox="0 0 300 40" preserveAspectRatio="none" role="img" aria-label="How Sharakusonne's reading changed"></svg>
+    <div id="readGraphWrap"><svg id="readGraph" viewBox="0 0 300 72" preserveAspectRatio="none" role="img" aria-label="How Sharakusonne's reading changed"></svg><span class="lead up" id="readUp"></span><span class="lead dn" id="readDn"></span></div>
+    <div id="readAxis"><span>Move 1</span><span>dotted line = 50%</span><span id="readAxEnd"></span></div>
+    <div id="readMove" aria-live="polite"></div>
+    <div id="readSum"></div>
     <div id="readKey"></div>
     <details id="readHelp"><summary>How to read it</summary>
       <p>This is what Sharakusonne (the deep-learning AI) predicts at a glance from the current board. It does not search ahead, so it can differ a little from how the AI rates the moves it actually plays.</p>
       <p><b>Win chance</b> is how likely you are to win if both sides play well from here. <b>Predicted margin</b> is the expected score difference at the end of the game, like the point count in Go. The graph shows how they moved turn by turn.</p>
       <p><b>Board colors</b> show who is likely to end up scoring each city, road, field and monastery (like territory in Go). Your color or the AI's color means that player, yellow means both share it, and no color means nobody is expected to score it. Darker means more confident. Color on a feature with no meeple yet means the AI expects someone to claim it later.</p>
       <p>Compare it with your own judgment. Where a single move shifts the colors or the margin a lot, that move was a turning point.</p>
+      <p><b>The win-chance bar</b> (above the board) shows your chance on the left and the AI's on the right.</p>
+      <p><b>Blunders and dubious moves</b> are judged by how much your move lowered your win chance (the same idea as lichess and chess.com in chess). The chance before the move is compared with the chance right after it, averaged over every tile the AI could draw next so that the luck of the draw is left out. A drop of 15% or more is a blunder, 8% or more is dubious. They are the red and orange dots on the graph and the marks in the move list. Take a marked move back with “Undo” and compare it with “Hint” to see what went wrong.</p>
     </details>
   </div>
   <div id="tileSec">
-    <h2>Tile drawn (<span id="deckLeft">-</span> left in the bag)</h2>
+    <h2><span id="tileWho">Tile drawn</span><span class="deck"> (<span id="deckLeft">-</span> left in the bag)</span></h2>
     <div id="tilebox">
-      <canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas>
+      <div id="curBox"><canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas><span id="curWait" hidden>Thinking…</span></div>
       <div id="tileCtl">
         <div class="row dupctl">
           <button id="btnRot">Rotate<kbd class="kbd-only">R</kbd></button>
@@ -293,43 +449,80 @@
         </div>
         <div class="row" id="pieceBtns"></div>
         <div class="row dupctl"><button class="primary" id="btnOk" disabled>Confirm<kbd class="kbd-only" style="color:inherit">Enter</kbd></button></div>
-        <div class="row">
-          <button id="btnHint" disabled title="Preview where the AI would place">Hint</button>
-          <button id="btnBack" disabled title="Undo your last move and the AI's reply">Undo</button>
-        </div>
       </div>
     </div>
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
-  <div id="logSec">
+  <div id="infoTabs" role="tablist">
+    <button type="button" role="tab" id="tabLog" data-tab="log">Moves</button>
+    <button type="button" role="tab" id="tabRemain" data-tab="remain">Tiles left <span id="tabDeck"></span></button>
+    <button type="button" role="tab" id="tabRules" data-tab="rules">Rules</button>
+  </div>
+  <div id="logSec" class="tabPanel">
     <h2>Move log</h2>
     <div id="log" title="Tap a row to show it on the board"></div>
   </div>
-  <details id="remainSec">
-    <summary>Tiles left in the bag (public information)</summary>
+  <div id="remainSec" class="tabPanel">
+    <h2>Tiles left in the bag (public information)</h2>
     <div id="remain"></div>
-  </details>
+  </div>
+  <div id="rulesSec" class="tabPanel">
+    <h2>Rules used by this engine (editions differ)</h2>
+    <ul style="padding-left:18px;margin:6px 0">
+      <li>Base game, 72 tiles, two players. 7 meeples each.</li>
+      <li>Completed: city = tiles × 2 + shields × 2, road = tiles, monastery = 9.</li>
+      <li>End of game: unfinished cities and roads score 1 per tile (city shields 1 each), monasteries 1 + filled neighbours, farmers 3 per adjacent completed city.</li>
+      <li>The side with the most meeples scores (ties: both score in full).</li>
+      <li>Meeples on the board: standing ones are on cities, roads and monasteries; lying ones are farmers on fields (as in the real game). The Areas button shades every claimed feature in its owner's colour (yellow when tied).</li>
+      <li>A tile that fits nowhere is discarded and redrawn (same player's turn).</li>
+      <li>Controls: tap a green square to place the tile → rotate with ⟳ just below the tile or by tapping the tile again (it cycles through legal rotations only) → pick a meeple spot with a circle or button → ✓ Confirm (tapping the chosen circle again also confirms). ✕ cancels the placement.</li>
+      <li>“Hint” previews how the AI would place. “Undo” takes back your last move (the local version records how often, and those games are left out of strength statistics).</li>
+      <li>“Rematch, same tiles, seats swapped” replays the same tile order with you and the AI swapping first and second player. Choose it from the end-of-game window or the “New game” window. Comparing how the AI used the same tiles helps you improve without the luck of the draw.</li>
+      <li>While replaying a record, “Play this draw pile” lets you play the same tile order (also works with records from Everyone’s games). At the end, the original record’s score is shown next to yours.</li>
+      <li>Hover over an empty square (tap on a phone) to see how many tiles left in the bag fit it.</li>
+      <li>Drag to move the board; zoom with the wheel (on a phone, pinch with two fingers, and move them to pan at the same time) or the +/− buttons. Hover over a placed meeple (tap on a phone) to see its feature and points.</li>
+    </ul>
+  </div>
   <div id="foot">
-    <details>
-      <summary>Rules used by this engine (editions differ)</summary>
-      <ul style="padding-left:18px;margin:6px 0">
-        <li>Base game, 72 tiles, two players. 7 meeples each.</li>
-        <li>Completed: city = tiles × 2 + shields × 2, road = tiles, monastery = 9.</li>
-        <li>End of game: unfinished cities and roads score 1 per tile (city shields 1 each), monasteries 1 + filled neighbours, farmers 3 per adjacent completed city.</li>
-        <li>The side with the most meeples scores (ties: both score in full).</li>
-        <li>Meeples on the board: standing ones are on cities, roads and monasteries; lying ones are farmers on fields (as in the real game). The Areas button shades every claimed feature in its owner's colour (yellow when tied).</li>
-        <li>A tile that fits nowhere is discarded and redrawn (same player's turn).</li>
-        <li>Controls: tap a green square to place the tile → rotate with ⟳ just below the tile or by tapping the tile again (it cycles through legal rotations only) → pick a meeple spot with a circle or button → ✓ Confirm (tapping the chosen circle again also confirms). ✕ cancels the placement.</li>
-        <li>“Hint” previews how the AI would place. “Undo” takes back your last move (the local version records how often, and those games are left out of strength statistics).</li>
-        <li>Hover over an empty square (tap on a phone) to see how many tiles left in the bag fit it.</li>
-        <li>Drag to move the board; zoom with the wheel (on a phone, pinch with two fingers, and move them to pan at the same time) or the +/− buttons. Hover over a placed meeple (tap on a phone) to see its feature and points.</li>
-      </ul>
-    </details>
-    <div id="home" class="local-only"><nav aria-label="Site pages"><a href="./">← Carcassonne Primer</a><a href="learn/">Course</a><a href="research/">Research</a><a href="research/games.html">Community Games</a><a class="lang" href="../play.html" hreflang="ja" lang="ja" data-lang="ja" title="日本語に切り替え">日本語</a></nav>The AI thinks inside your browser.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Support this site on Ko-fi</a></div>
+    <div id="home" class="local-only"><nav aria-label="Site pages"><a href="./">← Carcassonne Primer</a><a href="learn/">Course</a><a href="research/">Research</a><a href="research/games.html">Community Games</a><details class="langs lang"><summary aria-label="Language: English"><span aria-hidden="true">🌐</span>English</summary><div class="langmenu" role="group" aria-label="Language"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="play.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>The AI thinks inside your browser.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Support this site on Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Send feedback or report a bug (no name or email needed; the form is in Japanese, but any language is fine)</a></div>
   </div>
 </aside>
+<!-- スマホの下のボタン列（よく使うActionsを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
+<nav id="botNav" aria-label="Actions">
+  <button type="button" id="navHint" title="Preview where the AI would place"><b aria-hidden="true">💡</b>Hint</button>
+  <button type="button" id="navBack" title="Undo your last move and the AI's reply"><b aria-hidden="true">↶</b>Undo</button>
+  <button type="button" id="navLog" title="Show the move log"><b aria-hidden="true">📜</b>Moves</button>
+  <button type="button" id="navRemain" title="Show the tiles left in the bag"><b aria-hidden="true">🀫</b><span><span id="navDeck">-</span> left</span></button>
+  <button type="button" id="navMenu" title="New game, replays and site pages"><b aria-hidden="true">☰</b>Menu</button>
+</nav>
 
+<!-- Game overの窓（chess.com・BGA のGame over画面と同じ役割）: 結果・次の対局・振り返り・Movesの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Result & next game」で開き直せる -->
+<dialog id="endDlg" aria-labelledby="endHead">
+  <button type="button" id="endClose" aria-label="Close and view the board" title="Close and view the board">✕</button>
+  <div id="endHead"></div>
+  <div class="ecol">
+    <form id="nextBox" hidden>
+      <b>Next game</b>
+      <div class="nrow">
+      <label>Seat<select id="nSeat"><option value="0">First (red)</option><option value="1">Second (blue)</option></select></label>
+      <label>AI strength<select id="nLevel"></select></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="nCoach"> Beginner mode (the AI grades each move)</label>
+      <div class="row"><button class="primary" id="btnNext">Start with these settings</button><button type="button" id="btnNextMore" title="Open the full settings (tile order seed, etc.)">More settings</button></div>
+    </form>
+    <div id="rematchBox" hidden>
+      <div id="pairSum"></div>
+      <button type="button" id="endRematch" title="Same tile order, swap first/second player with the AI and play again"><span aria-hidden="true">🔁</span> Rematch, same tiles, seats swapped</button>
+      <p class="note">Same tile order, seats swapped: compare with the AI without the luck of the draw</p>
+    </div>
+    <div class="row" id="endActs"><button type="button" id="endReplay" title="Step through the moves again">Review</button><button type="button" id="endBoard">View the board</button></div>
+  </div>
+  <div class="ecol">
+    <div id="recPop" hidden></div>
+    <div id="endKofi"></div>
+  </div>
+</dialog>
 <dialog id="recDlg">
   <form method="dialog">
     <h3 style="margin-top:0">Replay a game</h3>
@@ -345,6 +538,8 @@
     <h3 style="margin-top:0">New game</h3>
     <p id="newWarn" role="alert" hidden>A game is in progress. Starting a new one ends it, and you can't continue it later.</p>
     <label class="server-only">Your name (for the record)</label><input class="server-only" id="fName" placeholder="e.g. Alex">
+    <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Play with the same draw pile as the record being replayed</label>
+    <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Same draw pile as the current game, rematch with seats swapped</label>
     <label>Seat</label>
     <select id="fSeat"><option value="0">First (red)</option><option value="1">Second (blue)</option></select>
     <label>AI strength</label><select id="fLevel"></select>
@@ -372,7 +567,7 @@
 const $ = id => document.getElementById(id);
 const KIND_JA = {C:"City", R:"Road", F:"Field", M:"Monastery"};
 const PCOL = ["#d64541", "#2f6fd6"];
-let rpTimer = null;  // 棋譜の自動再生のタイマー（下の rpToggle）
+let rpTimer = null;  // Movesの自動再生のタイマー（下の rpToggle）
 const COACH = "#8e44ad";
 const TOUCH = matchMedia("(hover: none)").matches;
 if (TOUCH) document.documentElement.classList.add("touch");
@@ -638,7 +833,7 @@ function drawOffMarks(W, H) {
   const t = offMarks.length ? (vis ? `Tap a green square to place the tile. More are off screen: tap a green arrow` : `The squares where the tile fits are off screen. Tap a green arrow to go there`) : "Tap a green square to place the tile (you can rotate it afterwards)";
   if ($("hint").textContent !== t) setHint(t);
 }
-// 仮置きしたタイルの下（入らなければ上）に操作バーを出す。盤の外にはみ出さないよう寄せる
+// 仮置きしたタイルの下（入らなければ上）にActionsバーを出す。盤の外にはみ出さないよう寄せる
 function placeTileBar() {
   const bar = $("tileBar"), show = !!(G && pending && myTurn());
   if (bar.hidden === show) bar.hidden = !show;
@@ -714,8 +909,8 @@ function setAreas(on) {
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
 // ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
-// 勝率・予測点差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
-// 網が予測点差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
+// 勝率・Predicted margin（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
+// 網がPredicted margin・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
 const readKeyOf = () => G ? (G.replay ? "r" + G.replay.ply : "p" + G.seed + ":" + G.human_seat + ":" + G.board.length + ":" + G.player) : null;
 // 今の盤面の帰属の読み（x,y,断片 → [誰もいない, 先手, 後手, 両方]）。読みが今の盤面のものでなければ null
@@ -751,7 +946,7 @@ function setRead(on) {
 // 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
 function refreshRead() {
   const sec = $("readSec");
-  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; return; }
+  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; setBar(false); markLog(null); return; }
   sec.hidden = false;
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
@@ -767,42 +962,120 @@ function refreshRead() {
     .catch(err => { if (readKeyNow === key) $("readLine").textContent = "Could not get the reading: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
+// 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
+function setBar(on) {
+  if ($("evalBar").hidden === !on) return;
+  $("evalBar").hidden = !on;
+  resize();
+}
+// Human's moveの良し悪し（lichess・chess.com のBlunderの判定と同じく、勝率の下がり幅で決める）。
+// 手の前の勝率（Humanの番の読み）と、手の直後の勝率（次に引くタイルの全種類で平均した after）を比べる
+const JUDGES = [{min: .15, name: "Blunder", color: "#c62828"}, {min: .08, name: "Dubious", color: "#ef6c00"}];
+function readJudges() {
+  const h = G.human_seat, at = new Map(readCurve.map(c => [c.ply, c])), out = new Map();
+  for (const c of readCurve) {
+    const b = at.get(c.ply - 1);
+    if (c.after === null || c.after === undefined || !b) continue;
+    const before = h === 0 ? b.win : 1 - b.win, after = h === 0 ? c.after : 1 - c.after, drop = before - after;
+    out.set(c.ply, {ply: c.ply, before, after, drop, judge: JUDGES.find(j => drop >= j.min) || null});
+  }
+  return out;
+}
+let readPick = null;  // グラフの点を押して選んだ手（手数）。null ならHumanの直前の手
+const pct = v => Math.round(v * 100) + "%";
+const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
   const h = G.human_seat, me = G.replay ? "Human" : "You", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
+  const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
+  // 勝率のバー（読みが届くまでは前の値のまま）
+  const bar = $("evalBar");
+  setBar(true);
+  bar.style.setProperty("--me-c", PCOL[h]); bar.style.setProperty("--ai-c", PCOL[1 - h]);
+  if (r) {
+    const win = h === 0 ? r.win : 1 - r.win;
+    $("ebMe").textContent = `${me} ${pct(win)}`; $("ebAi").textContent = `${pct(1 - win)} ` + $("boxAi").querySelector("small").textContent;  // AIの名前はScore欄と同じ（言語ごとの訳）
+    $("ebFill").style.width = (win * 100).toFixed(1) + "%";
+    $("ebTrack").setAttribute("aria-label", `${me} win chance ${pct(win)}`);
+  } else if (!$("ebMe").textContent) { $("ebMe").textContent = me + " …"; $("ebAi").textContent = "… " + $("boxAi").querySelector("small").textContent; }
+  // Humanの直前の手（今の局面までに指した最後のHuman's move）の判定をバーの横にも出す
+  let last = null;
+  for (const [k, j] of judges) if (k <= nowPly && (!last || k > last.ply)) last = j;
+  const tag = last && last.judge && nowPly - last.ply <= 1 ? last : null;
+  $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${dropPct(tag)} ${tag.judge.name}</span>` : "";
   if (G.over) $("readLine").textContent = "The game is over. The graph shows how the reading changed.";
   else if (r) {
-    const win = h === 0 ? r.win : 1 - r.win;
-    let t = `Sharakusonne's reading: win chance for ${me} <b>${Math.round(win * 100)}%</b>`;
-    if (r.diff !== null) t += ` · predicted margin <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
+    let t = "";
+    if (r.diff !== null) t += `Predicted margin <b>${signed(h === 0 ? r.diff : -r.diff)}</b>`;
     if (r.score) t += ` (${me} ${Math.round(r.score[h])} − AI ${Math.round(r.score[1 - h])})`;
     $("readLine").innerHTML = t;
   }
+  // 選んだ手（無ければHumanの直前の手）の判定と、次にすること
+  const pick = readPick !== null && judges.has(readPick) ? judges.get(readPick) : last;
+  let mv = "";
+  if (pick) {
+    const d = Math.round(pick.after * 100) - Math.round(pick.before * 100), ds = (d > 0 ? "+" : d < 0 ? "−" : "±") + Math.abs(d);
+    mv = (pick.judge ? `<span class="rdTag" style="background:${pick.judge.color}">${pick.judge.name}</span> ` : "") +
+      `${me}, move ${pick.ply}: win chance <b>${pct(pick.before)} → ${pct(pick.after)}</b> (${ds}). `;
+    if (!pick.judge) mv += "No big loss.";
+    else if (G.replay) mv += "Step to this move to see where the AI would have placed.";
+    else if (!G.over && pick === last && G.can_undo) mv += "Try “Undo” and compare with “Hint”.";
+    else if (G.over) mv += "Use “Replay a game” to see where the AI would have placed.";
+  }
+  $("readMove").innerHTML = mv;
+  $("readMove").style.borderInlineStartColor = pick && pick.judge ? pick.judge.color : "";
+  const bad = [...judges.values()].filter(j => j.judge);
+  $("readSum").innerHTML = bad.length ? JUDGES.map(j => `<span><i style="background:${j.color}"></i>${j.name} ${bad.filter(b => b.judge === j).length}</span>`).join("") +
+    `<span>${G.replay ? "Click the graph to jump to that move" : "Click a dot on the graph to show that move on the board"}</span>` : "";
   $("readKey").innerHTML = readOwner() ? `<span><i style="background:${PCOL[h]}"></i>${me} likely</span><span><i style="background:${PCOL[1 - h]}"></i>AI likely</span><span><i style="background:#ffd600"></i>Both</span><span>darker = more confident</span>` : "";
-  drawReadGraph();
+  $("readUp").textContent = `▲ ${me} ahead`; $("readDn").textContent = "▼ AI ahead";
+  drawReadGraph(judges);
+  markLog(judges);
 }
-// 推移のグラフ: 予測点差（無ければ勝率 − 50%）を、上がHumanのリードになる向きで描く。再生中は押すとその手へ
-function drawReadGraph() {
+// Movesの行にBlunder・Dubiousの印を付ける（行の data-ply は、その手を指したあとの手数）
+function markLog(judges) {
+  for (const d of $("log").querySelectorAll("div[data-ply]")) {
+    const j = showRead && judges ? judges.get(+d.dataset.ply) : null, old = d.querySelector(".rdTag");
+    if (old) old.remove();
+    if (j && j.judge) d.insertAdjacentHTML("beforeend", `<span class="rdTag" style="background:${j.judge.color}">${j.judge.name} −${dropPct(j)}%</span>`);
+  }
+}
+// 推移のグラフ: 勝率（Predicted marginがあればそれ）を、上がHumanの有利になる向きで描く。Blunder・Dubiousは色の点。押すとその手へ（再生中）か、その手を盤で示す
+let readGraphTotal = 1;
+function drawReadGraph(judges) {
   const h = G.human_seat, useDiff = readCurve.some(c => c.diff !== null);
   const pts = readCurve.map(c => ({ply: c.ply, v: useDiff ? (h === 0 ? c.diff : -c.diff) : ((h === 0 ? c.win : 1 - c.win) - .5) * 100}));
-  if (pts.length < 2) { $("readGraph").innerHTML = ""; return; }
-  const total = G.replay ? G.replay.total : Math.max(...pts.map(p => p.ply), 1), m = Math.max(useDiff ? 10 : 25, ...pts.map(p => Math.abs(p.v)));
-  const X = k => (k / Math.max(1, total)) * 300, Y = v => 20 - (v / m) * 18;
+  if (pts.length < 2) { $("readGraph").innerHTML = ""; $("readAxis").classList.add("off"); return; }
+  $("readAxis").classList.toggle("off", useDiff);
+  const total = readGraphTotal = G.replay ? G.replay.total : Math.max(72, ...pts.map(p => p.ply));
+  const m = useDiff ? Math.max(10, ...pts.map(p => Math.abs(p.v))) : 50;
+  const X = k => (k / Math.max(1, total)) * 300, Y = v => 36 - (v / m) * 34;
   const line = pts.map(p => `${X(p.ply).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
-  const area = `${X(pts[0].ply).toFixed(1)},20 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},20`;
+  const area = `${X(pts[0].ply).toFixed(1)},36 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},36`;
   const cur = G.replay ? G.replay.ply : pts[pts.length - 1].ply, cx = X(cur).toFixed(1);
+  const at = new Map(pts.map(p => [p.ply, p]));
+  // 点は長さ0の線に丸い線端を付けて描く（グラフは縦横に伸び縮みするが、non-scaling-stroke なので丸のまま）
+  const dots = [...(judges || new Map()).values()].filter(j => j.judge && at.has(j.ply)).map(j =>
+    `<line class="dot" data-ply="${j.ply}" x1="${X(j.ply).toFixed(1)}" y1="${Y(at.get(j.ply).v).toFixed(1)}" x2="${X(j.ply).toFixed(1)}" y2="${Y(at.get(j.ply).v).toFixed(1)}" stroke="${j.judge.color}" stroke-width="${readPick === j.ply ? 12 : 8}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join("");
   $("readGraph").innerHTML =
-    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="20"/></clipPath><clipPath id="rdDn"><rect x="0" y="20" width="300" height="20"/></clipPath></defs>` +
+    `<defs><clipPath id="rdUp"><rect x="0" y="0" width="300" height="36"/></clipPath><clipPath id="rdDn"><rect x="0" y="36" width="300" height="36"/></clipPath></defs>` +
     `<polygon points="${area}" fill="${PCOL[h]}" fill-opacity=".28" clip-path="url(#rdUp)"/>` +
     `<polygon points="${area}" fill="${PCOL[1 - h]}" fill-opacity=".28" clip-path="url(#rdDn)"/>` +
-    `<line class="zero" x1="0" y1="20" x2="300" y2="20"/><polyline class="line" points="${line}"/>` +
-    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="40"/>`;
+    `<line class="zero" x1="0" y1="36" x2="300" y2="36"/><polyline class="line" points="${line}"/>` +
+    `<line class="cur" x1="${cx}" y1="0" x2="${cx}" y2="72"/>` + dots;
+  $("readAxEnd").textContent = `Move ${total}`;
   $("readGraph").setAttribute("aria-label", useDiff ? "Predicted margin over the game (up = human leads)" : "Win chance over the game (up = human ahead)");
 }
 $("readGraph").addEventListener("click", e => {
-  if (!G || !G.replay) return;
-  rpStop();
-  const b = e.currentTarget.getBoundingClientRect();
-  replayGoto(Math.round((e.clientX - b.left) / b.width * G.replay.total));
+  if (!G) return;
+  const b = e.currentTarget.getBoundingClientRect(), k = Math.round((e.clientX - b.left) / b.width * readGraphTotal);
+  if (G.replay) { rpStop(); replayGoto(Math.min(G.replay.total, Math.max(0, k))); return; }
+  // 対局中: 近いBlunder・Dubious（前後3手まで）を選び、その手を盤で示す
+  let best = null;
+  for (const j of readJudges().values()) if (j.judge && Math.abs(j.ply - k) <= 3 && (!best || Math.abs(j.ply - k) < Math.abs(best.ply - k))) best = j;
+  readPick = best ? best.ply : null;
+  const ev = best && G.events.find(v => v.ply === best.ply && v.x !== undefined);
+  if (ev) addAnim({type: "ping", x: ev.x, y: ev.y, dur: 1600});
+  renderRead(); requestDraw();
 });
 function pendingBoard() { return CarcFeatures.build(LIB, boardWith({x: pending.x, y: pending.y, t: G.current, v: pending.v})); }
 function pendingFeature(pi) { return pendingBoard().feature(pending.x, pending.y, pi); }
@@ -905,8 +1178,8 @@ function bounds(cells) {
 // 盤の上に重なるボタン・案内文の分だけ、上を空けて使う（PC。スマホのボタンは右下に小さく置く）
 function safeArea() {
   const r = cv.getBoundingClientRect(), mob = matchMedia("(max-width: 760px)").matches;
-  const dock = $("pieceDock"), dh = mob && dock.childElementCount ? dock.offsetHeight : 0;
-  return {w: r.width, top: mob ? 0 : 52, bottom: r.height - dh};
+  const dock = $("pieceDock"), dh = dock.childElementCount ? dock.offsetHeight : 0;
+  return {w: r.width, top: 0, bottom: r.height - dh};
 }
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
 // スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
@@ -978,9 +1251,9 @@ function dodgeButtons(to, focus) {
   return best;
 }
 
-// ---------- 操作 ----------
+// ---------- Actions ----------
 let drag = null;
-// ポインタ操作（マウス・タッチ共通）。2本指はピンチでZoom inZoom out
+// ポインタActions（マウス・タッチ共通）。2本指はピンチでZoom inZoom out
 const touches = new Map();
 let pinch = null;
 cv.addEventListener("pointerdown", e => {
@@ -1064,7 +1337,7 @@ function startPending(p, piece = null) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってZoom inする（ミープルの円を押しやすくする）。
-  // スマホでは、タイルとその下の操作バーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
+  // スマホでは、タイルとその下のActionsバーが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
   const big = TOUCH && view.s < 72, a = safeArea(), ns = big ? 84 : view.s, barH = 60;
   const L = cellLeft(p.x), T = cellTop(p.y);
   const hidden = isMobile() && (L < 0 || L + ns > a.w || T < a.top || T + ns + barH > a.bottom);
@@ -1193,8 +1466,49 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && (!prev || !prev.over) && matchMedia("(max-width: 760px)").matches) $("result").scrollIntoView({behavior: "smooth", block: "center"});
+  if (G && G.over && !G.replay && (!prev || (!prev.over && !prev.replay))) showEnd();
 }
+// Game overしたら、盤の正面にGame overの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
+const endDlg = $("endDlg");
+function showEnd(delay = 700) {
+  setTimeout(() => {
+    if (!G || !G.over || G.replay || endDlg.open || document.querySelector("dialog[open]")) return;
+    syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true;
+    document.body.dataset.endShown = recordId(G.record);
+    $("btnNext").focus();
+  }, delay);
+}
+function syncEnd() {
+  if (!G || !G.over || !G.record) return;
+  const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
+  const verdict = d > 0 ? "You win" : d < 0 ? "AI wins" : "Draw";
+  $("endHead").innerHTML = `<span class="verdict" style="color:${d > 0 ? PCOL[h] : d < 0 ? PCOL[a] : "inherit"}">${verdict}</span>` +
+    `<span class="sc">${G.scores[h]} − ${G.scores[a]}</span><span class="sub">AI: ${levelShort(G.record.level)}</span>`;
+  $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
+  $("pairSum").textContent = pairText();
+}
+// 同じ山札のほかの対局と点数を比べる: 元にしたMoves（再生から「Play this draw pile」）があればその点、
+// なければこのブラウザの最近の対局から、Seatを入れ替えた局は2局のTotal、同じSeatの局は前回の点
+function pairText() {
+  const r = G.record, deck = JSON.stringify(r.deck), same = x => x && JSON.stringify(x.deck) === deck && JSON.stringify(x.moves) !== JSON.stringify(r.moves);
+  if (same(compareRec)) { const o = compareRec, a = o.scores[o.human_seat], b = o.scores[1 - o.human_seat]; return `Original record (same pile): human ${a} − ${b} AI`; }
+  const recent = recentGames().map(g => g.rec).filter(same);
+  const o = recent.find(x => x.human_seat !== r.human_seat);
+  if (o) {
+    const ph = r.scores[r.human_seat] + o.scores[o.human_seat], pa = r.scores[1 - r.human_seat] + o.scores[1 - o.human_seat];
+    return `Total of the 2 games on the same pile with seats swapped: you ${ph} − ${pa} AI`;
+  }
+  const p = recent[0];
+  if (!p) return "";
+  const a = p.scores[p.human_seat], b = p.scores[1 - p.human_seat];
+  return `Previous game on the same pile and seat: you ${a} − ${b} AI`;
+}
+// 閉じたら上の帯に「Result & next game」を出す（Esc で閉じたときの close は少し遅れて届くので、ボタンではその場で出す）
+function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = false; }
+endDlg.addEventListener("close", endClosed);
+$("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
+$("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
@@ -1204,7 +1518,7 @@ function animateDiff(prev, next, sent) {
     addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay}); delay += 200;
   }
   const at = fresh.length ? fresh[fresh.length - 1] : null;
-  // 回収されたミープル = 完成した特徴（終局の一括回収は内訳表で示す）
+  // 回収されたミープル = 完成した特徴（Game overの一括回収は内訳表で示す）
   if (!next.over) {
     const ids = new Set(next.meeples.map(m => m.id)), B = CarcFeatures.build(LIB, next.board), done = new Set();
     for (const m of prev.meeples.concat(sent && sent.piece !== null ? [{x: sent.x, y: sent.y, piece: sent.piece, player: next.human_seat, id: -1}] : [])) {
@@ -1215,7 +1529,7 @@ function animateDiff(prev, next, sent) {
       addAnim({type: "flash", feature: f, color: "#ffd600", dur: 1500});
     }
   }
-  // 終局の一括Scoreは結果欄の内訳で示すので、浮き上がり表示はしない
+  // Game overの一括Scoreは結果欄の内訳で示すので、浮き上がり表示はしない
   for (const p of next.over ? [] : [0, 1]) {
     const d = next.scores[p] - prev.scores[p];
     if (d <= 0) continue;
@@ -1238,7 +1552,7 @@ function pieceLabel(pi, all) {
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
 function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Hint")).slice(-1)[0]?.text ?? "") : ""; }
-// 操作欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のHint（スマホ）の順
+// Actions欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のHint（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
@@ -1255,7 +1569,7 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { $("readSec").hidden = true; draw(); return; }
+  if (!G) { $("readSec").hidden = true; syncRecPop(); draw(); return; }
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
@@ -1266,33 +1580,50 @@ function refresh() {
   $("nameMe").textContent = mob ? (G.replay ? "Human" : G.name || "You") : `${G.replay ? "Human" : G.name || "You"} (${h === 0 ? "first, red" : "second, blue"})`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
-  $("deckLeft").textContent = G.deck_left;
+  $("deckLeft").textContent = $("navDeck").textContent = $("tabDeck").textContent = G.deck_left;
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
     d.className = ev.text.startsWith("Hint") ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Show on the board"; }
+    if (ev.ply !== undefined && !ev.text.startsWith("Hint")) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
   log.parentElement.hidden = !G.events.length;  // 空のMove log（対局の最初・再生の0手目）は場所を取らせない
-  // 引いたタイル（仮置き中はその向き、そうでなければ次に置くときの向き）
+  // Tile drawn（仮置き中はその向き、そうでなければ次に置くときの向き）
   const cc = $("cur").getContext("2d"); cc.clearRect(0, 0, 192, 192);
   const tileShown = G.current !== null && !inflight;
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
+  // 誰のタイルか（自分の番＝自分の色で「Your tile」、AI's turn＝AIの色で「AI's tile」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
+  const who = G.over || G.replay ? null : mine && !inflight ? h : a;
+  const ts = $("tileSec");
+  if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
+  else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
+  $("tileWho").textContent = who === null ? "Tile drawn" : who === h ? "Your tile" : "AI's tile";
+  $("curWait").hidden = who !== a || tileShown;  // AI's tileがまだ見えないときだけ「Thinking…」
+  // Tile drawnは手番のHumanの札の中に出す。盤の上の帯にも誰の番かを出す
+  const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
+  curB.hidden = who === null;
+  if (curB.parentElement !== box) box.appendChild(curB);
+  const tag = $("turnTag"), st = $("stage");
+  tag.hidden = !G.replay && who === null && !G.over;
+  tag.textContent = G.replay ? "Replay" : G.over ? "Game over" : who === h ? "Your turn" : "AI's turn";
+  if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
   $("btnHint").disabled = !mine || G.current === null;
   $("btnBack").disabled = !(G.can_undo && !busy && G.player === h);
   $("tbRot").disabled = $("btnRot").disabled;
+  $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   $("tbOk").title = pending ? (pending.piece !== null ? `Confirm (meeple on ${pieceLabel(pending.piece, pending.pieces)})` : "Confirm (no meeple)") : "Confirm";
   $("btnOk").firstChild.textContent = pending ? (pending.piece !== null ? `Confirm (meeple on ${pieceLabel(pending.piece, pending.pieces)})` : "Confirm (no meeple)") : "Confirm";
-  // ミープルの選択ボタン。PC は操作欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
-  // （スマホで操作欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
-  const pb = $(isMobile() ? "pieceDock" : "pieceBtns"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
+  // ミープルの選択ボタン。PC はActions欄（#pieceBtns）、スマホは盤の下の端に重ねた1行（#pieceDock、横に送れる）に出す
+  // （スマホでActions欄の高さが変わると盤の高さも変わり、押そうとしたタイルが指の下から動いてしまうため）
+  const pb = $("pieceDock"); $("pieceBtns").innerHTML = ""; $("pieceDock").innerHTML = "";
   if (mine && pending && pending.pieces.length) {
     for (const pi of [...pending.pieces, null]) {
       const b = document.createElement("button");
@@ -1304,8 +1635,9 @@ function refresh() {
     }
   }
   // 残りタイル
-  // 終局後は全部 ×0 で役に立たないので隠す（棋譜の再生中は途中の山札なので出す）
+  // Game over後は全部 ×0 で役に立たないので隠す（Replay中は途中の山札なので出す）
   $("remainSec").hidden = !!(G.over && !G.replay);
+  syncTabs();
   const rem = $("remain"); rem.innerHTML = "";
   LIB.forEach((t, i) => {
     const d = document.createElement("div"); if (!G.remaining[i]) d.className = "zero";
@@ -1319,6 +1651,7 @@ function refresh() {
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
   document.body.classList.toggle("over", !!(G.over && !G.replay));
+  syncRecPop();
   if (G.replay) {
     const r = G.replay;
     $("rpNum").textContent = `Move ${r.ply} / ${r.total}`;
@@ -1349,14 +1682,22 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("btnRematch").hidden = !G.over || !!G.replay;
+  $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
+  $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
+  const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
+  if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Seatは前の対局と入れ替えて先後を交互に）
+    $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;
+  }
+  nb.hidden = !showNext;
+  if (!showNext) { $("btnEndOpen").hidden = true; if (endDlg.open) endDlg.close(); }
+  else if (!endDlg.open && $("btnEndOpen").hidden && G.record && document.body.dataset.endShown === recordId(G.record)) $("btnEndOpen").hidden = false;
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
   layoutMobile();
   draw();
 }
-// 終局のScore内訳: Points from features completed during the game + 終局時のScore（未完成のCity・Road、Monastery、Field）
+// Game overのScore内訳: Points from features completed during the game + Game over時のScore（未完成のCity・Road、Monastery、Field）
 function resultHtml() {
   const h = G.human_seat, a = 1 - h, d = G.scores[h] - G.scores[a];
   const E = CarcFeatures.endScores(LIB, G.board, G.end_meeples || []);
@@ -1373,14 +1714,14 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${G.replay ? "Human" : "You"}</th><th style="color:${PCOL[a]}">AI</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Total", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Record saved.</div>`) +
-    // 学び（振り返り・再生）を先に、シェアと棋譜の提供はその下に
+    // 学び（振り返り・再生）を先に、シェアとMovesの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
-    (G.record ? shareHtml() : "");
+    (G.record && G.replay ? shareHtml() : "");
 }
-// 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・棋譜は入れない）。
+// 対戦結果をSNSに共有する（X の投稿画面を開くだけ。送信はしない。名前・Movesは入れない）。
 // X の Web Intent（https://docs.x.com/x-for-websites/post-button/guides/web-intent）: text・url・hashtags（# なし）を URL エンコードして渡す
-const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "en" ? "en/" : "") + "play.html";
+const SITE_PLAY = "https://satou-aaaaa.github.io/carcassonne-research/" + (document.documentElement.lang === "ja" ? "" : document.documentElement.lang.toLowerCase() + "/") + "play.html";
 function bragText() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h], lv = levelShort(r.level);
   if (me > ai) return `I beat the Carcassonne AI (${lv}) ${me} − ${ai}! Can you beat it too?`;
@@ -1388,11 +1729,26 @@ function bragText() {
   return `I drew with the Carcassonne AI (${lv}) ${me} − ${ai}! Can you beat it?`;
 }
 const BRAG_TAG = "Carcassonne";
-function bragXUrl() {
-  return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(SITE_PLAY)}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
+// 貼るリンク: 結果（点差）×AI strengthごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
+// X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
+// （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
+// 開いたHumanはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+const SHARE_CLOSE = 5, SHARE_BIG = 25;
+const SHARE_LEVELS = ["deep","strong","standard","greedy"];
+function shareResult(d) {
+  if (d === 0) return "draw";
+  const side = d > 0 ? "win" : "lose", a = Math.abs(d);
+  return a <= SHARE_CLOSE ? side + "-close" : a >= SHARE_BIG ? side + "-big" : side;
 }
-// リンクを貼ると、サイト共通のカード（docs/og-card.png、<head> の og:・twitter: は scripts/i18n.py の social_head）が出る。
-// X の投稿リンクには画像を付けられない（項目は text・url・hashtags など）ので、この対局の最終盤面は「Save board image」で渡す
+function bragUrl() {
+  const r = G.record, h = r.human_seat;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h]) + "-" + r.level + ".html");
+}
+function bragXUrl() {
+  return `https://x.com/intent/tweet?text=${encodeURIComponent(bragText())}&url=${encodeURIComponent(bragUrl())}&hashtags=${encodeURIComponent(BRAG_TAG)}`;
+}
+// X の投稿リンクには画像を付けられない（項目は text・url・hashtags など）ので、この対局の最終盤面そのものは「Save board image」で渡す
 let bragImg = null;  // {id, url}: 対局ごとに1回だけ描く
 function bragCanvas() {
   const r = G.record, h = r.human_seat, me = r.scores[h], ai = r.scores[1 - h];
@@ -1436,17 +1792,17 @@ function bragHtml() {
   const sheet = navigator.share ? `<button type="button" id="btnBragShare">Share via app</button>` : "";
   return `<div class="brag"><b>Share your result</b><div class="row"><a class="btnlike" id="btnBragX" href="${bragXUrl()}" target="_blank" rel="noopener">Share on X</a>${sheet}` +
     `<button type="button" id="btnBragSave">Save board image</button></div>` +
-    `<details class="fine"><summary>What gets posted</summary>This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and this page’s URL. To show your final board too, attach the saved image to your post.</details></div>`;
+    `<details class="fine"><summary>What gets posted</summary>This only opens the post screen; nothing is posted until you press Post. It includes just the score, the AI strength and a link to this game page. The link shows a picture card matched to your result, margin and AI strength (28 kinds). To show this game’s final board, attach the saved image to your post.</details></div>`;
 }
 function bragShare() {
-  navigator.share({text: bragText() + " #" + BRAG_TAG, url: SITE_PLAY}).catch(() => {});  // 閉じただけなら何もしない
+  navigator.share({text: bragText() + " #" + BRAG_TAG, url: bragUrl()}).catch(() => {});  // 閉じただけなら何もしない
 }
 function bragSave() {
   const link = document.createElement("a");
   link.href = bragImage().url; link.download = BRAG_FILE;
   document.body.appendChild(link); link.click(); link.remove();
 }
-// 終局の振り返り: 初心者モードの採点（G.review）から、いい手の数・損のTotal・損の大きかった手を出す。
+// Game overの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のTotal・損の大きかった手を出す。
 // 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
@@ -1485,8 +1841,51 @@ function markSent(rec, via) {
   const keep = Object.entries(m).sort((x, y) => y[1].t - x[1].t).slice(0, SENT_MAX);
   store.set(SENT_KEY, JSON.stringify(Object.fromEntries(keep)));
 }
-// 終局後の「棋譜を送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
+// Game over後の「Movesを送る」欄。Google フォーム（アカウント不要）は設定があるときだけ出す（data/human_games_form.json）
 // sent はこの対局を送ったときの記録（markSent）。送った対局は「送信済み」の欄にする
+// Game overしたら、Movesを研究に送る欄（Google フォーム）を右の欄（スマホは盤の下の欄）の一番上に出す。どの端末でもスクロールせずに見える
+// （2026-12 satou「Movesを送る仕組みを一番見やすく」）。公開されること・任意・名前が出ないことは送る前に同じ欄で示す（shareHtml）
+let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
+function syncRecPop() {
+  const box = $("recPop");
+  const id = G && G.over && G.record && !G.replay ? recordId(G.record) : null;
+  if (!id) { box.hidden = true; box.innerHTML = ""; return; }
+  box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
+  box.innerHTML = shareHtml(); box.hidden = false;
+}
+// 応援（Ko-fi）はGame overの窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだはClose
+const KOFI_URL = "https://ko-fi.com/satouaaaaa";
+let kofiClosed = null;
+function kofiHtml() {
+  const home = $("home");
+  if (!home || getComputedStyle(home).display === "none" || kofiClosed === recordId(G.record)) return "";
+  return `<div class="kofi" id="kofiBox"><span class="txt">Enjoyed it? Support for the site is always welcome</span>` +
+    `<a class="btnlike" id="btnKofi" href="${KOFI_URL}" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Support on Ko-fi</a>` +
+    `<button type="button" id="btnKofiHide" aria-label="Close this note" title="Close this note">✕</button></div>`;
+}
+// ご意見・不具合のお知らせ（全ゲーム共通の Google フォーム。名前・メールは聞かない）。
+// 付属情報の欄に、直すときに要る対局の情報（言語・AI strength・点・対局の番号・画面の大きさ）を入れておく
+const FEEDBACK = window.PLAY_DATA ? window.PLAY_DATA.feedback : null;
+function feedbackUrl() {
+  const parts = ["play", document.documentElement.lang];
+  if (G && G.record) {
+    const h = G.human_seat;
+    parts.push(`AI ${G.record.level}`, `${G.scores[h]}-${G.scores[1 - h]}`, `game ${recordId(G.record)}`);
+  }
+  parts.push(`${innerWidth}x${innerHeight}`);
+  return `${FEEDBACK.url}&${FEEDBACK.info}=${encodeURIComponent(parts.join(" / "))}`;
+}
+function feedbackHtml() {
+  const home = $("home");
+  if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Send feedback or report a bug (no name or email needed; the form is in Japanese, but any language is fine)</a></p>`;
+}
+if (FEEDBACK && $("homeFb")) {
+  const a = $("homeFb");
+  a.hidden = false;
+  a.addEventListener("click", () => { a.href = feedbackUrl(); });
+  a.href = feedbackUrl();
+}
 function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">Replay this game</button><button type="button" id="btnLinkThis">Copy replay link</button></div>`;
 }
@@ -1509,7 +1908,7 @@ function shareHtml(sent = sentVia(G && G.record)) {
 }
 const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
-// 棋譜の送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
+// Movesの送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
 function recordJson() { return JSON.stringify(G.record); }
 function recordIssueUrl() {
@@ -1518,20 +1917,21 @@ function recordIssueUrl() {
   const body = "<!-- carcassonne-game-record -->\nA game record from the play page, for training the AI and finding its weak spots.\nRecords you send are published on the Community Games page (https://satou-aaaaa.github.io/carcassonne-research/en/research/games.html) as data anyone can use under CC BY 4.0. I send this record agreeing to the terms (https://satou-aaaaa.github.io/carcassonne-research/en/terms.html).\n\n```json\n" + recordJson() + "\n```\n";
   return `${REC_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
-$("result").addEventListener("click", e => {
+function onResultClick(e) {
   if (!G || !G.record) return;
   // 送る画面を開いたら「送信済み」に切り替える（同じ対局を続けて何度も送らないように）
   const sendVia = e.target.id === "btnFormRec" ? "form" : e.target.id === "btnSendRec" ? "github" : null;
   if (sendVia) {
     window.open(sendVia === "form" ? recordFormUrl() : recordIssueUrl(), "_blank", "noopener");
     markSent(G.record, sendVia);
-    $("result").innerHTML = resultHtml();
+    $("result").innerHTML = resultHtml(); syncRecPop();
     const note = $("sentNote"); if (note) note.scrollIntoView({block: "nearest"});
   }
   // 再生は盤の上で見るので、スマホ（盤がページの上にある）では上まで戻す
   const toBoard = () => window.scrollTo({ top: 0, behavior: "smooth" });
   if (e.target.id === "btnBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
+  if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
   if (e.target.classList.contains("rvGo")) { replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
@@ -1542,13 +1942,15 @@ $("result").addEventListener("click", e => {
     document.body.appendChild(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-});
-// スマホ: 盤の高さを「画面 − 操作欄（Score・引いたタイル）」にする
+}
+$("result").addEventListener("click", onResultClick);
+endDlg.addEventListener("click", onResultClick);  // Game overの窓の中のMovesを送る欄・応援の1行
+// スマホ: 盤の高さを「画面 − Actions欄（Score・Tile drawn）」にする
 function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンは下へ送る）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -1571,32 +1973,71 @@ $("log").addEventListener("click", e => {
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } } };
-// 「山札に残るタイル」は開閉でき、選んだ状態を覚える（はじめは PC で開き、スマホでは閉じて盤の下を短くする）
-{
-  const rs = $("remainSec"), saved = store.get("cc_remain_open"), first = saved === null ? !isMobile() : saved === "1";
-  rs.open = first;
-  let mine = saved !== null;  // 自分で開け閉めしたら覚える（最初の自動の開閉は覚えない）
-  rs.addEventListener("toggle", () => { if (rs.open !== first) mine = true; if (mine) store.set("cc_remain_open", rs.open ? "1" : "0"); });
+// 記録（Moves・残りタイル・Rules）のタブ。選んだタブを覚える。隠れている欄（空のMoves・Game over後の残りタイル）のタブは出さない
+var TABS = {log: "logSec", remain: "remainSec", rules: "rulesSec"};
+var curTab = TABS[store.get("cc_tab")] ? store.get("cc_tab") : "log";
+function syncTabs() {
+  if (!TABS) return;  // ページの読み込みの途中（下の var より前に呼ばれたとき）
+  let t = curTab;
+  if ($(TABS[t]).hidden) t = Object.keys(TABS).find(k => !$(TABS[k]).hidden) || t;
+  for (const [k, id] of Object.entries(TABS)) {
+    const b = document.querySelector(`#infoTabs [data-tab="${k}"]`);
+    b.hidden = $(id).hidden; b.setAttribute("aria-selected", k === t ? "true" : "false");
+    $(id).classList.toggle("off", k !== t);
+  }
 }
+function setTab(t) { curTab = t; store.set("cc_tab", t); syncTabs(); }
+$("infoTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+syncTabs();
+// スマホの下のボタン列
+const showTab = t => { setTab(t); $("infoTabs").scrollIntoView({behavior: "smooth", block: "start"}); };
+$("navHint").onclick = () => $("btnHint").click();
+$("navBack").onclick = () => $("btnBack").click();
+$("navLog").onclick = () => showTab("log");
+$("navRemain").onclick = () => showTab("remain");
+$("navMenu").onclick = () => $("newRow").scrollIntoView({behavior: "smooth", block: "center"});
 $("btnNew").onclick = () => {
   $("fSeed").value = Math.floor(Math.random()*1e6);
+  $("fSameLbl").hidden = !lastForm || !G || !!G.replay; $("fSame").checked = false;
+  recDeck = recDeckNext; recDeckNext = null;
+  $("fRecLbl").hidden = !recDeck; $("fRec").checked = true;
   // 対局の途中なら、消えることを知らせ、Cancelを選んだ状態で開く（「Confirm」のつもりの押し間違いで対局を消さない）
-  // 棋譜の再生中でも、裏に途中の対局が残っていれば同じ（Stop replayと戻るが、新しく始めると消える）
+  // Replay中でも、裏に途中の対局が残っていれば同じ（Stop replayと戻るが、新しく始めると消える）
   const mid = playing() || liveKept;
   $("newWarn").hidden = !mid;
   dlg.showModal();
   if (mid) $("btnCancel").focus();
 };
-$("btnRand").onclick = () => $("fSeed").value = Math.floor(Math.random()*1e6);
+$("btnRand").onclick = () => { $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; };
 $("btnCancel").onclick = () => dlg.close();
 $("newForm").addEventListener("submit", () => {
-  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked};
+  // 同じ山札: 再生中のMovesの山札（fRec）か、今の対局がMovesの山札ならその山札（fSame）。どちらでもなければシードから作る
+  const deck = !$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck.deck
+    : $("fSame").checked && lastForm && lastForm.deck ? lastForm.deck : null;
+  compareRec = deck ? (!$("fRecLbl").hidden && $("fRec").checked && recDeck ? recDeck : compareRec) : null;
+  lastForm = {name: $("fName").value, seed: +$("fSeed").value, human_seat: +$("fSeat").value, level: $("fLevel").value, coach: $("fCoach").checked, deck};
   store.set("cc_name", lastForm.name); store.set("cc_level", lastForm.level); store.set("cc_coach", lastForm.coach ? "1" : "0");
   start(lastForm);
 });
-$("btnRematch").onclick = () => start({...lastForm, human_seat: 1 - lastForm.human_seat});
-// ---------- 棋譜の再生（公開ページのみ。web/play_local.js の ReplayGame） ----------
-// 終局した自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。棋譜の形は play_local.js の gameRecord）
+// Game overの欄の「次の対局」: 選んだSeat・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+$("nextBox").addEventListener("submit", e => {
+  e.preventDefault(); nextToForm(); endDlg.close();
+  $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
+  $("newForm").requestSubmit();
+});
+$("btnNextMore").onclick = () => { nextToForm(); endDlg.close(); $("btnNew").click(); };
+// Rematch, same tiles, seats swapped: 山札（シード）・AI strength・初心者モードはそのまま、Seatだけ入れ替える
+function rematch() { if (endDlg.open) endDlg.close(); start({...lastForm, human_seat: 1 - lastForm.human_seat}); }
+$("btnRematch").onclick = $("btnRematchBar").onclick = $("endRematch").onclick = rematch;
+// 「New game」の窓でも選べる（チェックすると今の山札のシードと、入れ替えたSeatを入れる）
+$("fSame").onchange = () => {
+  if ($("fSame").checked && lastForm) { $("fSeed").value = lastForm.seed; $("fSeat").value = String(1 - lastForm.human_seat); }
+  else $("fSeed").value = Math.floor(Math.random()*1e6);
+};
+$("fSeed").addEventListener("input", () => { $("fSame").checked = !!lastForm && +$("fSeed").value === lastForm.seed; });
+// ---------- Replay（公開ページのみ。web/play_local.js の ReplayGame） ----------
+// Game overした自分の対局はこのブラウザに最近の20局まで残す（名前は入れない。Movesの形は play_local.js の gameRecord）
 const RECENT_KEY = "cc_recent_games", RECENT_MAX = 20;
 function recentGames() { try { const a = JSON.parse(store.get(RECENT_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function rememberGame(rec) {
@@ -1605,7 +2046,7 @@ function rememberGame(rec) {
   list.unshift({t: Date.now(), rec});
   store.set(RECENT_KEY, JSON.stringify(list.slice(0, RECENT_MAX)));
 }
-// 再生リンク: play.html#rec=<棋譜の JSON を base64url>。サーバーに送らず、リンクを開いたHumanのブラウザで再生する
+// 再生リンク: play.html#rec=<Movesの JSON を base64url>。サーバーに送らず、リンクを開いたHumanのブラウザで再生する
 function recordToHash(rec) {
   const bytes = new TextEncoder().encode(JSON.stringify(rec));
   let bin = ""; for (const b of bytes) bin += String.fromCharCode(b);
@@ -1622,11 +2063,11 @@ async function copyReplayLink(rec, btn) {
   catch (e) { prompt("Copy this link", url); return; }
   setTimeout(() => { btn.textContent = old; }, 1500);
 }
-// 送ってもらった棋譜（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
-const PUBLIC_GAMES = document.documentElement.lang === "en" ? "../human_games/" : "human_games/";
+// 送ってもらったMoves（scripts/human_games.py report が docs/human_games/ に100局ずつ書く。英語版 docs/en/ からは一つ上）
+const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" : "human_games/";
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
-let liveKept = false;  // 棋譜の再生中、裏に途中の対局が残っているか（Stop replayと戻る）
-let replayRec = null;  // 再生中の棋譜（再生リンク用）。play_local.js は検査済みの棋譜しか開かない
+let liveKept = false;  // Replay中、裏に途中の対局が残っているか（Stop replayと戻る）
+let replayRec = null;  // 再生中のMoves（再生リンク用）。play_local.js は検査済みのMovesしか開かない
 async function replayOpen(record, ply) {
   const keep = G;
   busy = true; G = null; anims = []; pending = null; draw();
@@ -1689,7 +2130,7 @@ function replayNote(r) {
   if (a.loss < 1) return now + `This move (${who}): about as good as the AI's best. Nice.`;
   return now + `This move (${who}): about ${a.loss.toFixed(0)} points worse than the AI's best by its estimate; ${ai}.`;
 }
-// 今の手の採点を頼む（最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -1734,6 +2175,18 @@ $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
 $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 $("rpLink").onclick = e => replayRec && copyReplayLink(replayRec, e.target);
+// Play with the same draw pile as the record being replayed（2026-12 satou「過去のMovesやCommunity Gamesから、同じ山札で対戦できるといい」）。
+// 「New game」の窓を、同じ山札にチェックを入れ、MovesのHumanと同じSeat・同じ強さで開く（Seatは入れ替えてもよい）
+// recDeckNext: 次に開く窓で選ばせるMoves、recDeck: 開いている窓で選べるMoves、compareRec: 今の対局の元のMoves（Game overで点数を比べる）
+let recDeckNext = null, recDeck = null, compareRec = null;
+$("rpDeck").onclick = () => {
+  if (!replayRec) return;
+  recDeckNext = replayRec;
+  $("btnNew").click();
+  $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
+  const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
+  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+};
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
   if (st) { setState(st); fitAll(false, G.last_ai && [G.last_ai]); }
@@ -1775,7 +2228,7 @@ async function start(form) {
 async function init() {
   const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels;
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); }
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めてのHuman向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
@@ -1789,7 +2242,7 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
-  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach}; setState(st); fitAll(false); }
+  if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Press “New game”"); $("btnNew").click(); }
 }
 window.addEventListener("resize", resize);

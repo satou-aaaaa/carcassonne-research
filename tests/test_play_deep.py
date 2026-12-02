@@ -61,9 +61,10 @@ def test_page_data_has_the_deep_level():
         model.stat().st_size == meta["bytes"] < 50_000_000
     )  # GitHub の1ファイルの上限（100MB）と読み込みの重さ
     assert hashlib.sha256(model.read_bytes()).hexdigest() == meta["sha256"]
-    for lang, base in (("", "deep/"), ("en", "../deep/")):
+    langs = sorted(p.parent.name for p in (ROOT / "docs").glob("*/play_data.js"))
+    for lang, base in (("", "deep/"), *((lg, "../deep/") for lg in langs)):
         lv = play_data(lang)["levels"]["deep"]
-        assert "シャラクソンヌ" in lv["label"] or "Sharakusonne" in lv["label"]
+        assert lv["label"]
         assert lv["deep"]["base"] == base and lv["deep"]["model"] == meta
         assert lv["deep"]["maxMs"] < 10000 and lv["deep"]["maxSims"] == 3200
         assert not {"sims", "eg"} & lv.keys()  # JS エンジンの探索の設定は持たない
@@ -129,3 +130,40 @@ def test_read_without_aux_outputs():
     r = res["reads"][0]["r"]
     assert r["owner"] is None and r["score"] is None and r["diff"] is None
     assert 0 < r["win"] < 1
+
+
+def test_read_after_averages_over_the_next_tile():
+    """手の良し悪しの印に使う「手の直後の勝率」（read の after）: 次に引くタイルの種類ごとに網を1回ずつ通して平均し、
+    向きは先手の勝率。終局した局面は最終得点の勝敗。after を頼まない read には付かない。"""
+    res = run_js({"cmd": "after", "seed": 5, "plies": [1, 2, 20]})
+    for c in res["cases"]:
+        r = c["r"]
+        assert not c["plainHasAfter"]
+        if c["over"]:
+            a, b = c["scores"]
+            assert (
+                r["over"]
+                and r["after"] == (1 if a > b else 0 if a < b else 0.5)
+                and c["calls"] == 0
+            )
+            continue
+        # 価値が一定の網: 次の手番（引いた人）から見た勝率が同じなので、平均も同じ（先手の向きへ直した値）
+        assert abs(r["after"] - r["win"]) < 1e-6
+        assert (r["after"] > 0.5) == (c["next"] == 0)
+        # 今の局面の読み 2回（after あり・なし）+ 次に引きうる種類の数（基本セットは24種類まで）
+        assert 3 <= c["calls"] <= 2 + 24
+
+
+def test_analyze_has_the_js_engine_form():
+    """おすすめの手（ヒント・採点）用の analyze は、JS エンジンの analyze と同じ形で、先頭は同じ探索の move の手。"""
+    search = json.loads((DEEP / "model.json").read_text(encoding="utf-8"))["search"]
+    res = run_js({"cmd": "analyze", "seed": 5, "plies": 12, "sims": 300, "search": search})
+    assert res["keys"] == res["jsKeys"] == ["cell", "diff", "g", "piece", "visits"]
+    assert res["allLegal"] and res["sorted"] and res["finite"] and res["sameAsMove"]
+    assert res["n"] > 1 and res["visits"] >= 300 - 1
+
+
+def test_page_data_has_the_analyze_budget():
+    """おすすめの手の探索の上限（回数・時間）が公開ページのデータにある。"""
+    lv = play_data()["levels"]["deep"]["deep"]
+    assert lv["analyzeSims"] == 3200 and 0 < lv["analyzeMs"] <= lv["maxMs"]

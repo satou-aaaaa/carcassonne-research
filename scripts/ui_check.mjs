@@ -16,8 +16,10 @@
 //   - 本文の文字が 12px 未満でない、viewport の指定がある（12px 未満は ✗）
 //   - 対戦ページは「新しい対局」から1手置くところまで動かす
 //   - みんなの対局は、棋譜が5000局あっても一覧を分けて並べ、番号で開いた局を再生できる（スマホでも ◀ ▶ が1画面に見える）
-//   - 英語ページ（docs/en/）も点検する。日本語ページは ja-JP、英語ページは en-US のブラウザで開く
-//   - 言語の自動切り替え: en-US のブラウザでトップを開くと英語版へ、ja-JP で英語版を開くと日本語版へ移る
+//   - ほかの言語のページ（docs/en/・docs/de/ …、play.html のあるフォルダ）も点検する。その言語のブラウザ（en-US・de-DE …）で開く。
+//     対局の途中・終局・棋譜5000局の重い点検は日本語・英語だけ（言語によらない作りなので）
+//   - 言語の自動切り替え: en-US のブラウザでトップを開くと英語版へ、ja-JP で英語版を開くと日本語版へ、
+//     de-DE ならドイツ語版へ、対応していない言語（sw-KE）なら英語版へ移る。言語メニューで選んだ言語を覚える
 
 import http from "node:http";
 import fs from "node:fs";
@@ -61,14 +63,33 @@ const TYPES = {
   ".css": "text/css",
 };
 
-// 点検するページ（下のフォルダも見る）。古い URL の転送ページ（meta refresh）は除く
+// 言語のフォルダ（docs/en/・docs/de/ …）。対戦ページのあるフォルダを言語のフォルダとみなす
+const LANG_DIRS = fs
+  .readdirSync(DOCS, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && fs.existsSync(path.join(DOCS, e.name, "play.html")))
+  .map((e) => e.name)
+  .sort();
+const LOCALES = {
+  en: "en-US", pt: "pt-BR", "zh-hans": "zh-CN", "zh-hant": "zh-TW", ko: "ko-KR", cs: "cs-CZ", el: "el-GR",
+  nb: "nb-NO", da: "da-DK", sv: "sv-SE", uk: "uk-UA", et: "et-EE", ca: "ca-ES", sl: "sl-SI", sr: "sr-RS",
+  hi: "hi-IN", bn: "bn-BD", fa: "fa-IR", ur: "ur-PK", vi: "vi-VN", ms: "ms-MY", ar: "ar-EG",
+};
+const langDir = (file) => LANG_DIRS.find((d) => file.startsWith(d + "/")) || "";
+// そのページの言語のブラウザ設定
+const localeOf = (file) => {
+  const d = langDir(file);
+  return !d ? "ja-JP" : LOCALES[d] || `${d}-${d.toUpperCase()}`;
+};
+const isHeavy = (file) => ["", "en"].includes(langDir(file));
+
+// 点検するページ（下のフォルダも見る）。古い URL の転送ページ（meta refresh）と、X のカード用の転送ページ share/（exerciseEndGame で確かめる）は除く
 function listPages(prefix) {
   const out = [];
   const walk = (rel) => {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (r !== "en" && r !== "human_games" && r !== "results") walk(r + "/");
+        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);
@@ -242,6 +263,14 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     return { same: bg("btnNew") === bg("btnOk") };
   });
   if (look.same) moveProblems.push("対局中の「新しい対局」が「確定」と同じ色");
+  // 引いたタイルが誰のものか分かる（2026-12 satou「右上のタイルが自分のか相手のか分からない」）:
+  // 自分の番は自分の色の枠と「あなたのタイル」、AIが考えている間は AI の色と「AIのタイル」
+  const who = await page.evaluate(() => {
+    const ts = $("tileSec"), me = ts.dataset.who, t1 = $("tileWho").textContent;
+    const p = G.placements[0]; inflight = {x: p.x, y: p.y, v: p.v, t: G.current, piece: null}; refresh(); const ai = ts.dataset.who, t2 = $("tileWho").textContent; inflight = null; refresh();
+    return { me, ai, same: t1 === t2 };
+  });
+  if (who.me !== "me" || who.ai !== "ai" || who.same) moveProblems.push(`引いたタイルが自分のものか AI のものか見分けられない（自分の番 ${who.me}、AIの番 ${who.ai}）`);
   await page.click("#btnNew");
   const warn = await page.evaluate(() => ({
     warn: !document.getElementById("newWarn").hidden,
@@ -250,6 +279,9 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   if (!warn.warn) moveProblems.push("対局中に「新しい対局」を押しても、対局が消える注意が出ない");
   if (!warn.cancel) moveProblems.push("対局中に「新しい対局」を押したとき、キャンセルが選ばれていない");
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_newdlg_${vpName}.png`) });
+  // hidden を付けた部品が見えていない（CSS の display で hidden が効かず、出ないはずの選択肢が出た、2026-12）
+  const shown = await page.evaluate(() => [...document.querySelectorAll("[hidden]")].filter(e => e.getClientRects().length).map(e => e.id || e.className || e.tagName));
+  if (shown.length) moveProblems.push(`hidden の部品が見えている: ${shown.slice(0, 5).join(", ")}`);
   await page.click("#btnCancel");
   if (await page.evaluate(() => !(G && !G.over && G.board.length >= 3))) moveProblems.push("「新しい対局」をキャンセルしたら対局が消えた");
   // AIの考え中の印と、得点の浮き上がり（+4 など）が重ならない（2026-11 の点検で「考え中+4」と重なって読めなかった）
@@ -281,7 +313,7 @@ async function exerciseMidGame(browser, base, file) {
   const problems = [];
   const ctx = await browser.newContext({
     viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
-    locale: file.startsWith("en/") ? "en-US" : "ja-JP",
+    locale: localeOf(file),
   });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
@@ -352,7 +384,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   const problems = [];
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1,
-    locale: file.startsWith("en/") ? "en-US" : "ja-JP",
+    locale: localeOf(file),
   });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
@@ -371,8 +403,58 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     await page.evaluate((k) => { const ps = G.placements, p = ps[(k * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); }, k);
   }
   await page.waitForTimeout(500);
-  if (await page.locator("#remainSec").isVisible()) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
+  if ((await page.locator("#remainSec").isVisible()) || (await page.locator("#tabRemain").isVisible())) problems.push("終局後も「山札に残るタイル」（全部 ×0）が出たまま");
   if (await page.locator("#btnHint").isVisible()) problems.push("終局後も空の「引いたタイル」と押せないヒント・待ったが場所を取る");
+  // 終局したら盤の正面に終局の窓（#endDlg）が開き、次の対局の「始める」と棋譜を送るボタン（規約の案内つき）が
+  // スクロールせずに見える（2026-12 satou「終局後に右端にいろいろ出すぎ。正面のポップアップで次の対局・見直しを選びたい」
+  // 「棋譜を送る仕組みを一番見やすく」）。小さいスマホ（320px）は窓の中のスクロールを許す
+  await page.waitForFunction(() => $("endDlg").open, null, { timeout: 5000 }).catch(() => {});
+  const endAt = () => page.evaluate(() => {
+    const d = $("endDlg");
+    if (!d.open) return "closed";
+    const inView = (el) => { if (!el || !el.offsetParent) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth; };
+    if (!inView($("btnNext"))) return "next";
+    const k = document.querySelector("#recPop #btnFormRec") || document.querySelector("#recPop #btnSendRec");
+    if (!k || !k.offsetParent) return "rec";
+    if (!document.querySelector('#recPop .pubnote a[href*="terms"]')) return "terms";
+    if (innerHeight >= 700 && !inView(k)) return "recout";
+    if (d.scrollWidth > d.clientWidth + 1) return "wide";
+    return "ok";
+  });
+  let endPos = await endAt();
+  for (const [w, hh] of endPos === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
+    await page.setViewportSize({ width: w, height: hh });
+    await page.evaluate(() => layoutMobile());
+    await page.waitForTimeout(200);
+    if (shotDir) await page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_end_${w}.png`) });
+    const k = await endAt();
+    if (k !== "ok") { endPos = `${k} @${w}px`; break; }
+  }
+  const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
+    terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
+  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
+  if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
+  // 応援（Ko-fi）は終局の窓の下の控えめな1行（公開版だけ）。行き先と ✕ を確かめる
+  const kofi = await page.evaluate(() => { const k = document.getElementById("btnKofi"); return !k || !k.offsetParent ? "none" : /^https:\/\/ko-fi\.com\//.test(k.href) ? "ok" : "href"; });
+  if (kofi === "none") problems.push("終局の窓に応援（Ko-fi）の1行が出ない");
+  else if (kofi === "href") problems.push("応援ボタンの行き先が Ko-fi でない");
+  else {
+    await page.locator("#btnKofiHide").click();
+    if (await page.locator("#kofiBox").count()) problems.push("応援の1行の ✕ で閉じられない");
+  }
+  // ✕ で閉じると盤が見え、上の帯の「結果と次の対局」で開き直せる。「盤面を見る」でも閉じる
+  if (await page.evaluate(() => $("endDlg").open)) {
+    await page.locator("#endClose").click();
+    if (await page.evaluate(() => $("endDlg").open)) problems.push("終局の窓の ✕ で閉じられない");
+    else if (!(await page.locator("#btnEndOpen").isVisible())) problems.push("終局の窓を閉じたあと、開き直す「結果と次の対局」が出ない");
+    else {
+      await page.locator("#btnEndOpen").click();
+      if (!(await page.evaluate(() => $("endDlg").open))) problems.push("「結果と次の対局」で終局の窓が開かない");
+      await page.locator("#endBoard").click();
+      if (await page.evaluate(() => $("endDlg").open)) problems.push("「盤面を見る」で終局の窓が閉じない");
+    }
+  }
   // 結果のシェア: X の投稿画面（Web Intent）を開くリンク。点数とページのURLとハッシュタグだけを入れる（名前・棋譜は入れない）
   const bx = page.locator("#btnBragX");
   if (!(await bx.count())) problems.push("終局の欄に「Xでシェア」が無い");
@@ -380,7 +462,18 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const u = new URL(await bx.getAttribute("href"));
     const t = u.searchParams.get("text") || "";
     if (u.origin !== "https://x.com" || u.pathname !== "/intent/tweet") problems.push(`シェアの行き先が X の投稿画面でない（${u.href.slice(0, 60)}）`);
-    if (!/^https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/(en\/)?play\.html$/.test(u.searchParams.get("url") || "")) problems.push("シェアに対戦ページのURLが入らない");
+    // リンクは結果×強さで画像が違うカードのページ（docs/share/、scripts/build_share_pages.py）。中身と画像があるかも確かめる
+    const su = u.searchParams.get("url") || "";
+    const want = await page.evaluate(() => `share/${shareResult(G.record.scores[G.record.human_seat] - G.record.scores[1 - G.record.human_seat])}-${G.record.level}.html`);
+    const sm = su.match(/^https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/((?:[a-z-]+\/)?share\/[a-z-]+\.html)$/);
+    if (!sm || !sm[1].endsWith(want)) problems.push(`シェアのリンクが結果に合うカードのページでない（${su}、${want} のはず）`);
+    else {
+      const res = await page.request.get(base + sm[1]);
+      const body = res.ok() ? await res.text() : "";
+      const im = body.match(/<meta property="og:image" content="https:\/\/satou-aaaaa\.github\.io\/carcassonne-research\/([^"]+)">/);
+      if (!im || !(await page.request.get(base + im[1])).ok()) problems.push(`カードのページ ${sm[1]} が無いか、画像が無い`);
+      if (body.includes('http-equiv="refresh"')) problems.push("カードのページに meta refresh がある（X が転送先の共通カードを出す）");
+    }
     if (!u.searchParams.get("hashtags") || u.searchParams.get("hashtags").includes("#")) problems.push("シェアのハッシュタグが無いか # 付き");
     if (!/\d+ − \d+/.test(t)) problems.push("シェアの文に点数が入らない");
     if (t.includes("{") || t.includes("rec=")) problems.push("シェアの文に棋譜が入っている");
@@ -402,7 +495,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       try { bragShare(); } finally { navigator.share = keep; }
       return got;
     });
-    if (!sh || !/play\.html$/.test(sh.url || "") || !/#/.test(sh.text || "")) problems.push("共有シートに対戦ページのURLかハッシュタグを渡さない");
+    if (!sh || sh.url !== su || !/#/.test(sh.text || "")) problems.push("共有シートにXと同じカードのリンクかハッシュタグを渡さない");
     if (shotDir) fs.writeFileSync(path.join(shotDir, `${file.replace(/\W+/g, "_")}_brag.png`), Buffer.from(img.src.split(",")[1], "base64"));
     if (await bx.isVisible()) {
       if (shotDir) await page.locator("#result").screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_result_mobile.png`) });
@@ -423,25 +516,58 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const r = await page.evaluate(() => ({ ply: G.replay.ply, y: Math.round(scrollY), top: Math.round(cv.getBoundingClientRect().top) }));
     if (r.ply !== ply) problems.push(`振り返りの手を押しても、その手から再生しない（${ply}手目 → ${r.ply}手目）`);
     if (r.y > 5 || r.top < 0) problems.push(`振り返りから再生しても盤が画面の上に見えない（scrollY ${r.y}px、盤の上端 ${r.top}px）`);
-    if (!(await page.locator("#remainSec").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」が出ない");
+    // 残りタイルはタブの1つ（2026-12 の作り直し）。再生中はタブが出て、押すと見える
+    if (!(await page.locator("#tabRemain").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」のタブが出ない");
+    else { await page.locator("#tabRemain").click(); if (!(await page.locator("#remainSec").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」が出ない"); await page.locator("#tabLog").click(); }
     await page.click("#rpClose");
     await page.waitForFunction(() => G && G.over && !G.replay, null, { timeout: 30000 });
     if (!(await page.locator("#result .review .rvGo").count())) problems.push("再生を終えると振り返りが消える");
   }
   // 棋譜を送る画面を開いたら「送信済み」になり、開き直してもそのまま（同じ対局を何度も送れてしまった、2026-11-19）
   await page.evaluate(() => { window.open = () => null; });
+  if (await page.locator("#btnEndOpen").isVisible()) await page.locator("#btnEndOpen").click();
+  else problems.push("再生を終えて戻ったあと、「結果と次の対局」が出ない");
   const sendBtn = (await page.locator("#btnFormRec").count()) ? "#btnFormRec" : "#btnSendRec";
   await page.locator(sendBtn).click();
   if (!(await page.locator("#sentNote").isVisible())) problems.push("棋譜を送る画面を開いても「送信済み」と出ない");
-  if (await page.locator("#result .share .primary").count()) problems.push("送信済みの対局に、目立つ「送る」ボタンが残る");
+  if (await page.locator("#recPop .share .primary, #result .share .primary").count()) problems.push("送信済みの対局に、目立つ「送る」ボタンが残る");
   await page.reload({ waitUntil: "load" });
   await page.waitForFunction(() => G && G.over, null, { timeout: 30000 }).catch(() => {});
+  await page.waitForFunction(() => $("endDlg").open, null, { timeout: 5000 }).catch(() => {});
   if ((await page.evaluate(() => !!(G && G.over && G.record))) && !(await page.locator("#sentNote").isVisible()))
     problems.push("ページを開き直すと、送った対局がまた「送る」に戻る");
   await page.evaluate(() => { window.open = () => null; });
   // 対局の途中で棋譜の再生を開き、再生中に「新しい対局」を押しても、裏の途中の対局が消える注意が出る
   // （2026-11 の点検: 再生中は注意が出ず、そのまま始めると途中の対局が黙って消えた）
   const rec = await page.evaluate(() => G.record);
+  // 終局したら、次の対局の設定（席・AIの強さ）がその場に出て、そのまま始められる
+  // （2026-12 satou「先手後手やAIの強さの設定を対局のたびに出してほしい。今は『新しい対局』を押さないと出ない」）
+  if (!(await page.locator("#nextBox #nSeat").isVisible()) || !(await page.locator("#nextBox #nLevel").isVisible())) problems.push("終局後に次の対局の設定（席・AIの強さ）が出ない");
+  else {
+    const seat = await page.evaluate(() => 1 - G.human_seat);
+    if ((await page.locator("#nSeat").inputValue()) !== String(seat)) problems.push("次の対局の席が、前の対局と入れ替わっていない");
+    await page.locator("#btnNext").click();
+    try {
+      await page.waitForFunction((s) => G && !G.over && G.human_seat === s && G.board.length, seat, { timeout: 30000 });
+      if (await page.locator("#nextBox").isVisible()) problems.push("次の対局を始めても、設定の欄が出たまま");
+    } catch { problems.push("終局後の「この設定で始める」で次の対局が始まらない"); }
+  }
+  // 「新しい対局」の窓でも同じ山札・入れ替えた席を選べ、再戦すると山札（シード）が同じで席だけ入れ替わる
+  {
+    const f0 = await page.evaluate(() => ({ seed: lastForm.seed, seat: lastForm.human_seat }));
+    await page.evaluate(() => $("btnNew").click());
+    if (!(await page.locator("#fSame").isVisible())) problems.push("「新しい対局」の窓に「同じ山札で席を入れ替えて再戦」が出ない");
+    else {
+      await page.locator("#fSame").check();
+      const v = await page.evaluate(() => ({ seed: +$("fSeed").value, seat: +$("fSeat").value }));
+      if (v.seed !== f0.seed || v.seat !== 1 - f0.seat) problems.push("「同じ山札で再戦」を選んでも、山札のシードか席が入らない");
+    }
+    await page.click("#btnCancel");
+    await page.evaluate(() => rematch());
+    await page.waitForFunction((s) => G && G.board && G.human_seat === s, 1 - f0.seat, { timeout: 30000 }).catch(() => {});
+    const g = await page.evaluate(() => ({ seed: G && G.seed, seat: G && G.human_seat }));
+    if (g.seed !== f0.seed || g.seat !== 1 - f0.seat) problems.push(`同じ山札で席替え再戦が、同じ山札・入れ替えた席で始まらない（${JSON.stringify(g)}）`);
+  }
   await page.evaluate(() => start({ ...lastForm, seed: 3 }));
   await page.waitForFunction(() => G && G.board && myTurn(), null, { timeout: 30000 });
   await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
@@ -459,6 +585,25 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   await page.evaluate(() => $("btnNew").click());
   if (await page.locator("#newWarn").isHidden()) problems.push("再生から戻った途中の対局で「新しい対局」の注意が出ない");
   await page.click("#btnCancel");
+  // 再生中の棋譜と同じ山札で対局できる（2026-12 satou「過去の棋譜・みんなの対局から同じ山札で対戦できるといい」）。
+  // 「この山札で対局する」→ 窓に同じ山札のチェック → 始めると棋譜の山札・人の席で始まり、もう一度の再戦も同じ山札
+  await page.evaluate((r) => replayOpen(r, 0), rec);
+  await page.waitForFunction(() => G && G.replay, null, { timeout: 30000 });
+  if (!(await page.locator("#rpDeck").isVisible())) problems.push("棋譜の再生中に「この山札で対局する」が出ない");
+  else {
+    await page.locator("#rpDeck").click();
+    if (!(await page.locator("#fRec").isVisible()) || !(await page.locator("#fRec").isChecked())) problems.push("「この山札で対局する」の窓に、同じ山札のチェックが出ない");
+    await page.evaluate(() => $("newForm").requestSubmit());
+    const want = JSON.stringify(rec.deck);
+    try {
+      await page.waitForFunction((s) => G && !G.replay && G.human_seat === s && G.board.length && myTurn(), rec.human_seat, { timeout: 30000 });
+      const d = await page.evaluate(() => JSON.stringify(G.deck));
+      if (d !== want) problems.push("「この山札で対局する」で始めた対局の山札が棋譜と違う");
+      await page.evaluate(() => rematch());
+      await page.waitForFunction((s) => G && G.human_seat === s && G.board.length, 1 - rec.human_seat, { timeout: 30000 });
+      if ((await page.evaluate(() => JSON.stringify(G.deck))) !== want) problems.push("棋譜の山札で始めた対局から再戦すると、山札が変わる");
+    } catch { problems.push("「この山札で対局する」で対局が始まらない"); }
+  }
   await ctx.close();
   return problems;
 }
@@ -561,11 +706,13 @@ async function main() {
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
   if (shotDir) fs.mkdirSync(shotDir, { recursive: true });
   const only = args.filter((a) => a.endsWith(".html"));
+  // --langs ja,en: 点検する言語を絞る（tests/test_ui.py は日英だけ。CI の ui ジョブは全言語）
+  const langs = args.includes("--langs") ? args[args.indexOf("--langs") + 1].split(",") : null;
   const pages = only.length
     ? only
     : [
-        ...listPages(""),
-        ...listPages("en/"),
+        ...(!langs || langs.includes("ja") ? listPages("") : []),
+        ...LANG_DIRS.filter((d) => !langs || langs.includes(d)).flatMap((d) => listPages(d + "/")),
       ];
 
   const { chromium } = loadPlaywright();
@@ -587,7 +734,11 @@ async function main() {
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
     ["ja-JP", "index.html", "index.html"],
     ["ja-JP", "learn/", "learn/"],
-    ["fr-FR", "learn/strategy.html", "en/learn/strategy.html"],
+    ["sw-KE", "learn/strategy.html", "en/learn/strategy.html"],
+    // ノルウェー語は no・nn と送るブラウザもある（ブークモール版へ）
+    ...(LANG_DIRS.includes("nb") ? [["no-NO", "learn/rules.html", "nb/learn/rules.html"]] : []),
+    ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "learn/strategy.html", `${d}/learn/strategy.html`]),
+    ...LANG_DIRS.filter((d) => d !== "en").map((d) => [localeOf(d + "/"), "en/play.html", `${d}/play.html`]),
     // 古い URL（2026-11-24 に講座 learn/・研究 research/ へ移した）は転送ページで新しい置き場所へ
     ["ja-JP", "rules.html", "learn/rules.html"],
     ["ja-JP", "games.html#findings", "research/games.html#findings"],
@@ -604,6 +755,7 @@ async function main() {
     if (!ok) failed++;
     if (ok && locale === "en-US" && from === "") {
       // 「日本語」を押すと日本語版に移り、以後は英語版に移されない
+      await page.click("nav.site details.langs summary");
       await page.click('nav.site a[data-lang="ja"]');
       await page.waitForLoadState("load");
       await page.goto(base + "learn/rules.html", { waitUntil: "load" });
@@ -625,7 +777,7 @@ async function main() {
         locale,
       }));
     for (const file of pages) {
-      const ctx = await ctxFor(file.startsWith("en/") ? "en-US" : "ja-JP");
+      const ctx = await ctxFor(localeOf(file));
       const page = await ctx.newPage();
       const problems = [];
       page.on("console", (m) => {
@@ -673,7 +825,7 @@ async function main() {
           })());
         for (const b of englishJoins(text)) problems.push(`英文の空白が抜けている: 「${b}」`);
       }
-      if (file.endsWith("play.html") && vp.isMobile) {
+      if (file.endsWith("play.html") && vp.isMobile && isHeavy(file)) {
         const mid = await exerciseMidGame(browser, base, file);
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
@@ -698,8 +850,8 @@ async function main() {
       failed += errs.length ? 1 : 0;
       await page.close();
     }
-    for (const file of pages.filter((f) => f.endsWith("games.html"))) {
-      const errs = await exerciseManyGames(await ctxFor(file.startsWith("en/") ? "en-US" : "ja-JP"), base, file, vp.isMobile);
+    for (const file of pages.filter((f) => f.endsWith("games.html") && isHeavy(f))) {
+      const errs = await exerciseManyGames(await ctxFor(localeOf(file)), base, file, vp.isMobile);
       console.log(`${errs.length ? "✗" : "✓"} ${file} 棋譜${MANY}局 [${vp.name} ${vp.width}px]`);
       for (const e of errs) console.log(`    ✗ ${e}`);
       failed += errs.length ? 1 : 0;

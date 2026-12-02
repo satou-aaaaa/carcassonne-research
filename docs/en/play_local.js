@@ -43,7 +43,8 @@
     nnCache = { H: d.H, H2: d.H2, E, b0: Float64Array.from(d.b0), W1: Float64Array.from(d.W1), b1: Float64Array.from(d.b1), w2: Float64Array.from(d.w2), b2: d.b2 };
     return nnCache;
   }
-  // Human間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）
+  // Human間の手の採点用に、最強設定で候補手を解析する（webplay.make_coach）。公開ページでシャラクソンヌを動かせる端末では、
+  // 代わりに deep/deep_worker.js の analyze が同じ形で答える（下の compute）
   function analyzeMoves(eng, data, S, seed) {
     eng.rng.seed(seed);
     return eng.analyze(S, searchOpts(data, data.levels.strong));
@@ -136,11 +137,23 @@
   function compute(job) {
     job = { ...job, history: job.history.slice() };
     if (job.kind === "move" && DATA.levels[job.level].deep) return deepCompute(job).then(r => r.move);
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、いちばん強いシャラクソンヌが出す。
+    // 動かせない端末（WebGPU が無い）や計算に失敗したときは、JS エンジンの最強設定で出す
+    if (job.kind === "analyze" && DATA.levels.deep) return deepAnalyze(job);
+    return computeJs(job);
+  }
+  function computeJs(job) {
     if (!useWorkers) return computeHere(job);
     return new Promise((resolve, reject) => {
       queue.push({ id: ++jobId, job, resolve, reject });
       pump();
     });
+  }
+  async function deepAnalyze(job) {
+    if (await deepSupport()) {
+      try { return await deepCompute(job); } catch (err) { /* 下の JS エンジンで出す */ }
+    }
+    return computeJs(job);
   }
 
   // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
@@ -169,7 +182,7 @@
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after });
     });
   }
   function startDeepWorker(base) {
@@ -214,14 +227,22 @@
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
+  // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
+  function checkDeck(deck) {
+    const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
+    if (!Array.isArray(deck) || deck.map(Number).sort((a, b) => a - b).join() !== want) throw new Error("The deck is not the 71 tiles of the base game");
+    return deck.map(Number);
+  }
   class LocalGame {
-    constructor(seed, humanSeat, level, name, coach) {
+    // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
+    constructor(seed, humanSeat, level, name, coach, deck = null) {
       this.seed = seed;
       this.human_seat = humanSeat;
       this.level = level;
       this.name = name;
       this.coach = coach;
-      this.deck = eng.shuffledDeck(seed);
+      this.fixedDeck = !!deck;
+      this.deck = deck ? checkDeck(deck) : eng.shuffledDeck(seed);
       this.S = eng.newGame(this.deck);
       this.history = [];
       this.meeples = [];
@@ -293,7 +314,7 @@
       this.events.push({ player: this.human_seat, text: "Undo: took back one move" });
     }
 
-    // 置く前のヒント: 今の局面でのAIの最善手（最強設定の解析）
+    // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
     async requestHint() {
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] !== this.human_seat) throw new Error("It is not your turn");
@@ -328,7 +349,7 @@
       const put = piece >= 0 ? `meeple on the ${KIND_JA[this.pieceKind(g, piece)]}` : "no meeple";
       let text = `${who}: placed a tile, ${put}`;
       if (gain || opp) text += ` / points ${who} +${gain}` + (opp ? ` opponent +${opp}` : "");
-      this.events.push({ player, text, x, y });
+      this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
     }
 
     record() { return gameRecord(C, eng, DATA, this); }
@@ -357,6 +378,7 @@
       }
       return {
         seed: this.seed,
+        deck: this.fixedDeck ? Array.from(this.deck) : null,  // 棋譜の山札で始めた対局（同じ山札で再戦するときに使う）
         human_seat: this.human_seat,
         level: this.level,
         name: this.name,
@@ -391,11 +413,8 @@
     constructor(rec) {
       super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", "", false);
       if (!rec || !Array.isArray(rec.deck) || !Array.isArray(rec.moves)) throw new Error("The game record is not in the right format");
-      // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
-      const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
-      if (rec.deck.slice().sort((a, b) => a - b).join() !== want) throw new Error("The deck is not the 71 tiles of the base game");
       this.rec = rec;
-      this.deck = rec.deck.map(Number);
+      this.deck = checkDeck(rec.deck);
       // 山札と指し手を内部の手（マス・向きID・断片）にし、ルールどおりか確かめる
       const S = eng.newGame(this.deck);
       this.plays = rec.moves.map(([x, y, v, p], k) => {
@@ -415,7 +434,7 @@
       this.ply = 0;
       this.goto(0);
     }
-    // ply 手目（1始まり）を、その手の直前の局面で最強設定で解析して採点する（初心者モードと同じ）
+    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
     async analyze(ply) {
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || this.analysis[ply]) return;
@@ -464,7 +483,7 @@
     try {
       if (!g || g instanceof ReplayGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
-        v: 1, seed: g.seed, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
+        v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
         hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
       }));
     } catch (err) { /* 保存できなくても対局は続ける */ }
@@ -481,7 +500,7 @@
     try { s = JSON.parse(root.localStorage.getItem(LIVE_KEY) || "null"); } catch (err) { return null; }
     if (!s || s.v !== 1 || !Array.isArray(s.moves) || !DATA.levels[s.level]) return null;
     try {
-      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach);
+      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach, Array.isArray(s.deck) ? s.deck : null);
       for (const m of s.moves) {
         const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
         if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
@@ -511,7 +530,9 @@
     if (!g.reads) g.reads = new Map();
     const hist = histOf(g, ply), sig = sigOf(hist);
     if (!g.reads.has(sig)) {
-      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0 }), e = { ply, p, r: undefined };
+      // Humanが指した直後の局面は、次に引くタイルで平均した勝率（after）も読む（手の良し悪しの印に使う。docs/PLAY_DEEP.md「AIの読み」）
+      const after = ply > 0 && (ply - 1) % 2 === g.human_seat;
+      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after }), e = { ply, p, r: undefined };
       g.reads.set(sig, e);
       p.then(r => { e.r = r; }, () => g.reads.delete(sig));
     }
@@ -526,9 +547,14 @@
       const g = game;
       if (!g) return null;
       const ply = plyOf(g);
-      return { ply, read: await readAt(g, ply) };
+      // 対局中は、AIの返し手まで済んだ局面が届くので、Humanの直前の手の前後の局面も読んでおく（手の良し悪しの印に要る）
+      const q = ply - ((ply - 1 - g.human_seat) % 2 + 2) % 2;  // Humanが最後に指した手のあとの手数（ply 以下）
+      const now = readAt(g, ply), extra = q > 0 ? [readAt(g, q - 1), readAt(g, q)] : [];  // 今の局面を先に読む
+      const read = await now;
+      await Promise.all(extra);
+      return { ply, read };
     },
-    // 読み終えた手数ごとの { ply, win, diff }（推移のグラフ用）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
+    // 読み終えた手数ごとの { ply, win, diff, after }（推移のグラフと手の良し悪しの印用。after はHumanの手の直後で、次に引くタイルで平均した先手の勝率）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
     async curve(onEach) {
       const g = game;
       if (!g) return [];
@@ -543,7 +569,7 @@
     const out = [], cur = sigOf(histOf(g, g instanceof ReplayGame ? g.plays.length : plyOf(g)));
     for (const [sig, { ply, r }] of g.reads || []) {
       if (sig && cur !== sig && !cur.startsWith(sig + ";")) continue;  // 待ったで戻して別の手を指した先の読み
-      if (r) out.push({ ply, win: r.win, diff: r.diff });
+      if (r) out.push({ ply, win: r.win, diff: r.diff, after: r.after === undefined ? null : r.after });
     }
     return out.sort((a, b) => a.ply - b.ply);
   }
@@ -567,7 +593,7 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Unknown strength");
       if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakusonne is not available on this device (needs WebGPU)");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach);
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);
       return game.view();

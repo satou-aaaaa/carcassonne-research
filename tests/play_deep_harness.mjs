@@ -64,6 +64,21 @@ if (args.cmd === "replay") {
       increasing: progress.every((s, i) => i === 0 || s >= progress[i - 1]),
     });
   }
+} else if (args.cmd === "analyze") {
+  // 候補手ごとの評価: 形は JS エンジンの analyze と同じで、最善（先頭）は同じ設定の move の手と同じ
+  const { deck, history, S } = randomGame(args.seed, args.plies);
+  const legal = engine.legalMoves(S), key = (m) => [m.cell ?? m[0], m.g ?? m[1], m.piece ?? m[2]].join();
+  const opts = await player.analyze({ deck, history, seed: 1 }, { maxSims: args.sims, maxMs: 1e9 });
+  const mv = await player.move({ deck, history, seed: 1 }, { maxSims: args.sims, maxMs: 1e9 });
+  out.n = opts.length;
+  out.allLegal = opts.every((o) => legal.some((m) => key(m) === key(o)));
+  out.keys = Object.keys(opts[0]).sort();
+  out.sorted = opts.every((o, i) => i === 0 || o.visits <= opts[i - 1].visits);
+  out.visits = opts.reduce((a, o) => a + o.visits, 0);
+  out.sameAsMove = key(opts[0]) === key(mv.move);
+  out.finite = opts.every((o) => Number.isFinite(o.diff));
+  const js = engine.analyze(S, { sims: 50, depth: 1, c: 0.5, scale: 30, meepleProb: 0.3, w: Float64Array.from(data.eval.w), rsel: 0, rk: 6, rr: 0, rb: 3, rb2: 1, rsm: 0 });
+  out.jsKeys = Object.keys(js[0]).sort();
 } else if (args.cmd === "read") {
   // 局面の読み（read）。網の代わりに、補助の出力の中身が分かる値を返す:
   // owner はトークン k の欄 j で「(k + j) % 4」の類が確率最大、score は [自分 10, 相手 3]、value は 0.5（手番の勝率 0.75）
@@ -86,6 +101,19 @@ if (args.cmd === "replay") {
       for (let pi = 0; pi < engine.npc[gi]; pi++) board.push([x, y, pi, first + t, engine.gTi[gi], engine.gVi[gi]]);
     }
     out.reads.push({ plies, player: S.sc[api.SC_PL], r, board, slots: board.map(([, , pi, , ti, vi]) => cc.slotOfPiece(ti, vi, pi)) });
+  }
+} else if (args.cmd === "after") {
+  // 手の直後の勝率（readAfter）: 次に引くタイルの種類ごとに網を1回ずつ通し、残り枚数で平均する。終局なら最終得点の勝敗
+  out.cases = [];
+  const { deck, history, S } = randomGame(args.seed, 999);
+  for (const plies of [...args.plies, history.length]) {
+    const S2 = engine.newGame(deck);
+    for (const m of history.slice(0, plies)) engine.applyMove(S2, ...m);
+    let calls = 0;
+    const p = new DeepPlayer({ cc, api, engine, search: {}, infer: (b) => { calls++; return { policy: new Float32Array(b.t * 56), value: Float32Array.of(Math.atanh(0.5)) }; } });
+    const r = await p.read({ deck, history: history.slice(0, plies), after: true });
+    const plain = await p.read({ deck, history: history.slice(0, plies) });
+    out.cases.push({ plies, over: !!S2.sc[api.SC_OVER], scores: [S2.sc[api.SC_S0], S2.sc[api.SC_S0 + 1]], next: S2.sc[api.SC_PL], r, plainHasAfter: !!plain && "after" in plain, calls });
   }
 }
 if (out.maxRows) out.maxRows = maxRows;
