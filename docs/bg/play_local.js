@@ -182,7 +182,7 @@
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
       deepJobs.set(id, { job, retried, resolve, reject });
-      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed });
+      deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after });
     });
   }
   function startDeepWorker(base) {
@@ -227,14 +227,22 @@
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
+  // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
+  function checkDeck(deck) {
+    const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
+    if (!Array.isArray(deck) || deck.map(Number).sort((a, b) => a - b).join() !== want) throw new Error("Тестето не е 71-те плочки на основната игра");
+    return deck.map(Number);
+  }
   class LocalGame {
-    constructor(seed, humanSeat, level, name, coach) {
+    // deck を渡すと、その山札の並びで始める（棋譜と同じ山札で対局する。渡さなければ seed から作る）
+    constructor(seed, humanSeat, level, name, coach, deck = null) {
       this.seed = seed;
       this.human_seat = humanSeat;
       this.level = level;
       this.name = name;
       this.coach = coach;
-      this.deck = eng.shuffledDeck(seed);
+      this.fixedDeck = !!deck;
+      this.deck = deck ? checkDeck(deck) : eng.shuffledDeck(seed);
       this.S = eng.newGame(this.deck);
       this.history = [];
       this.meeples = [];
@@ -337,11 +345,12 @@
       // 回収されたミープル（特徴が完成/終局処理された）を除く
       this.meeples = this.meeples.filter(m => eng.meepleAt(S, m.x, m.y, m.piece, m.player));
       const gain = S.sc[C.SC_S0 + player] - before[player], opp = S.sc[C.SC_S0 + 1 - player] - before[1 - player];
-      const who = player !== this.human_seat ? "AI" : this.plays ? "Човек" : "Вие";  // plays があれば棋譜の再生
+      const who = this.rec && this.rec.ai_vs_ai ? (player === 0 ? "Първи (червен)" : "Втори (син)")  // AI同士の棋譜の再生
+        : player !== this.human_seat ? "AI" : this.plays ? "Човек" : "Вие";  // plays があれば棋譜の再生
       const put = piece >= 0 ? `мийпъл: ${KIND_JA[this.pieceKind(g, piece)]}` : "без мийпъл";
       let text = `${who}: положена плочка, ${put}`;
       if (gain || opp) text += ` / точки ${who} +${gain}` + (opp ? ` противник +${opp}` : "");
-      this.events.push({ player, text, x, y });
+      this.events.push({ player, text, x, y, ply: this.history.length });  // ply: この手を指したあとの手数（読みの印を棋譜の行に付ける）
     }
 
     record() { return gameRecord(C, eng, DATA, this); }
@@ -370,6 +379,7 @@
       }
       return {
         seed: this.seed,
+        deck: this.fixedDeck ? Array.from(this.deck) : null,  // 棋譜の山札で始めた対局（同じ山札で再戦するときに使う）
         human_seat: this.human_seat,
         level: this.level,
         name: this.name,
@@ -404,11 +414,8 @@
     constructor(rec) {
       super(0, rec.human_seat === 1 ? 1 : 0, rec.level || "strong", "", false);
       if (!rec || !Array.isArray(rec.deck) || !Array.isArray(rec.moves)) throw new Error("Записът на партията не е в правилния формат");
-      // 山札は基本セットの71枚そのもの（並びだけ違う）でなければならない
-      const want = eng.shuffledDeck(0).slice().sort((a, b) => a - b).join();
-      if (rec.deck.slice().sort((a, b) => a - b).join() !== want) throw new Error("Тестето не е 71-те плочки на основната игра");
       this.rec = rec;
-      this.deck = rec.deck.map(Number);
+      this.deck = checkDeck(rec.deck);
       // 山札と指し手を内部の手（マス・向きID・断片）にし、ルールどおりか確かめる
       const S = eng.newGame(this.deck);
       this.plays = rec.moves.map(([x, y, v, p], k) => {
@@ -463,7 +470,8 @@
       v.can_undo = false;
       const last = this.ply ? C.xyOf(this.plays[this.ply - 1][0]) : null;
       const a = this.analysis[this.ply] || null;
-      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a };
+      // ava: AI同士の棋譜（ai_vs_ai。ページはЧовек・AIでなく先手・後手と呼ぶ）
+      v.replay = { ply: this.ply, total: this.plays.length, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai };
       v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss } : null;
       return v;
     }
@@ -477,7 +485,7 @@
     try {
       if (!g || g instanceof ReplayGame) return;
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
-        v: 1, seed: g.seed, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
+        v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
         hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews,
       }));
     } catch (err) { /* 保存できなくても対局は続ける */ }
@@ -494,7 +502,7 @@
     try { s = JSON.parse(root.localStorage.getItem(LIVE_KEY) || "null"); } catch (err) { return null; }
     if (!s || s.v !== 1 || !Array.isArray(s.moves) || !DATA.levels[s.level]) return null;
     try {
-      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach);
+      const g = new LocalGame(Number(s.seed), s.human_seat === 1 ? 1 : 0, s.level, String(s.name || "").slice(0, 40), !!s.coach, Array.isArray(s.deck) ? s.deck : null);
       for (const m of s.moves) {
         const [cell, gi, piece] = m.map(Number), S = g.S, who = S.sc[C.SC_PL];
         if (S.sc[C.SC_OVER] || !eng.legalMoves(S).some(q => q[0] === cell && q[1] === gi && q[2] === piece)) throw new Error("bad move");
@@ -524,7 +532,9 @@
     if (!g.reads) g.reads = new Map();
     const hist = histOf(g, ply), sig = sigOf(hist);
     if (!g.reads.has(sig)) {
-      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0 }), e = { ply, p, r: undefined };
+      // Човекが指した直後の局面は、次に引くタイルで平均した勝率（after）も読む（手の良し悪しの印に使う。docs/PLAY_DEEP.md「AIの読み」）
+      const after = ply > 0 && (ply - 1) % 2 === g.human_seat;
+      const p = deepCompute({ kind: "read", deck: Array.from(g.deck), history: hist, seed: 0, after }), e = { ply, p, r: undefined };
       g.reads.set(sig, e);
       p.then(r => { e.r = r; }, () => g.reads.delete(sig));
     }
@@ -539,9 +549,14 @@
       const g = game;
       if (!g) return null;
       const ply = plyOf(g);
-      return { ply, read: await readAt(g, ply) };
+      // 対局中は、AIの返し手まで済んだ局面が届くので、Човекの直前の手の前後の局面も読んでおく（手の良し悪しの印に要る）
+      const q = ply - ((ply - 1 - g.human_seat) % 2 + 2) % 2;  // Човекが最後に指した手のあとの手数（ply 以下）
+      const now = readAt(g, ply), extra = q > 0 ? [readAt(g, q - 1), readAt(g, q)] : [];  // 今の局面を先に読む
+      const read = await now;
+      await Promise.all(extra);
+      return { ply, read };
     },
-    // 読み終えた手数ごとの { ply, win, diff }（推移のグラフ用）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
+    // 読み終えた手数ごとの { ply, win, diff, after }（推移のグラフと手の良し悪しの印用。after はЧовекの手の直後で、次に引くタイルで平均した先手の勝率）。再生中に onEach を渡すと、全手を順に読み、1手読むごとに onEach を呼ぶ
     async curve(onEach) {
       const g = game;
       if (!g) return [];
@@ -556,7 +571,7 @@
     const out = [], cur = sigOf(histOf(g, g instanceof ReplayGame ? g.plays.length : plyOf(g)));
     for (const [sig, { ply, r }] of g.reads || []) {
       if (sig && cur !== sig && !cur.startsWith(sig + ";")) continue;  // 待ったで戻して別の手を指した先の読み
-      if (r) out.push({ ply, win: r.win, diff: r.diff });
+      if (r) out.push({ ply, win: r.win, diff: r.diff, after: r.after === undefined ? null : r.after });
     }
     return out.sort((a, b) => a.ply - b.ply);
   }
@@ -580,7 +595,7 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Непозната сила");
       if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakusonne не е наличен на това устройство (изисква WebGPU)");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach);
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       await game.advanceAi();
       saveLive(game);
       return game.view();
