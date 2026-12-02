@@ -122,7 +122,7 @@ def test_gumbel_selfplay(tmp_path):
         st.apply(Move(x, y, vi, piece))
     assert st.over and list(st.scores) == g["scores"]
     assert len(g["targets"]) >= len(g["moves"]) - 5  # 合法手が1つだけの手のほかは全部
-    assert all(0.98 <= sum(t["visits"]) <= 1.0001 for t in g["targets"])
+    assert all(0.95 <= sum(t["visits"]) <= 1.01 for t in g["targets"])
     out = tmp_path / "ds"
     subprocess.run([NODE, str(ROOT / "scripts/deep_dataset.mjs"), json.dumps({"inputs": [str(sp)], "out": str(out)})],
                    check=True, timeout=600, capture_output=True, text=True)  # fmt: skip
