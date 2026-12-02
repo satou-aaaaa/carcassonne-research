@@ -19,4 +19,6 @@ def test_play_scripts_carry_content_hash():
             name, _, ver = src.partition("?v=")
             assert ver, f"{page}: {name} にハッシュ（?v=）がない"
             digest = hashlib.sha256((page.parent / name).read_bytes()).hexdigest()[:10]
-            assert ver == digest, f"{page}: {name} のハッシュが中身と違う（build_pages.py で作り直す）"
+            assert ver == digest, (
+                f"{page}: {name} のハッシュが中身と違う（build_pages.py で作り直す）"
+            )
