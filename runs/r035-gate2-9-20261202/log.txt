@@ -1,0 +1,18 @@
+npm warn deprecated boolean@3.2.0: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
+
+added 24 packages in 4s
+
+8 packages are looking for funding
+  run `npm fund` for details
+seed 310900 deep seat 0 scores 121-123 diff -2 853s sims avg 800
+seed 310901 deep seat 1 scores 91-52 diff -39 863s sims avg 800
+seed 310902 deep seat 0 scores 101-91 diff 10 836s sims avg 800
+seed 310903 deep seat 1 scores 92-85 diff -7 829s sims avg 800
+seed 310904 deep seat 0 scores 83-103 diff -20 814s sims avg 800
+seed 310905 deep seat 1 scores 106-81 diff -25 873s sims avg 800
+seed 310906 deep seat 0 scores 98-83 diff 15 805s sims avg 800
+seed 310907 deep seat 1 scores 92-95 diff 3 830s sims avg 800
+seed 310908 deep seat 0 scores 91-83 diff 8 817s sims avg 800
+seed 310909 deep seat 1 scores 119-54 diff -65 856s sims avg 800
+seed 310910 deep seat 0 scores 91-94 diff -3 864s sims avg 800
+seed 310911 deep seat 1 scores 88-87 diff -1 825s sims avg 800
