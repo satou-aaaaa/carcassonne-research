@@ -958,6 +958,7 @@ function readJudges() {
 }
 let readPick = null;  // グラフの点を押して選んだ手（手数）。null ならانسانの直前の手
 const pct = v => Math.round(v * 100) + "%";
+const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
   const h = G.human_seat, me = G.replay ? "انسان" : "آپ", r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
   const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
@@ -967,15 +968,15 @@ function renderRead() {
   bar.style.setProperty("--me-c", PCOL[h]); bar.style.setProperty("--ai-c", PCOL[1 - h]);
   if (r) {
     const win = h === 0 ? r.win : 1 - r.win;
-    $("ebMe").textContent = `${me} ${pct(win)}`; $("ebAi").textContent = `${pct(1 - win)} AI`;
+    $("ebMe").textContent = `${me} ${pct(win)}`; $("ebAi").textContent = `${pct(1 - win)} ` + $("boxAi").querySelector("small").textContent;  // AIの名前はاسکور欄と同じ（言語ごとの訳）
     $("ebFill").style.width = (win * 100).toFixed(1) + "%";
     $("ebTrack").setAttribute("aria-label", `امکان (${me}) ${pct(win)}`);
-  } else if (!$("ebMe").textContent) { $("ebMe").textContent = me + " …"; $("ebAi").textContent = "… AI"; }
+  } else if (!$("ebMe").textContent) { $("ebMe").textContent = me + " …"; $("ebAi").textContent = "… " + $("boxAi").querySelector("small").textContent; }
   // انسانの直前の手（今の局面までに指した最後のانسان کی چال）の判定をバーの横にも出す
   let last = null;
   for (const [k, j] of judges) if (k <= nowPly && (!last || k > last.ply)) last = j;
   const tag = last && last.judge && nowPly - last.ply <= 1 ? last : null;
-  $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${Math.round(tag.drop * 100)} ${tag.judge.name}</span>` : "";
+  $("ebTag").innerHTML = tag ? `<span class="rdTag" style="background:${tag.judge.color}">−${dropPct(tag)} ${tag.judge.name}</span>` : "";
   if (G.over) $("readLine").textContent = "کھیل ختم ہو گیا۔ گراف دکھاتا ہے کہ تجزیہ کیسے بدلا۔";
   else if (r) {
     let t = "";
@@ -1010,7 +1011,7 @@ function markLog(judges) {
   for (const d of $("log").querySelectorAll("div[data-ply]")) {
     const j = showRead && judges ? judges.get(+d.dataset.ply) : null, old = d.querySelector(".rdTag");
     if (old) old.remove();
-    if (j && j.judge) d.insertAdjacentHTML("beforeend", `<span class="rdTag" style="background:${j.judge.color}">${j.judge.name} −${Math.round(j.drop * 100)}%</span>`);
+    if (j && j.judge) d.insertAdjacentHTML("beforeend", `<span class="rdTag" style="background:${j.judge.color}">${j.judge.name} −${dropPct(j)}%</span>`);
   }
 }
 // 推移のグラフ: 勝率（متوقع فرقがあればそれ）を、上がانسانの有利になる向きで描く。بڑی غلطی・مشکوکは色の点。押すとその手へ（再生中）か、その手を盤で示す
@@ -1027,7 +1028,7 @@ function drawReadGraph(judges) {
   const area = `${X(pts[0].ply).toFixed(1)},36 ${line} ${X(pts[pts.length - 1].ply).toFixed(1)},36`;
   const cur = G.replay ? G.replay.ply : pts[pts.length - 1].ply, cx = X(cur).toFixed(1);
   const at = new Map(pts.map(p => [p.ply, p]));
-  // 点は縦横の比が変わっても丸く見えるよう、あとで画面の大きさに合わせて置く（ここでは位置だけ data に持つ）
+  // 点は長さ0の線に丸い線端を付けて描く（グラフは縦横に伸び縮みするが、non-scaling-stroke なので丸のまま）
   const dots = [...(judges || new Map()).values()].filter(j => j.judge && at.has(j.ply)).map(j =>
     `<line class="dot" data-ply="${j.ply}" x1="${X(j.ply).toFixed(1)}" y1="${Y(at.get(j.ply).v).toFixed(1)}" x2="${X(j.ply).toFixed(1)}" y2="${Y(at.get(j.ply).v).toFixed(1)}" stroke="${j.judge.color}" stroke-width="${readPick === j.ply ? 12 : 8}" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join("");
   $("readGraph").innerHTML =
