@@ -33,5 +33,6 @@
  "点": "b.",
  "手": "tahů",
  "勝った側と負けた側の、得点源ごとの平均点": "Průměrné body podle zdroje u vítěze a poraženého",
- "ミープルが戻るまでの手番数": "Tahy, než se figurka vrátí"
+ "ミープルが戻るまでの手番数": "Tahy, než se figurka vrátí",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "AI s hlubokým učením, kterou vytvořil kuboyoo: síť Transformer, která vrací strategii (policy) a hodnotu, + prohledávání ve stylu AlphaZero. Záznamy zde pocházejí z jejích partií sama se sebou určených k dalšímu učení (800 nebo 160 simulací prohledávání na tah, prvních 12 tahů s jistou rozmanitostí)"
 }

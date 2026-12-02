@@ -33,5 +33,6 @@
  "点": "tšk.",
  "手": "ėjimai",
  "勝った側と負けた側の、得点源ごとの平均点": "Laimėtojo ir pralaimėjusiojo vidutiniai taškai pagal šaltinį",
- "ミープルが戻るまでの手番数": "Ėjimai, kol žmogeliukas grįžta"
+ "ミープルが戻るまでの手番数": "Ėjimai, kol žmogeliukas grįžta",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "giliojo mokymosi DI, sukurtas kuboyoo: Transformer tinklas, pateikiantis strategiją ir vertę, + paieška, AlphaZero stiliumi. Čia naudojami įrašai iš jo partijų su savimi, skirtų pakartotiniam mokymui (800 arba 160 paieškos simuliacijų ėjimui, su nedidele įvairove pirmuose 12 ėjimų)"
 }

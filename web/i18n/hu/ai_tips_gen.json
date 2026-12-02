@@ -33,5 +33,6 @@
  "点": "pont",
  "手": "kör",
  "勝った側と負けた側の、得点源ごとの平均点": "Átlagpontok forrásonként a győztesnél és a vesztesnél",
- "ミープルが戻るまでの手番数": "Körök, amíg a követő visszajön"
+ "ミープルが戻るまでの手番数": "Körök, amíg a követő visszajön",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "kuboyoo által készített mélytanulásos MI: stratégiát (policy) és értéket adó Transformer-háló + keresés, AlphaZero-stílusban. Az itteni feljegyzések az újratanításhoz önmaga ellen játszott játszmáiból származnak (lépésenként 800 vagy 160 keresési szimuláció, az első 12 lépésben némi változatossággal)"
 }

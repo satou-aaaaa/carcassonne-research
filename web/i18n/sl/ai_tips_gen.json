@@ -33,5 +33,6 @@
  "点": "točk",
  "手": "potez",
  "勝った側と負けた側の、得点源ごとの平均点": "Povprečne točke po virih za zmagovalca in poraženca",
- "ミープルが戻るまでの手番数": "Poteze, dokler se možic ne vrne"
+ "ミープルが戻るまでの手番数": "Poteze, dokler se možic ne vrne",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "UI z globokim učenjem, ki jo je izdelal kuboyoo: omrežje Transformer, ki da politiko in vrednost, + iskanje, v slogu AlphaZero. Zapisi tukaj izvirajo iz njenih partij proti sebi za ponovno učenje (800 ali 160 simulacij iskanja na potezo, z nekaj raznolikosti v prvih 12 potezah)"
 }

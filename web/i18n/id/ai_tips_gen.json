@@ -33,5 +33,6 @@
  "点": "poin",
  "手": "giliran",
  "勝った側と負けた側の、得点源ごとの平均点": "Rata-rata poin per sumber untuk pemenang dan yang kalah",
- "ミープルが戻るまでの手番数": "Giliran sampai meeple kembali"
+ "ミープルが戻るまでの手番数": "Giliran sampai meeple kembali",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "AI pembelajaran mendalam buatan kuboyoo: jaringan Transformer yang menghasilkan kebijakan dan nilai + pencarian, bergaya AlphaZero. Catatan di sini berasal dari permainan swa-mainnya untuk pelatihan ulang (800 atau 160 simulasi pencarian per langkah, dengan sedikit variasi pada 12 langkah pertama)"
 }

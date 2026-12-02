@@ -33,5 +33,6 @@
  "点": "pt",
  "手": "turni",
  "勝った側と負けた側の、得点源ごとの平均点": "Punti medi per fonte di vincitore e perdente",
- "ミープルが戻るまでの手番数": "Turni prima che un meeple torni"
+ "ミープルが戻るまでの手番数": "Turni prima che un meeple torni",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "un’IA di deep learning creata da kuboyoo: una rete Transformer che produce policy e valore + ricerca, in stile AlphaZero. I dati qui provengono dalle sue partite contro sé stessa per il riaddestramento (800 o 160 simulazioni di ricerca per mossa, con un po’ di varietà nelle prime 12 mosse)"
 }

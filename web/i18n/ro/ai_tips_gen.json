@@ -33,5 +33,6 @@
  "点": "p",
  "手": "ture",
  "勝った側と負けた側の、得点源ごとの平均点": "Puncte medii pe sursă pentru câștigător și învins",
- "ミープルが戻るまでの手番数": "Ture până la întoarcerea unui omuleț"
+ "ミープルが戻るまでの手番数": "Ture până la întoarcerea unui omuleț",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "un AI cu învățare profundă creat de kuboyoo: o rețea Transformer care produce o politică și o valoare + căutare, în stilul AlphaZero. Înregistrările de aici provin din partidele jucate contra lui însuși pentru reantrenare (800 sau 160 de simulări de căutare pe mutare, cu ceva varietate în primele 12 mutări)"
 }

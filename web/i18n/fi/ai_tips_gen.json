@@ -33,5 +33,6 @@
  "点": "p",
  "手": "vuoroa",
  "勝った側と負けた側の、得点源ごとの平均点": "Voittajan ja häviäjän keskipisteet lähteittäin",
- "ミープルが戻るまでの手番数": "Vuoroja seuraajan paluuseen"
+ "ミープルが戻るまでの手番数": "Vuoroja seuraajan paluuseen",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "kuboyoon tekemä syväoppiva tekoäly: politiikan ja arvon antava Transformer-verkko + haku AlphaZero-tyyliin. Tässä käytetään sen uudelleenkoulutusta varten itseään vastaan pelaamien pelien tallenteita (800 tai 160 hakusimulaatiota siirtoa kohden, ensimmäisissä 12 siirrossa hieman vaihtelua)"
 }

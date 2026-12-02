@@ -33,5 +33,6 @@
  "点": "point",
  "手": "ture",
  "勝った側と負けた側の、得点源ごとの平均点": "Gennemsnitlige point pr. kilde for vinder og taber",
- "ミープルが戻るまでの手番数": "Ture, før en følger kommer tilbage"
+ "ミープルが戻るまでの手番数": "Ture, før en følger kommer tilbage",
+ "kuboyoo さんが作った深層学習のAI。方策と価値を出す Transformer の網＋探索の AlphaZero 型。ここでは学び直し用の自己対戦の記録を使っています（1手 800回か160回の探索、最初の12手は少しばらつかせる）": "en deep learning-AI lavet af kuboyoo: et Transformer-netværk, der giver en policy og en værdi + søgning, i AlphaZero-stil. Protokollerne her stammer fra dens partier mod sig selv til gentræning (800 eller 160 søgesimuleringer pr. træk, med lidt variation i de første 12 træk)"
 }
