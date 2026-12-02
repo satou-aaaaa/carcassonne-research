@@ -1,0 +1,5 @@
+finished: 2026-12-02T20:58Z
+exit_code: 0
+commit: 9c0b057d2c738b7b910eae08a8f83e83ab70a215
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46933216488
+command: S=${RESEARCH_OUT##*-}; if [ "$S" = 0 ]; then A="--value-weight 0 --value-anchor 1"; else A="--value-weight 1 --anchor 1 --value-anchor 1"; fi; echo "variant $S: $A"; git fetch -q --depth=1 origin r035-pc-data && mkdir -p sp && for i in 0 1 2 3 4 5 6 7; do git show FETCH_HEAD:data/r035-gumbel-1/g$i.jsonl.gz | gunzip > sp/g$i.jsonl; done && node scripts/deep_dataset.mjs "{\"inputs\":[$(ls sp/*.jsonl | sed "s/.*/\"&\"/" | paste -sd,)],\"out\":\"ds\"}" && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx && python scripts/deep_train.py --data ds --out $RESEARCH_OUT/train --epochs 1 --lr 2e-5 --batch 64 --minutes 300 $A && rm -f $RESEARCH_OUT/train/ckpt.pt
