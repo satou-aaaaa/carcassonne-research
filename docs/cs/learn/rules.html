@@ -86,7 +86,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-aids">
@@ -225,7 +226,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p style="font-size:14.5px;color:var(--muted)">Jde o současná pravidla základní hry (72 karet). Sedláci získávají 3 body za každé uzavřené město (starší vydání počítala jinak). Obrázky jsou skutečné pozice zahrané s pravidlovým jádrem tohoto projektu a body v textu jsou ověřeny jeho počítáním bodů (<code>scripts/build_rules_page.py</code>). Příklady předpokládají dva hráče, ale pro 2–5 hráčů platí stejná pravidla.</p>
 </section>
 <nav class="nextread" aria-label="Předchozí a další stránka"><a class="next" href="strategy.html"><span class="k">Další</span><span class="t">Strategie</span><span class="d">Na co myslet: plány pro každou fázi hry a časté chyby.</span></a></nav>
-<div class="support">Pokud vám tento web pomohl, můžete autora podpořit.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podpořit na Ko-fi</a><a class="terms" href="../terms.html">Podmínky a zpracování dat</a></div>
+<div class="support">Pokud vám tento web pomohl, můžete autora podpořit.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podpořit na Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20cs" target="_blank" rel="noopener">Poslat názor nebo nahlásit chybu (bez jména a e-mailu; formulář je v japonštině, ale psát můžete v jakémkoli jazyce)</a><a class="terms" href="../terms.html">Podmínky a zpracování dat</a></span></div>
 </div>
 <a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Obsah</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
 </html>

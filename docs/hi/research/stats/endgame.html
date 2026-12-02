@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -218,7 +219,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p>सबसे ज़्यादा अंक देने वाली चाल और सबसे अच्छी जीत की संभावना वाली चाल 1,200 में से सिर्फ़ 5 स्थितियों में अलग थी (2 या कम टाइलें बाकी रहने पर जाँचा गया)।</p>
   
   <p class="note">सॉल्वर खेल के अंत तक खोजता है, बची हर तरह की टाइल को उसके निकलने की संभावना से भार देता है और मानता है कि बारी वाला खिलाड़ी सबसे ज़्यादा जीत की संभावना वाली चाल चुनता है (बराबरी आधी जीत)। यह एक्सपेक्टिमिनिमैक्स विधि है (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA अध्याय 6</a>)। 3 टाइलें बाकी रहने पर आमतौर पर हर चाल में कुछ सेकंड या कम लगते हैं (खेल पेज का AI 3 सेकंड बाद रुककर अब तक जाँची सबसे अच्छी चाल खेलता है)। 4 टाइलों पर एक ही स्थिति में मिनट लग सकते हैं, इसलिए खेल पेज वहाँ इसका इस्तेमाल नहीं करता। स्थितियाँ AI बनाम AI खेल रिकॉर्ड से ली गईं, और “सबसे मज़बूत” की चाल हर स्थिति को फिर से खोजकर निकाली गई। कोड: <code>src/carcassonne/endgame.py</code> और <code>scripts/gto_endgame.py</code>; नतीजे: <code>docs/results/gto_endgame.json</code>।</p></div></details></article><nav class="upager" aria-label="विषय"><a class="pv" href="./fair.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> पिछला</span>पहले खिलाड़ी की बढ़त कैसे हटाएँ</a><a class="up" href="../stats.html">≡ सूची पर वापस</a></nav>
-<div class="support">अगर यह साइट आपके काम आई, तो आप लेखक का साथ दे सकते हैं।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi पर सहयोग करें</a><a class="terms" href="../../terms.html">शर्तें और डेटा नीति</a></div>
+<div class="support">अगर यह साइट आपके काम आई, तो आप लेखक का साथ दे सकते हैं।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi पर सहयोग करें</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20hi" target="_blank" rel="noopener">राय भेजें या गड़बड़ी बताएँ (नाम या ईमेल ज़रूरी नहीं; फ़ॉर्म जापानी में है, पर आप किसी भी भाषा में लिख सकते हैं)</a><a class="terms" href="../../terms.html">शर्तें और डेटा नीति</a></span></div>
 </div>
 </body>
 </html>

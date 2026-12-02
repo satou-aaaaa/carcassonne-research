@@ -86,7 +86,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-aids">
@@ -225,7 +226,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p style="font-size:14.5px;color:var(--muted)">Són les regles actuals del joc bàsic (72 peces). Els pagesos puntuen 3 punts per ciutat completada (les edicions antigues comptaven diferent). Els diagrames són posicions reals jugades amb el motor de regles d’aquest projecte, i els punts del text es comproven amb la puntuació del motor (<code>scripts/build_rules_page.py</code>). Els exemples suposen dos jugadors, però de 2 a 5 jugadors es fan servir les mateixes regles.</p>
 </section>
 <nav class="nextread" aria-label="Pàgines anterior i següent"><a class="next" href="strategy.html"><span class="k">Següent</span><span class="t">Estratègia</span><span class="d">Què cal pensar: plans per a cada fase i errors habituals.</span></a></nav>
-<div class="support">Si aquest lloc us ha estat útil, podeu donar suport a l’autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Suport a Ko-fi</a><a class="terms" href="../terms.html">Condicions i dades</a></div>
+<div class="support">Si aquest lloc us ha estat útil, podeu donar suport a l’autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Suport a Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ca" target="_blank" rel="noopener">Envieu comentaris o informeu d’un error (sense nom ni correu; el formulari és en japonès, però podeu escriure en qualsevol llengua)</a><a class="terms" href="../terms.html">Condicions i dades</a></span></div>
 </div>
 <a class="totop" href="#page-toc"><span aria-hidden="true">↑</span>Índex</a><script>(function(){var b=document.querySelector('a.totop');if(!b)return;function f(){b.classList.toggle('on',window.scrollY>window.innerHeight)}addEventListener('scroll',f,{passive:true});f()})()</script></body>
 </html>

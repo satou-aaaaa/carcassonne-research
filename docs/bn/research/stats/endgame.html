@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -218,7 +219,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p>সবচেয়ে বেশি পয়েন্টের চাল আর জেতার সেরা সম্ভাবনার চাল আলাদা ছিল 1,200টি অবস্থানের মধ্যে মাত্র 5টিতে (2 বা কম টাইল বাকি থাকা অবস্থায় যাচাই)।</p>
   
   <p class="note">হিসাবকারী খেলার শেষ পর্যন্ত খোঁজে, বাকি প্রতিটি ধরনের টাইলকে তার তোলার সম্ভাবনায় ভার দিয়ে, আর ধরে নেয় যার পালা সে জেতার সম্ভাবনা সবচেয়ে বেশি এমন চাল বাছবে (ড্র = আধা জয়)। এটি এক্সপেক্টিমিনিম্যাক্স পদ্ধতি (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA অধ্যায় 6</a>)। 3টি টাইল বাকি থাকলে সাধারণত প্রতি চালে কয়েক সেকেন্ড বা কম লাগে (খেলার পাতার AI 3 সেকেন্ডে থেমে এ পর্যন্ত যাচাই করা সেরা চাল খেলে)। 4টি টাইলে একটি অবস্থানেই কয়েক মিনিট লাগতে পারে, তাই খেলার পাতা সেখানে এটি ব্যবহার করে না। অবস্থানগুলো AI বনাম AI খেলার রেকর্ড থেকে নেওয়া, আর “সর্বশক্তিশালী”-এর চাল প্রতিটি অবস্থান থেকে আবার সার্চ করে বের করা। কোড: <code>src/carcassonne/endgame.py</code> ও <code>scripts/gto_endgame.py</code>; ফলাফল: <code>docs/results/gto_endgame.json</code>।</p></div></details></article><nav class="upager" aria-label="বিষয়সমূহ"><a class="pv" href="./fair.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> আগের পাতা</span>প্রথম খেলোয়াড়ের সুবিধা কীভাবে দূর করবেন</a><a class="up" href="../stats.html">≡ তালিকায় ফিরুন</a></nav>
-<div class="support">এই সাইট কাজে লাগলে লেখককে সমর্থন করতে পারেন।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi-তে সমর্থন করুন</a><a class="terms" href="../../terms.html">শর্তাবলি ও ডেটা নীতি</a></div>
+<div class="support">এই সাইট কাজে লাগলে লেখককে সমর্থন করতে পারেন।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi-তে সমর্থন করুন</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20bn" target="_blank" rel="noopener">মতামত পাঠান বা ত্রুটি জানান (নাম বা ইমেল লাগবে না; ফর্মটি জাপানি ভাষায়, তবে যেকোনো ভাষায় লিখতে পারেন)</a><a class="terms" href="../../terms.html">শর্তাবলি ও ডেটা নীতি</a></span></div>
 </div>
 </body>
 </html>

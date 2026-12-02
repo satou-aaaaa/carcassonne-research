@@ -140,7 +140,8 @@ summary { padding-block: 6px; }
 .support { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .support a.kofi { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; }
 .support a.kofi:hover, .support a.kofi:focus-visible { border-color: var(--field); }
-.support a.terms { margin-inline-start: auto; color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
+.support .links { margin-inline-start: auto; display: flex; flex-wrap: wrap; gap: 0 14px; }
+.support .links a { color: var(--muted); display: inline-flex; align-items: center; min-height: 44px; }
 
 </style>
 <style id="page-split">
@@ -218,7 +219,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p>Draget som ger flest poäng och draget med störst vinstchans skilde sig åt i bara 5 av 1,200 ställningar (kontrollerat med 2 eller färre brickor kvar).</p>
   
   <p class="note">Lösaren söker till spelets slut, viktar varje sorts återstående bricka efter sannolikheten att den dras och antar att spelaren vid draget väljer draget med störst vinstchans (oavgjort räknas som halv vinst). Det är metoden expectiminimax (<a href="https://aima.cs.berkeley.edu/4th-ed/pdfs/newchap06.pdf">Russell &amp; Norvig, AIMA kapitel 6</a>). Med 3 brickor kvar tar det oftast några sekunder eller mindre per drag (spelsidans AI slutar efter 3 sekunder och spelar det bästa drag den hunnit verifiera). Med 4 brickor kan en enda ställning ta minuter, så spelsidan använder den inte där. Ställningarna kommer från partiprotokoll AI mot AI, och draget för ”Starkast” hittades genom att söka igenom varje ställning igen. Kod: <code>src/carcassonne/endgame.py</code> och <code>scripts/gto_endgame.py</code>; resultat: <code>docs/results/gto_endgame.json</code>.</p></div></details></article><nav class="upager" aria-label="Ämnen"><a class="pv" href="./fair.html"><span class="k"><span class="arw" aria-hidden="true">‹</span> Föregående</span>Så tar man bort startspelarens fördel</a><a class="up" href="../stats.html">≡ Tillbaka till listan</a></nav>
-<div class="support">Om sidan hjälpte dig kan du stödja upphovspersonen.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Stöd på Ko-fi</a><a class="terms" href="../../terms.html">Villkor och datapolicy</a></div>
+<div class="support">Om sidan hjälpte dig kan du stödja upphovspersonen.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Stöd på Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20sv" target="_blank" rel="noopener">Skicka synpunkter eller rapportera ett fel (inget namn eller e-post behövs; formuläret är på japanska, men du kan skriva på vilket språk som helst)</a><a class="terms" href="../../terms.html">Villkor och datapolicy</a></span></div>
 </div>
 </body>
 </html>
