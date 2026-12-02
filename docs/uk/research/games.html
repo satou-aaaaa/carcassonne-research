@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Нічия (перемагає другий гравець)" : d > 0 ? "Перемога людини" : "Перемога ШІ";
+      const res = humanWon(r) ? "Перемога людини" : "Перемога ШІ";
+      const tie = d === 0 ? "<br>" + "Нічия (перемагає другий гравець)" : "";  // Результатの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "людина ходить першою" : "людина ходить другою";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Людина ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">ШІ: ${LEVELS[r[0]] || r[0]} · ${seat} · ходів: ${r[4]} <span class="go">▶ Перегляд</span></span></a></li>`);
+        `<span class="meta">ШІ: ${LEVELS[r[0]] || r[0]} · ${seat} · ходів: ${r[4]}${tie} <span class="go">▶ Перегляд</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Немає партій, що відповідають фільтрам." :

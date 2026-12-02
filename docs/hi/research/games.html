@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "बराबरी (दूसरा खिलाड़ी जीता)" : d > 0 ? "इंसान जीता" : "AI जीता";
+      const res = humanWon(r) ? "इंसान जीता" : "AI जीता";
+      const tie = d === 0 ? "<br>" + "बराबरी (दूसरा खिलाड़ी जीता)" : "";  // नतीजाの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "इंसान पहले" : "इंसान दूसरे";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">इंसान ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें <span class="go">▶ रीप्ले</span></span></a></li>`);
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} चालें${tie} <span class="go">▶ रीप्ले</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "इन फ़िल्टरों से कोई खेल मेल नहीं खाता।" :

@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Lygiosios (laimi antrasis žaidėjas)" : d > 0 ? "Laimi žmogus" : "Laimi DI";
+      const res = humanWon(r) ? "Laimi žmogus" : "Laimi DI";
+      const tie = d === 0 ? "<br>" + "Lygiosios (laimi antrasis žaidėjas)" : "";  // Rezultatasの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "žmogus pirmas" : "žmogus antras";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Žmogus ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">DI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} ėj. <span class="go">▶ Peržiūrėti</span></span></a></li>`);
+        `<span class="meta">DI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} ėj.${tie} <span class="go">▶ Peržiūrėti</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Šiuos filtrus atitinkančių partijų nėra." :

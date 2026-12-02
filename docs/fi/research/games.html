@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Tasapeli (toinen pelaaja voittaa)" : d > 0 ? "Ihminen voitti" : "Tekoäly voitti";
+      const res = humanWon(r) ? "Ihminen voitti" : "Tekoäly voitti";
+      const tie = d === 0 ? "<br>" + "Tasapeli (toinen pelaaja voittaa)" : "";  // Tulosの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "ihminen aloitti" : "ihminen toisena";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Ihminen ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">Tekoäly: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} siirtoa <span class="go">▶ Katso</span></span></a></li>`);
+        `<span class="meta">Tekoäly: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} siirtoa${tie} <span class="go">▶ Katso</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Mikään peli ei vastaa suodattimia." :

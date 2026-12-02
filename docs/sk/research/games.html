@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Remíza (vyhráva druhý hráč)" : d > 0 ? "Vyhral človek" : "Vyhrala AI";
+      const res = humanWon(r) ? "Vyhral človek" : "Vyhrala AI";
+      const tie = d === 0 ? "<br>" + "Remíza (vyhráva druhý hráč)" : "";  // Výsledokの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "človek prvý" : "človek druhý";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Človek ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ťahov: ${r[4]} <span class="go">▶ Prehrať</span></span></a></li>`);
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ťahov: ${r[4]}${tie} <span class="go">▶ Prehrať</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Týmto filtrom nezodpovedá žiadna partia." :

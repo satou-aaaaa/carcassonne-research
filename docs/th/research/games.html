@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "เสมอ (ฝ่ายเล่นหลังชนะ)" : d > 0 ? "คนชนะ" : "AI ชนะ";
+      const res = humanWon(r) ? "คนชนะ" : "AI ชนะ";
+      const tie = d === 0 ? "<br>" + "เสมอ (ฝ่ายเล่นหลังชนะ)" : "";  // ผลの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "คนเล่นก่อน" : "คนเล่นหลัง";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">คน ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} ตา <span class="go">▶ ดูย้อนหลัง</span></span></a></li>`);
+        `<span class="meta">AI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} ตา${tie} <span class="go">▶ ดูย้อนหลัง</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "ไม่มีเกมที่ตรงกับตัวกรองนี้" :

@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Нерешено (побеђује други играч)" : d > 0 ? "Победа човека" : "Победа ВИ";
+      const res = humanWon(r) ? "Победа човека" : "Победа ВИ";
+      const tie = d === 0 ? "<br>" + "Нерешено (побеђује други играч)" : "";  // Резултатの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "човек први" : "човек други";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Човек ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">ВИ: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} потеза <span class="go">▶ Понови</span></span></a></li>`);
+        `<span class="meta">ВИ: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} потеза${tie} <span class="go">▶ Понови</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Ниједна партија не одговара овим филтерима." :

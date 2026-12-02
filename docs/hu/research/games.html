@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Döntetlen (a második játékos nyer)" : d > 0 ? "Az ember nyert" : "Az MI nyert";
+      const res = humanWon(r) ? "Az ember nyert" : "Az MI nyert";
+      const tie = d === 0 ? "<br>" + "Döntetlen (a második játékos nyer)" : "";  // Eredményの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "ember kezd" : "ember második";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Ember ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">MI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} lépés <span class="go">▶ Visszajátszás</span></span></a></li>`);
+        `<span class="meta">MI: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} lépés${tie} <span class="go">▶ Visszajátszás</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Nincs a szűrőknek megfelelő játszma." :

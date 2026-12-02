@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "برابر (دوسرا کھلاڑی جیتا)" : d > 0 ? "انسان جیتا" : "اے آئی جیتی";
+      const res = humanWon(r) ? "انسان جیتا" : "اے آئی جیتی";
+      const tie = d === 0 ? "<br>" + "برابر (دوسرا کھلاڑی جیتا)" : "";  // نتیجہの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "انسان پہلے" : "انسان دوسرے";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">انسان ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">اے آئی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} چالیں <span class="go">▶ ری پلے</span></span></a></li>`);
+        `<span class="meta">اے آئی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} چالیں${tie} <span class="go">▶ ری پلے</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "ان فلٹرز سے کوئی کھیل نہیں ملتا۔" :

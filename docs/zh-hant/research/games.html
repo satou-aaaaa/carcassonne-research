@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "平手（同分判後手勝）" : d > 0 ? "玩家勝" : "AI勝";
+      const res = humanWon(r) ? "玩家勝" : "AI勝";
+      const tie = d === 0 ? "<br>" + "平手（同分判後手勝）" : "";  // 結果の欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "玩家先手" : "玩家後手";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">玩家 ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">AI：${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} 手 <span class="go">▶ 重播</span></span></a></li>`);
+        `<span class="meta">AI：${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} 手${tie} <span class="go">▶ 重播</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "沒有符合條件的對局。" :

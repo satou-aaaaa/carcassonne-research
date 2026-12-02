@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "Égalité (victoire au second joueur)" : d > 0 ? "Victoire humaine" : "Victoire de l’IA";
+      const res = humanWon(r) ? "Victoire humaine" : "Victoire de l’IA";
+      const tie = d === 0 ? "<br>" + "Égalité (victoire au second joueur)" : "";  // Résultatの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "humain premier" : "humain second";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">Humain ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">IA : ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} coups <span class="go">▶ Revoir</span></span></a></li>`);
+        `<span class="meta">IA : ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} coups${tie} <span class="go">▶ Revoir</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "Aucune partie ne correspond à ces filtres." :

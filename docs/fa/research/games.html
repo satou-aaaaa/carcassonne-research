@@ -266,12 +266,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const html = [];
     for (const i of shown) {
       const r = games[i], d = diff(r);
-      const res = d === 0 ? "مساوی (بازیکن دوم برنده است)" : d > 0 ? "بُرد انسان" : "بُرد هوش مصنوعی";
+      const res = humanWon(r) ? "بُرد انسان" : "بُرد هوش مصنوعی";
+      const tie = d === 0 ? "<br>" + "مساوی (بازیکن دوم برنده است)" : "";  // نتیجهの欄は短く（スマホで点数の欄が細らない）、同点の訳は説明の行に
       const seat = r[1] === 0 ? "انسان نفر اول" : "انسان نفر دوم";
       html.push(`<li><a href="../play.html#replay=${i + 1}"><span class="no">#${i + 1}</span>` +
         `<span class="sc"><span class="h">انسان ${r[2]}</span> − <span class="a">AI ${r[3]}</span></span>` +
         `<span class="res${humanWon(r) ? " win" : ""}">${res}</span>` +
-        `<span class="meta">هوش مصنوعی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} حرکت <span class="go">▶ بازپخش</span></span></a></li>`);
+        `<span class="meta">هوش مصنوعی: ${LEVELS[r[0]] || r[0]} · ${seat} · ${r[4]} حرکت${tie} <span class="go">▶ بازپخش</span></span></a></li>`);
     }
     $("games").innerHTML = html.join("");
     $("count").textContent = !games.length ? "" : !list.length ? "هیچ بازی‌ای با این فیلترها جور نیست." :
