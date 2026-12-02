@@ -127,9 +127,9 @@ def _inside(poly, x, y):
 def test_shield_clear_of_meeple():
     """盾はミープルと重ならない角寄りの位置で、都市の外（草原・城壁・タイルのふち）にはみ出さない
     （2026-12 satou「ミープルが乗ると盾が付いているか分からない」）。全タイル・全向きで確かめる。"""
-    from carcassonne.tiles import load_tileset
-
     from board_svg import SHIELD_R
+
+    from carcassonne.tiles import load_tileset
 
     r = SHIELD_R  # tile_art.js の盾の大きさ（S*SHIELD_R）
     for t in load_tileset().types:
