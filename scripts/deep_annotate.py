@@ -61,7 +61,9 @@ def annotate(rec: dict, agent: DeepAgent, sims: int, top: int = TOP):
             "tile": tile,
             "move": key,
             "value": value,  # 手番側から見た [-1, 1]
-            "win0": None if value is None else round((1 + value) / 2 if me == 0 else (1 - value) / 2, 4),
+            "win0": None
+            if value is None
+            else round((1 + value) / 2 if me == 0 else (1 - value) / 2, 4),
             "rank": rank,
             "n_options": len(opts),
             "loss": round(max(0.0, best["pts"] - mine["pts"]), 1) if best and mine else None,

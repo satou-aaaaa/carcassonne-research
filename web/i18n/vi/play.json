@@ -162,7 +162,7 @@
  "この手（${who}）: AIがほとんど考えなかった手です。${ai}。": "Nước này (${who}): AI hầu như không cân nhắc; ${ai}.",
  "この手（${who}）: AIの最善手とほぼ同じ、いい手です。": "Nước này (${who}): gần tốt bằng nước tốt nhất của AI. Hay lắm.",
  "この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。": "Nước này (${who}): theo ước tính của AI, kém nước tốt nhất khoảng ${a.loss.toFixed(0)} điểm; ${ai}.",
- "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">đang nghĩ</span></span><small>AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
+ "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">考え中</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>": "<span class=\"corner\"><span class=\"think\" id=\"thinkAi\" role=\"status\">đang nghĩ</span></span><small id=\"nameAi\">AI</small><b id=\"scAi\">0</b><span class=\"pr\" id=\"prAi\"></span><span class=\"mp\" id=\"spAi\"></span>",
  "AIが終局まで読み切っています…": "AI đang tính chính xác phần tàn cuộc…",
  "${head}（${sec}秒）": "${head} (${sec} giây)",
  "緑のマスを押して仮置き。画面の外にもあります（緑の矢印を押すと移動）": "Chạm vào ô xanh lá để đặt mảnh. Còn ô ngoài màn hình: chạm vào mũi tên xanh lá",
@@ -261,5 +261,9 @@
  "振り返る": "Nhìn lại",
  "1手ずつ再生して見直す": "Xem lại từng nước một lần nữa",
  "盤面を見る": "Xem bàn chơi",
- "ご意見・不具合を送る（名前・メール不要）": "Gửi góp ý hoặc báo lỗi (không cần tên hay email; biểu mẫu bằng tiếng Nhật, nhưng bạn có thể viết bằng bất kỳ ngôn ngữ nào)"
+ "ご意見・不具合を送る（名前・メール不要）": "Gửi góp ý hoặc báo lỗi (không cần tên hay email; biểu mẫu bằng tiếng Nhật, nhưng bạn có thể viết bằng bất kỳ ngôn ngữ nào)",
+ "先手の勝ち": "Bên đi trước thắng",
+ "後手の勝ち": "Bên đi sau thắng",
+ "見込みの点差 ${ds}（先手から見て）。": "Chênh lệch dự kiến ${ds} (cho bên đi trước). ",
+ "形勢: 先手から見た見込みの点差（今終わったら）。押すとその手へ": "Thế cờ: chênh lệch dự kiến cho bên đi trước (nếu ván kết thúc lúc này). Chạm để nhảy đến nước đó"
 }
