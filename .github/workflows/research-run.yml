@@ -24,6 +24,7 @@ on:
 
 permissions:
   contents: write
+  actions: read  # PR の CI・サイト公開が待っていたら研究の計算が枠を譲る（shared-workflows の research-run.yml）
 
 # 同時に動かすのは12台まで（max-parallel）。Actions の同時実行の枠（無料は20）を使い切ると、
 # サイト公開（pages build）や PR の CI が待ちで止まる（2026-12-02、15本を別々に起こして起きた）。
