@@ -1,0 +1,3 @@
+seed 720000 89-133 2983s targets 37
+seed 720001 119-109 3212s targets 38
+yield: 2 games done
