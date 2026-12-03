@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホの终局の窓では使い道路の説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `只有在没有提交就关闭时才需要再次打开。即使不小心提交了两次也没关系，同一局只算一次。</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">同意条款并提交（无需账号）</button>` : "";
-  return `<div class="share"><b>如果愿意，请允许我们把你的棋谱用于研究（自愿）</b><br>与人的对局能帮助我们找到AI的弱点并训练AI。即使不提交，也可以照常对战和回放。` +
-    `<p class="pubnote">提交的棋谱会在 <a href="research/games.html" target="_blank" rel="noopener">大家的对局</a> 页面公开，成为任何人都能查看和使用的数据（CC BY 4.0）。对局之后无法删除（昵称可应要求删除）。提交前请阅读 <a href="terms.html" target="_blank" rel="noopener">使用条款与数据</a>。</p>` +
+  return `<div class="share"><b>如果愿意，请允许我们把你的棋谱用于研究（自愿）</b><span class="intro"><br>与人的对局能帮助我们找到AI的弱点并训练AI。即使不提交，也可以照常对战和回放。</span>` +
+    `<p class="pubnote">提交的棋谱会在 <a href="research/games.html" target="_blank" rel="noopener">大家的对局</a> 页面公开，成为任何人都能查看和使用的数据（CC BY 4.0）。对局之后无法删除。提交前请阅读 <a href="terms.html" target="_blank" rel="noopener">使用条款与数据</a>。</p>` +
     `<div class="hrow"><label class="handle" for="recName">昵称（可选）</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="留空则匿名" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

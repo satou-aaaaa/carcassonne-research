@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのMäng läbiの窓では使いTeeの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Ava see uuesti ainult siis, kui sulgesid selle saatmata. Kui saadad kogemata kaks korda, pole hullu: sama mängu arvestatakse ainult üks kord.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Nõustu tingimustega ja saada (kontot pole vaja)</button>` : "";
-  return `<div class="share"><b>Kui soovid, luba meil oma mängu uurimiseks kasutada (vabatahtlik)</b><br>Mängud inimeste vastu aitavad meil leida TI nõrku kohti ja seda treenida. Ilma saatmata saad endiselt mängida ja mänge uuesti vaadata nagu varem.` +
-    `<p class="pubnote">Saadetud mängud avaldatakse lehel <a href="research/games.html" target="_blank" rel="noopener">Kogukonna mängud</a> ja neist saavad andmed, mida igaüks võib näha ja kasutada (CC BY 4.0). Mänge ei saa hiljem eemaldada (hüüdnime saab soovi korral kustutada). Enne saatmist loe palun läbi <a href="terms.html" target="_blank" rel="noopener">Kasutus- ja andmetingimused</a>.</p>` +
+  return `<div class="share"><b>Kui soovid, luba meil oma mängu uurimiseks kasutada (vabatahtlik)</b><span class="intro"><br>Mängud inimeste vastu aitavad meil leida TI nõrku kohti ja seda treenida. Ilma saatmata saad endiselt mängida ja mänge uuesti vaadata nagu varem.</span>` +
+    `<p class="pubnote">Saadetud mängud avaldatakse lehel <a href="research/games.html" target="_blank" rel="noopener">Kogukonna mängud</a> ja neist saavad andmed, mida igaüks võib näha ja kasutada (CC BY 4.0). Mänge ei saa hiljem eemaldada. Enne saatmist loe palun läbi <a href="terms.html" target="_blank" rel="noopener">Kasutus- ja andmetingimused</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Hüüdnimi (vabatahtlik)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tühi = anonüümne" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

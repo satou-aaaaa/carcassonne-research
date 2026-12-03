@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのSpēle beigusiesの窓では使いCeļšの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Atver to vēlreiz tikai tad, ja aizvēri, neiesniedzot. Ja nejauši nosūti divreiz – nekas: viena spēle tiek ieskaitīta tikai vienreiz.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Piekrist noteikumiem un nosūtīt (konts nav vajadzīgs)</button>` : "";
-  return `<div class="share"><b>Ja vēlies, ļauj izmantot savu spēli pētījumiem (nav obligāti)</b><br>Spēles pret cilvēkiem palīdz atrast MI vājās vietas un to apmācīt. Arī nesūtot vari spēlēt un skatīt atkārtojumus kā līdz šim.` +
-    `<p class="pubnote">Nosūtītās spēles tiek publicētas lapā <a href="research/games.html" target="_blank" rel="noopener">Kopienas spēles</a> un kļūst par datiem, ko ikviens var redzēt un izmantot (CC BY 4.0). Spēles vēlāk nevar izdzēst (segvārdu pēc pieprasījuma var dzēst). Pirms sūtīšanas, lūdzu, izlasi <a href="terms.html" target="_blank" rel="noopener">Lietošanas noteikumi un dati</a>.</p>` +
+  return `<div class="share"><b>Ja vēlies, ļauj izmantot savu spēli pētījumiem (nav obligāti)</b><span class="intro"><br>Spēles pret cilvēkiem palīdz atrast MI vājās vietas un to apmācīt. Arī nesūtot vari spēlēt un skatīt atkārtojumus kā līdz šim.</span>` +
+    `<p class="pubnote">Nosūtītās spēles tiek publicētas lapā <a href="research/games.html" target="_blank" rel="noopener">Kopienas spēles</a> un kļūst par datiem, ko ikviens var redzēt un izmantot (CC BY 4.0). Spēles vēlāk nevar izdzēst. Pirms sūtīšanas, lūdzu, izlasi <a href="terms.html" target="_blank" rel="noopener">Lietošanas noteikumi un dati</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Segvārds (nav obligāts)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tukšs = anonīmi" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

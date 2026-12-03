@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのFin de la partidaの窓では使いCaminoの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Ábrela de nuevo solo si la cerraste sin enviar. Si la envías dos veces por error, no pasa nada: la misma partida solo se cuenta una vez.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Aceptar los términos y enviar (sin cuenta)</button>` : "";
-  return `<div class="share"><b>Si quieres, deja que usemos tu partida para investigar (opcional)</b><br>Las partidas contra personas nos ayudan a encontrar los puntos débiles de la IA y a entrenarla. Sin enviar nada, puedes seguir jugando y reviviendo partidas como siempre.` +
-    `<p class="pubnote">Las partidas que envías se publican en la página <a href="research/games.html" target="_blank" rel="noopener">Partidas de la comunidad</a> y pasan a ser datos que cualquiera puede ver y usar (CC BY 4.0). Las partidas no se pueden retirar después (el alias sí se puede quitar si lo pides). Antes de enviar, lee los <a href="terms.html" target="_blank" rel="noopener">Términos de uso y datos</a>.</p>` +
+  return `<div class="share"><b>Si quieres, deja que usemos tu partida para investigar (opcional)</b><span class="intro"><br>Las partidas contra personas nos ayudan a encontrar los puntos débiles de la IA y a entrenarla. Sin enviar nada, puedes seguir jugando y reviviendo partidas como siempre.</span>` +
+    `<p class="pubnote">Las partidas que envías se publican en la página <a href="research/games.html" target="_blank" rel="noopener">Partidas de la comunidad</a> y pasan a ser datos que cualquiera puede ver y usar (CC BY 4.0). Las partidas no se pueden retirar después. Antes de enviar, lee los <a href="terms.html" target="_blank" rel="noopener">Términos de uso y datos</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Alias (opcional)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Vacío = anónimo" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

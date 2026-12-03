@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのΤέλος παρτίδαςの窓では使いΔρόμοςの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Ανοίξτε την ξανά μόνο αν την κλείσατε χωρίς να υποβάλετε. Αν τη στείλετε δύο φορές κατά λάθος, κανένα πρόβλημα: η ίδια παρτίδα μετρά μόνο μία φορά.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Αποδοχή όρων και αποστολή (χωρίς λογαριασμό)</button>` : "";
-  return `<div class="share"><b>Αν θέλετε, αφήστε μας να χρησιμοποιήσουμε την παρτίδα σας για έρευνα (προαιρετικό)</b><br>Οι παρτίδες με ανθρώπους μάς βοηθούν να βρούμε τις αδυναμίες της ΤΝ και να την εκπαιδεύσουμε. Χωρίς αποστολή, μπορείτε να παίζετε και να ξαναβλέπετε όπως πριν.` +
-    `<p class="pubnote">Οι παρτίδες που στέλνετε δημοσιεύονται στη σελίδα <a href="research/games.html" target="_blank" rel="noopener">Παρτίδες παικτών</a> και γίνονται δεδομένα που μπορεί να δει και να χρησιμοποιήσει ο καθένας (CC BY 4.0). Οι παρτίδες δεν αφαιρούνται αργότερα (το ψευδώνυμο μπορεί να αφαιρεθεί κατόπιν αιτήματος). Πριν στείλετε, διαβάστε τους <a href="terms.html" target="_blank" rel="noopener">Όρους χρήσης και δεδομένα</a>.</p>` +
+  return `<div class="share"><b>Αν θέλετε, αφήστε μας να χρησιμοποιήσουμε την παρτίδα σας για έρευνα (προαιρετικό)</b><span class="intro"><br>Οι παρτίδες με ανθρώπους μάς βοηθούν να βρούμε τις αδυναμίες της ΤΝ και να την εκπαιδεύσουμε. Χωρίς αποστολή, μπορείτε να παίζετε και να ξαναβλέπετε όπως πριν.</span>` +
+    `<p class="pubnote">Οι παρτίδες που στέλνετε δημοσιεύονται στη σελίδα <a href="research/games.html" target="_blank" rel="noopener">Παρτίδες παικτών</a> και γίνονται δεδομένα που μπορεί να δει και να χρησιμοποιήσει ο καθένας (CC BY 4.0). Οι παρτίδες δεν αφαιρούνται αργότερα. Πριν στείλετε, διαβάστε τους <a href="terms.html" target="_blank" rel="noopener">Όρους χρήσης και δεδομένα</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Ψευδώνυμο (προαιρετικό)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Κενό = ανώνυμα" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

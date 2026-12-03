@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのKoniec hryの窓では使いCestaの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Znova ju otvorte, iba ak ste stránku zavreli bez odoslania. Ak ju omylom pošlete dvakrát, nevadí: tá istá partia sa započíta iba raz.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Súhlasiť s podmienkami a odoslať (bez účtu)</button>` : "";
-  return `<div class="share"><b>Ak chcete, dovoľte nám použiť vašu partiu na výskum (dobrovoľné)</b><br>Partie proti ľuďom nám pomáhajú hľadať slabiny AI a trénovať ju. Aj bez odoslania môžete hrať a prehrávať partie ako doteraz.` +
-    `<p class="pubnote">Odoslané partie sa zverejňujú na stránke <a href="research/games.html" target="_blank" rel="noopener">Partie komunity</a> a stávajú sa údajmi, ktoré môže ktokoľvek vidieť a používať (CC BY 4.0). Partie neskôr nemožno odstrániť (prezývku možno na požiadanie vymazať). Pred odoslaním si prečítajte <a href="terms.html" target="_blank" rel="noopener">Podmienky používania a údaje</a>.</p>` +
+  return `<div class="share"><b>Ak chcete, dovoľte nám použiť vašu partiu na výskum (dobrovoľné)</b><span class="intro"><br>Partie proti ľuďom nám pomáhajú hľadať slabiny AI a trénovať ju. Aj bez odoslania môžete hrať a prehrávať partie ako doteraz.</span>` +
+    `<p class="pubnote">Odoslané partie sa zverejňujú na stránke <a href="research/games.html" target="_blank" rel="noopener">Partie komunity</a> a stávajú sa údajmi, ktoré môže ktokoľvek vidieť a používať (CC BY 4.0). Partie neskôr nemožno odstrániť. Pred odoslaním si prečítajte <a href="terms.html" target="_blank" rel="noopener">Podmienky používania a údaje</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Prezývka (nepovinné)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Prázdne = anonymne" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

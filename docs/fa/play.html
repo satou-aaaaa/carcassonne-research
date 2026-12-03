@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのبازی تمام شدの窓では使いجادهの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `فقط اگر آن را بدون ارسال بستید دوباره بازش کنید. اگر اشتباهی دو بار بفرستید مشکلی نیست: یک بازی فقط یک بار شمرده می‌شود.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">پذیرش شرایط و فرستادن (بدون نیاز به حساب)</button>` : "";
-  return `<div class="share"><b>اگر مایلید، اجازه دهید از بازی شما برای پژوهش استفاده کنیم (اختیاری)</b><br>بازی با انسان‌ها به ما کمک می‌کند نقاط ضعف هوش مصنوعی را پیدا کنیم و آموزشش دهیم. بدون فرستادن هم می‌توانید مثل قبل بازی و بازپخش کنید.` +
-    `<p class="pubnote">بازی‌هایی که می‌فرستید در صفحهٔ <a href="research/games.html" target="_blank" rel="noopener">بازی‌های کاربران</a> منتشر می‌شوند و به داده‌ای تبدیل می‌شوند که همه می‌توانند ببینند و استفاده کنند (CC BY 4.0). بازی‌ها بعداً حذف‌شدنی نیستند (نام مستعار با درخواست حذف می‌شود). لطفاً پیش از فرستادن <a href="terms.html" target="_blank" rel="noopener">شرایط استفاده و داده‌ها</a>را بخوانید.</p>` +
+  return `<div class="share"><b>اگر مایلید، اجازه دهید از بازی شما برای پژوهش استفاده کنیم (اختیاری)</b><span class="intro"><br>بازی با انسان‌ها به ما کمک می‌کند نقاط ضعف هوش مصنوعی را پیدا کنیم و آموزشش دهیم. بدون فرستادن هم می‌توانید مثل قبل بازی و بازپخش کنید.</span>` +
+    `<p class="pubnote">بازی‌هایی که می‌فرستید در صفحهٔ <a href="research/games.html" target="_blank" rel="noopener">بازی‌های کاربران</a> منتشر می‌شوند و به داده‌ای تبدیل می‌شوند که همه می‌توانند ببینند و استفاده کنند (CC BY 4.0). بازی‌ها بعداً حذف‌شدنی نیستند. لطفاً پیش از فرستادن <a href="terms.html" target="_blank" rel="noopener">شرایط استفاده و داده‌ها</a>را بخوانید.</p>` +
     `<div class="hrow"><label class="handle" for="recName">نام مستعار (اختیاری)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="خالی بگذارید تا ناشناس بماند" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

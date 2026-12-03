@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのখেলা শেষの窓では使いরাস্তাの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `জমা না দিয়ে বন্ধ করে থাকলে তবেই আবার খুলুন। ভুল করে দুবার পাঠালেও সমস্যা নেই: একই খেলা একবারই গোনা হয়।</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">শর্তে সম্মত হয়ে পাঠান (অ্যাকাউন্ট লাগবে না)</button>` : "";
-  return `<div class="share"><b>চাইলে আপনার খেলাটি গবেষণায় ব্যবহার করতে দিন (ঐচ্ছিক)</b><br>মানুষের সঙ্গে খেলা থেকে AI-এর দুর্বলতা খুঁজে পেতে ও তাকে প্রশিক্ষণ দিতে সুবিধা হয়। না পাঠালেও আগের মতোই খেলতে ও রিপ্লে দেখতে পারবেন।` +
-    `<p class="pubnote">আপনার পাঠানো খেলা <a href="research/games.html" target="_blank" rel="noopener">সবার খেলা</a> পাতায় প্রকাশিত হয় এবং যে কেউ দেখতে ও ব্যবহার করতে পারে এমন ডেটা হয় (CC BY 4.0)। পরে খেলা সরানো যায় না (অনুরোধ করলে ডাকনাম মুছে ফেলা যায়)। পাঠানোর আগে দয়া করে পড়ুন: <a href="terms.html" target="_blank" rel="noopener">ব্যবহারের শর্ত ও ডেটা</a>।</p>` +
+  return `<div class="share"><b>চাইলে আপনার খেলাটি গবেষণায় ব্যবহার করতে দিন (ঐচ্ছিক)</b><span class="intro"><br>মানুষের সঙ্গে খেলা থেকে AI-এর দুর্বলতা খুঁজে পেতে ও তাকে প্রশিক্ষণ দিতে সুবিধা হয়। না পাঠালেও আগের মতোই খেলতে ও রিপ্লে দেখতে পারবেন।</span>` +
+    `<p class="pubnote">আপনার পাঠানো খেলা <a href="research/games.html" target="_blank" rel="noopener">সবার খেলা</a> পাতায় প্রকাশিত হয় এবং যে কেউ দেখতে ও ব্যবহার করতে পারে এমন ডেটা হয় (CC BY 4.0)। পরে খেলা সরানো যায় না। পাঠানোর আগে দয়া করে পড়ুন: <a href="terms.html" target="_blank" rel="noopener">ব্যবহারের শর্ত ও ডেটা</a>।</p>` +
     `<div class="hrow"><label class="handle" for="recName">ডাকনাম (ঐচ্ছিক)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="খালি রাখলে বেনামে" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

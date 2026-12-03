@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのPeli päättyiの窓では使いTieの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Avaa se uudelleen vain, jos suljit sen lähettämättä. Jos lähetät sen vahingossa kahdesti, ei hätää: sama peli lasketaan vain kerran.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Hyväksy ehdot ja lähetä (tiliä ei tarvita)</button>` : "";
-  return `<div class="share"><b>Halutessasi anna meidän käyttää peliäsi tutkimukseen (vapaaehtoista)</b><br>Pelit ihmisiä vastaan auttavat meitä löytämään tekoälyn heikkouksia ja opettamaan sitä. Ilman lähettämistäkin voit pelata ja katsoa pelejä kuten ennenkin.` +
-    `<p class="pubnote">Lähettämäsi pelit julkaistaan <a href="research/games.html" target="_blank" rel="noopener">Yhteisön pelit</a> -sivulla, ja niistä tulee dataa, jota kuka tahansa voi nähdä ja käyttää (CC BY 4.0). Pelejä ei voi myöhemmin poistaa (nimimerkin voi pyynnöstä poistaa). Lue ennen lähettämistä <a href="terms.html" target="_blank" rel="noopener">käyttöehdot ja tiedot</a>.</p>` +
+  return `<div class="share"><b>Halutessasi anna meidän käyttää peliäsi tutkimukseen (vapaaehtoista)</b><span class="intro"><br>Pelit ihmisiä vastaan auttavat meitä löytämään tekoälyn heikkouksia ja opettamaan sitä. Ilman lähettämistäkin voit pelata ja katsoa pelejä kuten ennenkin.</span>` +
+    `<p class="pubnote">Lähettämäsi pelit julkaistaan <a href="research/games.html" target="_blank" rel="noopener">Yhteisön pelit</a> -sivulla, ja niistä tulee dataa, jota kuka tahansa voi nähdä ja käyttää (CC BY 4.0). Pelejä ei voi myöhemmin poistaa. Lue ennen lähettämistä <a href="terms.html" target="_blank" rel="noopener">käyttöehdot ja tiedot</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Nimimerkki (vapaaehtoinen)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tyhjä = nimettömänä" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

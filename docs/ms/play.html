@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのPermainan tamatの窓では使いJalanの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Buka semula hanya jika anda menutupnya tanpa menghantar. Jika anda tersilap menghantar dua kali, tiada masalah: permainan yang sama hanya dikira sekali.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Setuju dengan syarat dan hantar (tiada akaun diperlukan)</button>` : "";
-  return `<div class="share"><b>Jika anda sudi, benarkan kami menggunakan permainan anda untuk penyelidikan (pilihan)</b><br>Permainan menentang manusia membantu kami mencari kelemahan AI dan melatihnya. Tanpa menghantar, anda masih boleh bermain dan memainkan semula seperti biasa.` +
-    `<p class="pubnote">Permainan yang anda hantar diterbitkan di halaman <a href="research/games.html" target="_blank" rel="noopener">Permainan Komuniti</a> dan menjadi data yang boleh dilihat dan digunakan sesiapa (CC BY 4.0). Permainan tidak boleh dipadam kemudian (nama samaran boleh dipadam atas permintaan). Sebelum menghantar, sila baca <a href="terms.html" target="_blank" rel="noopener">Syarat Penggunaan dan Data</a>.</p>` +
+  return `<div class="share"><b>Jika anda sudi, benarkan kami menggunakan permainan anda untuk penyelidikan (pilihan)</b><span class="intro"><br>Permainan menentang manusia membantu kami mencari kelemahan AI dan melatihnya. Tanpa menghantar, anda masih boleh bermain dan memainkan semula seperti biasa.</span>` +
+    `<p class="pubnote">Permainan yang anda hantar diterbitkan di halaman <a href="research/games.html" target="_blank" rel="noopener">Permainan Komuniti</a> dan menjadi data yang boleh dilihat dan digunakan sesiapa (CC BY 4.0). Permainan tidak boleh dipadam kemudian. Sebelum menghantar, sila baca <a href="terms.html" target="_blank" rel="noopener">Syarat Penggunaan dan Data</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Nama samaran (pilihan)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Kosongkan untuk tanpa nama" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

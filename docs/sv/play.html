@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのPartiet är slutの窓では使いVägの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Öppna den igen bara om du stängde den utan att skicka. Skickar du av misstag två gånger gör det inget: samma parti räknas bara en gång.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Godkänn villkoren och skicka (inget konto behövs)</button>` : "";
-  return `<div class="share"><b>Om du vill får vi gärna använda ditt parti i forskningen (frivilligt)</b><br>Partier mot människor hjälper oss hitta AI:ns svagheter och träna den. Utan att skicka kan du ändå spela och spela upp som förut.` +
-    `<p class="pubnote">Partier du skickar publiceras på sidan <a href="research/games.html" target="_blank" rel="noopener">Spelarnas partier</a> och blir data som alla kan se och använda (CC BY 4.0). Partier kan inte tas bort i efterhand (ett smeknamn kan tas bort på begäran). Läs innan du skickar <a href="terms.html" target="_blank" rel="noopener">Användarvillkor och data</a>.</p>` +
+  return `<div class="share"><b>Om du vill får vi gärna använda ditt parti i forskningen (frivilligt)</b><span class="intro"><br>Partier mot människor hjälper oss hitta AI:ns svagheter och träna den. Utan att skicka kan du ändå spela och spela upp som förut.</span>` +
+    `<p class="pubnote">Partier du skickar publiceras på sidan <a href="research/games.html" target="_blank" rel="noopener">Spelarnas partier</a> och blir data som alla kan se och använda (CC BY 4.0). Partier kan inte tas bort i efterhand. Läs innan du skickar <a href="terms.html" target="_blank" rel="noopener">Användarvillkor och data</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Smeknamn (valfritt)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tomt = anonymt" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

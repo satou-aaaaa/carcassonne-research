@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nEn partiprotokol fra spillesiden til træning af AI’en og til at finde dens svagheder.\\nProtokoller, du sender, offentliggøres på siden Spillernes partier (https://satou-aaaaa.github.io/carcassonne-research/da/research/games.html) som data, alle kan bruge under CC BY 4.0. Jeg sender denne protokol og accepterer vilkårene (https://satou-aaaaa.github.io/carcassonne-research/da/terms.html).\\n\\n",
  "送った棋譜は": "Partier, du sender, offentliggøres på siden",
  "みんなの対局": "Spillernes partier",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません（ハンドルネームは、頼めばあとから消せます）。送る前に": "og bliver data, som alle kan se og bruge (CC BY 4.0). Partier kan ikke fjernes senere (et kaldenavn kan fjernes efter anmodning). Læs før afsendelse",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "og bliver data, som alle kan se og bruge (CC BY 4.0). Partier kan ikke fjernes senere. Læs før afsendelse",
  "利用規約・データの扱い": "Vilkår for brug og data",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Balance: forventet pointforskel for mennesket (hvis spillet sluttede nu). Tryk for at springe til trækket",

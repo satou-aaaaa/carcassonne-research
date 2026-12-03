@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのPartidă încheiatăの窓では使いDrumの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Deschide-o din nou doar dacă ai închis-o fără să trimiți. Dacă o trimiți de două ori din greșeală, nicio problemă: aceeași partidă se numără o singură dată.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accept termenii și trimit (fără cont)</button>` : "";
-  return `<div class="share"><b>Dacă vrei, lasă-ne să folosim partida ta pentru cercetare (opțional)</b><br>Partidele cu oameni ne ajută să găsim punctele slabe ale AI-ului și să-l antrenăm. Fără să trimiți, poți juca și revedea partidele ca până acum.` +
-    `<p class="pubnote">Partidele trimise sunt publicate pe pagina <a href="research/games.html" target="_blank" rel="noopener">Partidele comunității</a> și devin date pe care oricine le poate vedea și folosi (CC BY 4.0). Partidele nu pot fi șterse ulterior (pseudonimul poate fi șters la cerere). Înainte de a trimite, citește <a href="terms.html" target="_blank" rel="noopener">Termenii de utilizare și date</a>.</p>` +
+  return `<div class="share"><b>Dacă vrei, lasă-ne să folosim partida ta pentru cercetare (opțional)</b><span class="intro"><br>Partidele cu oameni ne ajută să găsim punctele slabe ale AI-ului și să-l antrenăm. Fără să trimiți, poți juca și revedea partidele ca până acum.</span>` +
+    `<p class="pubnote">Partidele trimise sunt publicate pe pagina <a href="research/games.html" target="_blank" rel="noopener">Partidele comunității</a> și devin date pe care oricine le poate vedea și folosi (CC BY 4.0). Partidele nu pot fi șterse ulterior. Înainte de a trimite, citește <a href="terms.html" target="_blank" rel="noopener">Termenii de utilizare și date</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Pseudonim (opțional)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Gol = anonim" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

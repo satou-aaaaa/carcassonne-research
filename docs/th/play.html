@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのจบเกมの窓では使いถนนの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `เปิดอีกครั้งเฉพาะเมื่อคุณปิดไปโดยยังไม่ได้ส่ง ถ้าเผลอส่งซ้ำก็ไม่เป็นไร เกมเดียวกันจะนับเพียงครั้งเดียว</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">ยอมรับข้อตกลงและส่ง (ไม่ต้องมีบัญชี)</button>` : "";
-  return `<div class="share"><b>ถ้าคุณยินดี ให้เราใช้เกมของคุณเพื่อการวิจัย (ไม่บังคับ)</b><br>เกมกับคนช่วยให้เราหาจุดอ่อนของ AI และฝึกมัน แม้ไม่ส่ง ก็ยังเล่นและดูย้อนหลังได้เหมือนเดิม` +
-    `<p class="pubnote">เกมที่คุณส่งจะถูกเผยแพร่ในหน้า <a href="research/games.html" target="_blank" rel="noopener">เกมของผู้เล่น</a> และกลายเป็นข้อมูลที่ทุกคนดูและใช้ได้ (CC BY 4.0) ลบเกมภายหลังไม่ได้ (ชื่อเล่นลบได้เมื่อขอ) โปรดอ่าน <a href="terms.html" target="_blank" rel="noopener">ข้อตกลงการใช้งานและข้อมูล</a> ก่อนส่ง</p>` +
+  return `<div class="share"><b>ถ้าคุณยินดี ให้เราใช้เกมของคุณเพื่อการวิจัย (ไม่บังคับ)</b><span class="intro"><br>เกมกับคนช่วยให้เราหาจุดอ่อนของ AI และฝึกมัน แม้ไม่ส่ง ก็ยังเล่นและดูย้อนหลังได้เหมือนเดิม</span>` +
+    `<p class="pubnote">เกมที่คุณส่งจะถูกเผยแพร่ในหน้า <a href="research/games.html" target="_blank" rel="noopener">เกมของผู้เล่น</a> และกลายเป็นข้อมูลที่ทุกคนดูและใช้ได้ (CC BY 4.0) ลบเกมภายหลังไม่ได้ โปรดอ่าน <a href="terms.html" target="_blank" rel="noopener">ข้อตกลงการใช้งานและข้อมูล</a> ก่อนส่ง</p>` +
     `<div class="hrow"><label class="handle" for="recName">ชื่อเล่น (ไม่บังคับ)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="เว้นว่างเพื่อไม่ระบุชื่อ" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

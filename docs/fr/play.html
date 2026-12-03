@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのFin de partieの窓では使いRouteの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Ne la rouvrez que si vous l’avez fermée sans envoyer. Si vous l’envoyez deux fois par erreur, pas de souci : la même partie n’est comptée qu’une fois.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Accepter les conditions et envoyer (sans compte)</button>` : "";
-  return `<div class="share"><b>Si vous le voulez bien, laissez-nous utiliser votre partie pour la recherche (facultatif)</b><br>Les parties contre des humains nous aident à trouver les faiblesses de l’IA et à l’entraîner. Sans rien envoyer, vous pouvez toujours jouer et revoir vos parties comme avant.` +
-    `<p class="pubnote">Les parties envoyées sont publiées sur la page <a href="research/games.html" target="_blank" rel="noopener">Parties des joueurs</a> et deviennent des données que tout le monde peut voir et utiliser (CC BY 4.0). Une partie ne peut pas être retirée ensuite (un pseudo peut être retiré sur demande). Avant d’envoyer, merci de lire les <a href="terms.html" target="_blank" rel="noopener">Conditions d’utilisation et données</a>.</p>` +
+  return `<div class="share"><b>Si vous le voulez bien, laissez-nous utiliser votre partie pour la recherche (facultatif)</b><span class="intro"><br>Les parties contre des humains nous aident à trouver les faiblesses de l’IA et à l’entraîner. Sans rien envoyer, vous pouvez toujours jouer et revoir vos parties comme avant.</span>` +
+    `<p class="pubnote">Les parties envoyées sont publiées sur la page <a href="research/games.html" target="_blank" rel="noopener">Parties des joueurs</a> et deviennent des données que tout le monde peut voir et utiliser (CC BY 4.0). Une partie ne peut pas être retirée ensuite. Avant d’envoyer, merci de lire les <a href="terms.html" target="_blank" rel="noopener">Conditions d’utilisation et données</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Pseudo (facultatif)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Vide = anonyme" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

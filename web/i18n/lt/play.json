@@ -142,7 +142,7 @@
  "\\n対戦ページで指した対局の棋譜です。AIの学習と弱点探しに使ってください。\\n送った棋譜は「みんなの対局」ページ（https://satou-aaaaa.github.io/carcassonne-research/research/games.html）で公開され、CC BY 4.0 で誰でも使えるデータになります。利用規約（https://satou-aaaaa.github.io/carcassonne-research/terms.html）に同意して送ります。\\n\\n": "\\nPartijos įrašas iš žaidimo puslapio, skirtas DI mokymui ir jo silpnųjų vietų paieškai.\\nAtsiųsti įrašai skelbiami puslapyje „Žaidėjų partijos“ (https://satou-aaaaa.github.io/carcassonne-research/lt/research/games.html) kaip duomenys, kuriuos kiekvienas gali naudoti pagal CC BY 4.0. Siunčiu šį įrašą sutikdamas su sąlygomis (https://satou-aaaaa.github.io/carcassonne-research/lt/terms.html).\\n\\n",
  "送った棋譜は": "Atsiųstos partijos skelbiamos puslapyje",
  "みんなの対局": "Žaidėjų partijos",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません（ハンドルネームは、頼めばあとから消せます）。送る前に": "ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Partijų vėliau pašalinti negalima (slapyvardį galima ištrinti paprašius). Prieš siųsdami perskaitykite",
+ "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。棋譜はあとから消せません。送る前に": "ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Partijų vėliau pašalinti negalima. Prieš siųsdami perskaitykite",
  "利用規約・データの扱い": "naudojimo sąlygas ir duomenų politiką",
  "を読んでください。": ".",
  "形勢: 人から見た見込みの点差（今終わったら）。押すとその手へ": "Balansas: numatomas žmogaus skirtumas (jei partija baigtųsi dabar). Bakstelėkite, kad pereitumėte prie to ėjimo",

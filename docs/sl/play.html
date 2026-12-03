@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのKonec igreの窓では使いCestaの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Znova jo odprite le, če ste jo zaprli brez pošiljanja. Če jo po pomoti pošljete dvakrat, ni težav: ista partija se šteje le enkrat.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Strinjam se s pogoji in pošljem (brez računa)</button>` : "";
-  return `<div class="share"><b>Če želite, nam dovolite uporabiti vašo partijo za raziskave (neobvezno)</b><br>Partije proti ljudem nam pomagajo najti slabosti UI in jo učiti. Tudi brez pošiljanja lahko igrate in predvajate kot doslej.` +
-    `<p class="pubnote">Poslane partije so objavljene na strani <a href="research/games.html" target="_blank" rel="noopener">Partije igralcev</a> in postanejo podatki, ki jih lahko vsakdo vidi in uporablja (CC BY 4.0). Partij pozneje ni mogoče odstraniti (vzdevek lahko na prošnjo izbrišemo). Pred pošiljanjem preberite <a href="terms.html" target="_blank" rel="noopener">Pogoje uporabe in podatke</a>.</p>` +
+  return `<div class="share"><b>Če želite, nam dovolite uporabiti vašo partijo za raziskave (neobvezno)</b><span class="intro"><br>Partije proti ljudem nam pomagajo najti slabosti UI in jo učiti. Tudi brez pošiljanja lahko igrate in predvajate kot doslej.</span>` +
+    `<p class="pubnote">Poslane partije so objavljene na strani <a href="research/games.html" target="_blank" rel="noopener">Partije igralcev</a> in postanejo podatki, ki jih lahko vsakdo vidi in uporablja (CC BY 4.0). Partij pozneje ni mogoče odstraniti. Pred pošiljanjem preberite <a href="terms.html" target="_blank" rel="noopener">Pogoje uporabe in podatke</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Vzdevek (neobvezno)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Prazno = anonimno" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

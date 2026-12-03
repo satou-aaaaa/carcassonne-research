@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのکھیل ختمの窓では使いسڑکの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `اسے دوبارہ صرف تب کھولیں جب آپ نے بغیر بھیجے بند کر دیا ہو۔ غلطی سے دو بار بھیج دیں تو کوئی مسئلہ نہیں: ایک ہی کھیل ایک بار گنا جاتا ہے۔</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">شرائط سے اتفاق کر کے بھیجیں (اکاؤنٹ کی ضرورت نہیں)</button>` : "";
-  return `<div class="share"><b>اگر آپ چاہیں تو اپنا کھیل تحقیق کے لیے استعمال کرنے دیں (اختیاری)</b><br>لوگوں کے خلاف کھیل اے آئی کی کمزوریاں ڈھونڈنے اور اسے تربیت دینے میں مدد دیتے ہیں۔ بھیجے بغیر بھی آپ پہلے کی طرح کھیل اور ری پلے کر سکتے ہیں۔` +
-    `<p class="pubnote">آپ کے بھیجے ہوئے کھیل <a href="research/games.html" target="_blank" rel="noopener">سب کے کھیل</a> صفحے پر شائع ہوتے ہیں اور ایسا ڈیٹا بن جاتے ہیں جسے ہر کوئی دیکھ اور استعمال کر سکے (CC BY 4.0)۔ کھیل بعد میں ہٹائے نہیں جا سکتے (فرضی نام درخواست پر ہٹایا جا سکتا ہے)۔ بھیجنے سے پہلے براہِ کرم <a href="terms.html" target="_blank" rel="noopener">استعمال کی شرائط اور ڈیٹا</a>پڑھ لیں۔</p>` +
+  return `<div class="share"><b>اگر آپ چاہیں تو اپنا کھیل تحقیق کے لیے استعمال کرنے دیں (اختیاری)</b><span class="intro"><br>لوگوں کے خلاف کھیل اے آئی کی کمزوریاں ڈھونڈنے اور اسے تربیت دینے میں مدد دیتے ہیں۔ بھیجے بغیر بھی آپ پہلے کی طرح کھیل اور ری پلے کر سکتے ہیں۔</span>` +
+    `<p class="pubnote">آپ کے بھیجے ہوئے کھیل <a href="research/games.html" target="_blank" rel="noopener">سب کے کھیل</a> صفحے پر شائع ہوتے ہیں اور ایسا ڈیٹا بن جاتے ہیں جسے ہر کوئی دیکھ اور استعمال کر سکے (CC BY 4.0)۔ کھیل بعد میں ہٹائے نہیں جا سکتے۔ بھیجنے سے پہلے براہِ کرم <a href="terms.html" target="_blank" rel="noopener">استعمال کی شرائط اور ڈیٹا</a>پڑھ لیں۔</p>` +
     `<div class="hrow"><label class="handle" for="recName">فرضی نام (اختیاری)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="خالی چھوڑیں تو گمنام" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

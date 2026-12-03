@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのКрай на игратаの窓では使いПътの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Отворете я отново само ако сте я затворили, без да изпратите. Ако по погрешка изпратите два пъти, няма проблем: една и съща партия се брои само веднъж.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Приемам условията и изпращам (без акаунт)</button>` : "";
-  return `<div class="share"><b>Ако желаете, позволете ни да използваме партията ви за изследване (по желание)</b><br>Партиите срещу хора ни помагат да намерим слабите места на ИИ и да го обучим. И без да изпращате, можете да играете и да преглеждате партии както досега.` +
-    `<p class="pubnote">Изпратените партии се публикуват на страницата <a href="research/games.html" target="_blank" rel="noopener">Партии на играчите</a> и стават данни, които всеки може да вижда и ползва (CC BY 4.0). Партиите не могат да бъдат премахнати по-късно (псевдонимът може да се изтрие при поискване). Преди изпращане, моля, прочетете <a href="terms.html" target="_blank" rel="noopener">Условията за ползване и данни</a>.</p>` +
+  return `<div class="share"><b>Ако желаете, позволете ни да използваме партията ви за изследване (по желание)</b><span class="intro"><br>Партиите срещу хора ни помагат да намерим слабите места на ИИ и да го обучим. И без да изпращате, можете да играете и да преглеждате партии както досега.</span>` +
+    `<p class="pubnote">Изпратените партии се публикуват на страницата <a href="research/games.html" target="_blank" rel="noopener">Партии на играчите</a> и стават данни, които всеки може да вижда и ползва (CC BY 4.0). Партиите не могат да бъдат премахнати по-късно. Преди изпращане, моля, прочетете <a href="terms.html" target="_blank" rel="noopener">Условията за ползване и данни</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Псевдоним (по желание)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Празно = анонимно" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

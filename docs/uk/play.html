@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのКінець партіїの窓では使いДорогаの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Відкривайте знову, лише якщо закрили сторінку, не надіславши. Якщо випадково надішлете двічі — нічого страшного: та сама партія враховується один раз.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Погодитися з умовами й надіслати (без акаунта)</button>` : "";
-  return `<div class="share"><b>Якщо хочете, дозвольте використати вашу партію для дослідження (за бажанням)</b><br>Партії з людьми допомагають нам знаходити слабкі місця ШІ й навчати його. І без надсилання можна грати й переглядати партії, як раніше.` +
-    `<p class="pubnote">Надіслані партії публікуються на сторінці <a href="research/games.html" target="_blank" rel="noopener">«Партії гравців»</a> і стають даними, які будь-хто може переглядати й використовувати (CC BY 4.0). Видалити партію потім не можна (нік можна видалити на прохання). Перед надсиланням прочитайте <a href="terms.html" target="_blank" rel="noopener">Умови використання й дані</a>.</p>` +
+  return `<div class="share"><b>Якщо хочете, дозвольте використати вашу партію для дослідження (за бажанням)</b><span class="intro"><br>Партії з людьми допомагають нам знаходити слабкі місця ШІ й навчати його. І без надсилання можна грати й переглядати партії, як раніше.</span>` +
+    `<p class="pubnote">Надіслані партії публікуються на сторінці <a href="research/games.html" target="_blank" rel="noopener">«Партії гравців»</a> і стають даними, які будь-хто може переглядати й використовувати (CC BY 4.0). Видалити партію потім не можна. Перед надсиланням прочитайте <a href="terms.html" target="_blank" rel="noopener">Умови використання й дані</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Нік (необов’язково)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Порожньо — анонімно" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

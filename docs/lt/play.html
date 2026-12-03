@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのPartija baigtaの窓では使いKeliasの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Atidarykite iš naujo tik jei uždarėte nepateikę. Jei netyčia išsiųsite du kartus – nieko tokio: ta pati partija skaičiuojama tik kartą.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Sutikti su sąlygomis ir siųsti (paskyros nereikia)</button>` : "";
-  return `<div class="share"><b>Jei norite, leiskite panaudoti jūsų partiją tyrimams (neprivaloma)</b><br>Partijos su žmonėmis padeda mums rasti DI silpnąsias vietas ir jį mokyti. Ir nesiųsdami galite žaisti bei peržiūrėti kaip anksčiau.` +
-    `<p class="pubnote">Atsiųstos partijos skelbiamos puslapyje <a href="research/games.html" target="_blank" rel="noopener">Žaidėjų partijos</a> ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Partijų vėliau pašalinti negalima (slapyvardį galima ištrinti paprašius). Prieš siųsdami perskaitykite <a href="terms.html" target="_blank" rel="noopener">naudojimo sąlygas ir duomenų politiką</a>.</p>` +
+  return `<div class="share"><b>Jei norite, leiskite panaudoti jūsų partiją tyrimams (neprivaloma)</b><span class="intro"><br>Partijos su žmonėmis padeda mums rasti DI silpnąsias vietas ir jį mokyti. Ir nesiųsdami galite žaisti bei peržiūrėti kaip anksčiau.</span>` +
+    `<p class="pubnote">Atsiųstos partijos skelbiamos puslapyje <a href="research/games.html" target="_blank" rel="noopener">Žaidėjų partijos</a> ir tampa duomenimis, kuriuos kiekvienas gali matyti ir naudoti (CC BY 4.0). Partijų vėliau pašalinti negalima. Prieš siųsdami perskaitykite <a href="terms.html" target="_blank" rel="noopener">naudojimo sąlygas ir duomenų politiką</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Slapyvardis (nebūtina)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Tuščia – anonimiškai" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのOyun bittiの窓では使いYolの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Yalnızca göndermeden kapattıysanız yeniden açın. Yanlışlıkla iki kez gönderirseniz sorun değil: aynı oyun yalnızca bir kez sayılır.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Koşulları kabul et ve gönder (hesap gerekmez)</button>` : "";
-  return `<div class="share"><b>İsterseniz oyununuzu araştırmada kullanalım (isteğe bağlı)</b><br>İnsanlara karşı oyunlar YZ’nin zayıf noktalarını bulmamıza ve onu eğitmemize yardım eder. Göndermeden de eskisi gibi oynayabilir ve tekrar izleyebilirsiniz.` +
-    `<p class="pubnote">Gönderdiğiniz oyunlar <a href="research/games.html" target="_blank" rel="noopener">Topluluk Oyunları</a> sayfasında yayımlanır ve herkesin görüp kullanabileceği veriye (CC BY 4.0) dönüşür. Oyunlar sonradan kaldırılamaz (takma ad istek üzerine silinebilir). Göndermeden önce lütfen <a href="terms.html" target="_blank" rel="noopener">Kullanım Koşulları ve Veriler</a>sayfasını okuyun.</p>` +
+  return `<div class="share"><b>İsterseniz oyununuzu araştırmada kullanalım (isteğe bağlı)</b><span class="intro"><br>İnsanlara karşı oyunlar YZ’nin zayıf noktalarını bulmamıza ve onu eğitmemize yardım eder. Göndermeden de eskisi gibi oynayabilir ve tekrar izleyebilirsiniz.</span>` +
+    `<p class="pubnote">Gönderdiğiniz oyunlar <a href="research/games.html" target="_blank" rel="noopener">Topluluk Oyunları</a> sayfasında yayımlanır ve herkesin görüp kullanabileceği veriye (CC BY 4.0) dönüşür. Oyunlar sonradan kaldırılamaz. Göndermeden önce lütfen <a href="terms.html" target="_blank" rel="noopener">Kullanım Koşulları ve Veriler</a>sayfasını okuyun.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Takma ad (isteğe bağlı)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Boş = anonim" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

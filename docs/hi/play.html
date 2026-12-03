@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのखेल खत्मの窓では使いसड़कの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `इसे फिर तभी खोलें जब आपने बिना सबमिट किए बंद कर दिया हो। गलती से दो बार भेज दिया तो कोई बात नहीं: एक ही खेल एक बार ही गिना जाता है।</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">शर्तें मानकर भेजें (खाता ज़रूरी नहीं)</button>` : "";
-  return `<div class="share"><b>अगर आप चाहें, तो अपना खेल शोध के लिए हमें दें (वैकल्पिक)</b><br>इंसानों के खिलाफ़ खेल हमें AI की कमज़ोरियाँ खोजने और उसे सिखाने में मदद करते हैं। बिना भेजे भी आप पहले की तरह खेल सकते हैं और रीप्ले देख सकते हैं।` +
-    `<p class="pubnote">भेजे गए खेल <a href="research/games.html" target="_blank" rel="noopener">सबके खेल</a> पेज पर प्रकाशित होते हैं और ऐसा डेटा बनते हैं जिसे कोई भी देख और इस्तेमाल कर सकता है (CC BY 4.0)। खेल बाद में हटाए नहीं जा सकते (उपनाम अनुरोध पर हटाया जा सकता है)। भेजने से पहले <a href="terms.html" target="_blank" rel="noopener">उपयोग की शर्तें और डेटा</a> पढ़ें।</p>` +
+  return `<div class="share"><b>अगर आप चाहें, तो अपना खेल शोध के लिए हमें दें (वैकल्पिक)</b><span class="intro"><br>इंसानों के खिलाफ़ खेल हमें AI की कमज़ोरियाँ खोजने और उसे सिखाने में मदद करते हैं। बिना भेजे भी आप पहले की तरह खेल सकते हैं और रीप्ले देख सकते हैं।</span>` +
+    `<p class="pubnote">भेजे गए खेल <a href="research/games.html" target="_blank" rel="noopener">सबके खेल</a> पेज पर प्रकाशित होते हैं और ऐसा डेटा बनते हैं जिसे कोई भी देख और इस्तेमाल कर सकता है (CC BY 4.0)। खेल बाद में हटाए नहीं जा सकते। भेजने से पहले <a href="terms.html" target="_blank" rel="noopener">उपयोग की शर्तें और डेटा</a> पढ़ें।</p>` +
     `<div class="hrow"><label class="handle" for="recName">उपनाम (वैकल्पिक)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="खाली छोड़ें तो गुमनाम" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +

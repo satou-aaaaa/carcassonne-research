@@ -276,6 +276,9 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホのEinde van de partijの窓では使いWegの説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
   .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
   .share label.handle { color:var(--ink); font-weight:600; }
   .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
@@ -2052,8 +2055,8 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `Open hem alleen opnieuw als je hem sloot zonder te verzenden. Stuur je hem per ongeluk twee keer, geen probleem: dezelfde partij telt maar één keer.</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">Akkoord en insturen (geen account nodig)</button>` : "";
-  return `<div class="share"><b>Wil je, laat ons je partij dan gebruiken voor onderzoek (vrijwillig)</b><br>Partijen tegen mensen helpen ons de zwakke plekken van de AI te vinden en hem te trainen. Ook zonder insturen kun je net als eerder spelen en terugkijken.` +
-    `<p class="pubnote">Ingestuurde partijen worden gepubliceerd op de pagina <a href="research/games.html" target="_blank" rel="noopener">Partijen van spelers</a> en worden data die iedereen mag bekijken en gebruiken (CC BY 4.0). Partijen kunnen later niet worden verwijderd (een schuilnaam kan op verzoek worden gewist). Lees voor het insturen de <a href="terms.html" target="_blank" rel="noopener">Gebruiksvoorwaarden en data</a>.</p>` +
+  return `<div class="share"><b>Wil je, laat ons je partij dan gebruiken voor onderzoek (vrijwillig)</b><span class="intro"><br>Partijen tegen mensen helpen ons de zwakke plekken van de AI te vinden en hem te trainen. Ook zonder insturen kun je net als eerder spelen en terugkijken.</span>` +
+    `<p class="pubnote">Ingestuurde partijen worden gepubliceerd op de pagina <a href="research/games.html" target="_blank" rel="noopener">Partijen van spelers</a> en worden data die iedereen mag bekijken en gebruiken (CC BY 4.0). Partijen kunnen later niet worden verwijderd. Lees voor het insturen de <a href="terms.html" target="_blank" rel="noopener">Gebruiksvoorwaarden en data</a>.</p>` +
     `<div class="hrow"><label class="handle" for="recName">Schuilnaam (optioneel)</label>` +
     `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="Leeg = anoniem" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
     `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
