@@ -305,8 +305,8 @@ def test_replay_logs_discarded_tile():
     st.apply(Move(x, y, v, None if p is None or p < 0 else p))
     assert st.discarded and not st.over
     out = run_js({"cmd": "replay", "records": [rec], "ply": 1})["out"][0]
-    assert out["mid"]["discardNotes"] == [
+    assert out["discardNotes"] == [
         [st.player, "引いたタイルは置ける場所が無いので捨て、引き直しました"]
     ]
     out0 = run_js({"cmd": "replay", "records": [rec], "ply": 0})["out"][0]
-    assert out0["mid"]["discardNotes"] == []
+    assert out0["discardNotes"] == []
