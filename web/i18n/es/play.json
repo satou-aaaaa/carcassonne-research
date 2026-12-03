@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ninguno, Esc: volver)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gira con ⟳ o tocando la loseta y luego ✓ Confirmar${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "IA Fuerte"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "¿Qué son Sharakusonne y Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: una IA entrenada con aprendizaje por refuerzo profundo (red neuronal y búsqueda anticipada). Es la IA más fuerte del sitio y analiza hasta 3200 variantes por jugada para su sugerencia. Funciona en navegadores con WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: la IA propia del sitio, con una evaluación lineal aprendida jugando contra sí misma (el nivel «Fuerte»). Da las sugerencias cuando Sharakusonne no puede funcionar en el dispositivo o el cálculo falla."
 }

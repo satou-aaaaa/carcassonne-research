@@ -138,6 +138,7 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
+  #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -467,6 +468,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
+  <!-- सुझाया गया・संकेतを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <details id="aboutAi" hidden>
+    <summary>Sharakusonne और कोएदो-कुन क्या हैं?</summary>
+    <p><b>Sharakusonne</b>: डीप रीइन्फ़ोर्समेंट लर्निंग से सीखा AI (न्यूरल नेटवर्क और आगे की खोज)। यह साइट का सबसे मज़बूत AI है और सुझाव के लिए हर चाल पर 3200 तक विकल्प देखता है। WebGPU वाले ब्राउज़र में चलता है।</p>
+    <p><b>कोएदो-कुन</b>: साइट का अपना AI, जिसका रैखिक मूल्यांकन खुद से खेलकर सीखा गया (स्तर “मज़बूत” जैसा)। जब Sharakusonne डिवाइस पर न चले या गणना विफल हो, तब यह सुझाव देता है।</p>
+  </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">चालें</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">बची टाइलें <span id="tabDeck"></span></button>
@@ -577,7 +584,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=3cb81bc6b3"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=dc9333bc0b"></script>
+<script src="play_local.js?v=58f2fc93ca"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -725,7 +732,7 @@ function tag(x, y, text, color, row = 0) {
 // सुझाया गया・संकेतを出したAIの名前を札の下に出す（画面を見ただけでどのAI की चालか分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
-  else if (c.by === "js") tag(c.x, c.y, "मज़बूत AI", COACH, 1);
+  else if (c.by === "js") tag(c.x, c.y, "कोएदो-कुन", COACH, 1);
 }
 
 function draw() {
@@ -1797,6 +1804,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);

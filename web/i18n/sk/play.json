@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nič, Esc: späť)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačidlom ⟳ alebo ťuknutím na kartičku, potom ✓ Potvrdiť${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "Silná AI"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Čo sú Sharakusonne a Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: AI naučená hlbokým posilňovaným učením (neurónová sieť a prehľadávanie dopredu). Je to najsilnejšia AI webu a pre odporúčanie prejde až 3200 variantov na ťah. Beží v prehliadačoch s WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: vlastná AI webu s lineárnym hodnotením naučeným hrou samej proti sebe (rovnaká ako úroveň „Silná“). Dáva odporúčania, keď Sharakusonne na zariadení nefunguje alebo výpočet zlyhá."
 }

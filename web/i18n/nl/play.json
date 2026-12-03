@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Geen, Esc: terug)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Draai met ⟳ of door op de tegel te tikken, dan ✓ Bevestigen${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "Sterke AI"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Wat zijn Sharakusonne en Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: een AI getraind met diep versterkend leren (neuraal netwerk plus vooruitrekenen). Het is de sterkste AI van deze site en bekijkt tot 3200 varianten per zet voor zijn voorstel. Werkt in browsers met WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: de eigen AI van deze site, met een lineaire evaluatie geleerd door tegen zichzelf te spelen (het niveau ‘Sterk’). Geeft de voorstellen als Sharakusonne niet op het apparaat werkt of de berekening mislukt."
 }

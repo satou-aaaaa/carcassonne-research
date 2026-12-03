@@ -138,6 +138,7 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
+  #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -467,6 +468,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
+  <!-- 추천・힌트を出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <details id="aboutAi" hidden>
+    <summary>Sharakusonne와 코에도 군란?</summary>
+    <p><b>Sharakusonne</b>: 심층 강화학습으로 배운 AI(신경망과 앞을 내다보는 탐색). 이 사이트에서 가장 강한 AI로, 추천 수를 고르기 위해 한 수에 최대 3200가지를 읽습니다. WebGPU를 쓸 수 있는 브라우저에서 동작합니다.</p>
+    <p><b>코에도 군</b>: 이 사이트가 만든, 자기 대국으로 배운 선형 평가 AI(강도 '강함'과 같음). Sharakusonne를 기기에서 돌릴 수 없거나 계산에 실패하면 대신 추천합니다.</p>
+  </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">기보</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">남은 타일 <span id="tabDeck"></span></button>
@@ -577,7 +584,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=101e0bac6d"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=bddb2b1c66"></script>
+<script src="play_local.js?v=9399cf06a8"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -725,7 +732,7 @@ function tag(x, y, text, color, row = 0) {
 // 추천・힌트を出したAIの名前を札の下に出す（画面を見ただけでどのAI의 수か分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
-  else if (c.by === "js") tag(c.x, c.y, "강한 AI", COACH, 1);
+  else if (c.by === "js") tag(c.x, c.y, "코에도 군", COACH, 1);
 }
 
 function draw() {
@@ -1797,6 +1804,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);

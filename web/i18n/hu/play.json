@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nincs, Esc: vissza)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "Erős MI"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Mi a Sharakusonne és a Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: mély megerősítéses tanulással tanított MI (neurális háló és előretekintő keresés). Az oldal legerősebb MI-je; a javaslathoz lépésenként legfeljebb 3200 változatot néz meg. WebGPU-t támogató böngészőben fut.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: az oldal saját MI-je, önmaga ellen játszva tanult lineáris értékeléssel (ugyanaz, mint az „Erős” szint). Ő ad javaslatot, ha a Sharakusonne nem fut az eszközön, vagy a számítás nem sikerül."
 }

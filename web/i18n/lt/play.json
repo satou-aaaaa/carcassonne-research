@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nėra, Esc: atgal)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "Stiprus DI"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Kas yra Sharakusonne ir Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: giliuoju skatinamuoju mokymu išmokytas DI (neuroninis tinklas ir paieška į priekį). Tai stipriausias svetainės DI; pasiūlymui jis peržiūri iki 3200 variantų per ėjimą. Veikia naršyklėse su WebGPU.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: svetainės DI su tiesiniu įvertinimu, išmoktu žaidžiant prieš save (tas pats kaip lygis „Stiprus“). Jis pateikia pasiūlymus, kai Sharakusonne įrenginyje neveikia arba skaičiavimas nepavyksta."
 }

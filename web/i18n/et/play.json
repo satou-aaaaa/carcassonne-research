@@ -309,5 +309,8 @@
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Puudub, Esc: tagasi)",
  "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pööra ⟳ abil või plaati puudutades, siis ✓ Kinnita${keys}",
  "シャラクソンヌ": "Sharakusonne",
- "強いAI": "Tugev AI"
+ "小江戸くん": "Koedo-kun",
+ "シャラクソンヌ・小江戸くんとは？": "Mis on Sharakusonne ja Koedo-kun?",
+ "<b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。": "<b>Sharakusonne</b>: sügava stiimulõppega õpetatud tehisaru (närvivõrk ja ettevaatav otsing). See on saidi tugevaim tehisaru ja vaatab soovituse jaoks läbi kuni 3200 varianti käigu kohta. Töötab WebGPU-ga brauserites.",
+ "<b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。": "<b>Koedo-kun</b>: saidi oma tehisaru, mille lineaarne hinnang on õpitud iseendaga mängides (sama mis tase „Tugev“). See annab soovitused, kui Sharakusonne seadmes ei tööta või arvutus ebaõnnestub."
 }

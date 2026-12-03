@@ -155,7 +155,7 @@
     }
     return byAi(await computeJs(job), "js");
   }
-  // おすすめの手を出したAI（"deep" シャラクソンヌ／"js" 強い）を候補手ごとに書く。画面にどちらのAIの手かを出すため
+  // おすすめの手を出したAI（"deep" シャラクソンヌ／"js" 小江戸くん＝JS エンジンの「強い」）を候補手ごとに書く。画面にどちらのAIの手かを出すため
   // （2026-12 X で「おすすめが悪手では」と聞かれたとき、どちらのAIの手か画面から分からなかった）
   function byAi(opts, by) {
     if (Array.isArray(opts)) for (const o of opts) o.by = by;
@@ -221,7 +221,7 @@
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
     if (b.by === "deep") return " (sugerencia de Sharakusonne)";
-    if (b.by === "js") return " (sugerencia de la IA Fuerte, porque Sharakusonne no funciona en este dispositivo)";
+    if (b.by === "js") return " (sugerencia de Koedo-kun, porque Sharakusonne no funciona en este dispositivo)";
     return "";
   }
   function coachText(c) {

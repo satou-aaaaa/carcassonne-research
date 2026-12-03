@@ -138,6 +138,7 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
+  #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -451,6 +452,12 @@
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
+  <!-- おすすめ・ヒントを出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
+  <details id="aboutAi" hidden>
+    <summary>シャラクソンヌ・小江戸くんとは？</summary>
+    <p><b>シャラクソンヌ</b>: 深層強化学習で学んだAI（ニューラルネットワークと先読みの探索）。このサイトでいちばん強いAIで、おすすめの手は1手あたり最大3200通りを読んで決めます。WebGPU が使えるブラウザで動きます。</p>
+    <p><b>小江戸くん</b>: このサイトで作った、自己対戦で学んだ線形評価のAI（強さの「強い」と同じ）。シャラクソンヌを動かせない端末や、計算に失敗したときに、代わりにおすすめを出します。</p>
+  </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">棋譜</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">残りタイル <span id="tabDeck"></span></button>
@@ -705,7 +712,7 @@ function tag(x, y, text, color, row = 0) {
 // おすすめ・ヒントを出したAIの名前を札の下に出す（画面を見ただけでどのAIの手か分かるように。2026-12 satou）
 function coachByTag(c) {
   if (c.by === "deep") tag(c.x, c.y, "シャラクソンヌ", COACH, 1);
-  else if (c.by === "js") tag(c.x, c.y, "強いAI", COACH, 1);
+  else if (c.by === "js") tag(c.x, c.y, "小江戸くん", COACH, 1);
 }
 
 function draw() {
@@ -1777,6 +1784,7 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
+  $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
