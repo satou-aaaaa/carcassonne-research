@@ -1,0 +1,4 @@
+seed 800000 84-63 1493s targets 39
+seed 800001 85-97 1513s targets 42
+seed 800002 118-95 1336s targets 36
+seed 800003 105-84 1163s targets 30

@@ -1,0 +1,6 @@
+seed 802000 85-117 1229s targets 32
+seed 802001 106-106 1194s targets 33
+seed 802002 117-129 1060s targets 29
+seed 802003 102-72 1443s targets 38
+seed 802004 115-111 1116s targets 28
+yield: 5 games done
