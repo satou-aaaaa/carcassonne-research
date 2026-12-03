@@ -577,7 +577,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=a4fe95ae39"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=3ac20ad960"></script>
+<script src="play_local.js?v=7eaf36f928"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -819,6 +819,15 @@ function draw() {
     if (s >= 40) tag(c.x, c.y, "提示", COACH);
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
     const c = G.last_coach.best;
+    // 推荐の置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
+    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
+      const L = cellLeft(c.x), T = cellTop(c.y);
+      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
+      if (c.piece !== null && c.piece !== undefined) {
+        const an = anchors(c.t, c.v)[c.piece];
+        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, spotRadius() * 1.45, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
+      }
+    }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) tag(c.x, c.y, "推荐", COACH);
   }
@@ -2238,9 +2247,10 @@ function replayNote(r) {
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "先手，红" : "后手，蓝") : a.human ? "玩家" : "AI", b = a.best;
   const put = b.kind ? `米宝放在${b.kind}` : "不放米宝";
   const ai = `AI会放在紫色虚线格，${put}`;
-  if (a.loss === null) return now + `这一步（${who}）：AI几乎没考虑的着法；${ai}。`;
-  if (a.loss < 1) return now + `这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。`;
-  return now + `这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。`;
+  const by = window.COACH_BY ? window.COACH_BY(b) : "";
+  if (a.loss === null) return now + `这一步（${who}）：AI几乎没考虑的着法；${ai}。` + by;
+  if (a.loss < 1) return now + `这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。` + by;
+  return now + `这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。` + by;
 }
 // 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {

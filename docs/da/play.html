@@ -577,7 +577,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=c1c77327af"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=966f1e9506"></script>
+<script src="play_local.js?v=81969200ae"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -819,6 +819,15 @@ function draw() {
     if (s >= 40) tag(c.x, c.y, "Tip", COACH);
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
     const c = G.last_coach.best;
+    // anbefaletの置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
+    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
+      const L = cellLeft(c.x), T = cellTop(c.y);
+      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
+      if (c.piece !== null && c.piece !== undefined) {
+        const an = anchors(c.t, c.v)[c.piece];
+        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, spotRadius() * 1.45, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
+      }
+    }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) tag(c.x, c.y, "anbefalet", COACH);
   }
@@ -2238,9 +2247,10 @@ function replayNote(r) {
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "først, rød" : "nr. 2, blå") : a.human ? "Menneske" : "AI", b = a.best;
   const put = b.kind ? `følger på ${b.kind}` : "ingen følger";
   const ai = `AI’en ville spille det lilla stiplede felt, ${put}`;
-  if (a.loss === null) return now + `Dette træk (${who}): et, AI’en knap overvejede; ${ai}.`;
-  if (a.loss < 1) return now + `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.`;
-  return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point dårligere end AI’ens bedste ifølge dens skøn; ${ai}.`;
+  const by = window.COACH_BY ? window.COACH_BY(b) : "";
+  if (a.loss === null) return now + `Dette træk (${who}): et, AI’en knap overvejede; ${ai}.` + by;
+  if (a.loss < 1) return now + `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.` + by;
+  return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point dårligere end AI’ens bedste ifølge dens skøn; ${ai}.` + by;
 }
 // 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
