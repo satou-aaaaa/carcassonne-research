@@ -138,7 +138,6 @@
   dialog::backdrop { background:rgba(0,0,0,.4); }
   dialog details { margin-top:10px; }
   details { font-size:12.5px; color:var(--muted); }
-  #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -179,7 +178,7 @@
   #rpGraphWrap { position:relative; }
   #rpGraphWrap .lead { position:absolute; left:4px; font-size:12px; font-weight:600; line-height:1; pointer-events:none; opacity:.85; }
   #rpGraphWrap .up { top:3px; } #rpGraphWrap .dn { bottom:3px; }
-  /* AIの読み（Sharakusonneの網の予測。「読み」ボタンで出す） */
+  /* AIの読み（シャラクソンヌの網の予測。「読み」ボタンで出す） */
   /* 勝率のバー（盤の上。lichess・chess.com の評価バーと同じ役割で、どちらが有利かを一目で。読みを出している間だけ） */
   #evalBar { flex:none; display:flex; align-items:center; gap:8px; padding:4px 12px; background:var(--panel); border-bottom:1px solid var(--line); font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; }
   #evalBar[hidden] { display:none; }
@@ -277,6 +276,15 @@
   .share .pubnote { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   .share .row { margin:6px 0 4px; flex-wrap:wrap; }
   .share button { min-height:36px; }
+  /* スマホの終局の窓では使い道路の説明を省き、ハンドルネームの欄を足しても「送る」ボタンをスクロールなしで見せる
+     （見出しの「任意」と公開・規約の注意は残す。PC 幅では今までどおり出す。2026-12-03 CI の英語版で送るボタンが画面外に） */
+  @media (max-width: 760px) { #recPop .share .intro { display:none; } }
+  .share .hrow { display:flex; align-items:center; gap:8px; margin-top:6px; flex-wrap:wrap; }
+  .share label.handle { color:var(--ink); font-weight:600; }
+  .share #recName { flex:1 1 9em; min-width:0; max-width:16em; box-sizing:border-box; min-height:40px; font-size:16px; }
+  .share .hnote { display:block; margin-top:2px; font-size:12px; }
+  .share .hnote[hidden] { display:none; }
+  .share .hnote.bad { color:#b3261e; font-weight:600; }
   .share .sent { margin:6px 0 0; padding:6px 8px; border-left:4px solid var(--accent); background:var(--bg); color:var(--ink); font-size:13.5px; }
   /* 規則・サイト内リンクは右の欄の一番下にまとめる（PCでも得分・抽到的板塊を欄の上に出す） */
   #foot { order:10; margin-top:auto; padding-top:8px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:4px; }
@@ -468,12 +476,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="featInfo"></div>
   </div>
   <div id="coachBox" hidden></div>
-  <!-- 推薦・提示を出すAIの紹介（札の名前を見て気になったときに開く。2026-12 satou） -->
-  <details id="aboutAi" hidden>
-    <summary>Sharakusonne 和小江戶君是什麼？</summary>
-    <p><b>Sharakusonne</b>：用深度強化學習訓練的 AI（神經網路加前瞻搜尋）。它是本站最強的 AI，推薦時每步最多讀 3200 種變化。在支援 WebGPU 的瀏覽器中執行。</p>
-    <p><b>小江戶君</b>：本站自己的 AI，使用透過自我對弈學到的線性評估（與「強」難度相同）。當裝置無法執行 Sharakusonne 或計算失敗時，由它給出推薦。</p>
-  </details>
   <div id="infoTabs" role="tablist">
     <button type="button" role="tab" id="tabLog" data-tab="log">棋譜</button>
     <button type="button" role="tab" id="tabRemain" data-tab="remain">剩下的板塊 <span id="tabDeck"></span></button>
@@ -584,7 +586,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=50ca6aea55"></script>
 <script src="carcassonne_engine.js?v=11fe4fd458"></script>
-<script src="play_local.js?v=a4dbd28dc1"></script>
+<script src="play_local.js?v=11fb0a4909"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -721,18 +723,12 @@ function lastMark() {
   if (G.replay) return G.replay.last && G.replay.last.p !== undefined ? G.replay.last : null;
   return G.last_ai ? {x: G.last_ai.x, y: G.last_ai.y, p: 1 - G.human_seat} : null;
 }
-function tag(x, y, text, color, row = 0) {
-  const L = cellLeft(x) + 3, T = cellTop(y) + 3 + row * 18;
+function tag(x, y, text, color) {
+  const L = cellLeft(x) + 3, T = cellTop(y) + 3;
   ctx.font = "bold 11px system-ui, sans-serif";
   const w = ctx.measureText(text).width + 8;
   ctx.fillStyle = color; ctx.fillRect(L, T, w, 16);
   ctx.fillStyle = "#fff"; ctx.fillText(text, L + 4, T + 12);
-}
-
-// 推薦・提示を出したAIの名前を札の下に出す（画面を見ただけでどのAI的手か分かるように。2026-12 satou）
-function coachByTag(c) {
-  if (c.by === "deep") tag(c.x, c.y, "Sharakusonne", COACH, 1);
-  else if (c.by === "js") tag(c.x, c.y, "小江戶君", COACH, 1);
 }
 
 function draw() {
@@ -829,20 +825,11 @@ function draw() {
   if (G.hint && myTurn()) {
     const c = G.hint;
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) { tag(c.x, c.y, "提示", COACH); coachByTag(c); }
+    if (s >= 40) tag(c.x, c.y, "提示", COACH);
   } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
     const c = G.last_coach.best;
-    // 推薦の置き方（向き・ミープル）もうすく描く。マスの点線だけでは、どう置く手か盤から分からなかった（2026-12 X で指摘）
-    if (c.t !== undefined && c.t !== null && LIB[c.t] && !G.board.some(b => b.x === c.x && b.y === c.y)) {
-      const L = cellLeft(c.x), T = cellTop(c.y);
-      ctx.globalAlpha = .55; ctx.drawImage(tileCanvas(c.t, c.v), L, T, s, s); ctx.globalAlpha = 1;
-      if (c.piece !== null && c.piece !== undefined) {
-        const an = anchors(c.t, c.v)[c.piece];
-        if (an) meepleGlyph(L + an[0]*s, T + an[1]*s, s * .19, PCOL[G.human_seat], LIB[c.t].variants[c.v].pieces[c.piece].kind === "F", .8);
-      }
-    }
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
-    if (s >= 40) { tag(c.x, c.y, "推薦", COACH); coachByTag(c); }
+    if (s >= 40) tag(c.x, c.y, "推薦", COACH);
   }
   // 得分の浮き上がり・棋譜紀錄から示したマス
   for (const a of anims) {
@@ -969,7 +956,7 @@ function setAreas(on) {
   showAreas = on; $("btnAreas").setAttribute("aria-pressed", on ? "true" : "false");
   store.set("cc_areas", on ? "1" : "0"); requestDraw();
 }
-// ---------- AIの読み（Sharakusonneの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
+// ---------- AIの読み（シャラクソンヌの網が見た局面。web/play_local.js の DEEP_READ、docs/PLAY_DEEP.md「AIの読み」） ----------
 // 勝率・預測分差（囲碁の目数差にあたる）と、地物ごとに最後に誰が点を取りそうか（囲碁の地にあたる）を見せる。
 // 網が預測分差・帰属を出さないときは勝率だけを出す。公開ページだけの機能（ローカルサーバー版には DEEP_READ が無い）
 let showRead = false, readNow = null, readKeyNow = null, readCurve = [], readFeat = null;
@@ -1536,7 +1523,7 @@ function stopThinking() {
   thinkT0 = 0; clearInterval(thinkTimer); thinkTimer = null;
   $("boxAi").classList.remove("thinking");
 }
-// 公開ページの「Sharakusonne」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に返回）
+// 公開ページの「シャラクソンヌ」の読み込み中の案内（web/play_local.js が知らせる。null で元の案内に返回）
 let localStatus = null;
 window.onLocalStatus = t => {
   localStatus = t; if (busy) setHint(t || thinkingText());
@@ -1681,7 +1668,7 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `米寶 ${G.supply[h]}`; $("spAi").title = `米寶 ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? "玩家" : G.name || "你") : `${G.replay ? "玩家" : G.name || "你"}（${h === 0 ? "先手、紅" : "後手、藍"}）`;
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "玩家" : G.name || "你") : `${G.replay ? G.name || "玩家" : G.name || "你"}（${h === 0 ? "先手、紅" : "後手、藍"}）`;
   $("nameAi").textContent = isAva() ? sideName(a) : NAME_AI;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
   $("boxMe").classList.toggle("turn", !G.over && G.player === h); $("boxAi").classList.toggle("turn", !G.over && G.player === a);
@@ -1804,7 +1791,6 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay;
   if (G.last_coach) cb.textContent = lastCoachText();
-  $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay);
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay);
@@ -1978,10 +1964,51 @@ let recSeen = null;  // ふわっと出す動きは対局ごとに1回だけ
 function syncRecPop() {
   const box = $("recPop");
   const id = G && G.over && G.record && !G.replay ? recordId(G.record) : null;
-  if (!id) { box.hidden = true; box.innerHTML = ""; return; }
+  if (!id) { box.hidden = true; box.innerHTML = ""; recPopSig = null; return; }
   box.className = recSeen !== id ? "fresh" : ""; recSeen = id;
-  box.innerHTML = shareHtml(); box.hidden = false;
+  // 同じ対局・同じ送信状態なら書き直さない（ハンドルネームを打っている途中で欄が消えないように）
+  const sig = id + (sentVia(G.record) ? ":sent" : "");
+  if (sig === recPopSig && !box.hidden) return;
+  recPopSig = sig; box.innerHTML = shareHtml(); box.hidden = false; showHandleNote();
 }
+let recPopSig = null;
+// 任意のハンドルネーム（2026-12-03 satou「入れられると見返したとき面白い」）。空欄なら今までどおり匿名。
+// 入れた名前は「大家的對局」と再生に公開される。決まりは src/carcassonne/human_games.py の clean_name と同じで、
+// 受け取る側でも同じ検査をする（使えない名前の局は匿名で受け取る）。このブラウザに覚えて次の対局でも使う
+const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16;
+const NG_EN = ["fuck", "fucker", "fucking", "shit", "bitch", "cunt", "nigger", "nigga", "faggot", "porn", "rape", "hitler", "nazi"];
+const NG_JA = ["\u6b7b\u306d", "\u6bba\u3059", "\u3061\u3093\u3053", "\u3061\u3093\u307d", "\u307e\u3093\u3053", "\u30bb\u30c3\u30af\u30b9", "\u30ec\u30a4\u30d7", "\u304d\u3061\u304c\u3044", "\u30ad\u30c1\u30ac\u30a4"];  // 訳すときに置き換わらないよう \u で書く（src/carcassonne/human_games.py の NG_JA と同じ）
+function cleanHandle(raw) {
+  let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
+  s = s.replace(/[<>&"'`]/g, "").replace(/\s+/g, " ").trim();
+  return Array.from(s).slice(0, HANDLE_MAX).join("").trim();
+}
+// 使えない名前なら理由の種類（"pii" メール・URL・電話番号・@、"ng" 不適切な言葉）、使えれば ""
+function handleProblem(s) {
+  if (!s) return "";
+  if (s.includes("@") || /(https?:|www\.|\.(com|net|org|jp|io|me|co|info|xyz)\b|:\/\/)/i.test(s) || /\d[\d\- ]{6,}\d/.test(s)) return "pii";
+  const words = s.toLowerCase().match(/[a-z]+/g) || [];
+  if (words.some(w => NG_EN.includes(w)) || NG_JA.some(w => s.includes(w))) return "ng";
+  return "";
+}
+function handleNow() { const s = cleanHandle(store.get(HANDLE_KEY)); return handleProblem(s) ? "" : s; }
+function showHandleNote() {
+  const inp = $("recName"), note = $("recNameNote");
+  if (!inp || !note) return;
+  const bad = handleProblem(cleanHandle(inp.value));
+  // 注意は名前を打ち始めたら（欄に入ったら）出す。空欄のままなら匿名なので、終局の窓を短く保つ
+  note.hidden = !inp.value.trim() && document.activeElement !== inp;
+  note.classList.toggle("bad", !!bad);
+  note.textContent = bad === "pii" ? "含有電子郵件、網址、電話號碼或 @ 的名稱無法使用。照目前內容將以匿名寄送。"
+    : bad === "ng" ? "這個名稱無法使用。照目前內容將以匿名寄送。"
+    : "填寫的暱稱會在「大家的對局」和棋譜重播中公開。請勿填寫真實姓名、電子郵件或社群帳號ID。";
+}
+document.addEventListener("focusin", e => { if (e.target.id === "recName") showHandleNote(); });
+document.addEventListener("input", e => {
+  if (e.target.id !== "recName") return;
+  store.set(HANDLE_KEY, e.target.value.slice(0, HANDLE_MAX * 2));
+  showHandleNote();
+});
 // 応援（Ko-fi）は終局の窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだは關閉
 const KOFI_URL = "https://ko-fi.com/satouaaaaa";
 let kofiClosed = null;
@@ -2028,10 +2055,13 @@ function shareHtml(sent = sentVia(G && G.record)) {
       `只有在沒按送出就關閉時，才需要再開一次。不小心寄了兩次也沒關係，同一局只會算一局。</div>`;
   }
   const form = REC_FORM ? `<button type="button" class="primary" id="btnFormRec">同意條款並寄送（不需帳號）</button>` : "";
-  return `<div class="share"><b>願意的話，請讓我們把棋譜用於研究（自由選擇）</b><br>我們會從人機對局中找出AI的弱點，用於訓練。不寄送也能照常對戰與重播。` +
-    `<p class="pubnote">寄送的棋譜會在 <a href="research/games.html" target="_blank" rel="noopener">大家的對局</a> 頁面公開，成為任何人都能觀看與使用的資料（CC BY 4.0）。不會顯示姓名，但之後無法刪除。寄送前請閱讀 <a href="terms.html" target="_blank" rel="noopener">使用條款與資料處理</a>。</p>` +
+  return `<div class="share"><b>願意的話，請讓我們把棋譜用於研究（自由選擇）</b><span class="intro"><br>我們會從人機對局中找出AI的弱點，用於訓練。不寄送也能照常對戰與重播。</span>` +
+    `<p class="pubnote">寄送的棋譜會在 <a href="research/games.html" target="_blank" rel="noopener">大家的對局</a> 頁面公開，成為任何人都能觀看與使用的資料（CC BY 4.0）。對局之後無法刪除。寄送前請閱讀 <a href="terms.html" target="_blank" rel="noopener">使用條款與資料處理</a>。</p>` +
+    `<div class="hrow"><label class="handle" for="recName">暱稱（選填）</label>` +
+    `<input id="recName" type="text" maxlength="${HANDLE_MAX}" autocomplete="nickname" placeholder="留空即匿名" value="${cleanHandle(store.get(HANDLE_KEY))}"></div>` +
+    `<span class="hnote" id="recNameNote" aria-live="polite" hidden></span>` +
     `<div class="row">${form}<button type="button" id="btnSendRec">同意條款並透過 GitHub 寄送</button><button type="button" id="btnSaveRec">存成檔案</button></div>` +
-    `<details class="fine"><summary>寄送內容與方式</summary>寄送的只有牌堆順序、每一手、得分與AI強度，不含你的名字。請在開啟的畫面確認內容，再按送出按鈕。` +
+    `<details class="fine"><summary>寄送內容與方式</summary>寄送的只有牌堆順序、每一手、得分與AI強度，以及有填寫時的暱稱。請在開啟的頁面確認內容，再按寄送按鈕。` +
     (REC_FORM ? `「同意條款並寄送」使用 Google 表單，不需要帳號，也不需要電子郵件地址。` : "") +
     `透過 GitHub 寄送時，棋譜與你的帳號名稱會公開。存成檔案則不會寄出，只留在你的裝置上。</details></div>`;
 }
@@ -2039,7 +2069,8 @@ const REC_FORM = window.PLAY_DATA ? window.PLAY_DATA.form : null;
 function recordFormUrl() { return `${REC_FORM.url}?usp=pp_url&${REC_FORM.entry}=${encodeURIComponent(recordJson())}`; }
 // 棋譜の送り先（Issue の画面を内容入りで開く。受け取りは .github/workflows/human-games.yml）
 const REC_REPO = "https://github.com/satou-aaaaa/carcassonne-research";
-function recordJson() { return JSON.stringify(G.record); }
+// 送る棋譜。ハンドルネームを入れていれば "name" を足す（受け取る側は棋譜と別のファイルに置く）
+function recordJson() { const name = handleNow(); return JSON.stringify(name ? {...G.record, name} : G.record); }
 function recordIssueUrl() {
   const r = G.record, h = r.human_seat, a = 1 - h;
   const title = `[棋譜] ${r.scores[h]} − ${r.scores[a]}（AI：${r.level}）`;
@@ -2205,11 +2236,11 @@ async function replayOpen(record, ply) {
   catch (err) { alert("無法開啟棋譜： " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
-// AI同士の棋譜（棋譜の ai_vs_ai。Sharakusonne同士の解説動画など）の再生では、玩家・AIでなく先手・後手と呼ぶ
+// AI同士の棋譜（棋譜の ai_vs_ai。シャラクソンヌ同士の解説動画など）の再生では、玩家・AIでなく先手・後手と呼ぶ
 function isAva() { return !!(G && G.replay && G.replay.ava); }
 function sideName(p) {
   if (isAva()) return p === 0 ? "先手（紅）" : "後手（藍）";
-  return p === G.human_seat ? (G.replay ? "玩家" : "你") : "AI";
+  return p === G.human_seat ? (G.replay ? G.name || "玩家" : "你") : "AI";
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
@@ -2261,12 +2292,11 @@ function replayNote(r) {
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "先手、紅" : "後手、藍") : a.human ? "玩家" : "AI", b = a.best;
   const put = b.kind ? `米寶放在${b.kind}` : "不放米寶";
   const ai = `AI會放在紫色虛線的格子，${put}`;
-  const by = window.COACH_BY ? window.COACH_BY(b) : "";
-  if (a.loss === null) return now + `這一手（${who}）：AI幾乎沒考慮的一手。${ai}。` + by;
-  if (a.loss < 1) return now + `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。` + by;
-  return now + `這一手（${who}）：依AI估計，比最佳手少約 ${a.loss.toFixed(0)} 分。${ai}。` + by;
+  if (a.loss === null) return now + `這一手（${who}）：AI幾乎沒考慮的一手。${ai}。`;
+  if (a.loss < 1) return now + `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。`;
+  return now + `這一手（${who}）：依AI估計，比最佳手少約 ${a.loss.toFixed(0)} 分。${ai}。`;
 }
-// 今の手の採点を頼む（Sharakusonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
+// 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 async function replayAnalyze() {
   if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
   const ply = G.replay.ply;
@@ -2370,7 +2400,7 @@ async function init() {
   const lv = store.get("cc_level");
   $("fLevel").value = lv && LEVELS[lv] && !off[lv] ? lv : (LEVELS.greedy ? "greedy" : Object.keys(LEVELS)[0]);
   setAreas(store.get("cc_areas") === "1");
-  // 「読み」はSharakusonneを動かせる端末だけ（押したときに網を読み込む）
+  // 「読み」はシャラクソンヌを動かせる端末だけ（押したときに網を読み込む）
   $("btnRead").hidden = !(window.DEEP_READ && LEVELS.deep && !off.deep);
   if (!$("btnRead").hidden && store.get("cc_read") === "1") setRead(true);
   if (store.get("cc_coach") !== null) $("fCoach").checked = store.get("cc_coach") === "1";
