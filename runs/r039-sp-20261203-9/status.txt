@@ -1,0 +1,6 @@
+finished: 2026-12-03T07:37Z
+exit_code: 124
+commit: 5f596cd4c487887e807541001b159e054273f573
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/47045410011
+yielded: CI に枠を譲って途中で止めた（残りは起こし直す）
+command: npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && S=${RESEARCH_OUT##*-} && for i in 0 1 2 3; do node scripts/deep_selfplay.mjs "{\"games\":500,\"seed0\":$((700000+S*10000+i*1000)),\"full\":1600,\"fast\":160,\"pFull\":0.5,\"minutes\":295,\"out\":\"$RESEARCH_OUT/sp$i.jsonl\"}" > $RESEARCH_OUT/log$i.txt 2>&1 & done; wait
