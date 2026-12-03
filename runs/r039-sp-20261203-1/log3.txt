@@ -1,0 +1,4 @@
+seed 713000 95-110 1604s targets 40
+seed 713001 119-79 1588s targets 37
+seed 713002 95-107 1163s targets 32
+seed 713003 98-91 1265s targets 32
