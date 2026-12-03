@@ -1,0 +1,4 @@
+seed 773000 92-58 2341s targets 39
+seed 773001 101-94 1798s targets 31
+seed 773002 122-92 2112s targets 37
+yield: 3 games done
