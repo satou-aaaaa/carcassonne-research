@@ -1,0 +1,5 @@
+finished: 2026-12-03T01:15Z
+exit_code: 0
+commit: 250a6cda0f562b77a8021aee155f5f4edfe4161a
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/46983187707
+command: S=${RESEARCH_OUT##*-}; git fetch -q --depth=1 origin research-results && git show FETCH_HEAD:runs/r035-train3-20261202-1/train/model.onnx > new.onnx && npm i --no-save --ignore-scripts onnxruntime-node@1.22.0 && node scripts/deep_match.mjs "{\"games\":15,\"seed0\":$((330000+100*S)),\"model\":\"new.onnx\",\"opponentModel\":\"docs/deep/model.onnx\",\"maxSims\":800,\"maxMs\":600000,\"out\":\"$RESEARCH_OUT/match.jsonl\"}"
