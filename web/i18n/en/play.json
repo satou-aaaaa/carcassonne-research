@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "End your turn without a meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tap the circle where you want a meeple. To skip, tap “None”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: None, Esc: back)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotate with ⟳ or by tapping the tile, then ✓ Confirm${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotate with ⟳ or by tapping the tile, then ✓ Confirm${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Strong AI"
 }

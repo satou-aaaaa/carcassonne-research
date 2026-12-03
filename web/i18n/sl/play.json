@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Končaj potezo brez možica (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tapnite krog, kamor želite možica. Brez možica: »Brez«",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Brez, Esc: nazaj)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Zavrtite s ⟳ ali s tapom na ploščico, nato ✓ Potrdi${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Zavrtite s ⟳ ali s tapom na ploščico, nato ✓ Potrdi${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Močna UI"
 }

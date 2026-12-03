@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Finisci il turno senza meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tocca il cerchio dove vuoi un meeple. Per non piazzarlo, tocca «Nessuno»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nessuno, Esc: indietro)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Ruota con ⟳ o toccando la tessera, poi ✓ Conferma${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Ruota con ⟳ o toccando la tessera, poi ✓ Conferma${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "IA Forte"
 }

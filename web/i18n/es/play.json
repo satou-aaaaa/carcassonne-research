@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Terminar el turno sin seguidor (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Toca el círculo donde quieras un seguidor. Para no colocar, toca «Ninguno»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ninguno, Esc: volver)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gira con ⟳ o tocando la loseta y luego ✓ Confirmar${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gira con ⟳ o tocando la loseta y luego ✓ Confirmar${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "IA Fuerte"
 }

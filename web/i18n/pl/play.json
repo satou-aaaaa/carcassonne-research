@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Zakończ turę bez podwładnego (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Dotknij kółka, na którym chcesz postawić podwładnego. Bez podwładnego: „Brak”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Brak, Esc: wróć)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Obróć przyciskiem ⟳ lub dotykając płytki, potem ✓ Zatwierdź${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Obróć przyciskiem ⟳ lub dotykając płytki, potem ✓ Zatwierdź${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Silna SI"
 }

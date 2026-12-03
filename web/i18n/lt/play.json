@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Baigti ėjimą be žmogeliuko (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Bakstelėkite apskritimą, kur norite žmogeliuko. Be žmogeliuko: „Nėra“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nėra, Esc: atgal)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pasukite ⟳ mygtuku arba bakstelėdami plytelę, tada ✓ Patvirtinti${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Stiprus DI"
 }

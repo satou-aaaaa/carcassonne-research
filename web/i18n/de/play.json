@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Zug ohne Gefolgsmann beenden (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tippe auf den Kreis, auf den ein Gefolgsmann soll. Ohne Gefolgsmann: „Keiner“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Keiner, Esc: zurück)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Drehe mit ⟳ oder durch Tippen auf die Karte, dann ✓ Bestätigen${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Drehe mit ⟳ oder durch Tippen auf die Karte, dann ✓ Bestätigen${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Starke KI"
 }

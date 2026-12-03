@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Avsluta turen utan meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tryck på cirkeln där du vill ha en meeple. Utan meeple: ”Ingen”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tillbaka)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Vrid med ⟳ eller genom att trycka på brickan, sedan ✓ Bekräfta${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Vrid med ⟳ eller genom att trycka på brickan, sedan ✓ Bekräfta${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Stark AI"
 }

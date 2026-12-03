@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Avslutt turen uten følgesvenn (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Trykk på sirkelen der du vil ha en følgesvenn. Uten følgesvenn: «Ingen»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tilbake)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Snu med ⟳ eller ved å trykke på brikken, så ✓ Bekreft${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Snu med ⟳ eller ved å trykke på brikken, så ✓ Bekreft${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Sterk KI"
 }

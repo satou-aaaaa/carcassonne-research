@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Kết thúc lượt mà không đặt meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Chạm vào vòng tròn muốn đặt meeple. Không đặt thì chạm “Không đặt”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Không đặt, Esc: quay lại)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Xoay bằng ⟳ hoặc chạm vào mảnh, rồi ✓ Xác nhận${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Xoay bằng ⟳ hoặc chạm vào mảnh, rồi ✓ Xác nhận${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "AI Mạnh"
 }

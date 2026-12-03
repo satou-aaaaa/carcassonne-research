@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Tamatkan giliran tanpa meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Ketik bulatan tempat anda mahu meeple. Tanpa meeple: “Tiada”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Tiada, Esc: kembali)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Putar dengan ⟳ atau mengetik jubin, kemudian ✓ Sahkan${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Putar dengan ⟳ atau mengetik jubin, kemudian ✓ Sahkan${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "AI Kuat"
 }

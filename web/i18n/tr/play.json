@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Sırayı piyonsuz bitir (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Piyon koymak istediğiniz daireye dokunun. Piyonsuz: “Yok”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Yok, Esc: geri)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "⟳ ile ya da karoya dokunarak döndürün, sonra ✓ Onayla${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "⟳ ile ya da karoya dokunarak döndürün, sonra ✓ Onayla${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Güçlü YZ"
 }

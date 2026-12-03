@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Beigt gājienu bez sekotāja (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Pieskaries aplim, kur gribi sekotāju. Bez sekotāja: “Nav”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nav, Esc: atpakaļ)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pagriez ar ⟳ vai pieskaroties lauciņam, tad ✓ Apstiprināt${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pagriez ar ⟳ vai pieskaroties lauciņam, tad ✓ Apstiprināt${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Spēcīgais MI"
 }

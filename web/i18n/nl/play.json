@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Beurt beëindigen zonder meeple (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tik op de cirkel waar je een meeple wilt. Zonder meeple: „Geen”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Geen, Esc: terug)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Draai met ⟳ of door op de tegel te tikken, dan ✓ Bevestigen${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Draai met ⟳ of door op de tegel te tikken, dan ✓ Bevestigen${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Sterke AI"
 }

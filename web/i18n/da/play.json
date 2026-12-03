@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Afslut turen uden følger (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Tryk på cirklen, hvor du vil have en følger. Uden følger: »Ingen«",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ingen, Esc: tilbage)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Drej med ⟳ eller ved at trykke på brikken, og så ✓ Bekræft${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Drej med ⟳ eller ved at trykke på brikken, og så ✓ Bekræft${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Stærk AI"
 }

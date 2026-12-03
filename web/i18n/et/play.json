@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Lõpeta käik ilma nuputa (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Puuduta ringi, kuhu tahad nuppu. Ilma nuputa: „Puudub“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Puudub, Esc: tagasi)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pööra ⟳ abil või plaati puudutades, siis ✓ Kinnita${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Pööra ⟳ abil või plaati puudutades, siis ✓ Kinnita${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Tugev AI"
 }

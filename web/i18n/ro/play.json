@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Încheie tura fără omuleț (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Atinge cercul unde vrei un omuleț. Fără omuleț: „Nimic”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nimic, Esc: înapoi)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotește cu ⟳ sau atingând plăcuța, apoi ✓ Confirmă${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Rotește cu ⟳ sau atingând plăcuța, apoi ✓ Confirmă${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "IA Puternică"
 }

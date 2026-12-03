@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Završi potez bez sljedbenika (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Dodirnite krug na koji želite sljedbenika. Bez sljedbenika: „Ništa”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Ništa, Esc: natrag)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Okrenite s ⟳ ili dodirom pločice, zatim ✓ Potvrdi${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Okrenite s ⟳ ili dodirom pločice, zatim ✓ Potvrdi${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Jaka UI"
 }

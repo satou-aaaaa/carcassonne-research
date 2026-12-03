@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Kör befejezése követő nélkül (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Koppints arra a körre, ahová követőt szeretnél. Követő nélkül: „Nincs”",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Nincs, Esc: vissza)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Forgass a ⟳ gombbal vagy a lapkára koppintva, majd ✓ Megerősítés${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Erős MI"
 }

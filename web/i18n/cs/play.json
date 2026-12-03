@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Ukončit tah bez figurky (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Klepněte na kroužek, kam chcete figurku. Bez figurky: „Žádná“",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Žádná, Esc: zpět)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačítkem ⟳ nebo klepnutím na kartu, pak ✓ Potvrdit${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Otočte tlačítkem ⟳ nebo klepnutím na kartu, pak ✓ Potvrdit${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "Silná AI"
 }

@@ -307,5 +307,7 @@
  "ミープルを置かずに手番を終える（Enter）": "Acaba el torn sense seguidor (Enter)",
  "ミープルを置く場所の円を押します。置かないときは「置かない」": "Toqueu el cercle on voleu un seguidor. Per no col·locar-ne, toqueu «Cap»",
  "（Enter: 置かない、Esc: 戻る）": " (Enter: Cap, Esc: torna)",
- "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gireu amb ⟳ o tocant la peça i després ✓ Confirma${keys}"
+ "向きは ⟳ かタイルを押して変更し、✓確定${keys}": "Gireu amb ⟳ o tocant la peça i després ✓ Confirma${keys}",
+ "シャラクソンヌ": "Sharakusonne",
+ "強いAI": "IA Forta"
 }
