@@ -1,0 +1,6 @@
+seed 753000 88-86 1542s targets 38
+seed 753001 95-111 1131s targets 29
+seed 753002 93-95 1083s targets 29
+seed 753003 132-87 1253s targets 30
+seed 753004 79-71 1278s targets 26
+yield: 5 games done
