@@ -313,8 +313,6 @@
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "El nom que escriviu es publica a «Partides de la comunitat» i a les reproduccions. No hi poseu el nom real, el correu ni un identificador de xarxes socials.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "No es poden fer servir noms amb un correu, una URL, un número de telèfon o @. Així, la partida s’enviarà de manera anònima.",
  "この名前は使えません。このままだと匿名で送ります。": "Aquest nom no es pot fer servir. Així, la partida s’enviarà de manera anònima.",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Només s’envien l’ordre de les peces, les jugades, les puntuacions i el nivell de la IA; el vostre nom no s’hi inclou. Comproveu el contingut a la pàgina que s’obre i premeu-ne el botó d’enviar.",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "i esdevenen dades que tothom pot veure i usar (CC BY 4.0). No es mostren noms, però les partides no es poden retirar després. Abans d’enviar, llegiu les",
  "シャラクソンヌ": "Sharakusonne",
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Què són Sharakusonne i Koedo-kun?",

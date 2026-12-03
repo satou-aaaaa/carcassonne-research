@@ -313,8 +313,6 @@
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "A beírt név megjelenik a „Közösségi játszmák” oldalon és a visszajátszásban. Ne írd be a valódi neved, e-mail-címed vagy közösségimédia-azonosítód.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "E-mail-címet, URL-t, telefonszámot vagy @ jelet tartalmazó név nem használható. Így a játszma névtelenül megy el.",
  "この名前は使えません。このままだと匿名で送ります。": "Ez a név nem használható. Így a játszma névtelenül megy el.",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Csak a lapkasorrend, a lépések, a pontok és az MI szintje kerül beküldésre; a neved nem. Ellenőrizd a tartalmat a megnyíló oldalon, majd nyomd meg a küldés gombot.",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "oldalon nyilvánosak lesznek, és bárki által megtekinthető és felhasználható adattá válnak (CC BY 4.0). Nevek nem jelennek meg, de a játszmák később nem törölhetők. Beküldés előtt olvasd el a",
  "シャラクソンヌ": "Sharakusonne",
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Mi a Sharakusonne és a Koedo-kun?",

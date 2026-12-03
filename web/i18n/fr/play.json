@@ -313,8 +313,6 @@
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "Le nom saisi est publié dans « Parties des joueurs » et dans les relectures. N’indiquez pas votre vrai nom, votre e-mail ni un identifiant de réseau social.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Un nom contenant une adresse e-mail, une URL, un numéro de téléphone ou @ n’est pas accepté. En l’état, la partie sera envoyée anonymement.",
  "この名前は使えません。このままだと匿名で送ります。": "Ce nom n’est pas accepté. En l’état, la partie sera envoyée anonymement.",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Seuls l’ordre des tuiles, les coups, les scores et le niveau de l’IA sont envoyés ; votre nom n’est pas inclus. Vérifiez le contenu sur la page qui s’ouvre, puis appuyez sur son bouton d’envoi.",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "et deviennent des données que tout le monde peut voir et utiliser (CC BY 4.0). Aucun nom n’apparaît, mais une partie ne peut pas être retirée ensuite. Avant d’envoyer, merci de lire les",
  "シャラクソンヌ": "Sharakusonne",
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "Qui sont Sharakusonne et Koedo-kun ?",

@@ -313,8 +313,6 @@
  "入れた名前は「みんなの対局」と再生で公開されます。本名・メールアドレス・SNSのIDは入れないでください。": "The name you enter is published on Community Games and in replays. Do not enter your real name, email address or social media ID.",
  "メールアドレス・URL・電話番号・@ を含む名前は使えません。このままだと匿名で送ります。": "Names containing an email address, URL, phone number or @ cannot be used. As it is, the game will be sent anonymously.",
  "この名前は使えません。このままだと匿名で送ります。": "This name cannot be used. As it is, the game will be sent anonymously.",
- "送るのは山札・指し手・得点・AIの強さだけで、名前は入りません。開いた画面で内容を確かめ、送信ボタンを押すと届きます。": "Only the tile order, moves, scores and AI level are sent; your name is not included. Check the content on the page that opens, then press its submit button.",
- "のページで公開され、誰でも見て使えるデータ（CC BY 4.0）になります。名前は出ませんが、あとから消すことはできません。送る前に": "page and become data anyone can see and use (CC BY 4.0). No names are shown, but games cannot be removed later. Before sending, please read the",
  "シャラクソンヌ": "Sharakusonne",
  "小江戸くん": "Koedo-kun",
  "シャラクソンヌ・小江戸くんとは？": "What are Sharakusonne and Koedo-kun?",
