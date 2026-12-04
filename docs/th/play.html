@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="ซูมเข้า" aria-label="ซูมเข้า">+</button>
     <button id="btnZoomOut" title="ซูมออก" aria-label="ซูมออก">−</button>
     <button id="btnAreas" aria-pressed="false" title="แรเงาเมือง ถนน ทุ่งหญ้า หรืออารามทุกแห่งที่มีมีเพิล ด้วยสีของเจ้าของ">พื้นที่</button>
-    <button id="btnRead" aria-pressed="false" hidden title="การอ่านเกมของ Sharakussonne (AI ดีปเลิร์นนิง): โอกาสชนะ ส่วนต่างคะแนนที่คาด และใครน่าจะได้แต้มจากแต่ละเมือง ถนน ทุ่งหญ้า และอาราม">อ่านเกม</button>
+    <button id="btnRead" aria-pressed="false" hidden title="การอ่านเกมของ Sharakussonne (AI ดีปเลิร์นนิง): โอกาสชนะ ส่วนต่างคะแนนที่คาด และใครน่าจะได้แต้มจากแต่ละเมือง ถนน ทุ่งหญ้า และอาราม">โอกาสชนะ</button>
     <button id="btnFit">พอดีกระดาน</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>วิธีอ่าน</summary>
       <p>นี่คือสิ่งที่ Sharakussonne (AI ดีปเลิร์นนิง) คาดการณ์ได้ทันทีจากกระดานปัจจุบัน มันไม่ได้ค้นหาล่วงหน้า จึงอาจต่างเล็กน้อยจากการประเมินตาที่ AI เล่นจริง</p>
-      <p><b>โอกาสชนะ</b>คือโอกาสที่คุณจะชนะถ้าทั้งสองฝ่ายเล่นดีจากนี้ไป <b>ส่วนต่างที่คาด</b>คือผลต่างคะแนนที่คาดไว้ตอนจบเกม คล้ายการนับแต้มในหมากล้อม กราฟแสดงการเปลี่ยนแปลงทีละตา</p>
-      <p><b>สีบนกระดาน</b>แสดงว่าใครน่าจะได้แต้มจากแต่ละเมือง ถนน ทุ่งหญ้า และอาราม (คล้ายอาณาเขตในหมากล้อม) สีของคุณหรือสีของ AI หมายถึงผู้เล่นคนนั้น สีเหลืองหมายถึงแบ่งกันทั้งคู่ ไม่มีสีหมายถึงคาดว่าไม่มีใครได้ สีเข้มหมายถึงมั่นใจมากกว่า สีบนสิ่งก่อสร้างที่ยังไม่มีมีเพิล หมายถึง AI คาดว่าจะมีคนจองทีหลัง</p>
+      <p><b>โอกาสชนะ</b>คือโอกาสที่คุณจะชนะถ้าทั้งสองฝ่ายเล่นดีจากนี้ไป <b>ส่วนต่างที่คาด</b>คือผลต่างคะแนนที่คาดไว้ตอนจบเกม กราฟแสดงการเปลี่ยนแปลงทีละตา</p>
+      <p><b>สีบนกระดาน</b>แสดงว่าใครน่าจะได้แต้มจากแต่ละเมือง ถนน ทุ่งหญ้า และอาราม สีของคุณหรือสีของ AI หมายถึงผู้เล่นคนนั้น สีเหลืองหมายถึงแบ่งกันทั้งคู่ ไม่มีสีหมายถึงคาดว่าไม่มีใครได้ สีเข้มหมายถึงมั่นใจมากกว่า สีบนสิ่งก่อสร้างที่ยังไม่มีมีเพิล หมายถึง AI คาดว่าจะมีคนจองทีหลัง</p>
       <p>ลองเทียบกับการตัดสินของคุณเอง ตาที่ทำให้สีหรือส่วนต่างเปลี่ยนมาก คือจุดเปลี่ยนของเกม</p>
       <p><b>แถบโอกาสชนะ</b> (เหนือกระดาน) แสดงโอกาสของคุณทางซ้ายและของ AI ทางขวา</p>
       <p><b>ตาพลาดหนักและตาน่าสงสัย</b> ตัดสินจากว่าตาเดินของคุณทำให้โอกาสชนะลดลงเท่าไร (แนวคิดเดียวกับ lichess และ chess.com ในหมากรุก) โดยเทียบโอกาสก่อนเดินกับโอกาสทันทีหลังเดิน ซึ่งเฉลี่ยจากทุกแผ่นที่ AI อาจจั่วต่อไป เพื่อไม่ให้นับโชคจากการจั่ว ลดลง 15% ขึ้นไปคือพลาดหนัก 8% ขึ้นไปคือน่าสงสัย คือจุดสีแดงและสีส้มในกราฟและเครื่องหมายในรายการตาเดิน ลองย้อนตาที่มีเครื่องหมายด้วย «ย้อนกลับ» แล้วเทียบกับ «คำใบ้» เพื่อดูว่าพลาดตรงไหน</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×ความเก่งของ AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたคนはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたคนはすぐ対戦ページの「เกมใหม่」の画面へ移る（play.html#new。ตาเดินや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はคนから見た点差。同点はฝ่ายเล่นหลังชนะ（winnerSeat）なので、คนが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `ตานี้ (${who}): ตาที่ AI แทบไม่พิจารณา ${ai}` + by;
   if (a.loss < 1) return now + `ตานี้ (${who}): ดีพอ ๆ กับตาที่ดีที่สุดของ AI เยี่ยม` + by;
-  // ตาของ AIの小さな差は、採点が対局とは別に読み直す（สุ่ม・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // ตาของ AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " ส่วนต่างไม่กี่แต้มอาจเกิดจากการค้นหาที่แกว่งไปมาในการวิเคราะห์ใหม่แต่ละครั้งด้วย" : "";
   return now + `ตานี้ (${who}): AI ประเมินว่าแย่กว่าตาที่ดีที่สุดราว ${a.loss.toFixed(0)} แต้ม ${ai}` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たคนには、เกมใหม่を始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたคนなら、その対局や履歴から開いたตาเดินの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（ยกเลิกで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("กด “เกมใหม่”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("กด “เกมใหม่”"); $("btnNew").click(); }
 }

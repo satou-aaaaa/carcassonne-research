@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Suurenda" aria-label="Suurenda">+</button>
     <button id="btnZoomOut" title="Vähenda" aria-label="Vähenda">−</button>
     <button id="btnAreas" aria-pressed="false" title="Värvi iga nuppudega linn, tee, põld või klooster omaniku värviga">Alad</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (süvaõppe TI) hinnang: võiduvõimalus, ennustatud punktivahe ja kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist">Hinnang</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (süvaõppe TI) hinnang: võiduvõimalus, ennustatud punktivahe ja kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist">Võidu %</button>
     <button id="btnFit">Sobita laud</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kuidas seda lugeda</summary>
       <p>See on Sharakussonne (süvaõppe TI) ennustus praeguse laua põhjal ühe pilguga. See ei otsi ette, nii et see võib veidi erineda sellest, kuidas TI hindab käike, mida ta tegelikult teeb.</p>
-      <p><b>Võiduvõimalus</b> näitab, kui tõenäoliselt sa võidad, kui mõlemad pooled mängivad siit edasi hästi. <b>Ennustatud punktivahe</b> on oodatav punktide vahe mängu lõpus, nagu punktiarvestus go-s. Graafik näitab, kuidas need käik-käigult muutusid.</p>
-      <p><b>Laua värvid</b> näitavad, kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist (nagu territoorium go-s). Sinu või TI värv tähendab seda mängijat, kollane tähendab, et mõlemad jagavad, ja värvi puudumine, et kellelgi ei oodata sealt punkte. Tumedam tähendab kindlamat. Värv alal, kus veel nuppu pole, tähendab, et TI ootab, et keegi selle hiljem hõivab.</p>
+      <p><b>Võiduvõimalus</b> näitab, kui tõenäoliselt sa võidad, kui mõlemad pooled mängivad siit edasi hästi. <b>Ennustatud punktivahe</b> on oodatav punktide vahe mängu lõpus. Graafik näitab, kuidas need käik-käigult muutusid.</p>
+      <p><b>Laua värvid</b> näitavad, kes tõenäoliselt saab punktid igast linnast, teest, põllust ja kloostrist. Sinu või TI värv tähendab seda mängijat, kollane tähendab, et mõlemad jagavad, ja värvi puudumine, et kellelgi ei oodata sealt punkte. Tumedam tähendab kindlamat. Värv alal, kus veel nuppu pole, tähendab, et TI ootab, et keegi selle hiljem hõivab.</p>
       <p>Võrdle seda oma hinnanguga. Kus üks käik muudab värve või punktivahet palju, oli see käik pöördepunkt.</p>
       <p><b>Võimaluste riba</b> (laua kohal) näitab vasakul sinu ja paremal TI võimalust.</p>
       <p><b>Vead ja kahtlased käigud</b> hinnatakse selle järgi, kui palju sinu käik su võiduvõimalust langetas (sama mõte nagu lichessis ja chess.comis males). Käigu eelset võimalust võrreldakse kohe käigu järgsega, mis on keskmine üle kõigi kivide, mida TI võib järgmisena tõmmata, et tõmbamise õnn ei loeks. Langus 15% või rohkem on viga, 8% või rohkem kahtlane. Need on graafiku punased ja oranžid täpid ning käikude loendi märgid. Võta märgitud käik „Tagasi” nupuga tagasi ja võrdle „Vihjega”, et näha, mis valesti läks.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×TI tugevusごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたInimeneはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたInimeneはすぐ対戦ページの「Uus mäng」の画面へ移る（play.html#new。Käigudや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はInimeneから見た点差。同点はTeine võitis（winnerSeat）なので、Inimeneが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `See käik (${who}): TI peaaegu ei kaalunud seda; ${ai}.` + by;
   if (a.loss < 1) return now + `See käik (${who}): umbes sama hea kui TI parim. Tubli.` + by;
-  // TI käikの小さな差は、採点が対局とは別に読み直す（Juhuslik・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // TI käikの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Mõnepunktiline vahe võib tulla ka otsingu kõikumisest igal uuel analüüsil." : "";
   return now + `See käik (${who}): TI hinnangul umbes ${a.loss.toFixed(0)} punkti halvem kui TI parim; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たInimeneには、Uus mängを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたInimeneなら、その対局や履歴から開いたKäigudの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Tühistaで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Vajuta „Uus mäng“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Vajuta „Uus mäng“"); $("btnNew").click(); }
 }

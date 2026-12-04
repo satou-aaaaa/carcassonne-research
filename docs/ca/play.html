@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Apropa" aria-label="Apropa">+</button>
     <button id="btnZoomOut" title="Allunya" aria-label="Allunya">−</button>
     <button id="btnAreas" aria-pressed="false" title="Acoloreix cada ciutat, camí, prat o monestir que té seguidors amb el color del propietari">Zones</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA d’aprenentatge profund): possibilitat de guanyar, diferència prevista i qui probablement puntuarà cada ciutat, camí, prat i monestir">Lectura</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Lectura de Sharakussonne (IA d’aprenentatge profund): possibilitat de guanyar, diferència prevista i qui probablement puntuarà cada ciutat, camí, prat i monestir">% de victòria</button>
     <button id="btnFit">Ajusta el tauler</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Com llegir-ho</summary>
       <p>Això és el que Sharakussonne (la IA d’aprenentatge profund) preveu d’un cop d’ull a partir del tauler actual. No busca endavant, així que pot diferir una mica de com valora la IA les jugades que fa de debò.</p>
-      <p><b>Possibilitat de guanyar</b> és la probabilitat que guanyeu si tots dos jugueu bé a partir d’ara. <b>Diferència prevista</b> és la diferència de punts esperada al final de la partida, com el recompte del go. El gràfic mostra com han canviat torn a torn.</p>
-      <p><b>Els colors del tauler</b> mostren qui probablement puntuarà cada ciutat, camí, prat i monestir (com el territori al go). El vostre color o el de la IA indica aquell jugador, el groc vol dir que el comparteixen tots dos, i sense color vol dir que no s’espera que ningú el puntuï. Més fosc vol dir més seguretat. Color en una construcció encara sense seguidor vol dir que la IA espera que algú l’ocupi més endavant.</p>
+      <p><b>Possibilitat de guanyar</b> és la probabilitat que guanyeu si tots dos jugueu bé a partir d’ara. <b>Diferència prevista</b> és la diferència de punts esperada al final de la partida. El gràfic mostra com han canviat torn a torn.</p>
+      <p><b>Els colors del tauler</b> mostren qui probablement puntuarà cada ciutat, camí, prat i monestir. El vostre color o el de la IA indica aquell jugador, el groc vol dir que el comparteixen tots dos, i sense color vol dir que no s’espera que ningú el puntuï. Més fosc vol dir més seguretat. Color en una construcció encara sense seguidor vol dir que la IA espera que algú l’ocupi més endavant.</p>
       <p>Compareu-ho amb el vostre judici. On una sola jugada canvia molt els colors o la diferència, aquella jugada va ser un punt d’inflexió.</p>
       <p><b>La barra de possibilitats</b> (damunt el tauler) mostra la vostra a l’esquerra i la de la IA a la dreta.</p>
       <p><b>Errors greus i jugades dubtoses</b> es jutgen per quant ha baixat la vostra possibilitat de guanyar amb la jugada (la mateixa idea que lichess i chess.com en escacs). Es compara la possibilitat abans de la jugada amb la de just després, de mitjana sobre totes les peces que la IA podria robar a continuació, perquè la sort del robatori no compti. Una baixada del 15% o més és un error greu; del 8% o més, dubtosa. Són els punts vermells i taronja del gràfic i les marques de la llista de jugades. Desfeu una jugada marcada amb «Desfés» i compareu-la amb «Pista» per veure què ha fallat.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Força de la IAごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたHumàはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたHumàはすぐ対戦ページの「Partida nova」の画面へ移る（play.html#new。Jugadesや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はHumàから見た点差。同点はGuanya el segon（winnerSeat）なので、Humàが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Aquesta jugada (${who}): una que la IA gairebé no va considerar; ${ai}.` + by;
   if (a.loss < 1) return now + `Aquesta jugada (${who}): gairebé tan bona com la millor de la IA. Molt bé.` + by;
-  // Jugada de la IAの小さな差は、採点が対局とは別に読み直す（Aleatori・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Jugada de la IAの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Una diferència de pocs punts també pot venir de la variació de la cerca a cada nova anàlisi." : "";
   return now + `Aquesta jugada (${who}): uns ${a.loss.toFixed(0)} punts pitjor que la millor de la IA segons la seva estimació; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たHumàには、Partida novaを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたHumàなら、その対局や履歴から開いたJugadesの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Cancel·laで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Premeu «Partida nova»"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Premeu «Partida nova»"); $("btnNew").click(); }
 }

@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Povečaj" aria-label="Povečaj">+</button>
     <button id="btnZoomOut" title="Pomanjšaj" aria-label="Pomanjšaj">−</button>
     <button id="btnAreas" aria-pressed="false" title="Obarvaj vsako mesto, cesto, travnik ali samostan z možici v barvi lastnika">Območja</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakussonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">Branje</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Branje Sharakussonne (UI z globokim učenjem): možnost zmage, napovedana razlika in kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan">% zmage</button>
     <button id="btnFit">Prilagodi ploščo</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kako brati</summary>
       <p>To Sharakussonne (UI z globokim učenjem) napove na prvi pogled iz trenutne plošče. Ne išče vnaprej, zato se lahko nekoliko razlikuje od tega, kako UI oceni poteze, ki jih dejansko igra.</p>
-      <p><b>Možnost zmage</b> pove, kako verjetno boste zmagali, če obe strani od tu naprej igrata dobro. <b>Napovedana razlika</b> je pričakovana razlika v točkah ob koncu igre, podobno kot štetje točk pri goju. Graf kaže, kako sta se spreminjali iz poteze v potezo.</p>
-      <p><b>Barve na plošči</b> kažejo, kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan (kot ozemlje pri goju). Vaša barva ali barva UI pomeni tega igralca, rumena pomeni, da si ga delita, brez barve pa, da ga verjetno ne bo točkoval nihče. Temnejše pomeni bolj zanesljivo. Barva na elementu, kjer še ni možica, pomeni, da UI pričakuje, da ga bo nekdo zasedel pozneje.</p>
+      <p><b>Možnost zmage</b> pove, kako verjetno boste zmagali, če obe strani od tu naprej igrata dobro. <b>Napovedana razlika</b> je pričakovana razlika v točkah ob koncu igre. Graf kaže, kako sta se spreminjali iz poteze v potezo.</p>
+      <p><b>Barve na plošči</b> kažejo, kdo bo verjetno dobil točke za vsako mesto, cesto, travnik in samostan. Vaša barva ali barva UI pomeni tega igralca, rumena pomeni, da si ga delita, brez barve pa, da ga verjetno ne bo točkoval nihče. Temnejše pomeni bolj zanesljivo. Barva na elementu, kjer še ni možica, pomeni, da UI pričakuje, da ga bo nekdo zasedel pozneje.</p>
       <p>Primerjajte to s svojo presojo. Kjer ena poteza močno spremeni barve ali razliko, je bila ta poteza prelomna.</p>
       <p><b>Trak možnosti</b> (nad ploščo) levo kaže vašo, desno pa možnost UI.</p>
       <p><b>Hude napake in dvomljive poteze</b> se presojajo po tem, koliko je vaša poteza znižala vašo možnost zmage (enaka zamisel kot pri lichess in chess.com v šahu). Možnost pred potezo se primerja z možnostjo takoj po njej, povprečeno prek vseh ploščic, ki jih UI lahko izvleče naslednje, da sreča pri vlečenju ne šteje. Padec za 15 % ali več je huda napaka, za 8 % ali več dvomljiva poteza. To so rdeče in oranžne pike na grafu in oznake na seznamu potez. Označeno potezo vrnite z »Razveljavi« in jo primerjajte z »Namigom«, da vidite, kaj je bilo narobe.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Moč UIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたČlovekはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたČlovekはすぐ対戦ページの「Nova igra」の画面へ移る（play.html#new。Potezeや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はČlovekから見た点差。同点はZmaga drugi（winnerSeat）なので、Človekが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Ta poteza (${who}): UI je skoraj ni upoštevala; ${ai}.` + by;
   if (a.loss < 1) return now + `Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo.` + by;
-  // Poteza UIの小さな差は、採点が対局とは別に読み直す（Naključno・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Poteza UIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Razlika nekaj točk lahko nastane tudi zaradi nihanja iskanja ob vsaki novi analizi." : "";
   return now + `Ta poteza (${who}): po oceni UI približno ${a.loss.toFixed(0)} točk slabša od najboljše; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たČlovekには、Nova igraを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたČlovekなら、その対局や履歴から開いたPotezeの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Prekličiで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Pritisnite „Nova igra“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Pritisnite „Nova igra“"); $("btnNew").click(); }
 }

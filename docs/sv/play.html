@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zooma in" aria-label="Zooma in">+</button>
     <button id="btnZoomOut" title="Zooma ut" aria-label="Zooma ut">−</button>
     <button id="btnAreas" aria-pressed="false" title="Färglägg varje stad, väg, fält eller kloster med meeples i ägarens färg">Områden</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (djupinlärnings-AI) bedömning: vinstchans, förväntad poängmarginal och vem som troligen får poäng för varje stad, väg, fält och kloster">Bedömning</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (djupinlärnings-AI) bedömning: vinstchans, förväntad poängmarginal och vem som troligen får poäng för varje stad, väg, fält och kloster">Vinst-%</button>
     <button id="btnFit">Anpassa brädet</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Så läser du den</summary>
       <p>Detta är vad Sharakussonne (djupinlärnings-AI:n) förutser direkt utifrån det aktuella brädet. Den söker inte framåt, så den kan skilja sig lite från hur AI:n värderar de drag den faktiskt spelar.</p>
-      <p><b>Vinstchans</b> är hur troligt det är att du vinner om båda spelar bra härifrån. <b>Förväntad marginal</b> är den väntade poängskillnaden vid partiets slut, som poängräkningen i go. Grafen visar hur de rörde sig tur för tur.</p>
-      <p><b>Färgerna på brädet</b> visar vem som troligen får poäng för varje stad, väg, fält och kloster (som territorium i go). Din färg eller AI:ns färg betyder den spelaren, gult betyder att båda delar och ingen färg att ingen väntas få poäng. Mörkare betyder säkrare. Färg på ett element utan meeple betyder att AI:n väntar sig att någon tar det senare.</p>
+      <p><b>Vinstchans</b> är hur troligt det är att du vinner om båda spelar bra härifrån. <b>Förväntad marginal</b> är den väntade poängskillnaden vid partiets slut. Grafen visar hur de rörde sig tur för tur.</p>
+      <p><b>Färgerna på brädet</b> visar vem som troligen får poäng för varje stad, väg, fält och kloster. Din färg eller AI:ns färg betyder den spelaren, gult betyder att båda delar och ingen färg att ingen väntas få poäng. Mörkare betyder säkrare. Färg på ett element utan meeple betyder att AI:n väntar sig att någon tar det senare.</p>
       <p>Jämför med din egen bedömning. Där ett enda drag ändrar färgerna eller marginalen mycket var det draget en vändpunkt.</p>
       <p><b>Chansstapeln</b> (ovanför brädet) visar din chans till vänster och AI:ns till höger.</p>
       <p><b>Blundrar och tveksamma drag</b> bedöms efter hur mycket ditt drag sänkte din vinstchans (samma idé som lichess och chess.com i schack). Chansen före draget jämförs med chansen direkt efter, i snitt över alla brickor som AI:n kan dra härnäst, så att turen i dragningen inte räknas. Ett fall på 15 % eller mer är en blunder, 8 % eller mer tveksamt. Det är de röda och orange prickarna i grafen och markeringarna i draglistan. Ta tillbaka ett markerat drag med ”Ångra” och jämför med ”Tips” för att se vad som gick fel.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×AI:ns styrkaごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたMänniskaはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたMänniskaはすぐ対戦ページの「Nytt parti」の画面へ移る（play.html#new。Dragや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はMänniskaから見た点差。同点はTvåan vann（winnerSeat）なので、Människaが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Detta drag (${who}): ett som AI:n knappt övervägde; ${ai}.` + by;
   if (a.loss < 1) return now + `Detta drag (${who}): ungefär lika bra som AI:ns bästa. Snyggt.` + by;
-  // AI:ns dragの小さな差は、採点が対局とは別に読み直す（Slumpmässigt・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI:ns dragの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " En skillnad på några poäng kan också komma från att sökningen varierar vid varje ny analys." : "";
   return now + `Detta drag (${who}): cirka ${a.loss.toFixed(0)} poäng sämre än AI:ns bästa enligt dess bedömning; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たMänniskaには、Nytt partiを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたMänniskaなら、その対局や履歴から開いたDragの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Avbrytで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Tryck på ”Nytt parti”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Tryck på ”Nytt parti”"); $("btnNew").click(); }
 }

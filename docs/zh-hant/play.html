@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="放大" aria-label="放大">＋</button>
     <button id="btnZoomOut" title="縮小" aria-label="縮小">－</button>
     <button id="btnAreas" aria-pressed="false" title="以擁有者的顏色標示有米寶的城市、道路、草原等">勢力範圍</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度學習AI）的判讀：勝率、預測分差，以及城市、道路、草原、修道院最後可能歸誰">判讀</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度學習AI）的判讀：勝率、預測分差，以及城市、道路、草原、修道院最後可能歸誰">顯示勝率</button>
     <button id="btnFit">顯示整個盤面</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>如何解讀</summary>
       <p>這是 Sharakussonne（深度學習AI）看一眼目前盤面所做的預測（不往後搜尋，因此可能與AI實際選手時的評估略有差異）。</p>
-      <p><b>勝率</b>是之後雙方都下得好時你獲勝的可能性。<b>預測分差</b>是終局時的預期分差，相當於圍棋的「目數差」。圖表顯示每一手的變化。</p>
-      <p><b>盤面顏色</b>表示每座城市、道路、草原、修道院的分數最後可能歸誰（相當於圍棋的「地」的預估）。你的顏色或AI的顏色代表該玩家，黃色表示雙方平分，沒有顏色表示預計沒人得分。顏色越深表示越有把握。還沒有米寶的地方出現顏色，代表AI判讀「之後有人能去搶」。</p>
+      <p><b>勝率</b>是之後雙方都下得好時你獲勝的可能性。<b>預測分差</b>是終局時預計相差幾分。圖表顯示每一手的變化。</p>
+      <p><b>盤面顏色</b>表示每座城市、道路、草原、修道院的分數最後可能歸誰。你的顏色或AI的顏色代表該玩家，黃色表示雙方平分，沒有顏色表示預計沒人得分。顏色越深表示越有把握。還沒有米寶的地方出現顏色，代表AI判讀「之後有人能去搶」。</p>
       <p>和你自己的判斷比較看看。一手就讓顏色或分差大幅變動的地方，就是那一手的勝負關鍵。</p>
       <p><b>勝率條</b>（棋盤上方）左邊是你的勝率，右邊是AI的勝率。</p>
       <p><b>惡手與疑問手</b>依你的一手讓勝率下降多少來判斷（與西洋棋的 lichess、chess.com 想法相同）。比較落子前的勝率和落子後的勝率（為了不混入AI下一張抽牌的運氣，以所有可能抽到的圖板取平均），下降15%以上為惡手，8%以上為疑問手。圖中的紅點、橙點和棋譜中的標記就是它們。有標記的手可以用「悔棋」退回，再和「提示」比較，就能看出哪裡不好。</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "卡卡頌";
 // 貼るリンク: 結果（点差）×AI強度ごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いた玩家はすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いた玩家はすぐ対戦ページの「新對局」の画面へ移る（play.html#new。棋譜や前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d は玩家から見た点差。同点は後手勝（winnerSeat）なので、玩家が後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `這一手（${who}）：AI幾乎沒考慮的一手。${ai}。` + by;
   if (a.loss < 1) return now + `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。` + by;
-  // AI的手の小さな差は、採点が対局とは別に読み直す（隨機・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI的手の小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? "幾分的差距也可能來自每次重新分析時搜尋的波動。" : "";
   return now + `這一手（${who}）：依AI估計，比最佳手少約 ${a.loss.toFixed(0)} 分。${ai}。` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来た玩家には、新對局を始める画面を出す。
+  // このブラウザに残る終わった対局（シェアした玩家なら、その対局や履歴から開いた棋譜の山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（取消で続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("請按「新對局」"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("請按「新對局」"); $("btnNew").click(); }
 }

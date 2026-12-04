@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="تكبير" aria-label="تكبير">+</button>
     <button id="btnZoomOut" title="تصغير" aria-label="تصغير">−</button>
     <button id="btnAreas" aria-pressed="false" title="لوّن كل مدينة أو طريق أو حقل أو دير عليه أتباع بلون مالكه">المناطق</button>
-    <button id="btnRead" aria-pressed="false" hidden title="قراءة Sharakussonne (ذكاء التعلم العميق): فرصة الفوز، وفارق النقاط المتوقع، ومن يُرجَّح أن يسجّل كل مدينة وطريق وحقل ودير">القراءة</button>
+    <button id="btnRead" aria-pressed="false" hidden title="قراءة Sharakussonne (ذكاء التعلم العميق): فرصة الفوز، وفارق النقاط المتوقع، ومن يُرجَّح أن يسجّل كل مدينة وطريق وحقل ودير">فرصة الفوز</button>
     <button id="btnFit">ملاءمة اللوح</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>كيف تقرؤها</summary>
       <p>هذا ما يتوقعه Sharakussonne (ذكاء التعلم العميق) بنظرة واحدة إلى اللوح الحالي. وهو لا يبحث في النقلات القادمة، لذا قد يختلف قليلًا عن تقييم الذكاء الاصطناعي للنقلات التي يلعبها فعلًا.</p>
-      <p><b>فرصة الفوز</b> هي احتمال فوزك إن لعب الطرفان جيدًا من الآن. و<b>الفارق المتوقع</b> هو فرق النقاط المتوقع في نهاية المباراة، مثل عدّ النقاط في لعبة «غو». ويُظهر المخطط تغيّرهما دورًا بدور.</p>
-      <p><b>ألوان اللوح</b> تُظهر من يُرجَّح أن يسجّل كل مدينة وطريق وحقل ودير (مثل الأرض في لعبة «غو»). لونك أو لون الذكاء الاصطناعي يعني ذلك اللاعب، والأصفر يعني أنهما يتقاسمانها، وعدم التلوين يعني أن أحدًا لا يُتوقع أن يسجّلها. والأغمق يعني ثقة أكبر. واللون على منطقة لا تابع عليها بعد يعني أن الذكاء الاصطناعي يتوقع أن يطالب بها أحد لاحقًا.</p>
+      <p><b>فرصة الفوز</b> هي احتمال فوزك إن لعب الطرفان جيدًا من الآن. و<b>الفارق المتوقع</b> هو فرق النقاط المتوقع في نهاية المباراة. ويُظهر المخطط تغيّرهما دورًا بدور.</p>
+      <p><b>ألوان اللوح</b> تُظهر من يُرجَّح أن يسجّل كل مدينة وطريق وحقل ودير. لونك أو لون الذكاء الاصطناعي يعني ذلك اللاعب، والأصفر يعني أنهما يتقاسمانها، وعدم التلوين يعني أن أحدًا لا يُتوقع أن يسجّلها. والأغمق يعني ثقة أكبر. واللون على منطقة لا تابع عليها بعد يعني أن الذكاء الاصطناعي يتوقع أن يطالب بها أحد لاحقًا.</p>
       <p>قارنها بتقديرك الخاص. وحيث تُحرّك نقلة واحدة الألوان أو الفارق كثيرًا، فتلك النقلة كانت نقطة تحوّل.</p>
       <p><b>شريط الفرصة</b> (فوق اللوحة) يعرض فرصتك على اليسار وفرصة الذكاء الاصطناعي على اليمين.</p>
       <p><b>الأخطاء الفادحة والنقلات المشكوك فيها</b> تُحدَّد بمقدار ما خفّضته نقلتك من فرصة فوزك (الفكرة نفسها في lichess وchess.com في الشطرنج). تُقارن الفرصة قبل النقلة بالفرصة بعدها مباشرة، مأخوذةً كمتوسط على كل البلاطات التي قد يسحبها الذكاء الاصطناعي بعد ذلك حتى لا يدخل حظ السحب. الانخفاض بنسبة 15% أو أكثر خطأ فادح، و8% أو أكثر نقلة مشكوك فيها. إنها النقاط الحمراء والبرتقالية في الرسم والعلامات في قائمة النقلات. تراجع عن نقلة معلَّمة بزر «تراجع» وقارنها بـ«تلميح» لترى ما الخطأ.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "كاركاسون";
 // 貼るリンク: 結果（点差）×قوة الذكاء الاصطناعيごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたإنسانはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたإنسانはすぐ対戦ページの「مباراة جديدة」の画面へ移る（play.html#new。النقلاتや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はإنسانから見た点差。同点はفوز الثاني（winnerSeat）なので、إنسانが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `هذه النقلة (${who}): نقلة بالكاد فكّر فيها الذكاء الاصطناعي؛ ${ai}.` + by;
   if (a.loss < 1) return now + `هذه النقلة (${who}): تكاد تكون بجودة أفضل نقلة للذكاء الاصطناعي. أحسنت.` + by;
-  // نقلة الذكاء الاصطناعيの小さな差は、採点が対局とは別に読み直す（عشوائي・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // نقلة الذكاء الاصطناعيの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " قد ينتج فرق بضع نقاط أيضًا عن تذبذب البحث في كل تحليل جديد." : "";
   return now + `هذه النقلة (${who}): أسوأ من أفضل نقلة للذكاء الاصطناعي بنحو ${a.loss.toFixed(0)} نقطة حسب تقديره؛ ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たإنسانには、مباراة جديدةを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたإنسانなら、その対局や履歴から開いたالنقلاتの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（إلغاءで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("اضغط «مباراة جديدة»"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("اضغط «مباراة جديدة»"); $("btnNew").click(); }
 }

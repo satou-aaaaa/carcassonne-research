@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Vergrößern" aria-label="Vergrößern">+</button>
     <button id="btnZoomOut" title="Verkleinern" aria-label="Verkleinern">−</button>
     <button id="btnAreas" aria-pressed="false" title="Jede Stadt, Straße, Wiese und jedes Kloster mit Gefolgsleuten in der Farbe des Besitzers einfärben">Gebiete</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Einschätzung von Sharakussonne (Deep-Learning-KI): Gewinnchance, erwarteter Punktabstand und wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet">Einschätzung</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Einschätzung von Sharakussonne (Deep-Learning-KI): Gewinnchance, erwarteter Punktabstand und wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet">Gewinn-%</button>
     <button id="btnFit">Spielfeld einpassen</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>So liest du sie</summary>
       <p>Das ist, was Sharakussonne (die Deep-Learning-KI) auf einen Blick aus dem aktuellen Spielfeld vorhersagt. Sie rechnet nicht voraus und kann daher etwas davon abweichen, wie die KI die Züge bewertet, die sie tatsächlich spielt.</p>
-      <p><b>Gewinnchance</b> ist, wie wahrscheinlich du gewinnst, wenn beide Seiten ab jetzt gut spielen. <b>Erwarteter Punktabstand</b> ist der voraussichtliche Unterschied am Spielende, wie die Punktezählung beim Go. Die Grafik zeigt den Verlauf Zug für Zug.</p>
-      <p><b>Farben auf dem Spielfeld</b> zeigen, wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet (wie Gebiet beim Go). Deine Farbe oder die der KI steht für diese Seite, Gelb heißt, beide teilen es, keine Farbe heißt, niemand wird es voraussichtlich werten. Je dunkler, desto sicherer. Farbe auf einem Gebiet ohne Gefolgsmann heißt, die KI erwartet, dass es später jemand besetzt.</p>
+      <p><b>Gewinnchance</b> ist, wie wahrscheinlich du gewinnst, wenn beide Seiten ab jetzt gut spielen. <b>Erwarteter Punktabstand</b> ist der voraussichtliche Unterschied am Spielende. Die Grafik zeigt den Verlauf Zug für Zug.</p>
+      <p><b>Farben auf dem Spielfeld</b> zeigen, wer voraussichtlich jede Stadt, Straße, Wiese und jedes Kloster wertet. Deine Farbe oder die der KI steht für diese Seite, Gelb heißt, beide teilen es, keine Farbe heißt, niemand wird es voraussichtlich werten. Je dunkler, desto sicherer. Farbe auf einem Gebiet ohne Gefolgsmann heißt, die KI erwartet, dass es später jemand besetzt.</p>
       <p>Vergleiche sie mit deinem eigenen Urteil. Wo ein einzelner Zug die Farben oder den Punktabstand stark verschiebt, war dieser Zug ein Wendepunkt.</p>
       <p><b>Der Gewinnchancen-Balken</b> (über dem Brett) zeigt links deine Chance und rechts die der KI.</p>
       <p><b>Fehler und fragwürdige Züge</b> werden danach beurteilt, wie stark dein Zug deine Gewinnchance gesenkt hat (wie bei lichess und chess.com im Schach). Verglichen wird die Chance vor dem Zug mit der Chance direkt danach, gemittelt über alle Plättchen, die die KI als Nächstes ziehen könnte, damit das Ziehglück nicht mitzählt. Ein Rückgang um 15 % oder mehr ist ein Fehler, um 8 % oder mehr fragwürdig. Das sind die roten und orangen Punkte in der Grafik und die Markierungen in der Zugliste. Nimm einen markierten Zug mit „Rückgängig“ zurück und vergleiche ihn mit „Tipp“, um zu sehen, was schiefging.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×KI-Stärkeごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたMenschはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたMenschはすぐ対戦ページの「Neue Partie」の画面へ移る（play.html#new。Zügeや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はMenschから見た点差。同点はZweiter gewinnt（winnerSeat）なので、Menschが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Dieser Zug (${who}): einer, den die KI kaum in Betracht zog; ${ai}.` + by;
   if (a.loss < 1) return now + `Dieser Zug (${who}): etwa so gut wie der beste der KI. Gut gemacht.` + by;
-  // Zug der KIの小さな差は、採点が対局とは別に読み直す（Zufällig・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Zug der KIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Ein Unterschied von wenigen Punkten kann auch durch Schwankungen der Suche bei jeder neuen Analyse entstehen." : "";
   return now + `Dieser Zug (${who}): nach Schätzung der KI etwa ${a.loss.toFixed(0)} Punkte schlechter als ihr bester; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たMenschには、Neue Partieを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたMenschなら、その対局や履歴から開いたZügeの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Abbrechenで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Drücke „Neue Partie“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Drücke „Neue Partie“"); $("btnNew").click(); }
 }

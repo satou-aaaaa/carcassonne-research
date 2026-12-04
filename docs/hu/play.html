@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Nagyítás" aria-label="Nagyítás">+</button>
     <button id="btnZoomOut" title="Kicsinyítés" aria-label="Kicsinyítés">−</button>
     <button id="btnAreas" aria-pressed="false" title="Minden követővel foglalt város, út, mező vagy kolostor színezése a tulajdonos színével">Területek</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (mélytanulásos MI) értékelése: nyerési esély, várható pontkülönbség, és hogy várhatóan ki szerzi meg az egyes városokat, utakat, mezőket és kolostorokat">Értékelés</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (mélytanulásos MI) értékelése: nyerési esély, várható pontkülönbség, és hogy várhatóan ki szerzi meg az egyes városokat, utakat, mezőket és kolostorokat">Nyerési %</button>
     <button id="btnFit">Teljes tábla</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Hogyan olvasd</summary>
       <p>Ezt jósolja Sharakussonne (a mélytanulásos MI) első ránézésre a jelenlegi táblából. Nem számol előre, ezért kissé eltérhet attól, ahogyan az MI a ténylegesen játszott lépéseit értékeli.</p>
-      <p>A <b>nyerési esély</b> azt mutatja, mennyire valószínű, hogy nyersz, ha innen mindkét fél jól játszik. A <b>várható különbség</b> a játék végére várható pontkülönbség, mint a gó pontszámolása. A grafikon ezek körönkénti alakulását mutatja.</p>
-      <p>A <b>tábla színei</b> mutatják, ki szerzi meg várhatóan az egyes városok, utak, mezők és kolostorok pontjait (mint a terület a góban). A te színed vagy az MI színe az adott játékost jelenti, a sárga azt, hogy osztoznak rajta, a színtelen pedig azt, hogy várhatóan senki sem kap érte pontot. A sötétebb nagyobb magabiztosságot jelent. Ha még követő nélküli területen van szín, az MI arra számít, hogy valaki később elfoglalja.</p>
+      <p>A <b>nyerési esély</b> azt mutatja, mennyire valószínű, hogy nyersz, ha innen mindkét fél jól játszik. A <b>várható különbség</b> a játék végére várható pontkülönbség. A grafikon ezek körönkénti alakulását mutatja.</p>
+      <p>A <b>tábla színei</b> mutatják, ki szerzi meg várhatóan az egyes városok, utak, mezők és kolostorok pontjait. A te színed vagy az MI színe az adott játékost jelenti, a sárga azt, hogy osztoznak rajta, a színtelen pedig azt, hogy várhatóan senki sem kap érte pontot. A sötétebb nagyobb magabiztosságot jelent. Ha még követő nélküli területen van szín, az MI arra számít, hogy valaki később elfoglalja.</p>
       <p>Vesd össze a saját megítéléseddel. Ahol egyetlen lépés sokat mozdít a színeken vagy a különbségen, az fordulópont volt.</p>
       <p><b>Az esélysáv</b> (a tábla fölött) bal oldalt a te, jobb oldalt az MI esélyét mutatja.</p>
       <p><b>A durva hibákat és kétes lépéseket</b> az alapján ítéljük meg, mennyivel csökkentette a lépésed a nyerési esélyedet (ugyanaz az elv, mint a lichess és a chess.com sakkban). A lépés előtti esélyt a lépés utáni esélyhez hasonlítjuk, átlagolva minden lapkára, amelyet az MI következőként húzhat, hogy a húzás szerencséje ne számítson. 15% vagy nagyobb esés durva hiba, 8% vagy nagyobb kétes lépés. Ezek a grafikon piros és narancs pontjai és a lépéslista jelölései. Vond vissza a megjelölt lépést a „Visszavonás” gombbal, és hasonlítsd össze a „Tipp”-pel, hogy lásd, mi volt a gond.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×MI erősségeごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたEmberはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたEmberはすぐ対戦ページの「Új játszma」の画面へ移る（play.html#new。Lépésekや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はEmberから見た点差。同点はA második nyert（winnerSeat）なので、Emberが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Ez a lépés (${who}): az MI alig vette fontolóra; ${ai}.` + by;
   if (a.loss < 1) return now + `Ez a lépés (${who}): nagyjából olyan jó, mint az MI legjobbja. Szép!` + by;
-  // Az MI lépéseの小さな差は、採点が対局とは別に読み直す（Véletlen・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Az MI lépéseの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Néhány pontos különbség abból is adódhat, hogy a keresés minden új elemzéskor kicsit ingadozik." : "";
   return now + `Ez a lépés (${who}): az MI becslése szerint kb. ${a.loss.toFixed(0)} ponttal rosszabb a legjobbnál; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たEmberには、Új játszmaを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたEmberなら、その対局や履歴から開いたLépésekの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Mégseで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Nyomd meg az „Új játszma” gombot"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Nyomd meg az „Új játszma” gombot"); $("btnNew").click(); }
 }

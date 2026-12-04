@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Priartinti" aria-label="Priartinti">+</button>
     <button id="btnZoomOut" title="Nutolinti" aria-label="Nutolinti">−</button>
     <button id="btnAreas" aria-pressed="false" title="Nuspalvinti kiekvieną miestą, kelią, lauką ar vienuolyną su žmogeliukais savininko spalva">Sritys</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (giliojo mokymosi DI) įvertinimas: pergalės tikimybė, numatomas taškų skirtumas ir kas tikėtina gaus taškus už kiekvieną miestą, kelią, lauką ir vienuolyną">Įvertinimas</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (giliojo mokymosi DI) įvertinimas: pergalės tikimybė, numatomas taškų skirtumas ir kas tikėtina gaus taškus už kiekvieną miestą, kelią, lauką ir vienuolyną">% pergalės</button>
     <button id="btnFit">Talpinti lentą</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kaip skaityti</summary>
       <p>Tai, ką Sharakussonne (giliojo mokymosi DI) numato iš pirmo žvilgsnio į dabartinę lentą. Jis neieško į priekį, todėl rezultatas gali šiek tiek skirtis nuo to, kaip DI vertina tikrai žaidžiamus ėjimus.</p>
-      <p><b>Pergalės tikimybė</b> – kaip tikėtina, kad laimėsite, jei nuo čia abi pusės žais gerai. <b>Numatomas skirtumas</b> – tikėtinas taškų skirtumas partijos pabaigoje, kaip taškų skaičiavimas go žaidime. Grafikas rodo, kaip jie keitėsi ėjimas po ėjimo.</p>
-      <p><b>Lentos spalvos</b> rodo, kas tikėtina gaus taškus už kiekvieną miestą, kelią, lauką ir vienuolyną (kaip teritorija go žaidime). Jūsų ar DI spalva reiškia tą žaidėją, geltona – abu dalijasi, o be spalvos – niekas negaus. Kuo tamsiau, tuo užtikrinčiau. Spalva ant objekto, kuriame dar nėra žmogeliuko, reiškia, kad DI tikisi, jog kas nors jį užims vėliau.</p>
+      <p><b>Pergalės tikimybė</b> – kaip tikėtina, kad laimėsite, jei nuo čia abi pusės žais gerai. <b>Numatomas skirtumas</b> – tikėtinas taškų skirtumas partijos pabaigoje. Grafikas rodo, kaip jie keitėsi ėjimas po ėjimo.</p>
+      <p><b>Lentos spalvos</b> rodo, kas tikėtina gaus taškus už kiekvieną miestą, kelią, lauką ir vienuolyną. Jūsų ar DI spalva reiškia tą žaidėją, geltona – abu dalijasi, o be spalvos – niekas negaus. Kuo tamsiau, tuo užtikrinčiau. Spalva ant objekto, kuriame dar nėra žmogeliuko, reiškia, kad DI tikisi, jog kas nors jį užims vėliau.</p>
       <p>Palyginkite tai su savo vertinimu. Kur vienas ėjimas smarkiai pakeičia spalvas ar skirtumą, tas ėjimas buvo lūžio taškas.</p>
       <p><b>Tikimybės juosta</b> (virš lentos) kairėje rodo jūsų, dešinėje – DI tikimybę.</p>
       <p><b>Šiurkščios klaidos ir abejotini ėjimai</b> vertinami pagal tai, kiek jūsų ėjimas sumažino jūsų pergalės tikimybę (ta pati idėja kaip lichess ir chess.com šachmatuose). Tikimybė prieš ėjimą lyginama su tikimybe iškart po jo, suvidurkinta per visas plyteles, kurias DI gali ištraukti kitą, kad netrauktų traukimo sėkmė. Kritimas 15 % ar daugiau – šiurkšti klaida, 8 % ar daugiau – abejotinas ėjimas. Tai raudoni ir oranžiniai taškai grafike ir žymės ėjimų sąraše. Atšaukite pažymėtą ėjimą mygtuku „Atšaukti ėjimą“ ir palyginkite su „Užuomina“, kad pamatytumėte, kas buvo negerai.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×DI stiprumasごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたŽmogusはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたŽmogusはすぐ対戦ページの「Nauja partija」の画面へ移る（play.html#new。Ėjimaiや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はŽmogusから見た点差。同点はLaimi antras（winnerSeat）なので、Žmogusが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Šis ėjimas (${who}): DI jo beveik nesvarstė; ${ai}.` + by;
   if (a.loss < 1) return now + `Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku.` + by;
-  // DI ėjimasの小さな差は、採点が対局とは別に読み直す（Atsitiktinė・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // DI ėjimasの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Kelių taškų skirtumas gali atsirasti ir dėl paieškos svyravimų kiekvienoje naujoje analizėje." : "";
   return now + `Šis ėjimas (${who}): DI vertinimu, maždaug ${a.loss.toFixed(0)} taškų blogesnis už geriausią; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たŽmogusには、Nauja partijaを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたŽmogusなら、その対局や履歴から開いたĖjimaiの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Atšauktiで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Paspauskite „Nauja partija“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Paspauskite „Nauja partija“"); $("btnNew").click(); }
 }

@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom ind" aria-label="Zoom ind">+</button>
     <button id="btnZoomOut" title="Zoom ud" aria-label="Zoom ud">−</button>
     <button id="btnAreas" aria-pressed="false" title="Farv hver by, vej, mark eller kloster med følgere i ejerens farve">Områder</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vurdering</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnes (deep learning-AI) vurdering: vinderchance, forventet pointforskel, og hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster">Vinder-%</button>
     <button id="btnFit">Tilpas brættet</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Sådan læses den</summary>
       <p>Dette er, hvad Sharakussonne (deep learning-AI’en) forudser ved et blik på det aktuelle bræt. Den søger ikke fremad, så det kan afvige lidt fra, hvordan AI’en bedømmer de træk, den faktisk spiller.</p>
-      <p><b>Vinderchance</b> er, hvor sandsynligt det er, at du vinder, hvis begge sider spiller godt herfra. <b>Forventet pointforskel</b> er den forventede forskel i point ved partiets slutning, ligesom pointtællingen i go. Grafen viser, hvordan de ændrede sig tur for tur.</p>
-      <p><b>Farverne på brættet</b> viser, hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster (ligesom territorium i go). Din farve eller AI’ens farve betyder den spiller, gul betyder, at begge deler det, og ingen farve betyder, at ingen forventes at få point for det. Mørkere betyder mere sikker. Farve på et område uden følger betyder, at AI’en forventer, at nogen tager det senere.</p>
+      <p><b>Vinderchance</b> er, hvor sandsynligt det er, at du vinder, hvis begge sider spiller godt herfra. <b>Forventet pointforskel</b> er den forventede forskel i point ved partiets slutning. Grafen viser, hvordan de ændrede sig tur for tur.</p>
+      <p><b>Farverne på brættet</b> viser, hvem der sandsynligvis ender med at få point for hver by, vej, mark og kloster. Din farve eller AI’ens farve betyder den spiller, gul betyder, at begge deler det, og ingen farve betyder, at ingen forventes at få point for det. Mørkere betyder mere sikker. Farve på et område uden følger betyder, at AI’en forventer, at nogen tager det senere.</p>
       <p>Sammenlign med din egen vurdering. Hvor et enkelt træk ændrer farverne eller pointforskellen meget, var det træk et vendepunkt.</p>
       <p><b>Chancebjælken</b> (over brættet) viser din chance til venstre og AI’ens til højre.</p>
       <p><b>Bukke og tvivlsomme træk</b> bedømmes efter, hvor meget dit træk sænkede din vinderchance (samme idé som lichess og chess.com i skak). Chancen før trækket sammenlignes med chancen lige efter, i gennemsnit over alle de brikker, AI’en kan trække næste gang, så heldet i trækningen ikke tæller. Et fald på 15 % eller mere er en bukk, 8 % eller mere tvivlsomt. Det er de røde og orange prikker i grafen og mærkerne i træklisten. Tag et mærket træk tilbage med »Fortryd« og sammenlign med »Tip« for at se, hvad der gik galt.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×AI’ens styrkeごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたMenneskeはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたMenneskeはすぐ対戦ページの「Nyt parti」の画面へ移る（play.html#new。Trækや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はMenneskeから見た点差。同点はSpiller 2 vinder（winnerSeat）なので、Menneskeが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Dette træk (${who}): et, AI’en knap overvejede; ${ai}.` + by;
   if (a.loss < 1) return now + `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.` + by;
-  // AI’ens trækの小さな差は、採点が対局とは別に読み直す（Tilfældig・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI’ens trækの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " En forskel på få point kan også skyldes, at søgningen svinger ved hver ny analyse." : "";
   return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point dårligere end AI’ens bedste ifølge dens skøn; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たMenneskeには、Nyt partiを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたMenneskeなら、その対局や履歴から開いたTrækの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Annullérで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Tryk på „Nyt parti“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Tryk på „Nyt parti“"); $("btnNew").click(); }
 }

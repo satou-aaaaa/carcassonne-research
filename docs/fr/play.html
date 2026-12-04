@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Zoom avant" aria-label="Zoom avant">+</button>
     <button id="btnZoomOut" title="Zoom arrière" aria-label="Zoom arrière">−</button>
     <button id="btnAreas" aria-pressed="false" title="Colorer chaque ville, route, pré ou abbaye occupé de la couleur de son propriétaire">Zones</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Lecture de Sharakussonne (IA d’apprentissage profond) : chances de victoire, écart de score prévu et qui marquera probablement chaque ville, route, pré et abbaye">Lecture</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Lecture de Sharakussonne (IA d’apprentissage profond) : chances de victoire, écart de score prévu et qui marquera probablement chaque ville, route, pré et abbaye">% de victoire</button>
     <button id="btnFit">Ajuster le plateau</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Comment la lire</summary>
       <p>C’est ce que Sharakussonne (l’IA d’apprentissage profond) prédit d’un coup d’œil à partir du plateau actuel. Elle ne cherche pas en avant : cela peut donc différer un peu de la façon dont l’IA évalue les coups qu’elle joue vraiment.</p>
-      <p>Les <b>chances de victoire</b> indiquent à quel point vous êtes susceptible de gagner si les deux camps jouent bien à partir d’ici. L’<b>écart prévu</b> est la différence de score attendue en fin de partie, comme le décompte des points au go. Le graphique montre leur évolution tour par tour.</p>
-      <p>Les <b>couleurs du plateau</b> montrent qui marquera probablement chaque ville, route, pré et abbaye (comme le territoire au go). Votre couleur ou celle de l’IA désigne ce joueur, le jaune signifie que les deux la partagent, et l’absence de couleur que personne ne devrait la marquer. Plus c’est foncé, plus c’est sûr. Une couleur sur une zone encore sans meeple signifie que l’IA s’attend à ce que quelqu’un l’occupe plus tard.</p>
+      <p>Les <b>chances de victoire</b> indiquent à quel point vous êtes susceptible de gagner si les deux camps jouent bien à partir d’ici. L’<b>écart prévu</b> est la différence de score attendue en fin de partie. Le graphique montre leur évolution tour par tour.</p>
+      <p>Les <b>couleurs du plateau</b> montrent qui marquera probablement chaque ville, route, pré et abbaye. Votre couleur ou celle de l’IA désigne ce joueur, le jaune signifie que les deux la partagent, et l’absence de couleur que personne ne devrait la marquer. Plus c’est foncé, plus c’est sûr. Une couleur sur une zone encore sans meeple signifie que l’IA s’attend à ce que quelqu’un l’occupe plus tard.</p>
       <p>Comparez-la avec votre propre jugement. Quand un seul coup change beaucoup les couleurs ou l’écart, ce coup a été un tournant.</p>
       <p><b>La barre de chances</b> (au-dessus du plateau) montre vos chances à gauche et celles de l’IA à droite.</p>
       <p><b>Gaffes et coups douteux</b> sont jugés selon la baisse de vos chances de victoire causée par votre coup (la même idée que lichess et chess.com aux échecs). On compare les chances avant le coup et juste après, moyennées sur toutes les tuiles que l’IA pourrait piocher ensuite pour ne pas compter la chance du tirage. Une baisse de 15 % ou plus est une gaffe, de 8 % ou plus un coup douteux. Ce sont les points rouges et orange du graphique et les marques de la liste des coups. Reprenez un coup marqué avec « Annuler » et comparez-le avec « Indice » pour voir ce qui n’allait pas.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Niveau de l’IAごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたHumainはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたHumainはすぐ対戦ページの「Nouvelle partie」の画面へ移る（play.html#new。Coupsや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はHumainから見た点差。同点はVictoire du second（winnerSeat）なので、Humainが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Ce coup (${who}) : un coup que l’IA a à peine envisagé ; ${ai}.` + by;
   if (a.loss < 1) return now + `Ce coup (${who}) : à peu près aussi bon que le meilleur coup de l’IA. Bravo.` + by;
-  // Coup de l’IAの小さな差は、採点が対局とは別に読み直す（Aléatoire・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Coup de l’IAの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Un écart de quelques points peut aussi venir des variations de la recherche à chaque nouvelle analyse." : "";
   return now + `Ce coup (${who}) : environ ${a.loss.toFixed(0)} points de moins que le meilleur coup selon l’IA ; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たHumainには、Nouvelle partieを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたHumainなら、その対局や履歴から開いたCoupsの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Annulerで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Appuyez sur « Nouvelle partie »"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Appuyez sur « Nouvelle partie »"); $("btnNew").click(); }
 }

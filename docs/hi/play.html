@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="ज़ूम इन" aria-label="ज़ूम इन">+</button>
     <button id="btnZoomOut" title="ज़ूम आउट" aria-label="ज़ूम आउट">−</button>
     <button id="btnAreas" aria-pressed="false" title="मीपल वाले हर शहर, सड़क, मैदान या मठ को मालिक के रंग में रँगें">इलाके</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (डीप-लर्निंग AI) का आकलन: जीत की संभावना, अनुमानित अंक-अंतर, और हर शहर, सड़क, मैदान व मठ के अंक आखिर में किसे मिलने की संभावना है">आकलन</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (डीप-लर्निंग AI) का आकलन: जीत की संभावना, अनुमानित अंक-अंतर, और हर शहर, सड़क, मैदान व मठ के अंक आखिर में किसे मिलने की संभावना है">जीत की संभावना</button>
     <button id="btnFit">पूरा बोर्ड</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>इसे कैसे पढ़ें</summary>
       <p>यह Sharakussonne (डीप-लर्निंग AI) का मौजूदा बोर्ड को एक नज़र में देखकर किया गया अनुमान है। यह आगे की चालें नहीं खोजता, इसलिए असल में खेली गई चालों के AI के मूल्यांकन से थोड़ा अलग हो सकता है।</p>
-      <p><b>जीत की संभावना</b> बताती है कि अगर यहाँ से दोनों पक्ष अच्छा खेलें तो आपके जीतने की कितनी संभावना है। <b>अनुमानित अंतर</b> खेल के अंत में अंकों का अपेक्षित फ़र्क है, जैसे गो में अंकों की गिनती। ग्राफ़ दिखाता है कि ये बारी-दर-बारी कैसे बदले।</p>
-      <p><b>बोर्ड के रंग</b> दिखाते हैं कि हर शहर, सड़क, मैदान और मठ के अंक आखिर में किसे मिलने की संभावना है (जैसे गो में इलाका)। आपका रंग या AI का रंग उस खिलाड़ी को दिखाता है, पीला मतलब दोनों बाँटेंगे, और कोई रंग नहीं मतलब किसी को अंक मिलने की उम्मीद नहीं। गहरा रंग मतलब ज़्यादा भरोसा। बिना मीपल वाले हिस्से पर रंग का मतलब है कि AI को उम्मीद है कि कोई बाद में उस पर कब्ज़ा करेगा।</p>
+      <p><b>जीत की संभावना</b> बताती है कि अगर यहाँ से दोनों पक्ष अच्छा खेलें तो आपके जीतने की कितनी संभावना है। <b>अनुमानित अंतर</b> खेल के अंत में अंकों का अपेक्षित फ़र्क है। ग्राफ़ दिखाता है कि ये बारी-दर-बारी कैसे बदले।</p>
+      <p><b>बोर्ड के रंग</b> दिखाते हैं कि हर शहर, सड़क, मैदान और मठ के अंक आखिर में किसे मिलने की संभावना है। आपका रंग या AI का रंग उस खिलाड़ी को दिखाता है, पीला मतलब दोनों बाँटेंगे, और कोई रंग नहीं मतलब किसी को अंक मिलने की उम्मीद नहीं। गहरा रंग मतलब ज़्यादा भरोसा। बिना मीपल वाले हिस्से पर रंग का मतलब है कि AI को उम्मीद है कि कोई बाद में उस पर कब्ज़ा करेगा।</p>
       <p>इसकी तुलना अपने आकलन से करें। जहाँ एक ही चाल रंगों या अंतर को बहुत बदल दे, वह चाल खेल का निर्णायक मोड़ थी।</p>
       <p><b>संभावना पट्टी</b> (बोर्ड के ऊपर) बाईं ओर आपकी और दाईं ओर AI की संभावना दिखाती है।</p>
       <p><b>बड़ी गलतियाँ और संदिग्ध चालें</b> इस आधार पर तय होती हैं कि आपकी चाल ने आपकी जीत की संभावना कितनी घटाई (शतरंज में lichess और chess.com जैसा ही विचार)। चाल से पहले की संभावना की तुलना चाल के ठीक बाद की संभावना से की जाती है, जो AI द्वारा अगली बार खींची जा सकने वाली सभी टाइलों का औसत है, ताकि खींचने की किस्मत न गिनी जाए। 15% या अधिक की गिरावट बड़ी गलती है, 8% या अधिक संदिग्ध चाल। ग्राफ़ के लाल और नारंगी बिंदु और चालों की सूची के निशान यही हैं। निशान वाली चाल को «वापस» से लौटाएँ और «संकेत» से तुलना करें ताकि पता चले कि क्या गलत था।</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "कारकासोन";
 // 貼るリンク: 結果（点差）×AI की ताकतごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたइंसानはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたइंसानはすぐ対戦ページの「नया खेल」の画面へ移る（play.html#new。चालेंや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はइंसानから見た点差。同点はदूसरा खिलाड़ी जीता（winnerSeat）なので、इंसानが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `यह चाल (${who}): ऐसी चाल जिस पर AI ने लगभग विचार नहीं किया; ${ai}।` + by;
   if (a.loss < 1) return now + `यह चाल (${who}): लगभग AI की सबसे अच्छी चाल जितनी अच्छी। बढ़िया।` + by;
-  // AI की चालの小さな差は、採点が対局とは別に読み直す（रैंडम・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI की चालの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " कुछ अंकों का अंतर हर नए विश्लेषण में खोज के उतार-चढ़ाव से भी आ सकता है।" : "";
   return now + `यह चाल (${who}): AI के अपने अनुमान से उसकी सबसे अच्छी चाल से लगभग ${a.loss.toFixed(0)} अंक खराब; ${ai}।` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たइंसानには、नया खेलを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたइंसानなら、その対局や履歴から開いたचालेंの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（रद्द करेंで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("“नया खेल” दबाएँ"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("“नया खेल” दबाएँ"); $("btnNew").click(); }
 }

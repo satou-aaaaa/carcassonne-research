@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Phóng to" aria-label="Phóng to">+</button>
     <button id="btnZoomOut" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
     <button id="btnAreas" aria-pressed="false" title="Tô màu chủ sở hữu cho mọi thành phố, con đường, cánh đồng hay tu viện có meeple">Vùng chiếm</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Nhận định của Sharakussonne (AI học sâu): khả năng thắng, chênh lệch điểm dự đoán, và ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện">Nhận định</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Nhận định của Sharakussonne (AI học sâu): khả năng thắng, chênh lệch điểm dự đoán, và ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện">Tỉ lệ thắng</button>
     <button id="btnFit">Vừa khung bàn</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cách đọc</summary>
       <p>Đây là dự đoán Sharakussonne (AI học sâu) đưa ra chỉ bằng một cái nhìn vào bàn chơi hiện tại. Nó không tính trước các nước, nên có thể hơi khác với cách AI đánh giá những nước nó thực sự đi.</p>
-      <p><b>Khả năng thắng</b> là xác suất bạn thắng nếu cả hai bên chơi tốt từ đây. <b>Chênh lệch dự đoán</b> là hiệu số điểm dự kiến khi kết thúc ván, giống cách đếm điểm trong cờ vây. Biểu đồ cho thấy chúng thay đổi qua từng lượt.</p>
-      <p><b>Màu trên bàn</b> cho biết ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện (giống đất trong cờ vây). Màu của bạn hoặc màu của AI nghĩa là người đó, vàng là cả hai chia nhau, không tô màu là dự kiến không ai ghi điểm. Màu càng đậm, dự đoán càng chắc. Công trình chưa có meeple mà đã có màu nghĩa là AI dự đoán sẽ có người chiếm sau.</p>
+      <p><b>Khả năng thắng</b> là xác suất bạn thắng nếu cả hai bên chơi tốt từ đây. <b>Chênh lệch dự đoán</b> là hiệu số điểm dự kiến khi kết thúc ván. Biểu đồ cho thấy chúng thay đổi qua từng lượt.</p>
+      <p><b>Màu trên bàn</b> cho biết ai có khả năng ghi điểm từng thành phố, con đường, cánh đồng và tu viện. Màu của bạn hoặc màu của AI nghĩa là người đó, vàng là cả hai chia nhau, không tô màu là dự kiến không ai ghi điểm. Màu càng đậm, dự đoán càng chắc. Công trình chưa có meeple mà đã có màu nghĩa là AI dự đoán sẽ có người chiếm sau.</p>
       <p>Hãy so sánh với nhận định của chính bạn. Nước nào làm màu hay chênh lệch thay đổi nhiều là bước ngoặt của ván.</p>
       <p><b>Thanh khả năng thắng</b> (trên bàn) cho thấy khả năng của bạn ở bên trái và của AI ở bên phải.</p>
       <p><b>Nước hỏng và nước đáng ngờ</b> được xác định theo mức nước đi của bạn làm giảm khả năng thắng (cùng ý tưởng với lichess và chess.com trong cờ vua). Khả năng trước nước đi được so với khả năng ngay sau đó, lấy trung bình trên mọi mảnh mà AI có thể rút tiếp theo để không tính may rủi khi rút. Giảm từ 15% trở lên là nước hỏng, từ 8% trở lên là nước đáng ngờ. Đó là các chấm đỏ và cam trên biểu đồ và các dấu trong danh sách nước đi. Hãy lùi nước có dấu bằng “Hoàn tác” rồi so với “Gợi ý” để thấy sai ở đâu.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Độ mạnh AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたNgườiはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたNgườiはすぐ対戦ページの「Ván mới」の画面へ移る（play.html#new。Nước điや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はNgườiから見た点差。同点はBên đi sau thắng（winnerSeat）なので、Ngườiが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Nước này (${who}): AI hầu như không cân nhắc; ${ai}.` + by;
   if (a.loss < 1) return now + `Nước này (${who}): gần tốt bằng nước tốt nhất của AI. Hay lắm.` + by;
-  // Nước của AIの小さな差は、採点が対局とは別に読み直す（Ngẫu nhiên・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Nước của AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Chênh lệch vài điểm cũng có thể do tìm kiếm dao động mỗi lần phân tích lại." : "";
   return now + `Nước này (${who}): theo ước tính của AI, kém nước tốt nhất khoảng ${a.loss.toFixed(0)} điểm; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たNgườiには、Ván mớiを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたNgườiなら、その対局や履歴から開いたNước điの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Hủyで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Hãy bấm “Ván mới”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Hãy bấm “Ván mới”"); $("btnNew").click(); }
 }

@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Inzoomen" aria-label="Inzoomen">+</button>
     <button id="btnZoomOut" title="Uitzoomen" aria-label="Uitzoomen">−</button>
     <button id="btnAreas" aria-pressed="false" title="Kleur elke stad, weg, weiland of klooster met meeples in de kleur van de eigenaar">Gebieden</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Analyse van Sharakussonne (deep-learning-AI): winkans, voorspeld puntverschil en wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren">Analyse</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Analyse van Sharakussonne (deep-learning-AI): winkans, voorspeld puntverschil en wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren">Winkans</button>
     <button id="btnFit">Bord passend maken</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Zo lees je het</summary>
       <p>Dit is wat Sharakussonne (de deep-learning-AI) in één oogopslag voorspelt op basis van het huidige bord. Hij rekent niet vooruit, dus het kan iets afwijken van hoe de AI de zetten beoordeelt die hij echt speelt.</p>
-      <p><b>Winkans</b> is hoe waarschijnlijk het is dat je wint als beide kanten vanaf hier goed spelen. <b>Voorspeld verschil</b> is het verwachte puntverschil aan het einde van de partij, zoals de puntentelling bij go. De grafiek toont hoe ze per beurt bewogen.</p>
-      <p><b>Bordkleuren</b> tonen wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren (zoals gebied bij go). Jouw kleur of die van de AI betekent die speler, geel betekent dat ze het delen, en geen kleur betekent dat niemand het naar verwachting scoort. Donkerder betekent zekerder. Kleur op een gebied zonder meeple betekent dat de AI verwacht dat iemand het later claimt.</p>
+      <p><b>Winkans</b> is hoe waarschijnlijk het is dat je wint als beide kanten vanaf hier goed spelen. <b>Voorspeld verschil</b> is het verwachte puntverschil aan het einde van de partij. De grafiek toont hoe ze per beurt bewogen.</p>
+      <p><b>Bordkleuren</b> tonen wie waarschijnlijk elke stad, weg, weiland en klooster gaat scoren. Jouw kleur of die van de AI betekent die speler, geel betekent dat ze het delen, en geen kleur betekent dat niemand het naar verwachting scoort. Donkerder betekent zekerder. Kleur op een gebied zonder meeple betekent dat de AI verwacht dat iemand het later claimt.</p>
       <p>Vergelijk het met je eigen oordeel. Waar één zet de kleuren of het verschil sterk verschuift, was die zet een keerpunt.</p>
       <p><b>De winkansbalk</b> (boven het bord) toont links jouw kans en rechts die van de AI.</p>
       <p><b>Blunders en twijfelachtige zetten</b> worden beoordeeld op hoeveel jouw zet je winkans verlaagde (hetzelfde idee als lichess en chess.com bij schaken). De kans vóór de zet wordt vergeleken met de kans direct erna, gemiddeld over alle tegels die de AI als volgende kan trekken, zodat trekgeluk niet meetelt. Een daling van 15% of meer is een blunder, van 8% of meer twijfelachtig. Dat zijn de rode en oranje stippen in de grafiek en de markeringen in de zettenlijst. Neem een gemarkeerde zet terug met ‘Ongedaan maken’ en vergelijk met ‘Hint’ om te zien wat er misging.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Sterkte van de AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたMensはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたMensはすぐ対戦ページの「Nieuwe partij」の画面へ移る（play.html#new。Zettenや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はMensから見た点差。同点はTweede speler wint（winnerSeat）なので、Mensが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Deze zet (${who}): een zet die de AI nauwelijks overwoog; ${ai}.` + by;
   if (a.loss < 1) return now + `Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi.` + by;
-  // Zet van de AIの小さな差は、採点が対局とは別に読み直す（Willekeurig・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Zet van de AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Een verschil van een paar punten kan ook komen door schommelingen in de zoektocht bij elke nieuwe analyse." : "";
   return now + `Deze zet (${who}): volgens de AI ongeveer ${a.loss.toFixed(0)} punten slechter dan zijn beste zet; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たMensには、Nieuwe partijを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたMensなら、その対局や履歴から開いたZettenの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Annulerenで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Druk op „Nieuwe partij”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Druk op „Nieuwe partij”"); $("btnNew").click(); }
 }

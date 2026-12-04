@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Pietuvināt" aria-label="Pietuvināt">+</button>
     <button id="btnZoomOut" title="Attālināt" aria-label="Attālināt">−</button>
     <button id="btnAreas" aria-pressed="false" title="Iekrāsot katru pilsētu, ceļu, tīrumu vai klosteri ar sekotājiem tā īpašnieka krāsā">Zonas</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (dziļās mācīšanās MI) vērtējums: uzvaras izredzes, prognozētā punktu starpība un kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri">Vērtējums</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne (dziļās mācīšanās MI) vērtējums: uzvaras izredzes, prognozētā punktu starpība un kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri">Uzvaras %</button>
     <button id="btnFit">Rādīt visu</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kā to lasīt</summary>
       <p>Tā ir Sharakussonne (dziļās mācīšanās MI) prognoze no pašreizējā laukuma vienā skatienā. Tas nemeklē uz priekšu, tāpēc tā var nedaudz atšķirties no tā, kā MI vērtē gājienus, ko tas tiešām izdara.</p>
-      <p><b>Uzvaras izredzes</b> parāda, cik ticami tu uzvarēsi, ja no šī brīža abi spēlēs labi. <b>Prognozētā starpība</b> ir sagaidāmā punktu starpība spēles beigās, līdzīgi kā punktu skaits go spēlē. Grafiks rāda, kā tās mainījās gājienu pa gājienam.</p>
-      <p><b>Laukuma krāsas</b> rāda, kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri (līdzīgi kā teritorija go spēlē). Tava vai MI krāsa nozīmē šo spēlētāju, dzeltenā – abi dala, bez krāsas – punktus, visticamāk, neiegūs neviens. Jo tumšāka, jo pārliecinātāka prognoze. Krāsa uz objekta, kur vēl nav sekotāja, nozīmē, ka MI sagaida, ka kāds to aizņems vēlāk.</p>
+      <p><b>Uzvaras izredzes</b> parāda, cik ticami tu uzvarēsi, ja no šī brīža abi spēlēs labi. <b>Prognozētā starpība</b> ir sagaidāmā punktu starpība spēles beigās. Grafiks rāda, kā tās mainījās gājienu pa gājienam.</p>
+      <p><b>Laukuma krāsas</b> rāda, kurš, visticamāk, iegūs punktus par katru pilsētu, ceļu, tīrumu un klosteri. Tava vai MI krāsa nozīmē šo spēlētāju, dzeltenā – abi dala, bez krāsas – punktus, visticamāk, neiegūs neviens. Jo tumšāka, jo pārliecinātāka prognoze. Krāsa uz objekta, kur vēl nav sekotāja, nozīmē, ka MI sagaida, ka kāds to aizņems vēlāk.</p>
       <p>Salīdzini to ar savu vērtējumu. Kur viens gājiens stipri maina krāsas vai starpību, tas bija pagrieziena punkts.</p>
       <p><b>Izredžu josla</b> (virs galda) rāda tavas izredzes pa kreisi un MI izredzes pa labi.</p>
       <p><b>Rupjas kļūdas un apšaubāmi gājieni</b> tiek vērtēti pēc tā, cik daudz tavs gājiens samazināja tavas uzvaras izredzes (tāda pati ideja kā lichess un chess.com šahā). Izredzes pirms gājiena salīdzina ar izredzēm tūlīt pēc tā, vidēji pa visām plāksnēm, ko MI var izvilkt nākamo, lai neskaitītos vilkšanas veiksme. Kritums par 15% vai vairāk ir rupja kļūda, par 8% vai vairāk – apšaubāms gājiens. Tie ir sarkanie un oranžie punkti grafikā un atzīmes gājienu sarakstā. Atsauc atzīmēto gājienu ar „Atsaukt” un salīdzini ar „Padoms”, lai redzētu, kas nogāja greizi.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×MI stiprumsごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたCilvēksはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたCilvēksはすぐ対戦ページの「Jauna spēle」の画面へ移る（play.html#new。Gājieniや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はCilvēksから見た点差。同点はOtrais uzvarēja（winnerSeat）なので、Cilvēksが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Šis gājiens (${who}): MI to gandrīz neapsvēra; ${ai}.` + by;
   if (a.loss < 1) return now + `Šis gājiens (${who}): gandrīz tikpat labs kā MI labākais. Lieliski.` + by;
-  // MI gājiensの小さな差は、採点が対局とは別に読み直す（Nejauša・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // MI gājiensの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Dažu punktu starpība var rasties arī no meklēšanas svārstībām katrā jaunā analīzē." : "";
   return now + `Šis gājiens (${who}): pēc MI aplēses apmēram par ${a.loss.toFixed(0)} punktiem sliktāks nekā labākais; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たCilvēksには、Jauna spēleを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたCilvēksなら、その対局や履歴から開いたGājieniの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Atceltで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Nospied „Jauna spēle”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Nospied „Jauna spēle”"); $("btnNew").click(); }
 }

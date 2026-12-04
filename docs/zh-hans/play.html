@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="放大" aria-label="放大">+</button>
     <button id="btnZoomOut" title="缩小" aria-label="缩小">−</button>
     <button id="btnAreas" aria-pressed="false" title="将有米宝的城市、道路、草地等按归属者的颜色着色">领地</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度学习AI）的分析：胜率、预测分差，以及每座城市、每条道路、每片草地和每座修道院最终可能由谁得分">分析</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne（深度学习AI）的分析：胜率、预测分差，以及每座城市、每条道路、每片草地和每座修道院最终可能由谁得分">显示胜率</button>
     <button id="btnFit">显示全盘</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>怎么看</summary>
       <p>这是 Sharakussonne（深度学习AI）对当前棋盘一眼看出的预测。它不往后计算，所以可能与AI对实际下出的着法的评估略有出入。</p>
-      <p><b>胜率</b>是双方从现在起都下得好时你获胜的可能性。<b>预测分差</b>是终局时分差的预期，相当于围棋的“目数差”。图表显示了它们每一步的变化。</p>
-      <p><b>棋盘颜色</b>表示每座城市、每条道路、每片草地和每座修道院最终可能由谁得分（类似围棋中对“地”的预估）。你的颜色或AI的颜色表示该玩家，黄色表示双方分享，无色表示预计没人得分。颜色越深，预测越有把握。还没有米宝的区域带上颜色，表示AI预计之后会有人去占。</p>
+      <p><b>胜率</b>是双方从现在起都下得好时你获胜的可能性。<b>预测分差</b>是终局时预计相差几分。图表显示了它们每一步的变化。</p>
+      <p><b>棋盘颜色</b>表示每座城市、每条道路、每片草地和每座修道院最终可能由谁得分。你的颜色或AI的颜色表示该玩家，黄色表示双方分享，无色表示预计没人得分。颜色越深，预测越有把握。还没有米宝的区域带上颜色，表示AI预计之后会有人去占。</p>
       <p>和你自己的判断比较一下吧。一步棋让颜色或分差大幅变动的地方，就是那一步的胜负关键。</p>
       <p><b>胜率条</b>（棋盘上方）左边是你的胜率，右边是AI的胜率。</p>
       <p><b>恶手与疑问手</b>按你的一手让胜率下降了多少来判断（与国际象棋的 lichess、chess.com 思路相同）。比较落子前的胜率和落子后的胜率（为了不混入AI下一张抽牌的运气，按所有可能抽到的板块取平均），下降15%以上为恶手，8%以上为疑问手。图中的红点、橙点和着法列表中的标记就是它们。带标记的手可以用「悔棋」退回，再和「提示」比较，就能看出哪里不好。</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "卡卡颂";
 // 貼るリンク: 結果（点差）×AI强度ごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いた玩家はすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いた玩家はすぐ対戦ページの「新对局」の画面へ移る（play.html#new。着法や前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d は玩家から見た点差。同点は后手胜（winnerSeat）なので、玩家が後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `这一步（${who}）：AI几乎没考虑的着法；${ai}。` + by;
   if (a.loss < 1) return now + `这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。` + by;
-  // AI的着法の小さな差は、採点が対局とは別に読み直す（随机・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI的着法の小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? "几分的差距也可能来自每次重新分析时搜索的波动。" : "";
   return now + `这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来た玩家には、新对局を始める画面を出す。
+  // このブラウザに残る終わった対局（シェアした玩家なら、その対局や履歴から開いた着法の山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（取消で続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("请点“新对局”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("请点“新对局”"); $("btnNew").click(); }
 }

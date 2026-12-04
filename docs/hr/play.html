@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Povećaj" aria-label="Povećaj">+</button>
     <button id="btnZoomOut" title="Smanji" aria-label="Smanji">−</button>
     <button id="btnAreas" aria-pressed="false" title="Oboji svaki grad, cestu, livadu ili samostan sa sljedbenicima bojom vlasnika">Područja</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Procjena Sharakussonnea (AI s dubokim učenjem): izgledi za pobjedu, predviđena razlika bodova i tko će vjerojatno bodovati svaki grad, cestu, livadu i samostan">Procjena</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Procjena Sharakussonnea (AI s dubokim učenjem): izgledi za pobjedu, predviđena razlika bodova i tko će vjerojatno bodovati svaki grad, cestu, livadu i samostan">% pobjede</button>
     <button id="btnFit">Cijela ploča</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Kako je čitati</summary>
       <p>Ovo je ono što Sharakussonne (AI s dubokim učenjem) predviđa na prvi pogled iz trenutne ploče. Ne pretražuje unaprijed, pa se može malo razlikovati od toga kako AI ocjenjuje poteze koje stvarno igra.</p>
-      <p><b>Izgledi za pobjedu</b> pokazuju koliko je vjerojatno da pobijedite ako obje strane odavde igraju dobro. <b>Predviđena razlika</b> je očekivana razlika bodova na kraju igre, kao brojanje bodova u gou. Grafikon pokazuje kako su se mijenjale potez po potez.</p>
-      <p><b>Boje na ploči</b> pokazuju tko će vjerojatno na kraju bodovati svaki grad, cestu, livadu i samostan (kao teritorij u gou). Vaša boja ili boja AI-ja znači tog igrača, žuta znači da ga dijele oba, a bez boje znači da se ne očekuje da ga itko boduje. Tamnije znači veću sigurnost. Boja na dijelu na kojem još nema sljedbenika znači da AI očekuje da će ga netko poslije zauzeti.</p>
+      <p><b>Izgledi za pobjedu</b> pokazuju koliko je vjerojatno da pobijedite ako obje strane odavde igraju dobro. <b>Predviđena razlika</b> je očekivana razlika bodova na kraju igre. Grafikon pokazuje kako su se mijenjale potez po potez.</p>
+      <p><b>Boje na ploči</b> pokazuju tko će vjerojatno na kraju bodovati svaki grad, cestu, livadu i samostan. Vaša boja ili boja AI-ja znači tog igrača, žuta znači da ga dijele oba, a bez boje znači da se ne očekuje da ga itko boduje. Tamnije znači veću sigurnost. Boja na dijelu na kojem još nema sljedbenika znači da AI očekuje da će ga netko poslije zauzeti.</p>
       <p>Usporedite to sa svojom procjenom. Kad jedan potez jako pomakne boje ili razliku, taj je potez bio prekretnica.</p>
       <p><b>Traka izgleda</b> (iznad ploče) lijevo pokazuje vaše, a desno AI-jeve izglede.</p>
       <p><b>Grube pogreške i sumnjivi potezi</b> ocjenjuju se prema tome koliko je vaš potez smanjio vaše izglede za pobjedu (ista ideja kao lichess i chess.com u šahu). Izgledi prije poteza uspoređuju se s izgledima odmah nakon njega, prosječno preko svih pločica koje AI može izvući sljedeće, da se ne računa sreća pri izvlačenju. Pad od 15 % ili više je gruba pogreška, od 8 % ili više sumnjiv potez. To su crvene i narančaste točke na grafu i oznake na popisu poteza. Vratite označeni potez gumbom „Vrati” i usporedite ga sa „Savjetom” da vidite što nije valjalo.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Jačina AI-jaごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたČovjekはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたČovjekはすぐ対戦ページの「Nova partija」の画面へ移る（play.html#new。Poteziや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はČovjekから見た点差。同点はPobjeđuje drugi（winnerSeat）なので、Čovjekが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Ovaj potez (${who}): AI ga gotovo nije ni razmatrao; ${ai}.` + by;
   if (a.loss < 1) return now + `Ovaj potez (${who}): gotovo jednako dobar kao najbolji potez AI-ja. Bravo.` + by;
-  // Potez AI-jaの小さな差は、採点が対局とは別に読み直す（Nasumično・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Potez AI-jaの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Razlika od nekoliko bodova može nastati i zbog kolebanja pretraživanja pri svakoj novoj analizi." : "";
   return now + `Ovaj potez (${who}): prema procjeni AI-ja oko ${a.loss.toFixed(0)} bodova lošiji od najboljeg; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たČovjekには、Nova partijaを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたČovjekなら、その対局や履歴から開いたPoteziの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Odustaniで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Pritisnite „Nova partija”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Pritisnite „Nova partija”"); $("btnNew").click(); }
 }

@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="বড় করুন" aria-label="বড় করুন">+</button>
     <button id="btnZoomOut" title="ছোট করুন" aria-label="ছোট করুন">−</button>
     <button id="btnAreas" aria-pressed="false" title="মিপল থাকা প্রতিটি শহর, রাস্তা, মাঠ বা মঠ মালিকের রঙে রাঙান">এলাকা</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne-এর (ডিপ-লার্নিং AI) বিশ্লেষণ: জেতার সম্ভাবনা, প্রত্যাশিত পয়েন্টের ব্যবধান, আর প্রতিটি শহর, রাস্তা, মাঠ ও মঠের পয়েন্ট শেষে কে পাবে বলে মনে হয়">বিশ্লেষণ</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonne-এর (ডিপ-লার্নিং AI) বিশ্লেষণ: জেতার সম্ভাবনা, প্রত্যাশিত পয়েন্টের ব্যবধান, আর প্রতিটি শহর, রাস্তা, মাঠ ও মঠের পয়েন্ট শেষে কে পাবে বলে মনে হয়">জেতার সম্ভাবনা</button>
     <button id="btnFit">বোর্ড মানানসই করুন</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>কীভাবে পড়বেন</summary>
       <p>এটি বর্তমান বোর্ড এক নজরে দেখে Sharakussonne (ডিপ-লার্নিং AI)-এর অনুমান। এটি সামনে সার্চ করে না, তাই আসল খেলায় AI চালগুলোকে যেভাবে মূল্যায়ন করে তার থেকে একটু আলাদা হতে পারে।</p>
-      <p><b>জেতার সম্ভাবনা</b> হলো এখান থেকে দুই পক্ষই ভালো খেললে আপনার জেতার সম্ভাবনা কত। <b>প্রত্যাশিত ব্যবধান</b> হলো খেলাশেষে প্রত্যাশিত পয়েন্টের পার্থক্য, গো খেলার পয়েন্ট গোনার মতো। গ্রাফে দেখা যায় পালায় পালায় সেগুলো কীভাবে বদলেছে।</p>
-      <p><b>বোর্ডের রং</b> দেখায় প্রতিটি শহর, রাস্তা, মাঠ ও মঠের পয়েন্ট শেষে কে পাবে বলে মনে হয় (গো খেলার এলাকার মতো)। আপনার রং বা AI-এর রং মানে সেই খেলোয়াড়, হলুদ মানে দুজনে ভাগ করে, আর রং না থাকলে কেউ পাবে বলে আশা করা হয় না। গাঢ় রং মানে বেশি নিশ্চিত। এখনও মিপল নেই এমন অংশে রং থাকলে AI আশা করছে কেউ পরে সেটি দখল করবে।</p>
+      <p><b>জেতার সম্ভাবনা</b> হলো এখান থেকে দুই পক্ষই ভালো খেললে আপনার জেতার সম্ভাবনা কত। <b>প্রত্যাশিত ব্যবধান</b> হলো খেলাশেষে প্রত্যাশিত পয়েন্টের পার্থক্য। গ্রাফে দেখা যায় পালায় পালায় সেগুলো কীভাবে বদলেছে।</p>
+      <p><b>বোর্ডের রং</b> দেখায় প্রতিটি শহর, রাস্তা, মাঠ ও মঠের পয়েন্ট শেষে কে পাবে বলে মনে হয়। আপনার রং বা AI-এর রং মানে সেই খেলোয়াড়, হলুদ মানে দুজনে ভাগ করে, আর রং না থাকলে কেউ পাবে বলে আশা করা হয় না। গাঢ় রং মানে বেশি নিশ্চিত। এখনও মিপল নেই এমন অংশে রং থাকলে AI আশা করছে কেউ পরে সেটি দখল করবে।</p>
       <p>নিজের বিচারের সঙ্গে তুলনা করুন। যেখানে একটি চালেই রং বা ব্যবধান অনেক বদলে যায়, সেই চালটিই ছিল মোড় ঘোরানো চাল।</p>
       <p><b>সম্ভাবনার বার</b> (বোর্ডের উপরে) বাঁয়ে আপনার আর ডানে AI-এর সম্ভাবনা দেখায়।</p>
       <p><b>বড় ভুল ও সন্দেহজনক চাল</b> ঠিক হয় আপনার চাল আপনার জেতার সম্ভাবনা কতটা কমিয়েছে তা দিয়ে (দাবায় lichess ও chess.com-এর মতো একই ভাবনা)। চালের আগের সম্ভাবনার সঙ্গে চালের ঠিক পরের সম্ভাবনা তুলনা করা হয়, যা AI পরের বার যত টাইল তুলতে পারে সবগুলোর গড়, যাতে টাইল তোলার ভাগ্য না গোনা হয়। 15% বা বেশি কমলে বড় ভুল, 8% বা বেশি হলে সন্দেহজনক চাল। গ্রাফের লাল ও কমলা বিন্দু আর চালের তালিকার চিহ্নগুলোই সেগুলো। চিহ্নিত চাল «ফেরান» দিয়ে ফিরিয়ে «ইঙ্গিত»-এর সঙ্গে তুলনা করুন, তাহলে বুঝবেন কোথায় ভুল ছিল।</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×AI-এর শক্তিごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたমানুষはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたমানুষはすぐ対戦ページの「নতুন খেলা」の画面へ移る（play.html#new。চালや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はমানুষから見た点差。同点はদ্বিতীয় খেলোয়াড় জিতেছে（winnerSeat）なので、মানুষが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `এই চাল (${who}): AI এটি প্রায় বিবেচনাই করেনি; ${ai}।` + by;
   if (a.loss < 1) return now + `এই চাল (${who}): AI-এর সেরা চালের প্রায় সমান। ভালো।` + by;
-  // AI-এর চালの小さな差は、採点が対局とは別に読み直す（এলোমেলো・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // AI-এর চালの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " কয়েক পয়েন্টের পার্থক্য প্রতিবার নতুন বিশ্লেষণে অনুসন্ধানের ওঠানামা থেকেও আসতে পারে।" : "";
   return now + `এই চাল (${who}): AI-এর হিসাবে তার সেরা চালের চেয়ে প্রায় ${a.loss.toFixed(0)} পয়েন্ট খারাপ; ${ai}।` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たমানুষには、নতুন খেলাを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたমানুষなら、その対局や履歴から開いたচালの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（বাতিলで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("“নতুন খেলা” চাপুন"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("“নতুন খেলা” চাপুন"); $("btnNew").click(); }
 }

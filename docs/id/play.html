@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Perbesar" aria-label="Perbesar">+</button>
     <button id="btnZoomOut" title="Perkecil" aria-label="Perkecil">−</button>
     <button id="btnAreas" aria-pressed="false" title="Warnai setiap kota, jalan, padang rumput, atau biara yang ada meeple-nya dengan warna pemiliknya">Area</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, prediksi selisih skor, dan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara">Bacaan</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Bacaan Sharakussonne (AI pembelajaran mendalam): peluang menang, prediksi selisih skor, dan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara">% menang</button>
     <button id="btnFit">Sesuaikan papan</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Cara membacanya</summary>
       <p>Ini adalah prediksi sekilas Sharakussonne (AI pembelajaran mendalam) dari papan saat ini. Ia tidak mencari ke depan, jadi bisa sedikit berbeda dari penilaian AI terhadap langkah yang benar-benar dimainkannya.</p>
-      <p><b>Peluang menang</b> adalah seberapa mungkin Anda menang jika kedua pihak bermain baik dari sini. <b>Prediksi selisih</b> adalah perkiraan selisih skor di akhir permainan, seperti hitungan poin dalam Go. Grafik menunjukkan perubahannya giliran demi giliran.</p>
-      <p><b>Warna papan</b> menunjukkan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara (seperti wilayah dalam Go). Warna Anda atau warna AI berarti pemain itu, kuning berarti dibagi berdua, dan tanpa warna berarti tak seorang pun diperkirakan mendapat poinnya. Makin gelap makin yakin. Warna pada area yang belum ada meeple-nya berarti AI memperkirakan seseorang akan mengklaimnya nanti.</p>
+      <p><b>Peluang menang</b> adalah seberapa mungkin Anda menang jika kedua pihak bermain baik dari sini. <b>Prediksi selisih</b> adalah perkiraan selisih skor di akhir permainan. Grafik menunjukkan perubahannya giliran demi giliran.</p>
+      <p><b>Warna papan</b> menunjukkan siapa yang kemungkinan mendapat poin dari setiap kota, jalan, padang rumput, dan biara. Warna Anda atau warna AI berarti pemain itu, kuning berarti dibagi berdua, dan tanpa warna berarti tak seorang pun diperkirakan mendapat poinnya. Makin gelap makin yakin. Warna pada area yang belum ada meeple-nya berarti AI memperkirakan seseorang akan mengklaimnya nanti.</p>
       <p>Bandingkan dengan penilaian Anda sendiri. Jika satu langkah banyak menggeser warna atau selisih, langkah itu adalah titik balik.</p>
       <p><b>Bilah peluang</b> (di atas papan) menunjukkan peluang Anda di kiri dan peluang AI di kanan.</p>
       <p><b>Blunder dan langkah meragukan</b> dinilai dari seberapa besar langkah Anda menurunkan peluang menang Anda (ide yang sama dengan lichess dan chess.com dalam catur). Peluang sebelum langkah dibandingkan dengan peluang tepat sesudahnya, dirata-ratakan atas semua ubin yang bisa diambil AI berikutnya agar keberuntungan pengambilan tidak ikut dihitung. Penurunan 15% atau lebih adalah blunder, 8% atau lebih meragukan. Itulah titik merah dan oranye di grafik serta tanda di daftar langkah. Batalkan langkah bertanda dengan “Batal” lalu bandingkan dengan “Petunjuk” untuk melihat apa yang salah.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Kekuatan AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたManusiaはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたManusiaはすぐ対戦ページの「Permainan baru」の画面へ移る（play.html#new。Langkahや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はManusiaから見た点差。同点はPemain kedua menang（winnerSeat）なので、Manusiaが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Langkah ini (${who}): hampir tidak dipertimbangkan AI; ${ai}.` + by;
   if (a.loss < 1) return now + `Langkah ini (${who}): hampir sebagus langkah terbaik AI. Bagus.` + by;
-  // Langkah AIの小さな差は、採点が対局とは別に読み直す（Acak・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Langkah AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Selisih beberapa poin juga bisa muncul karena pencarian sedikit berubah setiap kali dianalisis ulang." : "";
   return now + `Langkah ini (${who}): sekitar ${a.loss.toFixed(0)} poin lebih buruk dari langkah terbaik AI menurut perkiraannya; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たManusiaには、Permainan baruを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたManusiaなら、その対局や履歴から開いたLangkahの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Batalで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Tekan “Permainan baru”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Tekan “Permainan baru”"); $("btnNew").click(); }
 }

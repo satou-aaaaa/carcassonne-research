@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Priblížiť" aria-label="Priblížiť">+</button>
     <button id="btnZoomOut" title="Oddialiť" aria-label="Oddialiť">−</button>
     <button id="btnAreas" aria-pressed="false" title="Vyfarbiť každé mesto, cestu, lúku či kláštor s figúrkami farbou vlastníka">Oblasti</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Odhad Sharakussonne (AI s hlbokým učením): šanca na výhru, predpokladaný rozdiel bodov a kto pravdepodobne získa body za každé mesto, cestu, lúku a kláštor">Odhad</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Odhad Sharakussonne (AI s hlbokým učením): šanca na výhru, predpokladaný rozdiel bodov a kto pravdepodobne získa body za každé mesto, cestu, lúku a kláštor">% výhry</button>
     <button id="btnFit">Prispôsobiť plochu</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Ako to čítať</summary>
       <p>Toto Sharakussonne (AI s hlbokým učením) predpovedá na prvý pohľad z aktuálnej plochy. Nepozerá sa dopredu, takže sa môže trochu líšiť od toho, ako AI hodnotí ťahy, ktoré skutočne hrá.</p>
-      <p><b>Šanca na výhru</b> udáva, aká je pravdepodobnosť, že vyhráte, ak obe strany odteraz hrajú dobre. <b>Predpokladaný rozdiel</b> je očakávaný rozdiel skóre na konci partie, podobne ako počítanie bodov v go. Graf ukazuje, ako sa menili ťah po ťahu.</p>
-      <p><b>Farby na ploche</b> ukazujú, kto pravdepodobne nakoniec získa body za každé mesto, cestu, lúku a kláštor (ako územie v go). Vaša farba alebo farba AI znamená daného hráča, žltá znamená, že sa oň delia obaja, a bez farby znamená, že ho nikto nebodoval. Tmavšia farba znamená väčšiu istotu. Farba na objekte bez figúrky znamená, že AI čaká, že si ho niekto neskôr obsadí.</p>
+      <p><b>Šanca na výhru</b> udáva, aká je pravdepodobnosť, že vyhráte, ak obe strany odteraz hrajú dobre. <b>Predpokladaný rozdiel</b> je očakávaný rozdiel skóre na konci partie. Graf ukazuje, ako sa menili ťah po ťahu.</p>
+      <p><b>Farby na ploche</b> ukazujú, kto pravdepodobne nakoniec získa body za každé mesto, cestu, lúku a kláštor. Vaša farba alebo farba AI znamená daného hráča, žltá znamená, že sa oň delia obaja, a bez farby znamená, že ho nikto nebodoval. Tmavšia farba znamená väčšiu istotu. Farba na objekte bez figúrky znamená, že AI čaká, že si ho niekto neskôr obsadí.</p>
       <p>Porovnajte to s vlastným úsudkom. Kde jediný ťah výrazne posunie farby alebo rozdiel, ten ťah bol zlomový.</p>
       <p><b>Pás šancí</b> (nad doskou) ukazuje vľavo vašu šancu a vpravo šancu AI.</p>
       <p><b>Hrubé chyby a pochybné ťahy</b> sa posudzujú podľa toho, o koľko váš ťah znížil vašu šancu na výhru (rovnako ako lichess a chess.com v šachu). Porovná sa šanca pred ťahom so šancou hneď po ňom, spriemerovanou cez všetky dielce, ktoré si AI môže potiahnuť ako ďalšie, aby sa nerátalo šťastie pri ťahaní. Pokles o 15 % a viac je hrubá chyba, o 8 % a viac pochybný ťah. Sú to červené a oranžové bodky v grafe a značky v zozname ťahov. Vráťte označený ťah tlačidlom „Späť“ a porovnajte ho s „Nápovedou“, aby ste videli, čo bolo zlé.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Sila AIごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたČlovekはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたČlovekはすぐ対戦ページの「Nová hra」の画面へ移る（play.html#new。Ťahyや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はČlovekから見た点差。同点はVyhral druhý（winnerSeat）なので、Človekが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Tento ťah (${who}): AI ho takmer nezvažovala; ${ai}.` + by;
   if (a.loss < 1) return now + `Tento ťah (${who}): skoro taký dobrý ako najlepší ťah AI. Výborne.` + by;
-  // Ťah AIの小さな差は、採点が対局とは別に読み直す（Náhodne・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Ťah AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Rozdiel niekoľkých bodov môže vzniknúť aj kolísaním hľadania pri každej novej analýze." : "";
   return now + `Tento ťah (${who}): podľa odhadu AI asi o ${a.loss.toFixed(0)} bodov horší než jej najlepší; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たČlovekには、Nová hraを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたČlovekなら、その対局や履歴から開いたŤahyの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Zrušiťで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Stlačte „Nová hra“"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Stlačte „Nová hra“"); $("btnNew").click(); }
 }

@@ -423,7 +423,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnZoomIn" title="Lähennä" aria-label="Lähennä">+</button>
     <button id="btnZoomOut" title="Loitonna" aria-label="Loitonna">−</button>
     <button id="btnAreas" aria-pressed="false" title="Värjää jokainen kaupunki, tie, pelto tai luostari, jolla on seuraajia, omistajan värillä">Alueet</button>
-    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Arvio</button>
+    <button id="btnRead" aria-pressed="false" hidden title="Sharakussonnen (syväoppiva tekoäly) arvio: voittomahdollisuus, ennustettu pisteero ja kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista">Voitto-%</button>
     <button id="btnFit">Sovita lauta</button>
   </div>
   <div id="pieceDock"></div>
@@ -473,8 +473,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="readKey"></div>
     <details id="readHelp"><summary>Miten sitä luetaan</summary>
       <p>Tämä on Sharakussonnen (syväoppivan tekoälyn) silmäyksellä tekemä ennuste nykyisestä laudasta. Se ei laske siirtoja eteenpäin, joten se voi poiketa hieman siitä, miten tekoäly arvioi oikeasti pelaamiaan siirtoja.</p>
-      <p><b>Voittomahdollisuus</b> kertoo, kuinka todennäköisesti voitat, jos molemmat pelaavat tästä eteenpäin hyvin. <b>Ennustettu pisteero</b> on odotettu pisteiden ero pelin lopussa, kuten pistelasku go:ssa. Kaavio näyttää, miten ne muuttuivat vuoro vuorolta.</p>
-      <p><b>Laudan värit</b> näyttävät, kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista (kuten alue go:ssa). Sinun tai tekoälyn väri tarkoittaa kyseistä pelaajaa, keltainen tarkoittaa, että molemmat jakavat sen, ja värittömästä kukaan ei odotettavasti saa pisteitä. Tummempi tarkoittaa varmempaa. Väri alueella, jolla ei vielä ole seuraajaa, tarkoittaa, että tekoäly odottaa jonkun valtaavan sen myöhemmin.</p>
+      <p><b>Voittomahdollisuus</b> kertoo, kuinka todennäköisesti voitat, jos molemmat pelaavat tästä eteenpäin hyvin. <b>Ennustettu pisteero</b> on odotettu pisteiden ero pelin lopussa. Kaavio näyttää, miten ne muuttuivat vuoro vuorolta.</p>
+      <p><b>Laudan värit</b> näyttävät, kuka todennäköisesti saa pisteet kustakin kaupungista, tiestä, pellosta ja luostarista. Sinun tai tekoälyn väri tarkoittaa kyseistä pelaajaa, keltainen tarkoittaa, että molemmat jakavat sen, ja värittömästä kukaan ei odotettavasti saa pisteitä. Tummempi tarkoittaa varmempaa. Väri alueella, jolla ei vielä ole seuraajaa, tarkoittaa, että tekoäly odottaa jonkun valtaavan sen myöhemmin.</p>
       <p>Vertaa sitä omaan arvioosi. Kun yksi siirto muuttaa värejä tai pisteeroa paljon, se siirto oli käännekohta.</p>
       <p><b>Mahdollisuuspalkki</b> (laudan yllä) näyttää vasemmalla sinun ja oikealla tekoälyn mahdollisuuden.</p>
       <p><b>Virheet ja kyseenalaiset siirrot</b> arvioidaan sen mukaan, kuinka paljon siirtosi laski voittomahdollisuuttasi (sama ajatus kuin lichessissä ja chess.comissa shakissa). Siirtoa edeltävää mahdollisuutta verrataan heti siirron jälkeiseen, joka on keskiarvo kaikista laatoista, jotka tekoäly voi nostaa seuraavaksi, jotta nostotuuri ei vaikuta. Vähintään 15 %:n pudotus on virhe, vähintään 8 %:n kyseenalainen. Ne ovat kaavion punaiset ja oranssit pisteet sekä siirtolistan merkinnät. Peru merkitty siirto ”Peru”-painikkeella ja vertaa ”Vihjeeseen” nähdäksesi, mikä meni vikaan.</p>
@@ -1969,7 +1969,7 @@ const BRAG_TAG = "Carcassonne";
 // 貼るリンク: 結果（点差）×Tekoälyn vahvuusごとに別の画像のカードが出るページ（docs/share/<結果>-<強さ>.html）。
 // X のカードは貼った URL の HTML から静的に作られるので、組ごとにページと画像を用意してある
 // （scripts/build_share_pages.py・make_share_cards.mjs、組と文言は web/share_cards.json。しきい値はそちらと同じにする）。
-// 開いたIhminenはすぐ対戦ページへ移る。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
+// 開いたIhminenはすぐ対戦ページの「Uusi peli」の画面へ移る（play.html#new。Siirrotや前の対局は出さない）。知らない強さ（ローカル版だけの強さなど）はサイト共通のカードの対戦ページ
 const SHARE_CLOSE = 5, SHARE_BIG = 25;
 const SHARE_LEVELS = ["deep","strong","standard","greedy"];
 // d はIhminenから見た点差。同点はToinen voitti（winnerSeat）なので、Ihminenが後手なら競り勝ち、先手なら惜敗のカード
@@ -1979,7 +1979,7 @@ function shareResult(d, humanSeat) {
 }
 function bragUrl() {
   const r = G.record, h = r.human_seat;
-  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY;
+  if (!SHARE_LEVELS.includes(r.level)) return SITE_PLAY + "#new";
   return SITE_PLAY.replace(/play\.html$/, "share/" + shareResult(r.scores[h] - r.scores[1 - h], h) + "-" + r.level + ".html");
 }
 function bragXUrl() {
@@ -2448,7 +2448,7 @@ function replayNote(r) {
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Tämä siirto (${who}): tekoäly tuskin harkitsi sitä; ${ai}.` + by;
   if (a.loss < 1) return now + `Tämä siirto (${who}): suunnilleen yhtä hyvä kuin tekoälyn paras. Hienoa.` + by;
-  // Tekoälyn siirtoの小さな差は、採点が対局とは別に読み直す（Satunnainen・時間が違う）ための揺れでも出る（2026-12 satou の質問）
+  // Tekoälyn siirtoの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " Muutaman pisteen ero voi johtua myös haun vaihtelusta jokaisessa uudessa analyysissä." : "";
   return now + `Tämä siirto (${who}): tekoälyn arvion mukaan noin ${a.loss.toFixed(0)} pistettä huonompi kuin sen paras; ${ai}.` + wobble + by;
 }
@@ -2568,6 +2568,16 @@ async function init() {
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
   const st = await api("/api/state");
+  // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たIhminenには、Uusi peliを始める画面を出す。
+  // このブラウザに残る終わった対局（シェアしたIhminenなら、その対局や履歴から開いたSiirrotの山札の対局）は出さない。
+  // 途中の対局は裏に残し、始める画面に「消えます」の注意を出す（Peruで続きに戻れる）
+  if (/^#new$/.test(location.hash)) {
+    clearHash();
+    if (st && !st.over) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
+    else { setHint("Paina ”Uusi peli”"); draw(); }
+    $("btnNew").click();
+    return;
+  }
   if (st) { lastForm = {name: st.name, seed: st.seed, human_seat: st.human_seat, level: st.level, coach: st.coach, deck: st.deck || null}; setState(st); fitAll(false); }
   else { setHint("Paina ”Uusi peli”"); $("btnNew").click(); }
 }
