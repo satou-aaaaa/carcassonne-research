@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Questa mossa (${who}): una che l’IA ha quasi ignorato; ${ai}.` + by;
   if (a.loss < 1) return now + `Questa mossa (${who}): buona quasi quanto la migliore dell’IA. Ottimo.` + by;
   // Mossa dell’IAの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Una differenza di pochi punti può nascere anche dalle oscillazioni della ricerca a ogni nuova analisi." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Una differenza di pochi punti può nascere anche perché la risposta dell’IA cambia un po’ a ogni nuovo controllo." : "";
   return now + `Questa mossa (${who}): circa ${a.loss.toFixed(0)} punti peggio della migliore dell’IA secondo la sua stima; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `See käik (${who}): TI peaaegu ei kaalunud seda; ${ai}.` + by;
   if (a.loss < 1) return now + `See käik (${who}): umbes sama hea kui TI parim. Tubli.` + by;
   // TI käikの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Mõnepunktiline vahe võib tulla ka otsingu kõikumisest igal uuel analüüsil." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Mõnepunktiline vahe võib tekkida ka sellest, et tehisintellekti vastus muutub iga uue kontrolliga veidi." : "";
   return now + `See käik (${who}): TI hinnangul umbes ${a.loss.toFixed(0)} punkti halvem kui TI parim; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Ce coup (${who}) : un coup que l’IA a à peine envisagé ; ${ai}.` + by;
   if (a.loss < 1) return now + `Ce coup (${who}) : à peu près aussi bon que le meilleur coup de l’IA. Bravo.` + by;
   // Coup de l’IAの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Un écart de quelques points peut aussi venir des variations de la recherche à chaque nouvelle analyse." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Un écart de quelques points peut aussi venir du fait que la réponse de l’IA varie un peu à chaque nouvelle vérification." : "";
   return now + `Ce coup (${who}) : environ ${a.loss.toFixed(0)} points de moins que le meilleur coup selon l’IA ; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `这一步（${who}）：AI几乎没考虑的着法；${ai}。` + by;
   if (a.loss < 1) return now + `这一步（${who}）：几乎和AI的最佳着法一样好。下得不错。` + by;
   // AI的着法の小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? "几分的差距也可能来自每次重新分析时搜索的波动。" : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? "几分的差距也可能只是因为 AI 每次重新检查时答案略有不同。" : "";
   return now + `这一步（${who}）：按AI的估算，比最佳着法约差${a.loss.toFixed(0)}分；${ai}。` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

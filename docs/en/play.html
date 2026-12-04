@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `This move (${who}): one the AI barely considered; ${ai}.` + by;
   if (a.loss < 1) return now + `This move (${who}): about as good as the AI's best. Nice.` + by;
   // AI's moveの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " A gap of a few points can also come from search noise each time the AI re-analyzes." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " A gap of a few points can also appear simply because the AI's answer varies a little each time it checks again." : "";
   return now + `This move (${who}): about ${a.loss.toFixed(0)} points worse than the AI's best by its estimate; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

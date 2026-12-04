@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Bu hamle (${who}): YZ’nin neredeyse hiç düşünmediği bir hamle; ${ai}.` + by;
   if (a.loss < 1) return now + `Bu hamle (${who}): YZ’nin en iyisi kadar iyi. Güzel.` + by;
   // YZ’nin hamlesiの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Birkaç puanlık fark, her yeni analizde aramanın dalgalanmasından da kaynaklanabilir." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Birkaç puanlık fark, yapay zekânın cevabının her yeni kontrolde biraz değişmesinden de kaynaklanabilir." : "";
   return now + `Bu hamle (${who}): YZ’nin tahminine göre en iyi hamlesinden yaklaşık ${a.loss.toFixed(0)} puan kötü; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

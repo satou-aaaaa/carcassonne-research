@@ -2429,7 +2429,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `この手（${who}）: AIがほとんど考えなかった手です。${ai}。` + by;
   if (a.loss < 1) return now + `この手（${who}）: AIの最善手とほぼ同じ、いい手です。` + by;
   // AIの手の小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? "数点の差は、読み直すたびの探索の揺れでも出ます。" : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。" : "";
   return now + `この手（${who}）: AIの見積もりでは最善より約${a.loss.toFixed(0)}点の損。${ai}。` + wobble + by;
 }
 // 今の手の採点を頼む（シャラクソンヌで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

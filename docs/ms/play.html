@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Langkah ini (${who}): langkah yang hampir tidak dipertimbangkan AI; ${ai}.` + by;
   if (a.loss < 1) return now + `Langkah ini (${who}): hampir sebaik langkah terbaik AI. Bagus.` + by;
   // Langkah AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Perbezaan beberapa mata juga boleh timbul kerana carian berubah sedikit setiap kali dianalisis semula." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Perbezaan beberapa mata juga boleh timbul kerana jawapan AI berubah sedikit setiap kali disemak semula." : "";
   return now + `Langkah ini (${who}): kira-kira ${a.loss.toFixed(0)} mata lebih teruk daripada langkah terbaik AI menurut anggarannya; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Aquesta jugada (${who}): una que la IA gairebé no va considerar; ${ai}.` + by;
   if (a.loss < 1) return now + `Aquesta jugada (${who}): gairebé tan bona com la millor de la IA. Molt bé.` + by;
   // Jugada de la IAの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Una diferència de pocs punts també pot venir de la variació de la cerca a cada nova anàlisi." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Una diferència de pocs punts també pot sortir perquè la resposta de la IA canvia una mica cada vegada que torna a comprovar." : "";
   return now + `Aquesta jugada (${who}): uns ${a.loss.toFixed(0)} punts pitjor que la millor de la IA segons la seva estimació; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -327,8 +327,8 @@
  "⚠ 次の悪手": "⚠ Další hrubá chyba",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Hrubé chyby v této partii: ${bads.length}",
  "損が約10点以上を悪手、約5点以上を疑問手としています。": "Ztráta asi 10 bodů a více je hrubá chyba, asi 5 a více pochybný tah.",
- "数点の差は、読み直すたびの探索の揺れでも出ます。": " Rozdíl několika bodů může vzniknout i kolísáním hledání při každé nové analýze.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tady byla hrubá chyba (ztráta asi ${loss} bodů)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Hrubá chyba: ztráta asi ${loss} bodů",
- "紫の点線がAIのおすすめの置き方です": "Fialové tečkované pole ukazuje tah doporučený AI"
+ "紫の点線がAIのおすすめの置き方です": "Fialové tečkované pole ukazuje tah doporučený AI",
+ "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。": " Rozdíl několika bodů může vzniknout i tím, že se odpověď AI při každé nové kontrole trochu mění."
 }

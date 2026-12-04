@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Dette træk (${who}): et, AI’en knap overvejede; ${ai}.` + by;
   if (a.loss < 1) return now + `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.` + by;
   // AI’ens trækの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " En forskel på få point kan også skyldes, at søgningen svinger ved hver ny analyse." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " En forskel på få point kan også opstå, fordi AI’ens svar varierer lidt, hver gang den tjekker igen." : "";
   return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point dårligere end AI’ens bedste ifølge dens skøn; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

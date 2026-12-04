@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Deze zet (${who}): een zet die de AI nauwelijks overwoog; ${ai}.` + by;
   if (a.loss < 1) return now + `Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi.` + by;
   // Zet van de AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Een verschil van een paar punten kan ook komen door schommelingen in de zoektocht bij elke nieuwe analyse." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Een verschil van een paar punten kan ook ontstaan doordat het antwoord van de AI bij elke nieuwe controle iets verschilt." : "";
   return now + `Deze zet (${who}): volgens de AI ongeveer ${a.loss.toFixed(0)} punten slechter dan zijn beste zet; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

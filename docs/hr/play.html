@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Ovaj potez (${who}): AI ga gotovo nije ni razmatrao; ${ai}.` + by;
   if (a.loss < 1) return now + `Ovaj potez (${who}): gotovo jednako dobar kao najbolji potez AI-ja. Bravo.` + by;
   // Potez AI-jaの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Razlika od nekoliko bodova može nastati i zbog kolebanja pretraživanja pri svakoj novoj analizi." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Razlika od nekoliko bodova može nastati i zato što se odgovor UI malo mijenja pri svakoj novoj provjeri." : "";
   return now + `Ovaj potez (${who}): prema procjeni AI-ja oko ${a.loss.toFixed(0)} bodova lošiji od najboljeg; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

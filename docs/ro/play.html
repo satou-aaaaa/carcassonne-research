@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Această mutare (${who}): una pe care AI-ul aproape nu a luat-o în calcul; ${ai}.` + by;
   if (a.loss < 1) return now + `Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo.` + by;
   // Mutarea AI-uluiの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " O diferență de câteva puncte poate apărea și din variațiile căutării la fiecare nouă analiză." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " O diferență de câteva puncte poate apărea și pentru că răspunsul IA se schimbă puțin la fiecare nouă verificare." : "";
   return now + `Această mutare (${who}): cu circa ${a.loss.toFixed(0)} puncte mai slabă decât cea mai bună a AI-ului, după estimarea lui; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

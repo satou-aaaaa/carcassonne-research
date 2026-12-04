@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Tämä siirto (${who}): tekoäly tuskin harkitsi sitä; ${ai}.` + by;
   if (a.loss < 1) return now + `Tämä siirto (${who}): suunnilleen yhtä hyvä kuin tekoälyn paras. Hienoa.` + by;
   // Tekoälyn siirtoの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Muutaman pisteen ero voi johtua myös haun vaihtelusta jokaisessa uudessa analyysissä." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Muutaman pisteen ero voi syntyä myös siksi, että tekoälyn vastaus vaihtelee hieman jokaisella tarkistuskerralla." : "";
   return now + `Tämä siirto (${who}): tekoälyn arvion mukaan noin ${a.loss.toFixed(0)} pistettä huonompi kuin sen paras; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `이 수(${who}): AI가 거의 고려하지 않은 수입니다. ${ai}.` + by;
   if (a.loss < 1) return now + `이 수(${who}): AI의 최선수와 거의 같은 좋은 수입니다.` + by;
   // AI의 수の小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " 몇 점 차이는 다시 분석할 때마다 생기는 탐색의 흔들림으로도 나옵니다." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " 몇 점 차이는 AI가 다시 확인할 때마다 답이 조금씩 달라지는 것으로도 생깁니다." : "";
   return now + `이 수(${who}): AI의 추정으로는 최선보다 약 ${a.loss.toFixed(0)}점 손해. ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

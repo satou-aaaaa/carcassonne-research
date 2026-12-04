@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Tento tah (${who}): AI ho téměř nezvažovala; ${ai}.` + by;
   if (a.loss < 1) return now + `Tento tah (${who}): zhruba stejně dobrý jako nejlepší tah AI. Pěkné.` + by;
   // Tah AIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Rozdíl několika bodů může vzniknout i kolísáním hledání při každé nové analýze." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Rozdíl několika bodů může vzniknout i tím, že se odpověď AI při každé nové kontrole trochu mění." : "";
   return now + `Tento tah (${who}): podle odhadu AI asi o ${a.loss.toFixed(0)} bodů horší než její nejlepší; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

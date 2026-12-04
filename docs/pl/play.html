@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Ten ruch (${who}): SI prawie go nie rozważała; ${ai}.` + by;
   if (a.loss < 1) return now + `Ten ruch (${who}): prawie tak dobry jak najlepszy ruch SI. Świetnie.` + by;
   // Ruch SIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Różnica kilku punktów może też wynikać z wahań przeszukiwania przy każdej ponownej analizie." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Różnica kilku punktów może też wynikać z tego, że odpowiedź SI przy każdym ponownym sprawdzeniu trochę się zmienia." : "";
   return now + `Ten ruch (${who}): według oceny SI ok. ${a.loss.toFixed(0)} pkt gorszy od najlepszego; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）

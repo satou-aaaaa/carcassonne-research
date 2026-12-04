@@ -2449,7 +2449,7 @@ function replayNote(r) {
   if (a.loss === null) return now + `Dieser Zug (${who}): einer, den die KI kaum in Betracht zog; ${ai}.` + by;
   if (a.loss < 1) return now + `Dieser Zug (${who}): etwa so gut wie der beste der KI. Gut gemacht.` + by;
   // Zug der KIの小さな差は、採点が対局とは別に読み直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
-  const wobble = !a.human && !isAva() && a.loss < 5 ? " Ein Unterschied von wenigen Punkten kann auch durch Schwankungen der Suche bei jeder neuen Analyse entstehen." : "";
+  const wobble = !a.human && !isAva() && a.loss < 5 ? " Ein Unterschied von wenigen Punkten kann auch entstehen, weil die Antwort der KI bei jeder neuen Prüfung etwas schwankt." : "";
   return now + `Dieser Zug (${who}): nach Schätzung der KI etwa ${a.loss.toFixed(0)} Punkte schlechter als ihr bester; ${ai}.` + wobble + by;
 }
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
