@@ -326,7 +326,7 @@
  "次の悪手へ進む": "Ves al següent error greu",
  "⚠ 次の悪手": "⚠ Següent error greu",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Errors greus en aquesta partida: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Una pèrdua d'uns 10 punts o més és un error greu; d'uns 5 o més, una jugada dubtosa.",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Una pèrdua d’uns 10 punts o més és un error greu; d’uns 5 o més, una jugada dubtosa.",
  "数点の差は、読み直すたびの探索の揺れでも出ます。": " Una diferència de pocs punts també pot venir de la variació de la cerca a cada nova anàlisi.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aquí hi va haver un error greu (uns ${loss} punts perduts)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Error greu: uns ${loss} punts perduts",

@@ -330,5 +330,5 @@
  "数点の差は、読み直すたびの探索の揺れでも出ます。": " En forskel på få point kan også skyldes, at søgningen svinger ved hver ny analyse.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Her var et bukk (ca. ${loss} point tabt)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Bukk: ca. ${loss} point tabt",
- "紫の点線がAIのおすすめの置き方です": "Det lilla stiplede felt viser AI'ens anbefalede placering"
+ "紫の点線がAIのおすすめの置き方です": "Det lilla stiplede felt viser AI’ens anbefalede placering"
 }

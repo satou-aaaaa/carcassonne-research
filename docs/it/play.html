@@ -417,7 +417,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Annulla la tua ultima mossa e la risposta dell’IA">Annulla</button>
   </span><button type="button" id="btnRematchBar" hidden title="Stesso ordine delle tessere: scambia primo e secondo giocatore con l’IA e rigioca"><span aria-hidden="true">🔁</span> Rivincita, stesse tessere, posti scambiati</button><button type="button" id="btnEndOpen" class="primary" hidden>Risultato e prossima partita</button></div>
   <div id="evalBar" hidden title="Probabilità di vittoria secondo Sharakussonne (sinistra: tu, destra: IA)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La casella tratteggiata viola mostra il piazzamento consigliato dall'IA</small></span><button type="button" id="badClose" aria-label="Chiudi" title="Chiudi">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La casella tratteggiata viola mostra il piazzamento consigliato dall’IA</small></span><button type="button" id="badClose" aria-label="Chiudi" title="Chiudi">✕</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Ingrandisci" aria-label="Ingrandisci">+</button>
@@ -1121,7 +1121,7 @@ function syncBadPop() {
   badShown = sig;
   if (!on) { pop.hidden = true; return; }
   const loss = Math.round(G.last_coach.loss);
-  $("badMsg").textContent = G.replay ? `⚠ Qui c'è stato un errore grave (circa ${loss} punti persi)` : `⚠ Errore grave: circa ${loss} punti persi`;
+  $("badMsg").textContent = G.replay ? `⚠ Qui c’è stato un errore grave (circa ${loss} punti persi)` : `⚠ Errore grave: circa ${loss} punti persi`;
   pop.style.top = ($("board").offsetTop + 8) + "px";
   pop.hidden = false;
 }

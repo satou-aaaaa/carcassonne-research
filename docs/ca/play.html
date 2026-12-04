@@ -2062,7 +2062,7 @@ function reviewHtml() {
   const items = top.map(r => { const j = lossJudge(r.loss);
     return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">Mostra la jugada ${r.ply}</button>S’han perdut uns ${r.loss.toFixed(0)} punts. La IA: ${put(r.best)}.</li>`; }).join("");
   const counts = `<div class="rvBad">` + LOSS_JUDGES.map(j => `<span>${badTag(j)} ${scored.filter(r => lossJudge(r.loss) === j).length}</span>`).join("") +
-    `<small>Una pèrdua d'uns 10 punts o més és un error greu; d'uns 5 o més, una jugada dubtosa.</small></div>`;
+    `<small>Una pèrdua d’uns 10 punts o més és un error greu; d’uns 5 o més, una jugada dubtosa.</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }

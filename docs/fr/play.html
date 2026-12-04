@@ -417,7 +417,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Annuler votre dernier coup et la réponse de l’IA">Annuler</button>
   </span><button type="button" id="btnRematchBar" hidden title="Même ordre des tuiles, échangez premier et second joueur avec l’IA et rejouez"><span aria-hidden="true">🔁</span> Revanche, mêmes tuiles, places inversées</button><button type="button" id="btnEndOpen" class="primary" hidden>Résultat et partie suivante</button></div>
   <div id="evalBar" hidden title="Chances de victoire selon Sharakussonne (gauche : vous, droite : IA)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La case en pointillés violets montre la pose conseillée par l'IA</small></span><button type="button" id="badClose" aria-label="Fermer" title="Fermer">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La case en pointillés violets montre la pose conseillée par l’IA</small></span><button type="button" id="badClose" aria-label="Fermer" title="Fermer">✕</button></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Zoom avant" aria-label="Zoom avant">+</button>
@@ -1121,7 +1121,7 @@ function syncBadPop() {
   badShown = sig;
   if (!on) { pop.hidden = true; return; }
   const loss = Math.round(G.last_coach.loss);
-  $("badMsg").textContent = G.replay ? `⚠ C'était une gaffe (environ ${loss} points perdus)` : `⚠ Gaffe : environ ${loss} points perdus`;
+  $("badMsg").textContent = G.replay ? `⚠ C’était une gaffe (environ ${loss} points perdus)` : `⚠ Gaffe : environ ${loss} points perdus`;
   pop.style.top = ($("board").offsetTop + 8) + "px";
   pop.hidden = false;
 }
@@ -2062,7 +2062,7 @@ function reviewHtml() {
   const items = top.map(r => { const j = lossJudge(r.loss);
     return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">Voir le coup ${r.ply}</button>Environ ${r.loss.toFixed(0)} points perdus. L’IA : ${put(r.best)}.</li>`; }).join("");
   const counts = `<div class="rvBad">` + LOSS_JUDGES.map(j => `<span>${badTag(j)} ${scored.filter(r => lossJudge(r.loss) === j).length}</span>`).join("") +
-    `<small>Une perte d'environ 10 points ou plus est une gaffe, d'environ 5 ou plus un coup douteux.</small></div>`;
+    `<small>Une perte d’environ 10 points ou plus est une gaffe, d’environ 5 ou plus un coup douteux.</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
