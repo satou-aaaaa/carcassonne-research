@@ -322,5 +322,13 @@
  "公開先：": "Objavljuje se na: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Nakon slanja ne može se ukloniti",
- "送る内容・使い道をくわしく": "Što se šalje i čemu služi"
+ "送る内容・使い道をくわしく": "Što se šalje i čemu služi",
+ "次の悪手へ進む": "Na sljedeću grubu pogrešku",
+ "⚠ 次の悪手": "⚠ Sljedeća gruba pogreška",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Grubih pogrešaka u ovoj partiji: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Gubitak od oko 10 bodova ili više je gruba pogreška, od oko 5 ili više sumnjiv potez.",
+ "数点の差は、読み直すたびの探索の揺れでも出ます。": " Razlika od nekoliko bodova može nastati i zbog kolebanja pretraživanja pri svakoj novoj analizi.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Ovdje je bila gruba pogreška (gubitak oko ${loss} bodova)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Gruba pogreška: gubitak oko ${loss} bodova",
+ "紫の点線がAIのおすすめの置き方です": "Ljubičasto iscrtkano polje pokazuje potez koji preporučuje UI"
 }

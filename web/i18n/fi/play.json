@@ -322,5 +322,13 @@
  "公開先：": "Julkaistaan sivulla: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Lähettämisen jälkeen ei voi poistaa",
- "送る内容・使い道をくわしく": "Mitä lähetetään ja mihin sitä käytetään"
+ "送る内容・使い道をくわしく": "Mitä lähetetään ja mihin sitä käytetään",
+ "次の悪手へ進む": "Seuraavaan virheeseen",
+ "⚠ 次の悪手": "⚠ Seuraava virhe",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Virheitä tässä pelissä: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Noin 10 pisteen tai suurempi menetys on virhe, noin 5 pisteen tai suurempi kyseenalainen siirto.",
+ "数点の差は、読み直すたびの探索の揺れでも出ます。": " Muutaman pisteen ero voi johtua myös haun vaihtelusta jokaisessa uudessa analyysissä.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tässä tehtiin virhe (noin ${loss} pisteen menetys)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Virhe: noin ${loss} pisteen menetys",
+ "紫の点線がAIのおすすめの置き方です": "Violetti pisteviivaruutu näyttää tekoälyn suositteleman sijoituksen"
 }

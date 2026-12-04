@@ -322,5 +322,13 @@
  "公開先：": "Publicada em: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Não pode ser removida depois de enviada",
- "送る内容・使い道をくわしく": "O que é enviado e para que serve"
+ "送る内容・使い道をくわしく": "O que é enviado e para que serve",
+ "次の悪手へ進む": "Ir para o próximo erro grave",
+ "⚠ 次の悪手": "⚠ Próximo erro grave",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Erros graves nesta partida: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Uma perda de cerca de 10 pontos ou mais é um erro grave; de cerca de 5 ou mais, uma jogada duvidosa.",
+ "数点の差は、読み直すたびの探索の揺れでも出ます。": " Uma diferença de poucos pontos também pode vir da variação da busca a cada nova análise.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Aqui houve um erro grave (cerca de ${loss} pontos perdidos)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Erro grave: cerca de ${loss} pontos perdidos",
+ "紫の点線がAIのおすすめの置き方です": "A casa pontilhada roxa mostra a colocação recomendada pela IA"
 }

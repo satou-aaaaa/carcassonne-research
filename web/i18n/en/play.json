@@ -322,5 +322,13 @@
  "公開先：": "Published on: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Cannot be removed after sending",
- "送る内容・使い道をくわしく": "What is sent and how it is used"
+ "送る内容・使い道をくわしく": "What is sent and how it is used",
+ "次の悪手へ進む": "Go to the next blunder",
+ "⚠ 次の悪手": "⚠ Next blunder",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Blunders in this game: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "A loss of about 10+ points counts as a blunder, about 5+ as dubious.",
+ "数点の差は、読み直すたびの探索の揺れでも出ます。": " A gap of a few points can also come from search noise each time the AI re-analyzes.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ This was a blunder (about ${loss} points lost)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: about ${loss} points lost",
+ "紫の点線がAIのおすすめの置き方です": "The purple dotted square shows the AI's recommended placement"
 }

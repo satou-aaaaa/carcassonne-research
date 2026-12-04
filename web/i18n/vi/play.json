@@ -322,5 +322,13 @@
  "公開先：": "Công khai tại: ",
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Đã gửi thì không xóa được",
- "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì"
+ "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì",
+ "次の悪手へ進む": "Đến nước hỏng tiếp theo",
+ "⚠ 次の悪手": "⚠ Nước hỏng tiếp theo",
+ "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Số nước hỏng trong ván này: ${bads.length}",
+ "損が約10点以上を悪手、約5点以上を疑問手としています。": "Mất khoảng 10 điểm trở lên là nước hỏng, khoảng 5 điểm trở lên là nước đáng ngờ.",
+ "数点の差は、読み直すたびの探索の揺れでも出ます。": " Chênh lệch vài điểm cũng có thể do tìm kiếm dao động mỗi lần phân tích lại.",
+ "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Đây là nước hỏng (mất khoảng ${loss} điểm)",
+ "⚠ 悪手: 約${loss}点の損": "⚠ Nước hỏng: mất khoảng ${loss} điểm",
+ "紫の点線がAIのおすすめの置き方です": "Ô viền chấm tím là cách đặt AI đề xuất"
 }
