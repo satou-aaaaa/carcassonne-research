@@ -323,6 +323,7 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Đã gửi thì không xóa được",
  "送る内容・使い道をくわしく": "Gửi những gì và dùng để làm gì",
+ "理由: ${a.why}": "Lý do: ${a.why}",
  "次の悪手へ進む": "Đến nước hỏng tiếp theo",
  "⚠ 次の悪手": "⚠ Nước hỏng tiếp theo",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Số nước hỏng trong ván này: ${bads.length}",

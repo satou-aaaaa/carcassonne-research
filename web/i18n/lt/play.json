@@ -323,6 +323,7 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Išsiuntus ištrinti nebegalima",
  "送る内容・使い道をくわしく": "Kas siunčiama ir kam naudojama",
+ "理由: ${a.why}": "Kodėl: ${a.why}",
  "次の悪手へ進む": "Į kitą šiurkščią klaidą",
  "⚠ 次の悪手": "⚠ Kita šiurkšti klaida",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Šiurkščių klaidų šioje partijoje: ${bads.length}",

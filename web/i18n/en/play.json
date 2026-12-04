@@ -323,6 +323,7 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Cannot be removed after sending",
  "送る内容・使い道をくわしく": "What is sent and how it is used",
+ "理由: ${a.why}": "Why: ${a.why}",
  "次の悪手へ進む": "Go to the next blunder",
  "⚠ 次の悪手": "⚠ Next blunder",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Blunders in this game: ${bads.length}",

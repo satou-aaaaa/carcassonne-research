@@ -323,6 +323,7 @@
  "（CC BY 4.0）": " (CC BY 4.0)",
  "送ったあとは消せません": "Po odoslaní ju nemožno vymazať",
  "送る内容・使い道をくわしく": "Čo sa odosiela a na čo",
+ "理由: ${a.why}": "Prečo: ${a.why}",
  "次の悪手へ進む": "Na ďalšiu hrubú chybu",
  "⚠ 次の悪手": "⚠ Ďalšia hrubá chyba",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Hrubé chyby v tejto partii: ${bads.length}",
