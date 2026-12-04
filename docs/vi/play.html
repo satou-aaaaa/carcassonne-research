@@ -326,7 +326,8 @@
     /* 盤とThao tác欄（Điểm・Mảnh vừa rút）で1画面に収める。高さはThao tác欄に合わせて画面側で決める */
     #stage { height:calc(100vh - var(--barh, 220px)); height:calc(100dvh - var(--barh, 220px)); min-height:240px; flex:none; display:flex; flex-direction:column; }
     /* 案内文は2行の高さに決める（行数が変わると盤が上下に動き、押そうとしたマスが指の下からずれる） */
-    #turnBar { padding:4px 10px; min-height:0; height:auto; gap:8px; border-top-width:3px; }
+    /* 高さは決めておく（仮置き中に「Xác nhận đặt」が出ても帯の高さが変わらず、盤が動かない） */
+    #turnBar { padding:4px 10px; min-height:0; height:56px; gap:8px; border-top-width:3px; }
     /* スマホは案内文を2行に収めるため札（Lượt của bạn）は出さない。手番は帯の色・札の枠・札の中のタイルで分かる */
     #turnTag { display:none !important; }
     #turnActs { display:none; }
