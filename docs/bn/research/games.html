@@ -80,6 +80,7 @@ h3 { font-size: 17px; margin: 8px 0 0; }
 .bar { display: grid; grid-template-columns: minmax(0, 15em) 1fr auto; gap: 10px; align-items: center; font-size: 14.5px; }
 .bar .track { display: block; height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .bar .fill { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+.bar .fill.ai { opacity: .45; }
 .bar .v { font-family: var(--font-num); font-size: 14px; min-width: 4.5em; text-align: right; }
 .lead { font-weight: 700; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -132,6 +133,9 @@ details.fold > .body { display: grid; gap: 14px; padding-block: 4px 18px; }
 @media (min-width: 1000px) {
   .cols { width: min(1140px, calc(100vw - 48px)); margin-inline-start: calc((min(760px, 100vw - 32px) - min(1140px, 100vw - 48px)) / 2); display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
   .cols .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+  /* 横の欄（360px）では、棒グラフを見出しの下に置いて棒の長さを見えるようにする */
+  .cols .side .bar { grid-template-columns: 1fr auto; }
+  .cols .side .bar .track { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 999px) { .side { margin-top: 24px; } }
 
@@ -430,7 +434,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       $("fDeep").textContent = `${d.games}টি খেলায় মানুষ ${d.human_wins}টি জিতেছে; মানুষের দিক থেকে গড় ব্যবধান ${sign}${d.margin} পয়েন্ট। পয়েন্টের উৎসে সবচেয়ে বড় ব্যবধান ছিল ${KIND[d.gap_kind]}-এ। ভুল চাল শুরুতে ${d.bad_rate.early}%, মাঝে ${d.bad_rate.middle}% এবং শেষে ${d.bad_rate.late}%; সবচেয়ে সাধারণ ধরন ছিল “${CAT[d.top_cat]}”।`;
       const vmax = Math.max(...Object.values(d.points).flat());
       $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
-        bar(`${KIND[k]} (মানুষ)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+        bar(`${KIND[k]} (মানুষ)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`).replace('class="fill"', 'class="fill ai"')).join("");
       $("fDeepBox").hidden = false;
     }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
