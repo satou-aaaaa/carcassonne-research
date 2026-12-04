@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>各阶段的失误比例</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>与 Sharakussonne（最强的 AI）的对局</h3>
+  <p id="fDeep"></p>
+  <p class="note">每局各得分来源的分数（人与 AI，含终局计分）</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>损失最大的着法（点击从该步之前开始回放）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>寻找AI的弱点</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves}步`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games} 局中人赢了 ${d.human_wins} 局，从人的角度看平均分差为 ${sign}${d.margin} 分。各得分来源中差距最大的是${KIND[d.gap_kind]}。坏棋在开局占 ${d.bad_rate.early}%、中盘占 ${d.bad_rate.middle}%、终盘占 ${d.bad_rate.late}%，最常见的类型是“${CAT[d.top_cat]}”。`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (人)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `约损失${w.loss}分`, `第${w.ply}步 · ${CAT[w.cat]}（玩家：${meeple(w.mine)} / AI：${meeple(w.best)}）`)).join("");
     $("fAi").textContent = `玩家胜：${n}局中${s.human_wins}局。玩家下完某步后AI估值大幅下降的场面，是AI可能低估了该着法的候选。我们就从这里寻找AI的弱点。`;

@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Klaidų dalis pagal partijos etapą</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partijos prieš Sharakussonne (stipriausią DI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Taškai pagal šaltinį per partiją (žmogus ir DI, įskaitant galutinį skaičiavimą)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Brangiausiai kainavę ėjimai (bakstelėkite, kad peržiūrėtumėte nuo prieš pat ėjimą)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>DI silpnųjų vietų paieška</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ėj.`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `Per ${d.games} partijas žmogus laimėjo ${d.human_wins}; vidutinis skirtumas žmogaus požiūriu buvo ${sign}${d.margin} taško. Didžiausias skirtumas pagal taškų šaltinį: ${KIND[d.gap_kind]}. Klaidos sudarė ${d.bad_rate.early} % ėjimų pradžioje, ${d.bad_rate.middle} % viduryje ir ${d.bad_rate.late} % pabaigoje; dažniausia rūšis – „${CAT[d.top_cat]}“.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (žmogus)`, h, vmax, `${h}`) + bar(`${KIND[k]} (DI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `prarasta apie ${w.loss} tšk.`, `${w.ply} ėjimas · ${CAT[w.cat]} (žmogus: ${meeple(w.mine)} / DI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Žmogaus pergalės: ${s.human_wins} iš ${n} partijų. Pozicijos, kuriose po žmogaus ėjimo DI įvertis smarkiai krito, yra kandidatės, kur DI nuvertino tą ėjimą. Čia ieškome DI silpnųjų vietų.`;

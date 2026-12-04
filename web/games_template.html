@@ -188,6 +188,12 @@ __NAV__
   <div class="bars" id="fCats"></div>
   <h3>時期ごとの悪手の割合</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>シャラクソンヌ（いちばん強いAI）との対局</h3>
+  <p id="fDeep"></p>
+  <p class="note">1局あたりの得点源（人とAI、終局の得点も含む）</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>大きく損した手（押すとその手の直前から再生）</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AIの弱点を探す</h3>
@@ -353,6 +359,16 @@ __SUPPORT__
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves}手`)).join("");
+    // シャラクソンヌと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games}局で人の勝ちは${d.human_wins}局、人から見た1局の平均の点差は${sign}${d.margin}点でした。得点源でいちばん差がついたのは${KIND[d.gap_kind]}です。悪手の割合は序盤${d.bad_rate.early}%・中盤${d.bad_rate.middle}%・終盤${d.bad_rate.late}%で、いちばん多い種類は「${CAT[d.top_cat]}」でした。`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]}（人）`, h, vmax, `${h}点`) + bar(`${KIND[k]}（AI）`, a, vmax, `${a}点`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `約${w.loss}点の損`, `${w.ply}手目・${CAT[w.cat]}（人: ${meeple(w.mine)} / AI: ${meeple(w.best)}）`)).join("");
     $("fAi").textContent = `人の勝ち: ${s.human_wins}局（${n}局中）。人の手のあとにAIの見積もりが大きく下がった場面は、AIが人の手の価値を低く見ていた候補です。ここからAIの弱点を探します。`;

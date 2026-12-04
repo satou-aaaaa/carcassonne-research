@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Podiel chýb podľa fázy partie</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Hry proti Sharakussonne (najsilnejšia AI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Body podľa zdroja na hru (človek a AI, vrátane záverečného bodovania)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Najdrahšie ťahy (ťuknutím prehráte od pozície tesne pred ťahom)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Hľadanie slabín AI</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ťahov`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `V ${d.games} hrách človek vyhral ${d.human_wins}; priemerný rozdiel z pohľadu človeka bol ${sign}${d.margin} bodu. Najväčší rozdiel podľa zdroja bodov bol pri: ${KIND[d.gap_kind]}. Chyby tvorili ${d.bad_rate.early} % ťahov na začiatku, ${d.bad_rate.middle} % v strede a ${d.bad_rate.late} % na konci hry; najčastejší druh bol „${CAT[d.top_cat]}“.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (človek)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `strata asi ${w.loss} bodov`, `ťah ${w.ply} · ${CAT[w.cat]} (človek: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Výhry človeka: ${s.human_wins} z ${n} partií. Pozície, v ktorých odhad AI po ťahu človeka prudko klesol, sú kandidáti, kde AI ten ťah podcenila. Práve tu hľadáme slabiny AI.`;

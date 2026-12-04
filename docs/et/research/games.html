@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Vigade osakaal mängu etapi järgi</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Mängud Sharakussonne vastu (kõige tugevam TI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Punktid allika järgi mängu kohta (inimene ja TI, koos lõpparvestusega)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Kõige kulukamad käigud (puuduta, et vaadata vahetult enne käiku)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>TI nõrkade kohtade otsimine</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} käiku`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games} mängus võitis inimene ${d.human_wins}; keskmine vahe inimese poolt vaadates oli ${sign}${d.margin} punkti. Suurim vahe punktiallika järgi oli: ${KIND[d.gap_kind]}. Vead moodustasid ${d.bad_rate.early}% käikudest alguses, ${d.bad_rate.middle}% keskel ja ${d.bad_rate.late}% lõpus; kõige sagedasem liik oli „${CAT[d.top_cat]}”.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (inimene)`, h, vmax, `${h}`) + bar(`${KIND[k]} (TI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `umbes ${w.loss} punkti kaotatud`, `käik ${w.ply} · ${CAT[w.cat]} (inimene: ${meeple(w.mine)} / TI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Inimene võitis ${s.human_wins} mängu ${n}-st. Seisud, kus TI hinnang langes pärast inimese käiku järsult, on kandidaadid, kus TI alahindas seda käiku. Siit otsime TI nõrku kohti.`;

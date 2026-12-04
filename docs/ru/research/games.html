@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Доля ошибок по фазам партии</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Партии против Sharakussonne (самого сильного ИИ)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Очки по источникам за партию (человек и ИИ, включая финальный подсчёт)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Самые дорогие ходы (нажмите, чтобы смотреть с хода перед ошибкой)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Ищем слабые места ИИ</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ход.`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `В ${d.games} партиях человек выиграл ${d.human_wins}; средняя разница со стороны человека — ${sign}${d.margin} очка. Самый большой разрыв по источнику очков — ${KIND[d.gap_kind]}. Ошибки составили ${d.bad_rate.early}% ходов в дебюте, ${d.bad_rate.middle}% в миттельшпиле и ${d.bad_rate.late}% в эндшпиле; чаще всего — «${CAT[d.top_cat]}».`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (человек)`, h, vmax, `${h}`) + bar(`${KIND[k]} (ИИ)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `потеряно около ${w.loss} очк.`, `ход ${w.ply} · ${CAT[w.cat]} (человек: ${meeple(w.mine)} / ИИ: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Побед человека: ${s.human_wins} из ${n}. Позиции, где оценка ИИ резко падала после хода человека, — кандидаты, где ИИ недооценил этот ход. Здесь мы и ищем слабые места ИИ.`;

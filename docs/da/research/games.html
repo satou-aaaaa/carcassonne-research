@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Andel af fejl efter fase i partiet</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Spil mod Sharakussonne (den stærkeste AI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Point pr. kilde pr. spil (menneske og AI, inklusive slutoptælling)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Dyreste træk (tryk for at genafspille fra lige før trækket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jagt efter AI’ens svagheder</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} træk`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `I ${d.games} spil vandt mennesket ${d.human_wins}; den gennemsnitlige forskel set fra menneskets side var ${sign}${d.margin} point. Den største forskel pr. pointkilde var ved ${KIND[d.gap_kind]}. Fejl udgjorde ${d.bad_rate.early} % af trækkene i åbningen, ${d.bad_rate.middle} % i midtspillet og ${d.bad_rate.late} % i slutspillet; den hyppigste slags var »${CAT[d.top_cat]}«.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (menneske)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ca. ${w.loss} point tabt`, `træk ${w.ply} · ${CAT[w.cat]} (menneske: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Mennesket vandt: ${s.human_wins} af ${n} partier. Stillinger, hvor AI’ens vurdering faldt kraftigt efter et menneskeligt træk, er kandidater til, at AI’en undervurderede trækket. Det er her, vi leder efter AI’ens svagheder.`;

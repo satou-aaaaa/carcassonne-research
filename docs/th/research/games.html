@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>สัดส่วนข้อผิดพลาดตามช่วงของเกม</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>เกมที่เล่นกับ Sharakussonne (AI ที่เก่งที่สุด)</h3>
+  <p id="fDeep"></p>
+  <p class="note">คะแนนตามแหล่งต่อเกม (คนและ AI รวมคะแนนตอนจบเกม)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>ตาที่เสียมากที่สุด (แตะเพื่อดูย้อนหลังจากก่อนตานั้น)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>ตามหาจุดอ่อนของ AI</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} ตา`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `ใน ${d.games} เกม คนชนะ ${d.human_wins} เกม ส่วนต่างเฉลี่ยจากฝั่งคนคือ ${sign}${d.margin} คะแนน แหล่งคะแนนที่ต่างกันมากที่สุดคือ${KIND[d.gap_kind]} ตาเดินที่พลาดคิดเป็น ${d.bad_rate.early}% ของตาเดินช่วงต้นเกม ${d.bad_rate.middle}% ช่วงกลางเกม และ ${d.bad_rate.late}% ช่วงท้ายเกม ประเภทที่พบบ่อยที่สุดคือ “${CAT[d.top_cat]}”`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (คน)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `เสียราว ${w.loss} แต้ม`, `ตาที่ ${w.ply} · ${CAT[w.cat]} (คน: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `คนชนะ: ${s.human_wins} จาก ${n} เกม สถานการณ์ที่ค่าประเมินของ AI ตกลงอย่างแรงหลังตาของคน คือจุดที่ AI อาจประเมินตานั้นต่ำเกินไป ตรงนี้คือที่ที่เราหาจุดอ่อนของ AI`;

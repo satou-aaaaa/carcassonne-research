@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Bahagian kesilapan mengikut peringkat permainan</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Permainan menentang Sharakussonne (AI paling kuat)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Mata mengikut sumber setiap permainan (manusia dan AI, termasuk pemarkahan akhir)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Langkah paling merugikan (ketik untuk main semula dari sebelum langkah itu)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Mencari kelemahan AI</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} langkah`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `Dalam ${d.games} permainan, manusia menang ${d.human_wins} kali; purata beza dari pihak manusia ialah ${sign}${d.margin} mata. Beza terbesar mengikut sumber mata ialah pada ${KIND[d.gap_kind]}. Kesilapan ialah ${d.bad_rate.early}% langkah di awal, ${d.bad_rate.middle}% di pertengahan dan ${d.bad_rate.late}% di akhir permainan; jenis paling kerap ialah "${CAT[d.top_cat]}".`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (manusia)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `kira-kira ${w.loss} mata hilang`, `langkah ${w.ply} · ${CAT[w.cat]} (manusia: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Manusia menang: ${s.human_wins} daripada ${n} permainan. Posisi yang anggaran AI jatuh mendadak selepas langkah manusia ialah calon di mana AI memandang rendah langkah itu. Di sinilah kami mencari kelemahan AI.`;

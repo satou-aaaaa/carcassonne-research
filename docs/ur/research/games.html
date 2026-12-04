@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>کھیل کے مرحلے کے لحاظ سے غلطیوں کا حصہ</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Sharakussonne (سب سے مضبوط AI) کے ساتھ کھیل</h3>
+  <p id="fDeep"></p>
+  <p class="note">فی کھیل ذریعے کے لحاظ سے پوائنٹس (انسان اور AI، کھیل کے آخر کی گنتی سمیت)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>سب سے مہنگی چالیں (چال سے ذرا پہلے سے ری پلے کے لیے دبائیں)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>اے آئی کی کمزوریوں کی تلاش</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} چالیں`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games} کھیلوں میں انسان نے ${d.human_wins} جیتے؛ انسان کی طرف سے اوسط فرق ${sign}${d.margin} پوائنٹس رہا۔ پوائنٹس کے ذریعے میں سب سے بڑا فرق ${KIND[d.gap_kind]} میں تھا۔ غلط چالیں شروع میں ${d.bad_rate.early}%، درمیان میں ${d.bad_rate.middle}% اور آخر میں ${d.bad_rate.late}% تھیں؛ سب سے عام قسم “${CAT[d.top_cat]}” تھی۔`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (انسان)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `تقریباً ${w.loss} پوائنٹس کا نقصان`, `چال ${w.ply} · ${CAT[w.cat]} (انسان: ${meeple(w.mine)} / اے آئی: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `انسان کی جیت: ${n} میں سے ${s.human_wins} کھیل۔ وہ پوزیشنیں جہاں انسانی چال کے بعد اے آئی کا اندازہ تیزی سے گرا، ایسے امیدوار ہیں جہاں اے آئی نے اس چال کی قدر کم لگائی۔ یہیں ہم اے آئی کی کمزوریاں تلاش کرتے ہیں۔`;

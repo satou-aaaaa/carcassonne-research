@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Parte dos erros por fase da partida</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partidas contra Sharakussonne (a IA mais forte)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Pontos por fonte em cada partida (humano e IA, incluindo a pontuação final)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Jogadas mais caras (toque para rever a partir de logo antes da jogada)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Procurando os pontos fracos da IA</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} jogadas`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `Em ${d.games} partidas o humano venceu ${d.human_wins}; a diferença média do lado humano foi de ${sign}${d.margin} pontos. A maior diferença por fonte de pontos foi em ${KIND[d.gap_kind]}. Os erros foram ${d.bad_rate.early}% das jogadas na abertura, ${d.bad_rate.middle}% no meio do jogo e ${d.bad_rate.late}% no final, e o tipo mais comum foi “${CAT[d.top_cat]}”.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (humano)`, h, vmax, `${h}`) + bar(`${KIND[k]} (IA)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `cerca de ${w.loss} pontos perdidos`, `jogada ${w.ply} · ${CAT[w.cat]} (pessoa: ${meeple(w.mine)} / IA: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Vitórias humanas: ${s.human_wins} de ${n} partidas. Posições em que a estimativa da IA caiu bruscamente depois de uma jogada humana são candidatas a casos em que a IA subestimou aquela jogada. É aqui que procuramos os pontos fracos da IA.`;

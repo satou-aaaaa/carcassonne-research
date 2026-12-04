@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>نسبة الأخطاء حسب مرحلة اللعب</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>المباريات ضد Sharakussonne (أقوى ذكاء اصطناعي)</h3>
+  <p id="fDeep"></p>
+  <p class="note">النقاط حسب المصدر في كل مباراة (الإنسان والذكاء الاصطناعي، مع احتساب نهاية اللعبة)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>أكثر النقلات كلفة (اضغط لإعادة المشاهدة من قبل النقلة مباشرة)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>البحث عن نقاط ضعف الذكاء الاصطناعي</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} نقلة`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `في ${d.games} مباراة فاز الإنسان بـ ${d.human_wins}؛ وكان متوسط الفارق من جهة الإنسان ${sign}${d.margin} نقطة. أكبر فارق حسب مصدر النقاط كان في ${KIND[d.gap_kind]}. شكّلت الأخطاء ${d.bad_rate.early}% من النقلات في البداية و${d.bad_rate.middle}% في المنتصف و${d.bad_rate.late}% في النهاية؛ وأكثر الأنواع شيوعًا «${CAT[d.top_cat]}».`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (الإنسان)`, h, vmax, `${h}`) + bar(`${KIND[k]} (الذكاء الاصطناعي)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `نحو ${w.loss} نقطة مفقودة`, `النقلة ${w.ply} · ${CAT[w.cat]} (الإنسان: ${meeple(w.mine)} / الذكاء الاصطناعي: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `فوز الإنسان: ${s.human_wins} من ${n} مباراة. المواقف التي هبط فيها تقدير الذكاء الاصطناعي بشدة بعد نقلة بشرية هي مواضع محتملة استهان فيها الذكاء الاصطناعي بتلك النقلة. وهنا نبحث عن نقاط ضعفه.`;

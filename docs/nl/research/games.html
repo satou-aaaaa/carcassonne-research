@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Aandeel fouten per spelfase</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partijen tegen Sharakussonne (de sterkste AI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Punten per bron per partij (mens en AI, inclusief eindtelling)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Duurste zetten (tik om terug te kijken vanaf net voor de zet)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Op zoek naar de zwakke plekken van de AI</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} zetten`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `In ${d.games} partijen won de mens er ${d.human_wins}; het gemiddelde verschil vanuit de mens was ${sign}${d.margin} punten. Het grootste verschil per puntenbron zat bij ${KIND[d.gap_kind]}. Fouten waren ${d.bad_rate.early}% van de zetten in de opening, ${d.bad_rate.middle}% in het middenspel en ${d.bad_rate.late}% in het eindspel; het meest voorkomende soort was ‘${CAT[d.top_cat]}’.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (mens)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `ongeveer ${w.loss} punten verloren`, `zet ${w.ply} · ${CAT[w.cat]} (mens: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Mens wint: ${s.human_wins} van ${n} partijen. Posities waarin de inschatting van de AI na een menselijke zet sterk daalde, zijn kandidaten waarin de AI die zet onderschatte. Hier zoeken we naar de zwakke plekken van de AI.`;

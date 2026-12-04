@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>खेल के चरण के अनुसार गलतियों का हिस्सा</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Sharakussonne (सबसे मज़बूत AI) के साथ खेल</h3>
+  <p id="fDeep"></p>
+  <p class="note">प्रति खेल स्रोत के अनुसार अंक (इंसान और AI, खेल के अंत की गिनती सहित)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>सबसे महँगी चालें (चाल से ठीक पहले से रीप्ले के लिए दबाएँ)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>AI की कमज़ोरियों की खोज</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} चालें`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games} खेलों में इंसान ${d.human_wins} जीता; इंसान की ओर से औसत अंतर ${sign}${d.margin} अंक रहा। अंकों के स्रोत में सबसे बड़ा अंतर ${KIND[d.gap_kind]} में था। गलत चालें शुरुआत में ${d.bad_rate.early}%, बीच में ${d.bad_rate.middle}% और अंत में ${d.bad_rate.late}% थीं; सबसे आम प्रकार “${CAT[d.top_cat]}” था।`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (इंसान)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `लगभग ${w.loss} अंक का नुकसान`, `चाल ${w.ply} · ${CAT[w.cat]} (इंसान: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `इंसान की जीत: ${n} में से ${s.human_wins} खेल। जिन स्थितियों में इंसान की चाल के बाद AI का अनुमान तेज़ी से गिरा, वहाँ AI ने शायद उस चाल को कम आँका। यहीं हम AI की कमज़ोरियाँ खोजते हैं।`;

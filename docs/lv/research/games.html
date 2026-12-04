@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Kļūdu daļa pa spēles posmiem</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Spēles pret Sharakussonne (spēcīgāko MI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Punkti pēc avota vienā spēlē (cilvēks un MI, ieskaitot beigu punktus)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Dārgākie gājieni (pieskaries, lai atkārtotu no brīža pirms gājiena)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>MI vājo vietu meklēšana</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} gājieni`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `${d.games} spēlēs cilvēks uzvarēja ${d.human_wins}; vidējā starpība no cilvēka puses bija ${sign}${d.margin} punkti. Lielākā starpība pēc punktu avota bija: ${KIND[d.gap_kind]}. Kļūdas bija ${d.bad_rate.early}% gājienu sākumā, ${d.bad_rate.middle}% vidū un ${d.bad_rate.late}% beigās; biežākais veids bija “${CAT[d.top_cat]}”.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (cilvēks)`, h, vmax, `${h}`) + bar(`${KIND[k]} (MI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `zaudēti apmēram ${w.loss} punkti`, `${w.ply}. gājiens · ${CAT[w.cat]} (cilvēks: ${meeple(w.mine)} / MI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Cilvēka uzvaras: ${s.human_wins} no ${n} spēlēm. Pozīcijas, kur MI aplēse pēc cilvēka gājiena strauji kritās, ir kandidāti, kur MI par zemu novērtēja šo gājienu. Tieši tur meklējam MI vājās vietas.`;

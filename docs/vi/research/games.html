@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Tỉ lệ lỗi theo giai đoạn ván</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Các ván đấu với Sharakussonne (AI mạnh nhất)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Điểm theo nguồn mỗi ván (người và AI, gồm cả điểm cuối ván)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Những nước mất nhiều điểm nhất (chạm để xem lại từ ngay trước nước đó)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Tìm điểm yếu của AI</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} nước`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `Trong ${d.games} ván, người thắng ${d.human_wins} ván; chênh lệch trung bình tính từ phía người là ${sign}${d.margin} điểm. Nguồn điểm chênh lệch nhiều nhất là ${KIND[d.gap_kind]}. Nước sai chiếm ${d.bad_rate.early}% số nước ở đầu ván, ${d.bad_rate.middle}% ở giữa ván và ${d.bad_rate.late}% ở cuối ván; loại thường gặp nhất là “${CAT[d.top_cat]}”.`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (người)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `mất khoảng ${w.loss} điểm`, `nước ${w.ply} · ${CAT[w.cat]} (người: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Người thắng: ${s.human_wins} trên ${n} ván. Những thế cờ mà ước tính của AI tụt mạnh sau một nước của người là những trường hợp AI có thể đã đánh giá thấp nước đó. Đây là nơi chúng tôi tìm điểm yếu của AI.`;

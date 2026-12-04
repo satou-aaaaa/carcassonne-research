@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Share of mistakes by stage of the game</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Games against Sharakussonne (the strongest AI)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Points by source per game (human and AI, including end-of-game scoring)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Most costly moves (tap to replay from just before the move)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>Looking for the AI's weak spots</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} moves`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `In ${d.games} games the human won ${d.human_wins}; the average margin from the human's side was ${sign}${d.margin} points. The biggest gap by scoring source was in ${KIND[d.gap_kind]}. Mistakes made up ${d.bad_rate.early}% of moves in the opening, ${d.bad_rate.middle}% in the middle game and ${d.bad_rate.late}% in the endgame, and the most common kind was "${CAT[d.top_cat]}".`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (human)`, h, vmax, `${h}`) + bar(`${KIND[k]} (AI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `about ${w.loss} points lost`, `move ${w.ply} · ${CAT[w.cat]} (human: ${meeple(w.mine)} / AI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Human wins: ${s.human_wins} of ${n} games. Positions where the AI's estimate dropped sharply after a human move are candidates where the AI undervalued that move. This is where we look for the AI's weak spots.`;

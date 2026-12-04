@@ -251,6 +251,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="bars" id="fCats"></div>
   <h3>Andel feil etter fase i partiet</h3>
   <div class="bars" id="fPhases"></div>
+  <div id="fDeepBox" hidden>
+  <h3>Partier mot Sharakussonne (den sterkeste KI-en)</h3>
+  <p id="fDeep"></p>
+  <p class="note">Poeng per kilde per parti (menneske og KI, inkludert sluttelling)</p>
+  <div class="bars" id="fDeepPts"></div>
+  </div>
   <h3>Dyreste trekk (trykk for å spille av fra rett før trekket)</h3>
   <ol class="games" id="fWorst"></ol>
   <h3>På jakt etter KI-ens svake punkter</h3>
@@ -417,6 +423,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     const pmax = Math.max(...Object.values(s.by_phase).map(rate));
     $("fPhases").innerHTML = Object.entries(s.by_phase).map(([k, p]) =>
       bar(PHASE[k], rate(p), pmax, `${p.bad}/${p.moves} trekk`)).join("");
+    // Sharakussonneと対戦した局だけ（10局たまってから出す）
+    const d = s.deep;
+    if (d && d.trend) {
+      const sign = d.margin > 0 ? "+" : "";
+      $("fDeep").textContent = `I ${d.games} partier vant mennesket ${d.human_wins}; den gjennomsnittlige forskjellen fra menneskets side var ${sign}${d.margin} poeng. Størst forskjell per poengkilde var det for ${KIND[d.gap_kind]}. Feil utgjorde ${d.bad_rate.early} % av trekkene i åpningen, ${d.bad_rate.middle} % i midtspillet og ${d.bad_rate.late} % i sluttspillet; den vanligste typen var «${CAT[d.top_cat]}».`;
+      const vmax = Math.max(...Object.values(d.points).flat());
+      $("fDeepPts").innerHTML = Object.entries(d.points).map(([k, [h, a]]) =>
+        bar(`${KIND[k]} (menneske)`, h, vmax, `${h}`) + bar(`${KIND[k]} (KI)`, a, vmax, `${a}`)).join("");
+      $("fDeepBox").hidden = false;
+    }
     $("fWorst").innerHTML = s.worst.map(w => item(`../play.html#replay=${w.game}&ply=${w.ply - 1}`, `#${w.game}`,
       `omtrent ${w.loss} poeng tapt`, `trekk ${w.ply} · ${CAT[w.cat]} (menneske: ${meeple(w.mine)} / KI: ${meeple(w.best)})`)).join("");
     $("fAi").textContent = `Mennesket vant: ${s.human_wins} av ${n} partier. Stillinger der KI-ens anslag falt kraftig etter et menneskelig trekk, er kandidater der KI-en undervurderte det trekket. Det er her vi leter etter KI-ens svake punkter.`;
