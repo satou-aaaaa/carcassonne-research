@@ -1,0 +1,26 @@
+{
+ "cpu_count": 4,
+ "tokens": 64,
+ "ort_cpu": {
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "1": 73.1,
+  "8": 88.7,
+  "32": 92.5,
+  "128": 87.7,
+  "512": 83.8
+ },
+ "ort_cuda": {
+  "providers": [
+   "CUDAExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "1": 524.3,
+  "8": 1361.8,
+  "32": 1410.3,
+  "128": 1522.0,
+  "512": 1524.8
+ },
+ "torch": "error: KeyError: 'Reshape_1'"
+}

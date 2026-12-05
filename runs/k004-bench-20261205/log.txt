@@ -1,0 +1,56 @@
+[01:01:13] job: {"command": "pip install -q onnxruntime-gpu onnx onnx2torch && python scripts/deep_gpu_bench.py", "minutes": 30, "ref": "main", "accelerator": "NvidiaTeslaT4"}
+[01:01:13] $ nvidia-smi --query-gpu=name,memory.total --format=csv; nproc; free -g | head -2; df -h /kaggle/working | tail -1
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+4
+               total        used        free      shared  buff/cache   available
+Mem:              31           1          25           0           4          30
+/dev/loop2       20G  116K   20G   1% /kaggle/working
+[01:01:13] $ git clone --depth 1 --branch main https://github.com/satou-aaaaa/carcassonne-research.git /tmp/repo
+Cloning into '/tmp/repo'...
+[01:01:18] $ git log -1 --format='commit: %H %s'
+commit: b673d65dbfb93a973ddba14d233ebcf9740a6826 研究ノートに対シャラクソンヌ戦の分析を足す（R-040） (#392)
+[01:01:18] $ node --version
+v22.23.4
+[01:01:18] $ pip install -q onnxruntime-gpu onnx onnx2torch && python scripts/deep_gpu_bench.py
+CPUExecutionProvider 1 73.1 局面/秒
+CPUExecutionProvider 8 88.7 局面/秒
+CPUExecutionProvider 32 92.5 局面/秒
+CPUExecutionProvider 128 87.7 局面/秒
+CPUExecutionProvider 512 83.8 局面/秒
+[0;93m2026-12-05 01:02:15.267575376 [W:onnxruntime:, transformer_memcpy.cc:111 ApplyImpl] 4 Memcpy nodes are added to the graph main_graph for CUDAExecutionProvider. It might have negative impact on performance (including unable to run CUDA graph). Set session_options.log_severity_level=1 to see the detail logs before this message.[m
+[0;93m2026-12-05 01:02:15.269871647 [W:onnxruntime:, session_state.cc:1618 VerifyEachNodeIsAssignedToAnEp] Some nodes were not assigned to the preferred execution providers which may or may not have an negative impact on performance. e.g. ORT explicitly assigns shape related ops to CPU to improve perf.[m
+[0;93m2026-12-05 01:02:15.269897216 [W:onnxruntime:, session_state.cc:1620 VerifyEachNodeIsAssignedToAnEp] Rerunning with verbose output on a non-minimal build will show node assignments.[m
+CUDAExecutionProvider 1 524.3 局面/秒
+CUDAExecutionProvider 8 1361.8 局面/秒
+CUDAExecutionProvider 32 1410.3 局面/秒
+CUDAExecutionProvider 128 1522.0 局面/秒
+CUDAExecutionProvider 512 1524.8 局面/秒
+{
+ "cpu_count": 4,
+ "tokens": 64,
+ "ort_cpu": {
+  "providers": [
+   "CPUExecutionProvider"
+  ],
+  "1": 73.1,
+  "8": 88.7,
+  "32": 92.5,
+  "128": 87.7,
+  "512": 83.8
+ },
+ "ort_cuda": {
+  "providers": [
+   "CUDAExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "1": 524.3,
+  "8": 1361.8,
+  "32": 1410.3,
+  "128": 1522.0,
+  "512": 1524.8
+ },
+ "torch": "error: KeyError: 'Reshape_1'"
+}
+[01:02:43] 終わり exit_code=0

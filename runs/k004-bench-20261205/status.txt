@@ -1,0 +1,6 @@
+exit_code: 0
+where: kaggle NvidiaTeslaT4
+ref: main
+minutes_used: 1.5
+command: pip install -q onnxruntime-gpu onnx onnx2torch && python scripts/deep_gpu_bench.py
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/47458469328
