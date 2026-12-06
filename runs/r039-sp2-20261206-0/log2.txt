@@ -1,0 +1,9 @@
+seed 802000 75-93 1786s targets 32
+seed 802001 88-91 1753s targets 33
+seed 802002 104-92 1524s targets 29
+seed 802003 102-71 2159s targets 38
+seed 802004 100-98 1624s targets 28
+seed 802005 96-75 2066s targets 37
+seed 802006 119-88 1736s targets 33
+seed 802007 67-91 2006s targets 33
+seed 802008 75-119 2045s targets 35

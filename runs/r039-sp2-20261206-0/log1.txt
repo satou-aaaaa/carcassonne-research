@@ -1,0 +1,9 @@
+seed 801000 85-83 2080s targets 37
+seed 801001 112-99 1870s targets 35
+seed 801002 72-82 1731s targets 33
+seed 801003 91-82 1967s targets 37
+seed 801004 73-80 1833s targets 36
+seed 801005 110-72 1823s targets 30
+seed 801006 70-95 1931s targets 35
+seed 801007 111-95 2055s targets 42
+seed 801008 70-94 2164s targets 38
