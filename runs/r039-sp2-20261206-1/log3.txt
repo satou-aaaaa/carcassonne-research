@@ -1,0 +1,8 @@
+seed 813000 100-98 2167s targets 37
+seed 813001 91-65 2368s targets 40
+seed 813002 116-67 2143s targets 41
+seed 813003 99-114 1823s targets 36
+seed 813004 93-104 2481s targets 46
+seed 813005 89-110 1949s targets 35
+seed 813006 105-74 1908s targets 31
+seed 813007 91-92 2327s targets 41

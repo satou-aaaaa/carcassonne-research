@@ -1,0 +1,9 @@
+seed 810000 78-78 2153s targets 39
+seed 810001 91-120 2258s targets 37
+seed 810002 98-82 1889s targets 35
+seed 810003 108-103 1978s targets 38
+seed 810004 108-102 2086s targets 38
+seed 810005 99-95 2225s targets 40
+seed 810006 95-69 2017s targets 37
+seed 810007 78-73 1365s targets 25
+seed 810008 82-112 1979s targets 34
