@@ -1,0 +1,9 @@
+seed 913000 105-107 2042s targets 37
+seed 913001 111-76 1742s targets 31
+seed 913002 89-73 1991s targets 30
+seed 913003 101-68 2153s targets 38
+seed 913004 123-94 2414s targets 41
+seed 913005 87-86 1608s targets 26
+seed 913006 73-87 1704s targets 30
+seed 913007 102-88 1807s targets 30
+seed 913008 83-102 1693s targets 35

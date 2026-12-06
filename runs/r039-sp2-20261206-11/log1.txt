@@ -1,0 +1,9 @@
+seed 911000 65-96 1614s targets 24
+seed 911001 82-96 1922s targets 32
+seed 911002 55-65 1540s targets 25
+seed 911003 52-88 2016s targets 36
+seed 911004 98-98 2248s targets 39
+seed 911005 108-99 2156s targets 40
+seed 911006 105-104 2274s targets 40
+seed 911007 88-76 2200s targets 37
+seed 911008 106-95 1270s targets 23
