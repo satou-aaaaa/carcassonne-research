@@ -1,0 +1,12 @@
+seed 840000 83-75 1390s targets 30
+seed 840001 78-76 1464s targets 40
+seed 840002 92-75 1022s targets 28
+seed 840003 122-95 1359s targets 35
+seed 840004 95-82 1565s targets 43
+seed 840005 111-103 1306s targets 38
+seed 840006 75-64 1325s targets 34
+seed 840007 107-68 1331s targets 30
+seed 840008 112-67 1453s targets 33
+seed 840009 86-70 1509s targets 39
+seed 840010 62-96 1576s targets 41
+seed 840011 99-80 1285s targets 32
