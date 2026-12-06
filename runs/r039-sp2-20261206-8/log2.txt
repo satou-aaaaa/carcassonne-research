@@ -1,0 +1,13 @@
+seed 882000 61-77 1271s targets 38
+seed 882001 100-92 1497s targets 37
+seed 882002 95-60 1467s targets 37
+seed 882003 103-67 1539s targets 38
+seed 882004 88-95 1341s targets 36
+seed 882005 92-94 1292s targets 34
+seed 882006 84-97 1185s targets 33
+seed 882007 83-101 1376s targets 35
+seed 882008 90-106 1317s targets 33
+seed 882009 80-90 1424s targets 35
+seed 882010 87-92 1306s targets 35
+seed 882011 105-103 1465s targets 40
+seed 882012 88-108 1490s targets 37

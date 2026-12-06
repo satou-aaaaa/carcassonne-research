@@ -1,0 +1,12 @@
+seed 881000 79-82 1238s targets 32
+seed 881001 79-98 1814s targets 44
+seed 881002 99-83 1407s targets 37
+seed 881003 79-88 1327s targets 37
+seed 881004 87-62 1432s targets 36
+seed 881005 68-77 1164s targets 31
+seed 881006 84-91 1310s targets 33
+seed 881007 111-75 1658s targets 39
+seed 881008 73-80 1267s targets 34
+seed 881009 78-113 1347s targets 34
+seed 881010 91-93 1201s targets 27
+seed 881011 103-99 1602s targets 40
