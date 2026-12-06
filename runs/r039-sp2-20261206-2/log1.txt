@@ -1,0 +1,9 @@
+seed 821000 87-86 1896s targets 33
+seed 821001 76-50 1853s targets 29
+seed 821002 73-104 2150s targets 39
+seed 821003 110-127 1927s targets 40
+seed 821004 79-103 2218s targets 38
+seed 821005 90-79 1900s targets 34
+seed 821006 78-88 1832s targets 35
+seed 821007 98-109 2270s targets 43
+seed 821008 88-88 1665s targets 28
