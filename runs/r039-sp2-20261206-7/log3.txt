@@ -1,0 +1,6 @@
+seed 873000 82-63 3004s targets 34
+seed 873001 85-67 3360s targets 43
+seed 873002 72-72 2982s targets 35
+seed 873003 91-102 2495s targets 31
+seed 873004 54-63 3371s targets 41
+seed 873005 100-77 2705s targets 33
