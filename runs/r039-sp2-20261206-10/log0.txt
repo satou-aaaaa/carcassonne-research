@@ -1,0 +1,9 @@
+seed 900000 94-104 2010s targets 33
+seed 900001 90-82 1460s targets 24
+seed 900002 93-75 2138s targets 41
+seed 900003 90-99 2359s targets 42
+seed 900004 72-75 1737s targets 31
+seed 900005 64-106 1719s targets 27
+seed 900006 80-92 2044s targets 36
+seed 900007 102-101 1938s targets 31
+seed 900008 81-55 1860s targets 32

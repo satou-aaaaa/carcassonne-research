@@ -1,0 +1,8 @@
+seed 903000 102-75 2090s targets 34
+seed 903001 76-81 2150s targets 40
+seed 903002 101-88 1616s targets 26
+seed 903003 104-98 2315s targets 42
+seed 903004 109-72 2026s targets 38
+seed 903005 110-86 2145s targets 40
+seed 903006 105-70 2239s targets 41
+seed 903007 69-93 2110s targets 37

@@ -1,0 +1,9 @@
+seed 902000 88-74 2260s targets 41
+seed 902001 60-80 1812s targets 33
+seed 902002 64-83 1953s targets 35
+seed 902003 86-57 2054s targets 38
+seed 902004 82-86 2144s targets 37
+seed 902005 78-117 1891s targets 32
+seed 902006 94-69 1854s targets 32
+seed 902007 92-75 2160s targets 38
+seed 902008 95-91 1849s targets 28
