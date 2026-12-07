@@ -1,0 +1,8 @@
+seed 275 done: 0 candidates
+seed 277 done: 0 candidates
+seed 274 done: 0 candidates
+seed 276 done: 0 candidates
+seed 278 turn 4: gap 3.0
+seed 278 turn 14: gap 3.6
+seed 279 done: 0 candidates
+seed 278 done: 2 candidates
