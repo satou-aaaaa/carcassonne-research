@@ -565,7 +565,11 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
         if (b.width && b.right > dr + 1) over.push(`文字「${n.textContent.trim().slice(0, 24)}」(${n.parentElement.tagName.toLowerCase()}${n.parentElement.id ? "#" + n.parentElement.id : ""}) ${Math.round(b.width)}px`);
       }
       const kids = [...d.children].map((el) => `${el.id || el.tagName.toLowerCase()}:${el.scrollWidth}/${Math.round(el.getBoundingClientRect().width)}`).join(" ");
-      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")} [${kids}]`;
+      // 中身が自分の幅より広い部品のうち、いちばん内側のもの（どこで広がっているか）
+      const wideEls = [...d.querySelectorAll("*")].filter((el) => el.scrollWidth > el.clientWidth + 1 && el.clientWidth > 0);
+      const inner = wideEls.filter((el) => !wideEls.some((o) => o !== el && el.contains(o))).slice(0, 3)
+        .map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${typeof el.className === "string" && el.className ? "." + el.className.split(" ")[0] : ""}:${el.scrollWidth}/${el.clientWidth} [${[...el.children].map((c) => `${c.tagName.toLowerCase()}${c.id ? "#" + c.id : ""} ${Math.round(c.getBoundingClientRect().width)}`).slice(0, 6).join(", ")}]`);
+      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")} [${kids}] 内側: ${inner.join(" ; ")}`;
     }
     return "ok";
   });
