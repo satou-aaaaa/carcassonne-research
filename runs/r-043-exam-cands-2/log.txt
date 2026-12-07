@@ -1,0 +1,9 @@
+seed 214 turn 4: gap 2.7
+seed 214 turn 35: gap 5.6
+seed 215 done: 0 candidates
+seed 214 done: 2 candidates
+seed 213 done: 0 candidates
+seed 212 done: 0 candidates
+seed 216 turn 18: gap 3.6
+seed 216 done: 1 candidates
+seed 217 done: 0 candidates
