@@ -28,7 +28,12 @@ for want in ("iPhone 16", "iPhone 17", "iPhone"):
 sys.exit("no iPhone simulator")')
 xcrun simctl boot "$UDID" 2>/dev/null || true
 xcrun simctl bootstatus "$UDID" -b
-xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/diag/selftest.html?moves=$MOVES"
+# 起きた直後は Safari を開けずに時間切れになることがある（2026-12-07 の2回目）。間をおいて3回まで試す
+for i in 1 2 3; do
+  xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/diag/selftest.html?moves=$MOVES" && break
+  echo "::warning::シミュレーターで Safari を開けなかった（${i}回目）"
+  sleep $((i * 20))
+done
 
 # 10秒ごとに Safari の処理のメモリを測る（phys_footprint は iOS が強制終了の判断に使う値。取れなければ RSS）
 mem() {
