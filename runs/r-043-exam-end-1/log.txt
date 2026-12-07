@@ -1,0 +1,6 @@
+seed 304 turn 58: gap 4.3
+seed 307 turn 60: gap 9.5
+seed 306 done: 0 candidates
+seed 305 done: 0 candidates
+seed 307 done: 1 candidates
+seed 304 done: 1 candidates
