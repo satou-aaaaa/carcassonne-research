@@ -1,0 +1,5 @@
+seed 328 done: 0 candidates
+seed 330 turn 61: gap 4.7
+seed 331 done: 0 candidates
+seed 330 done: 1 candidates
+seed 329 done: 0 candidates
