@@ -1,0 +1,10 @@
+seed 206 turn 30: gap 4.1
+seed 208 done: 0 candidates
+seed 209 done: 0 candidates
+seed 206 done: 1 candidates
+seed 207 done: 0 candidates
+seed 210 turn 18: gap 3.7
+seed 210 turn 23: gap 3.1
+seed 210 turn 32: gap 4.5
+seed 211 done: 0 candidates
+seed 210 done: 3 candidates
