@@ -49,7 +49,7 @@ function loadPlaywright() {
   process.exit(2);
 }
 
-const VIEWPORTS = [
+let VIEWPORTS = [
   { name: "mobile", width: 390, height: 844, isMobile: true, hasTouch: true },
   { name: "pc", width: 1280, height: 800, isMobile: false, hasTouch: false },
 ];
@@ -793,20 +793,30 @@ async function main() {
         ]
   ).filter((_, i) => i % shardN === shardK);
 
-  const { chromium } = loadPlaywright();
+  const pw = loadPlaywright();
+  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-iphone ジョブ）。
+  // 2026-12-07「iPhone 16 だとエラーが多く対戦ページが動かない」は Chromium だけの点検では見つからなかった
+  const engine = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
+  const deviceName = args.includes("--device") ? args[args.indexOf("--device") + 1] : null;
+  if (deviceName) {
+    const d = pw.devices[deviceName] || pw.devices[deviceName.replace(/16/, "15")];
+    if (!d) throw new Error(`Playwright に端末 ${deviceName} がありません`);
+    const { defaultBrowserType, ...opts } = d;
+    VIEWPORTS = [{ name: deviceName.replace(/\s+/g, ""), width: d.viewport.width, height: d.viewport.height, isMobile: true, hasTouch: true, device: opts }];
+  }
   if (args.includes("--probe")) {
     // Playwright と Chromium が使えるかだけ確かめる（tests/test_ui.py が使う）
-    const b = await chromium.launch();
+    const b = await pw[engine].launch();
     await b.close();
     return;
   }
-  const browser = await chromium.launch();
+  const browser = await pw[engine].launch();
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
 
   // 言語の自動切り替え（初めて来た人。選んだ言語は localStorage に覚える）
-  for (const [locale, from, to] of !firstShard ? [] : [
+  for (const [locale, from, to] of !firstShard || deviceName ? [] : [
     ["en-US", "", "en/"],
     ["en-US", "learn/rules.html", "en/learn/rules.html"],
     ["ja-JP", "en/learn/quiz.html", "learn/quiz.html"],
@@ -848,7 +858,7 @@ async function main() {
     const ctxs = {};
     const ctxFor = async (locale) => {
       if (ctxs[locale]) return ctxs[locale];
-      const c = await browser.newContext({
+      const c = await browser.newContext(vp.device ? { ...vp.device, deviceScaleFactor: 1, locale } : {
         viewport: { width: vp.width, height: vp.height },
         isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
