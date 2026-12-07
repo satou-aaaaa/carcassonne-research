@@ -1,0 +1,9 @@
+seed 231 turn 40: gap 3.1
+seed 230 done: 0 candidates
+seed 232 done: 0 candidates
+seed 233 done: 0 candidates
+seed 231 done: 1 candidates
+seed 234 turn 39: gap 3.2
+seed 235 turn 39: gap 3.4
+seed 234 done: 1 candidates
+seed 235 done: 1 candidates
