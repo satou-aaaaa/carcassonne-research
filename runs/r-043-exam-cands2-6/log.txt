@@ -1,0 +1,8 @@
+seed 288 turn 9: gap 3.1
+seed 286 done: 0 candidates
+seed 287 done: 0 candidates
+seed 289 done: 0 candidates
+seed 288 done: 1 candidates
+seed 291 turn 18: gap 2.8
+seed 290 done: 0 candidates
+seed 291 done: 1 candidates
