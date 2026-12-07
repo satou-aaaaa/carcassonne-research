@@ -1,0 +1,5 @@
+finished: 2026-12-07T05:12Z
+exit_code: 0
+commit: 1de4748c825dec6452c1e9c16daba820f6fd3206
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/47754124253
+command: python scripts/make_puzzles.py --seeds $((300+${RESEARCH_OUT##*-}*4))-$((303+${RESEARCH_OUT##*-}*4)) --workers 4 --min-turn 58 --max-turn 66 --out $RESEARCH_OUT/cands.jsonl
