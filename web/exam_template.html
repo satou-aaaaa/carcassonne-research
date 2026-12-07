@@ -13,6 +13,7 @@
 __QUIZ_CSS__
 .top { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; margin-bottom: 10px; }
 .top a { color: var(--accent); }
+@media (pointer: coarse), (max-width: 760px) { .top a { display: inline-flex; align-items: center; min-height: 44px; } }
 .rules { margin: 0; padding-inline-start: 1.2em; }
 .rules li { margin: 2px 0; }
 .period { font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -29,6 +30,12 @@ __QUIZ_CSS__
 .pieces { display: flex; flex-wrap: wrap; gap: 6px; }
 .pieces .btn.sel { border-color: var(--ink); background: color-mix(in srgb, var(--gold) 25%, var(--surface)); }
 .stepnote { font-size: 13.5px; }
+/* 盤の説明の札は盤のマスに重なることがあるので、押しても下の盤に届くようにする */
+.legend { pointer-events: none; }
+canvas#board { max-height: 78vh; }
+/* スマホで盤が広い（終盤）と1マスが小さすぎて押せないので、1マス44px以上にして盤を指でずらして見る */
+.scroller { overflow: auto; max-height: 78vh; }
+@media (max-width: 860px) { .scroller { max-height: 50vh; } }
 main.noboard { display: block; max-width: 760px; }
 main.noboard .boardbox { display: none; }
 main.noboard > .card { margin-top: 0; }
@@ -52,7 +59,7 @@ main.noboard > .card { margin-top: 0; }
   </header>
   <main id="main">
     <div class="boardbox">
-      <canvas id="board" dir="ltr" aria-label="盤面"></canvas>
+      <div class="scroller" id="scroller"><canvas id="board" dir="ltr" aria-label="盤面"></canvas></div>
       <div class="legend" id="legend"></div>
     </div>
     <section class="card" id="card"></section>
@@ -102,13 +109,19 @@ function draw() {
   const P = PUZ[idx]; if (!P) return;
   const cells = [...cellsOf(P).keys()].map(k => k.split(",").map(Number));
   const e = bounds(P.board.map(b => [b.x, b.y]).concat(cells)), nx = e.x1 - e.x0 + 1.4, ny = e.y1 - e.y0 + 1.4;
+  cv.style.width = cv.style.height = cv.style.maxWidth = cv.style.maxHeight = "";
   cv.style.aspectRatio = `${Math.max(.8, Math.min(1.5, nx / ny))}`;
-  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1, W = r.width, H = r.height;
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  let W = r.width, H = r.height, s = Math.min(W / nx, H / ny, 110);
+  const MIN = 44, big = narrow() && s < MIN;
+  if (big) {  // 指で押せる大きさにして、はみ出した分は盤の枠の中でずらして見る
+    s = MIN; W = Math.max(r.width, nx * s); H = ny * s;
+    Object.assign(cv.style, {width: W + "px", height: H + "px", maxWidth: "none", maxHeight: "none", aspectRatio: "auto"});
+  }
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  const s = Math.min(W / nx, H / ny, 110);
   const ox = W/2 - (e.x0 + e.x1 + 1) * s / 2, oy = H/2 + (e.y0 + e.y1) * s / 2 - s/2;
-  geo = {s, ox, oy};
+  geo = {s, ox, oy, big};
   const L = x => ox + x*s, T = y => oy - y*s;
   for (const b of P.board) ctx.drawImage(tileCanvas(b.t, b.v), L(b.x), T(b.y), s, s);
   for (const m of P.meeples) {
@@ -141,7 +154,7 @@ function draw() {
       TileArt.shields(ctx, L(x), T(y), s, LIB[P.current].variants[v]);
     }
   }
-  $("legend").textContent = view ? view.label : !cur ? "点線のマスに置けます" : cur.step === 1 ? "同じマスをもう一度押すと回ります" : "丸い点を押すとミープルを置きます";
+  $("legend").textContent = view ? view.label : !cur ? (big ? "点線のマスに置けます（盤は指でずらせます）" : "点線のマスに置けます") : cur.step === 1 ? "同じマスをもう一度押すと回ります" : "丸い点を押すとミープルを置きます";
 }
 cv.addEventListener("click", ev => {
   const P = PUZ[idx]; if (!P || !geo || view || locked()) return;
@@ -170,7 +183,10 @@ function choosePiece(pc) { cur.piece = pc; draw(); renderActions(); }
 const NOW = Date.now(), OPEN = Date.parse(EX.open), CLOSE = Date.parse(EX.close);
 const phase = RES ? "results" : NOW < OPEN ? "before" : NOW < CLOSE ? "open" : "closed";
 const fmtDate = t => new Date(t).toLocaleString("ja-JP", {timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit"});
-$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・序盤と中盤の${PUZ.length}問・100点満点`;
+// 局面の段階（手数で分ける: 15手目まで序盤、40手目まで中盤、それより後は終盤）
+const stage = P => P.turn <= 15 ? "序盤" : P.turn <= 40 ? "中盤" : "終盤";
+const stageCount = ["序盤", "中盤", "終盤"].map(g => [g, PUZ.filter(p => stage(p) === g).length]).filter(([, n]) => n);
+$("sub").innerHTML = `受付 <span class="period">${fmtDate(OPEN)} 〜 ${fmtDate(CLOSE)}</span>（日本時間）・${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}・100点満点`;
 const HANDLE_KEY = "cc_handle", HANDLE_MAX = 16, NG_EN = DATA.ng_en, NG_JA = DATA.ng_ja;
 function cleanHandle(raw) {
   let s = String(raw || "").normalize("NFKC").replace(/[\p{C}]/gu, c => /[ \t\n]/.test(c) ? c : "");
@@ -213,7 +229,7 @@ function renderCover() {
   $("card").innerHTML = `<div class="eyebrow">${phase === "results" ? "結果発表" : "受験のきまり"}</div>
     <h2>${esc(EX.title)}</h2>${body}
     <ul class="rules">
-      <li>序盤・中盤の局面が${PUZ.length}問。AIと対戦するときと同じように、引いたタイルを置いて回し、ミープルを置いて答えます。</li>
+      <li>${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}の${PUZ.length}問。AIと対戦するときと同じように、引いたタイルを置いて回し、ミープルを置いて答えます。</li>
       <li>AIの一番の手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
       <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
       <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
@@ -242,7 +258,7 @@ function render() {
   document.documentElement.style.setProperty("--op", seatColor(op));
   const colorJa = p => p === 0 ? "赤" : "青";
   card.innerHTML = `
-    <div class="eyebrow">問題 ${idx + 1} / ${PUZ.length} ・ 第${P.turn}手 ・ 山札の残り ${P.deck_left}枚</div>
+    <div class="eyebrow"><span class="lvl${stage(P) === "終盤" ? " end" : stage(P) === "序盤" ? " easy" : ""}">${stage(P)}</span>問題 ${idx + 1} / ${PUZ.length} ・ 第${P.turn}手 ・ 山札の残り ${P.deck_left}枚</div>
     ${show ? `<h2>${esc(P.title)}</h2>` : ""}
     <p class="prompt"><b>あなたは${colorJa(me)}です。引いたタイルをどこに置き、ミープルをどうしますか？</b></p>
     <div class="situ">
@@ -380,7 +396,13 @@ function renderProgress() {
 }
 function go(i) {
   idx = i; cur = null; view = null;
-  render(); if (PUZ[idx]) draw();
+  render();
+  if (PUZ[idx]) {  // 盤がはみ出すときは、置けるマスのまん中が見えるようにずらす
+    draw();
+    const sc = $("scroller"), P = PUZ[idx], cs = P.moves.map(m => [m[0], m[1]]);
+    const b = bounds(cs), cx = geo.ox + ((b.x0 + b.x1 + 1) / 2) * geo.s, cy = geo.oy - ((b.y0 + b.y1 - 1) / 2) * geo.s;
+    sc.scrollLeft = cx - sc.clientWidth / 2; sc.scrollTop = cy - sc.clientHeight / 2;
+  }
   window.scrollTo({top: 0, behavior: "smooth"});
 }
 window.addEventListener("resize", () => { if (PUZ[idx]) draw(); });

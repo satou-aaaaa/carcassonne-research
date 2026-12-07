@@ -58,11 +58,14 @@ def test_points_and_grades():
 def test_exam_puzzles_have_every_legal_move_and_a_clear_answer():
     """問題の "moves" は局面で置けるすべての手で、正解は2番目の手より2点以上よい（際どい問題にしない）。"""
     assert len(EXAM["puzzles"]) == 10
+    # 序盤（15手目まで）・中盤（40手目まで）・終盤を混ぜる（satou 2026-12-07: 終盤も2問ほど）
+    turns = [p["turn"] for p in EXAM["puzzles"]]
+    assert min(turns) <= 15 and any(15 < t <= 40 for t in turns) and sum(t > 40 for t in turns) >= 2
     for p in EXAM["puzzles"]:
         st = State.new_game(p["seed"])
         for x, y, _t, v, pc in p["history"]:
             st.apply(Move(x, y, v, pc))
-        assert len(st.history) + 1 == p["turn"] <= 40
+        assert len(st.history) + 1 == p["turn"]
         assert {tuple(m) for m in st.legal_moves()} == {tuple(m["move"]) for m in p["moves"]}, p[
             "id"
         ]
