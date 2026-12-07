@@ -1,0 +1,11 @@
+seed 224 turn 24: gap 2.8
+seed 225 turn 31: gap 5.3
+seed 224 turn 35: gap 2.6
+seed 224 turn 37: gap 4.8
+seed 224 turn 39: gap 4.2
+seed 226 done: 0 candidates
+seed 225 done: 1 candidates
+seed 227 done: 0 candidates
+seed 224 done: 4 candidates
+seed 229 done: 0 candidates
+seed 228 done: 0 candidates
