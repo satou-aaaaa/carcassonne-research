@@ -1,0 +1,7 @@
+seed 324 turn 59: gap 6.5
+seed 326 done: 0 candidates
+seed 325 turn 60: gap 4.2
+seed 327 done: 0 candidates
+seed 325 done: 1 candidates
+seed 324 turn 61: gap 3.5
+seed 324 done: 2 candidates
