@@ -305,7 +305,7 @@
   // 閉じる・移るのは落ちたのではないので消す（落ちたときは pagehide が来ない）
   // 裏に回したときも消す（裏のタブは OS がメモリのために閉じることがあり、それは計算で落ちたのではない）
   if (root.addEventListener) root.addEventListener("pagehide", () => markDeepBusy(false));
-  if (root.document) root.document.addEventListener("visibilitychange", () => markDeepBusy(root.document.visibilityState === "visible" && deepJobs.size > 0));
+  if (root.document && root.document.addEventListener) root.document.addEventListener("visibilitychange", () => markDeepBusy(root.document.visibilityState === "visible" && deepJobs.size > 0));
   function deepSupport() {
     if (deepBroken || deepBlock) return Promise.resolve(false);
     if (!deepOk) deepOk = (async () => {

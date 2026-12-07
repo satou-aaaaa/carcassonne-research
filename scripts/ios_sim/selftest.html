@@ -20,6 +20,8 @@ if (sessionStorage.getItem("selftest_running")) log("reloaded", sessionStorage.g
     w.onerror = (m) => log("error", m);
     const gpu = !!(w.navigator.gpu && await w.navigator.gpu.requestAdapter());
     log("gpu", gpu);
+    log("ua", w.navigator.userAgent + " cores=" + w.navigator.hardwareConcurrency);
+    if (gpu) { const a = await w.navigator.gpu.requestAdapter(); log("adapter", JSON.stringify({ info: a.info && { vendor: a.info.vendor, architecture: a.info.architecture }, maxBuffer: a.limits.maxBufferSize, maxStorage: a.limits.maxStorageBufferBindingSize })); }
     await until(() => w.document.querySelector("#dlg[open]"), 30000);
     const opt = w.document.querySelector('#fLevel option[value="deep"]');
     log("deep_option", opt ? (opt.disabled ? "disabled" : "enabled") : "none");
@@ -29,10 +31,12 @@ if (sessionStorage.getItem("selftest_running")) log("reloaded", sessionStorage.g
     const b = $("btnRead"); if (b && !b.hidden) b.click();  // 勝率表示も出す（利用者の動画と同じ使い方）
     for (let k = 0; k < MOVES; k++) {
       sessionStorage.setItem("selftest_running", String(k));
+      const t0 = performance.now();
       await until(() => ev("G && G.board && (G.over || myTurn())"), 180000);
+      const aiMs = Math.round(performance.now() - t0);
       if (ev("G.over")) break;
       await sleep(1500);
-      log("move", `${k} level=${ev("lastForm && lastForm.level")} log=${(w.document.body.innerText.match(/小江戸くんが指します/) || ["-"])[0]}`);
+      log("move", `${k} ai_ms=${aiMs} level=${ev("lastForm && lastForm.level")} log=${(w.document.body.innerText.match(/小江戸くんが指します/) || ["-"])[0]}`);
       ev(`(() => { const ps = G.placements, p = ps[(${k} * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); })()`);
     }
     sessionStorage.removeItem("selftest_running");

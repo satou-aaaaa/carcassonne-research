@@ -854,7 +854,9 @@ async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) 
   });
   await page.goto(base + file, { waitUntil: "load" });
   if (await page.locator("#bugBar").count()) problems.push("エラーが無いのに不具合の帯が出ている");
-  await page.evaluate(() => setTimeout(() => { throw new Error("ui_check bug probe"); }, 0));
+  // ページのスクリプトのエラーとして起こす（Playwright の evaluate の中で投げると、WebKit ではファイル名が別物になり、
+  // ページのものと数えられない。Safari の実際のエラーはページのファイル名で届く）
+  await page.addScriptTag({ content: 'setTimeout(() => { throw new Error("ui_check bug probe"); }, 0);' });
   const bar = page.locator("#bugBar");
   await bar.waitFor({ timeout: 3000 }).catch(() => problems.push("エラーのあとに「不具合を送る」の帯が出ない"));
   if (!problems.length) {

@@ -242,6 +242,8 @@
   #endDlg[open] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
   #endDlg #nextBox { order:0; }
   #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  /* Safari は select の幅を一番長い選択肢（強さの説明）に合わせ、窓が横にはみ出した（2026-12-07 ui-iphone） */
+  #endDlg .ecol > *, #endDlg select { min-width:0; max-width:100%; }
   #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
   #endHead { grid-column:1 / -1; padding-right:40px; }
   #endHead .verdict { display:block; font-size:24px; font-weight:700; }
