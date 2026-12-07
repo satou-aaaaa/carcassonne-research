@@ -55,8 +55,8 @@
  "ほかの手とほぼ同じ評価で、迷うところ。": "Valorada gairebé igual que altres jugades: decisió ajustada.",
  "AIの考え: ${why}": "Raonament de la IA: ${why}",
  "先に引いたタイルを選んでください": "Primer tria la peça treta",
- "入力を始めていません": "No s'està introduint cap partida",
+ "入力を始めていません": "No s’està introduint cap partida",
  "最後まで入力済みです": "La partida ja està introduïda sencera",
- "そのタイルはもう残っていません": "No queden peces d'aquest tipus",
+ "そのタイルはもう残っていません": "No queden peces d’aquest tipus",
  "このタイルは今の盤に置ける場所がありません": "Aquesta peça no es pot col·locar enlloc del tauler"
 }

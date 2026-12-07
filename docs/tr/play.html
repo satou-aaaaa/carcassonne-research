@@ -450,7 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">Yeni oyun</button>
     <button id="btnRematch" hidden title="Aynı karo sırası: YZ ile başlayan ve ikinci oyuncuyu değiştirip yeniden oynayın"><span aria-hidden="true">🔁</span> Rövanş: aynı karolar, yerler değişir</button>
     <button id="btnOpenRec" type="button" hidden title="Biten bir oyunu ya da kaydedilmiş bir kaydı hamle hamle tekrar izle">Oyunu tekrar izle</button>
-    <button id="btnEdit" type="button" hidden title="BGA'da veya masada oynadığın bir oyunu hamle hamle yeniden kur ve YZ'ye sor">Oyun gir</button>
+    <button id="btnEdit" type="button" hidden title="BGA’da veya masada oynadığın bir oyunu hamle hamle yeniden kur ve YZ’ye sor">Oyun gir</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -470,8 +470,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div id="editPick" hidden><div class="head"><b>Çekilen karoyu seç</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="Çekilen karo"></div></div>
   <div id="editBar" hidden>
-    <div class="row"><button type="button" id="edReview" title="Girilen hamleleri, her birine YZ'nin notuyla oynat">Gözden geçir</button><button type="button" id="edReset" title="Girilen tüm hamleleri sil ve baştan başla">Baştan</button><button type="button" id="edClose">Girişi bitir</button></div>
-    <p class="note">BGA'da veya masada oynadığın bir oyunu burada hamle hamle yeniden kurabilirsin. Her turda çekilen karoyu seç ve sırası gelen oyuncu adına yerleştir. “İpucu” YZ'nin nereye koyacağını, “Gözden geçir” ise girilen her hamle için YZ'nin notunu gösterir. Yalnızca 2 kişilik temel oyun (genişleme ve nehir olmadan) desteklenir; her tarla tamamlanan her şehir için 3 puan verir. Girdiklerin yalnızca bu tarayıcıda kalır.</p>
+    <div class="row"><button type="button" id="edReview" title="Girilen hamleleri, her birine YZ’nin notuyla oynat">Gözden geçir</button><button type="button" id="edReset" title="Girilen tüm hamleleri sil ve baştan başla">Baştan</button><button type="button" id="edClose">Girişi bitir</button></div>
+    <p class="note">BGA’da veya masada oynadığın bir oyunu burada hamle hamle yeniden kurabilirsin. Her turda çekilen karoyu seç ve sırası gelen oyuncu adına yerleştir. “İpucu” YZ’nin nereye koyacağını, “Gözden geçir” ise girilen her hamle için YZ’nin notunu gösterir. Yalnızca 2 kişilik temel oyun (genişleme ve nehir olmadan) desteklenir; her tarla tamamlanan her şehir için 3 puan verir. Girdiklerin yalnızca bu tarayıcıda kalır.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -1919,7 +1919,7 @@ function refresh() {
     else if (G.edit.pick) setHint(`Sıra ${sideName(G.player)} oyuncusunda: listeden çekilen karoyu seç`);
     else if (pending && pending.stage === "meeple") setHint("Piyon koymak istediğiniz daireye dokunun. Piyonsuz: “Yok”");
     else if (pending) setHint(`Döndürmek için karoya dokunun. Uygunsa “Yerleştirmeyi onayla”ya dokunun${keys}`);
-    else setHint(`Sıra ${sideName(G.player)} oyuncusunda: karoyu koymak için yeşil bir kareye dokun (“İpucu” YZ'nin seçimini gösterir)`);
+    else setHint(`Sıra ${sideName(G.player)} oyuncusunda: karoyu koymak için yeşil bir kareye dokun (“İpucu” YZ’nin seçimini gösterir)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("YZ’nin sırası");

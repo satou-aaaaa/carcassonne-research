@@ -671,7 +671,7 @@
       if (this.S.sc[C.SC_OVER]) throw new Error("La partida ja està introduïda sencera");
       const left = FULL_BAG();
       for (const u of old.slice(0, k)) left.splice(left.indexOf(u), 1);
-      if (!left.includes(t)) throw new Error("No queden peces d'aquest tipus");
+      if (!left.includes(t)) throw new Error("No queden peces d’aquest tipus");
       this.picked = old.slice(0, k).concat([t]);
       this.setDeck();
       if (this.S.sc[C.SC_CUR] !== t || this.S.sc[C.SC_DRAW] !== k + 1) {
@@ -902,12 +902,12 @@
       return game.view();
     }
     if (path === "/api/edit_pick") {
-      if (!(game instanceof EditGame)) throw new Error("No s'està introduint cap partida");
+      if (!(game instanceof EditGame)) throw new Error("No s’està introduint cap partida");
       game.pick(body.tile);
       return game.view();
     }
     if (path === "/api/edit_record") {
-      if (!(game instanceof EditGame)) throw new Error("No s'està introduint cap partida");
+      if (!(game instanceof EditGame)) throw new Error("No s’està introduint cap partida");
       return game.record();
     }
     if (path === "/api/edit_close") {

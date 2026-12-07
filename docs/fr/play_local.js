@@ -682,7 +682,7 @@
       saveEdit(this);
     }
     async humanMove(x, y, v, piece) {
-      if (this.needPick()) throw new Error("Choisissez d'abord la tuile piochée");
+      if (this.needPick()) throw new Error("Choisissez d’abord la tuile piochée");
       this.human_seat = this.S.sc[C.SC_PL];
       await super.humanMove(x, y, v, piece);
       this.human_seat = this.S.sc[C.SC_PL];
@@ -691,7 +691,7 @@
     startAiJob() { return null; }
     async advanceAi() { /* 両方の手をHumainが置く */ }
     async requestHint() {
-      if (this.needPick()) throw new Error("Choisissez d'abord la tuile piochée");
+      if (this.needPick()) throw new Error("Choisissez d’abord la tuile piochée");
       await super.requestHint();
       saveEdit(this);
     }

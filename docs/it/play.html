@@ -450,7 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">Nuova partita</button>
     <button id="btnRematch" hidden title="Stesso ordine delle tessere: scambia primo e secondo giocatore con l’IA e rigioca"><span aria-hidden="true">🔁</span> Rivincita, stesse tessere, posti scambiati</button>
     <button id="btnOpenRec" type="button" hidden title="Rivedi mossa per mossa una partita finita o una registrazione salvata">Rivedi una partita</button>
-    <button id="btnEdit" type="button" hidden title="Ricostruire mossa per mossa una partita giocata su BGA o al tavolo e chiedere all'IA">Inserisci una partita</button>
+    <button id="btnEdit" type="button" hidden title="Ricostruire mossa per mossa una partita giocata su BGA o al tavolo e chiedere all’IA">Inserisci una partita</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -470,8 +470,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div id="editPick" hidden><div class="head"><b>Scegli la tessera pescata</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="Tessera pescata"></div></div>
   <div id="editBar" hidden>
-    <div class="row"><button type="button" id="edReview" title="Rivedere le mosse inserite con il voto dell'IA su ognuna">Rivedi</button><button type="button" id="edReset" title="Cancellare tutte le mosse inserite e ricominciare">Ricomincia</button><button type="button" id="edClose">Termina l'inserimento</button></div>
-    <p class="note">Ricostruisci mossa per mossa una partita giocata su BGA o al tavolo. A ogni turno scegli la tessera pescata e piazzala per il giocatore di turno. «Suggerimento» mostra dove giocherebbe l'IA, «Rivedi» mostra il voto dell'IA per ogni mossa inserita. È supportato solo il gioco base (senza espansioni né fiume) a 2 giocatori, con ogni campo che vale 3 punti per città completata. Le mosse inserite restano solo in questo browser.</p>
+    <div class="row"><button type="button" id="edReview" title="Rivedere le mosse inserite con il voto dell’IA su ognuna">Rivedi</button><button type="button" id="edReset" title="Cancellare tutte le mosse inserite e ricominciare">Ricomincia</button><button type="button" id="edClose">Termina l’inserimento</button></div>
+    <p class="note">Ricostruisci mossa per mossa una partita giocata su BGA o al tavolo. A ogni turno scegli la tessera pescata e piazzala per il giocatore di turno. «Suggerimento» mostra dove giocherebbe l’IA, «Rivedi» mostra il voto dell’IA per ogni mossa inserita. È supportato solo il gioco base (senza espansioni né fiume) a 2 giocatori, con ogni campo che vale 3 punti per città completata. Le mosse inserite restano solo in questo browser.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -1916,10 +1916,10 @@ function refresh() {
     setHint(`Replay: dopo la mossa ${G.replay.ply}. Usa ◀ ▶ per muoverti di una mossa alla volta`);
   } else if (G.edit) { res.hidden = true;
     if (busy) setHint("L’IA sta pensando…");
-    else if (G.edit.pick) setHint(`Tocca a ${sideName(G.player)}: scegli la tessera pescata dall'elenco`);
+    else if (G.edit.pick) setHint(`Tocca a ${sideName(G.player)}: scegli la tessera pescata dall’elenco`);
     else if (pending && pending.stage === "meeple") setHint("Tocca il cerchio dove vuoi un meeple. Per non piazzarlo, tocca «Nessuno»");
     else if (pending) setHint(`Tocca la tessera per ruotarla. Quando va bene, tocca «Conferma piazzamento»${keys}`);
-    else setHint(`Tocca a ${sideName(G.player)}: tocca una casella verde per piazzare la tessera («Suggerimento» mostra la scelta dell'IA)`);
+    else setHint(`Tocca a ${sideName(G.player)}: tocca una casella verde per piazzare la tessera («Suggerimento» mostra la scelta dell’IA)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("Turno dell’IA");

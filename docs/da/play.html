@@ -450,7 +450,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button class="primary" id="btnNew">Nyt parti</button>
     <button id="btnRematch" hidden title="Samme brikrækkefølge: byt første og anden spiller med AI’en og spil igen"><span aria-hidden="true">🔁</span> Omkamp, samme brikker, byttede pladser</button>
     <button id="btnOpenRec" type="button" hidden title="Genafspil et afsluttet parti eller en gemt protokol træk for træk">Genafspil et parti</button>
-    <button id="btnEdit" type="button" hidden title="Genopbyg træk for træk et parti, du spillede på BGA eller ved bordet, og spørg AI'en">Indtast et parti</button>
+    <button id="btnEdit" type="button" hidden title="Genopbyg træk for træk et parti, du spillede på BGA eller ved bordet, og spørg AI’en">Indtast et parti</button>
     <input id="recFile" type="file" accept=".json,application/json" hidden>
   </div>
   <div id="replayBar" hidden>
@@ -470,8 +470,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div id="editPick" hidden><div class="head"><b>Vælg den trukne brik</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="Trukket brik"></div></div>
   <div id="editBar" hidden>
-    <div class="row"><button type="button" id="edReview" title="Afspil de indtastede træk med AI'ens vurdering af hvert træk">Gennemgang</button><button type="button" id="edReset" title="Slet alle indtastede træk og begynd forfra">Forfra</button><button type="button" id="edClose">Afslut indtastning</button></div>
-    <p class="note">Her kan du genopbygge et parti, du spillede på BGA eller ved bordet, træk for træk. Vælg i hver tur den trukne brik, og læg den for den spiller, der var i tur. »Tip« viser, hvor AI'en ville lægge, og »Gennemgang« viser AI'ens vurdering af hvert indtastet træk. Kun grundspillet (uden udvidelser og flod) for 2 spillere understøttes, hvor hver mark giver 3 point pr. færdig by. Det, du indtaster, gemmes kun i denne browser.</p>
+    <div class="row"><button type="button" id="edReview" title="Afspil de indtastede træk med AI’ens vurdering af hvert træk">Gennemgang</button><button type="button" id="edReset" title="Slet alle indtastede træk og begynd forfra">Forfra</button><button type="button" id="edClose">Afslut indtastning</button></div>
+    <p class="note">Her kan du genopbygge et parti, du spillede på BGA eller ved bordet, træk for træk. Vælg i hver tur den trukne brik, og læg den for den spiller, der var i tur. »Tip« viser, hvor AI’en ville lægge, og »Gennemgang« viser AI’ens vurdering af hvert indtastet træk. Kun grundspillet (uden udvidelser og flod) for 2 spillere understøttes, hvor hver mark giver 3 point pr. færdig by. Det, du indtaster, gemmes kun i denne browser.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -1919,7 +1919,7 @@ function refresh() {
     else if (G.edit.pick) setHint(`${sideName(G.player)} er i tur: vælg den trukne brik på listen`);
     else if (pending && pending.stage === "meeple") setHint("Tryk på cirklen, hvor du vil have en følger. Uden følger: »Ingen«");
     else if (pending) setHint(`Tryk på brikken for at dreje den. Når den passer, tryk på »Bekræft placering«${keys}`);
-    else setHint(`${sideName(G.player)} er i tur: tryk på et grønt felt for at lægge brikken (»Tip« viser AI'ens valg)`);
+    else setHint(`${sideName(G.player)} er i tur: tryk på et grønt felt for at lægge brikken (»Tip« viser AI’ens valg)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("AI’ens tur");

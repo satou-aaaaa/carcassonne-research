@@ -153,7 +153,7 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* Introducció d'una partida（BGA や盤で遊んだ対局を並べ直す）: Peça tretaを選ぶ欄と、入力のAccions */
+  /* Introducció d’una partida（BGA や盤で遊んだ対局を並べ直す）: Peça tretaを選ぶ欄と、入力のAccions */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
   #editPick .head { font-size:13px; margin-bottom:4px; }
@@ -471,7 +471,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="editPick" hidden><div class="head"><b>Tria la peça treta</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="Peça treta"></div></div>
   <div id="editBar" hidden>
     <div class="row"><button type="button" id="edReview" title="Reproduir les jugades introduïdes amb la nota de la IA per a cadascuna">Revisió</button><button type="button" id="edReset" title="Esborrar totes les jugades introduïdes i tornar a començar">Torna a començar</button><button type="button" id="edClose">Acaba la introducció</button></div>
-    <p class="note">Aquí pots refer jugada a jugada una partida jugada a BGA o a taula. A cada torn, tria la peça treta i col·loca-la pel jugador que tenia el torn. «Pista» mostra on jugaria la IA i «Revisió» mostra la nota de la IA per a cada jugada introduïda. Només s'admet el joc bàsic (sense expansions ni riu) per a 2 jugadors, on cada prat dona 3 punts per ciutat acabada. El que introdueixis només es desa en aquest navegador.</p>
+    <p class="note">Aquí pots refer jugada a jugada una partida jugada a BGA o a taula. A cada torn, tria la peça treta i col·loca-la pel jugador que tenia el torn. «Pista» mostra on jugaria la IA i «Revisió» mostra la nota de la IA per a cada jugada introduïda. Només s’admet el joc bàsic (sense expansions ni riu) per a 2 jugadors, on cada prat dona 3 punts per ciutat acabada. El que introdueixis només es desa en aquest navegador.</p>
   </div>
   <div id="result" hidden></div>
   <div id="scoreSec">
@@ -632,7 +632,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=0c1874b30c"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=941d115ae6"></script>
+<script src="play_local.js?v=d307bcc99d"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1838,7 +1838,7 @@ function refresh() {
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "Repetició" : G.edit ? "Introducció d'una partida" : G.over ? "Partida acabada" : who === h ? "El vostre torn" : "Torn de la IA";
+  tag.textContent = G.replay ? "Repetició" : G.edit ? "Introducció d’una partida" : G.over ? "Partida acabada" : who === h ? "El vostre torn" : "Torn de la IA";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
@@ -1919,7 +1919,7 @@ function refresh() {
     else if (G.edit.pick) setHint(`Torn de ${sideName(G.player)}: tria de la llista la peça treta`);
     else if (pending && pending.stage === "meeple") setHint("Toqueu el cercle on voleu un seguidor. Per no col·locar-ne, toqueu «Cap»");
     else if (pending) setHint(`Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}`);
-    else setHint(`Torn de ${sideName(G.player)}: toca una casella verda per col·locar la peça («Pista» mostra l'elecció de la IA)`);
+    else setHint(`Torn de ${sideName(G.player)}: toca una casella verda per col·locar la peça («Pista» mostra l’elecció de la IA)`);
   } else { res.hidden = true;
     if (busy) setHint(thinkingText());
     else if (G.player !== h) setHint("Torn de la IA");
@@ -2518,7 +2518,7 @@ $("rpNext").onclick = () => { rpStop(); replayGoto(G.replay.ply + 1); };
 $("rpLast").onclick = () => { rpStop(); replayGoto(G.replay.total); };
 $("rpRange").oninput = e => { rpStop(); replayGoto(+e.target.value); };
 $("btnOpenRec").onclick = showRecent;
-// ---------- Introducció d'una partida（公開ページのみ。web/play_local.js の EditGame） ----------
+// ---------- Introducció d’una partida（公開ページのみ。web/play_local.js の EditGame） ----------
 // BGA や盤で遊んだ対局を一手ずつ並べ直し、「Pista」でAIの一手を聞き、「Revisió」でRepeticióにしてAIに採点させる
 function syncEdit() {
   const ed = G && G.edit;
@@ -2531,7 +2531,7 @@ function syncEdit() {
   LIB.forEach((t, i) => {
     const n = G.remaining[i] + (G.current === i ? 1 : 0);  // 選んだタイルも選び直せるように数える
     const b = document.createElement("button");
-    b.type = "button"; b.disabled = !n || busy; b.title = "S'ha tret aquesta peça"; b.className = G.current === i ? "on" : "";
+    b.type = "button"; b.disabled = !n || busy; b.title = "S’ha tret aquesta peça"; b.className = G.current === i ? "on" : "";
     const c = document.createElement("canvas"); c.width = c.height = 76; c.getContext("2d").drawImage(tileCanvas(i, 0), 0, 0, 76, 76);
     b.appendChild(c); b.appendChild(document.createTextNode("×" + n));
     b.onclick = () => editPick(i);
@@ -2643,7 +2643,7 @@ async function init() {
   $("btnOpenRec").hidden = $("btnEdit").hidden = !window.LOCAL_API;
   if (store.get("cc_rp_eval") === "0") $("rpEval").checked = false;
   if (await openFromHash()) return;
-  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: Introducció d'una partidaを開く
+  if (window.LOCAL_API && /^#edit$/.test(location.hash)) { await editOpen(); return; }  // play.html#edit: Introducció d’una partidaを開く
   const st = await api("/api/state");
   // シェアされたリンク（docs/share/ のカードのページ → play.html#new）から来たHumàには、Partida novaを始める画面を出す。
   // このブラウザに残る終わった対局（シェアしたHumàなら、その対局や履歴から開いたJugadesの山札の対局）は出さない。
