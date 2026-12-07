@@ -1,0 +1,5 @@
+seed 309 done: 0 candidates
+seed 308 done: 0 candidates
+seed 311 done: 0 candidates
+seed 310 turn 65: gap 4.1
+seed 310 done: 1 candidates
