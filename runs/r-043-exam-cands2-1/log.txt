@@ -1,0 +1,9 @@
+seed 259 turn 27: gap 2.8
+seed 259 turn 30: gap 2.8
+seed 256 done: 0 candidates
+seed 258 done: 0 candidates
+seed 257 done: 0 candidates
+seed 259 done: 2 candidates
+seed 260 turn 18: gap 3.7
+seed 261 done: 0 candidates
+seed 260 done: 1 candidates
