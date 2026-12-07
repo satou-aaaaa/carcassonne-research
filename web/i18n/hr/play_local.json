@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Oko ${d} bodova bolje nego bez sljedbenika.",
  "次によい手より約${d}点よい見込み。": "Oko ${d} bodova bolje od drugog najboljeg poteza.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ocijenjeno gotovo jednako kao drugi potezi – tijesan izbor.",
- "AIの考え: ${why}": "Razmišljanje AI-ja: ${why}"
+ "AIの考え: ${why}": "Razmišljanje AI-ja: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nije mogao raditi na ovom uređaju, pa od sada igra Koedo-kun"
 }

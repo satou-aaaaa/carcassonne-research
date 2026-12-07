@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que não colocar meeple.",
  "次によい手より約${d}点よい見込み。": "Cerca de ${d} pontos melhor que a segunda melhor jogada.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Avaliada quase igual a outras jogadas: escolha apertada.",
- "AIの考え: ${why}": "Raciocínio da IA: ${why}"
+ "AIの考え: ${why}": "Raciocínio da IA: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "A Sharakussonne não conseguiu funcionar neste dispositivo, por isso a partir daqui joga Koedo-kun"
 }

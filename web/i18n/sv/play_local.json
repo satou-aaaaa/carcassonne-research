@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Cirka ${d} poäng bättre än att inte placera någon meeple.",
  "次によい手より約${d}点よい見込み。": "Cirka ${d} poäng bättre än det näst bästa draget.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Bedöms ungefär som andra drag – ett jämnt val.",
- "AIの考え: ${why}": "AI:ns tanke: ${why}"
+ "AIの考え: ${why}": "AI:ns tanke: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kunde inte köras på den här enheten, så Koedo-kun spelar härifrån"
 }

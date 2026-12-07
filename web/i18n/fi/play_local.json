@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin ilman seuraajaa.",
  "次によい手より約${d}点よい見込み。": "Noin ${d} pistettä parempi kuin toiseksi paras siirto.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Arvioitu lähes samaksi kuin muut siirrot – tiukka valinta.",
- "AIの考え: ${why}": "Tekoälyn ajatus: ${why}"
+ "AIの考え: ${why}": "Tekoälyn ajatus: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Koedo-kun"
 }

@@ -343,6 +343,41 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
 //   - 案内文の行数が変わるたびに盤が上下に動く（押そうとしたマスが指の下からずれる）／案内文が切れる
 //   - 読み込み直す（スマホでアプリを切り替えるとよく起きる）と、途中の対局が消える
 const MID_TURNS = 24;
+// シャラクソンヌ（WebGPU の網）を動かせない端末でも対局が止まらない（2026-12-07 iPhone 16 で「エラーが多く動かない」）。
+// 画面では WebGPU があるように見せ、Worker の中では失敗させる（iOS の Safari で起きたことの再現）。
+// AIの手は小江戸くんで出て、エラーの窓（alert）は出ず、棋譜の欄に替えたことの1行が出る
+async function exerciseDeepFallback(browser, base, file) {
+  const problems = [];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file) });
+  await ctx.addInitScript(() => {
+    Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
+  });
+  await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
+    r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "WebGPU is not available in the worker" });' }));
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  page.on("dialog", (d) => { problems.push(`エラーの窓が出た: ${d.message().slice(0, 120)}`); d.dismiss().catch(() => {}); });
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  const hasDeep = await page.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !!o && !o.disabled; });
+  if (!hasDeep) { await ctx.close(); return problems; }  // シャラクソンヌの無い版
+  await page.evaluate(() => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = "deep"; $("fCoach").checked = true; });
+  await page.locator("#dlg button.primary").click();
+  for (let t = 0; t < 2; t++) {
+    try {
+      await page.waitForFunction(() => G && G.board && (G.over || myTurn()), null, { timeout: 60000 });
+    } catch {
+      problems.push(`シャラクソンヌが動かないとき、AIの${t + 1}手目が出ず対局が止まる`);
+      break;
+    }
+    await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+  }
+  const log = await page.evaluate(() => document.body.innerText);
+  if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push("シャラクソンヌから小江戸くんに替えたことが棋譜の欄に出ない");
+  await ctx.close();
+  return problems;
+}
+
 async function exerciseMidGame(browser, base, file) {
   const problems = [];
   const ctx = await browser.newContext({
@@ -452,7 +487,13 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     if (!k || !k.offsetParent) return "rec";
     if (!document.querySelector('#recPop .alt a[href*="terms"]')) return "terms";
     if (innerHeight >= 700 && !inView(k)) return "recout";
-    if (d.scrollWidth > d.clientWidth + 1) return "wide";
+    if (d.scrollWidth > d.clientWidth + 1) {
+      // どの部品がはみ出しているかも書く（Safari だけで起きたときに、手元で開けなくても直せるように）
+      const dr = d.getBoundingClientRect().right;
+      const over = [...d.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > dr + 1 && el.getClientRects().length)
+        .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} ${Math.round(el.getBoundingClientRect().width)}px`);
+      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")}`;
+    }
     return "ok";
   });
   let endPos = await endAt();
@@ -466,7 +507,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   }
   const endMsg = { closed: "終局しても終局の窓が開かない", next: "終局の窓で「この設定で始める」が画面の外", rec: "終局の窓に棋譜を送るボタンが無い",
     terms: "棋譜を送る欄に、公開されること・規約の案内が無い", recout: "終局の窓で棋譜を送るボタンが画面の外（スクロールしないと見えない）", wide: "終局の窓が横にはみ出す" };
-  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endPos}（${endPos}）`);
+  if (endPos !== "ok") problems.push(`${endMsg[endPos.split(" ")[0]] || endMsg[endPos.split(/[ @]/)[0]] || endPos}（${endPos}）`);
   // 同じ山札で席替え再戦は、終局の窓に説明つきで見える（2026-12 satou「いい機能なのに気づいていない人もいそう」）
   if (await page.evaluate(() => $("endDlg").open) && !(await page.locator("#endRematch").isVisible())) problems.push("終局の窓に「同じ山札で席替え再戦」が出ない");
   // 終局の窓にも「Xでシェア」（右の結果欄と同じ投稿リンク。bragButtons を使い回す）
@@ -933,6 +974,10 @@ async function main() {
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
+        const fb = await exerciseDeepFallback(browser, base, file);
+        console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌを動かせない端末でも対局が続く [スマホ 390px]`);
+        for (const e of fb) console.log(`    ✗ ${e}`);
+        failed += fb.length ? 1 : 0;
         const end = await exerciseEndGame(browser, base, file, shotDir);
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
         for (const e of end) console.log(`    ✗ ${e}`);

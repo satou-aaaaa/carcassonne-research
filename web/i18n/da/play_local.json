@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Ca. ${d} point bedre end ikke at sætte en følger.",
  "次によい手より約${d}点よい見込み。": "Ca. ${d} point bedre end det næstbedste træk.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Vurderet omtrent som andre træk – et tæt valg.",
- "AIの考え: ${why}": "AI’ens tanke: ${why}"
+ "AIの考え: ${why}": "AI’ens tanke: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kunne ikke køre på denne enhed, så Koedo-kun spiller herfra"
 }

@@ -239,7 +239,7 @@
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
   #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }
-  #endDlg[open] { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
+  #endDlg[open] { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start; }
   #endDlg #nextBox { order:0; }
   #endDlg .ecol { display:flex; flex-direction:column; gap:10px; min-width:0; }
   #endClose { position:absolute; top:6px; right:6px; min-width:40px; min-height:40px; padding:0; background:transparent; border-color:transparent; font-size:18px; color:var(--muted); }
@@ -329,7 +329,7 @@
 
   }
   @media (max-width: 760px) {
-    #endDlg[open] { grid-template-columns:1fr; width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
+    #endDlg[open] { grid-template-columns:minmax(0,1fr); width:calc(100vw - 16px); max-width:none; padding:14px 12px; gap:12px; }
     #endHead .verdict { font-size:20px; } #endHead .sc { font-size:26px; }
     #btnEndOpen { padding:4px 10px; font-size:13px; }
     #btnRematchBar { display:none; }  /* スマホは帯が狭いので、Partidă încheiatăの窓と下のAcțiuni欄（#btnRematch）から */
@@ -612,7 +612,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=5c307eb48d"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=4a19925c29"></script>
+<script src="play_local.js?v=5216d7f2da"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1702,7 +1702,8 @@ function endClosed() { if (G && G.over && !G.replay) $("btnEndOpen").hidden = fa
 endDlg.addEventListener("close", endClosed);
 $("endClose").onclick = $("endBoard").onclick = () => { endDlg.close(); endClosed(); };
 $("btnEndOpen").onclick = () => { syncEnd(); endDlg.showModal(); $("btnEndOpen").hidden = true; };
-$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0); window.scrollTo({ top: 0, behavior: "smooth" }); };
+// 盤までÎnapoiのは再生の盤ができてから（先に動かすと、Safari では盤を作り直す間に滑らかなスクロールが止まり、盤が画面の上に出ない）
+$("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0).then(() => window.scrollTo({ top: 0, behavior: "smooth" })); };
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
@@ -2226,8 +2227,8 @@ function onResultClick(e) {
   if (e.target.id === "btnBragShare" || e.target.id === "endBragShare") bragShare();
   if (e.target.id === "btnBragSave") bragSave();
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
-  if (e.target.id === "btnReplayThis") { replayOpen(G.record, 0); toBoard(); }
-  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply); toBoard(); }
+  if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
+  if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
     const url = URL.createObjectURL(new Blob([recordJson() + "\n"], {type: "application/json"}));

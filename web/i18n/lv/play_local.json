@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā nelikt sekotāju.",
  "次によい手より約${d}点よい見込み。": "Apmēram par ${d} punktiem labāk nekā otrs labākais gājiens.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Novērtēts gandrīz tāpat kā citi gājieni – cieša izvēle.",
- "AIの考え: ${why}": "MI doma: ${why}"
+ "AIの考え: ${why}": "MI doma: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne šajā ierīcē neizdevās palaist, tāpēc turpmāk spēlē Koedo-kun"
 }

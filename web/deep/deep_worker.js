@@ -30,6 +30,9 @@ async function fetchChecked(url, sha256, onProgress) {
 // 網と探索の用意（最初の1回だけ）。report({ stage, loaded, total }) で進み具合を知らせる
 async function load(report) {
   const { model, ort: lib } = CONFIG;
+  // Worker の中でも WebGPU が使えるかを、29MB の網を読む前に確かめる（使えなければすぐ失敗し、play_local.js が小江戸くんで指す）
+  const gpu = self.navigator && self.navigator.gpu;
+  if (!gpu || !(await gpu.requestAdapter())) throw new Error("WebGPU is not available in the worker");
   report({ stage: "runtime" });
   const [{ loadCcarcassonne }, { DeepPlayer }, ortJs, ortWasm] = await Promise.all([
     import("./ccarcassonne.mjs"), import("./deep_player.mjs"),

@@ -53,5 +53,6 @@
  "ミープルを置かない場合より約${d}点よい見込み。": "About ${d} points better than not placing a meeple.",
  "次によい手より約${d}点よい見込み。": "About ${d} points better than the next-best move.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Rated about the same as other moves; a close call.",
- "AIの考え: ${why}": "AI's thinking: ${why}"
+ "AIの考え: ${why}": "AI's thinking: ${why}",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne could not run on this device, so Koedo-kun plays from here on"
 }

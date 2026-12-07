@@ -276,10 +276,15 @@
 
   // ---- シャラクソンヌ（docs/PLAY_DEEP.md） ---------------------------------------
   // AIの手だけを専用の Worker（deep/deep_worker.js。WASM の探索と WebGPU の網）で計算する。Worker は最初の手で作る
-  let deepOk = null, deepWorker = null, deepId = 0;
+  // deepBroken: この端末で一度動かせなかったら、開いている間は使わない（失敗のたびに 29MB の網を読み直し、エラーを出し続けないように）
+  let deepOk = null, deepWorker = null, deepId = 0, deepBroken = false;
+  // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして作り直す
+  // （iOS では GPU の処理が落ちても Worker にエラーが来ず、AIの手番のまま止まることがある）
+  const DEEP_SILENT_MS = 45000;
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
   function deepSupport() {
+    if (deepBroken) return Promise.resolve(false);
     if (!deepOk) deepOk = (async () => {
       try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
       catch (err) { return false; }
@@ -297,28 +302,36 @@
   // job.kind は "move"（AIの手）か "read"（局面の読み。下の「AIの読み」）。結果は deep_worker.js の result
   function deepCompute(job, retried = false) {
     return new Promise((resolve, reject) => {
+      if (deepBroken) return reject(new Error("disabled on this device"));
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
+      if (!deepJobs.size) deepWorker.heard = Date.now();
       deepJobs.set(id, { job, retried, resolve, reject });
       deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
     });
   }
   function startDeepWorker(base) {
     const w = new Worker(base + "deep_worker.js");
-    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する
+    w.heard = Date.now();  // 最後に Worker から届いた時刻（待つ手が無い間に頼んだときも、頼んだ時刻にする）
+    const watch = setInterval(() => { if (deepJobs.size && Date.now() - w.heard > DEEP_SILENT_MS) fail("timeout"); }, 5000);
+    // 失敗したら（読み込めない・GPU のエラーなど）Worker を捨て、待っている手を新しい Worker でもう一度だけ計算する。
+    // 2回目も失敗したら、この端末ではシャラクソンヌを使わない（呼び出し側が小江戸くんで出す）
     const fail = detail => {
       if (deepWorker !== w) return;
+      clearInterval(watch);
       w.terminate();
       deepWorker = null;
       deepStatus({ stage: "ready" });
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
+      if (pend.some(j => j.retried)) deepBroken = true;
       for (const j of pend) {
-        if (j.retried) j.reject(new Error("Kunde inte köra Sharakussonne: " + detail));
+        if (j.retried || deepBroken) j.reject(new Error("Kunde inte köra Sharakussonne: " + detail));
         else deepCompute(j.job, true).then(j.resolve, j.reject);
       }
     };
     w.onmessage = e => {
+      w.heard = Date.now();
       const j = deepJobs.get(e.data.id);
       if (!j) return;
       if (e.data.error) return fail(e.data.error);
@@ -363,6 +376,7 @@
   // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
   const DISCARD_PREDRAW = "Brickan du drog i förväg passar ingenstans, så den kastades och en ny drogs";
   const DISCARD_DRAW = "Den dragna brickan passar ingenstans, så den kastades och en ny drogs";
+  const DEEP_FALLBACK = "Sharakussonne kunde inte köras på den här enheten, så Koedo-kun spelar härifrån";
   // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のfältを経て、
   // 盤を回り込んで農民のいるfältに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するfältには誰もいない農民
   function recordedMoveOk(S, cell, g, piece) {
@@ -435,7 +449,16 @@
       const S = this.S;
       if (S.sc[C.SC_OVER] || S.sc[C.SC_PL] === this.human_seat) return null;
       const ply = this.history.length;
-      return { ply, promise: compute({ kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply }) };
+      const job = { kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply };
+      // シャラクソンヌを動かせなかったら（iPhone などで WebGPU の計算に失敗した）、対局を止めずに小江戸くん（JS の「強い」）に替えて続ける。
+      // 棋譜の強さも替える（2026-12-07 iPhone 16 で「エラーが多く動かない」: 失敗のたびに画面にエラーが出て対局が止まっていた）
+      const promise = compute(job).catch(err => {
+        if (!DATA.levels[this.level].deep || !DATA.levels.strong) throw err;
+        if (this.level !== "strong") this.events.push({ player: 1 - this.human_seat, text: DEEP_FALLBACK });
+        this.level = "strong";
+        return compute({ ...job, level: "strong" });
+      });
+      return { ply, promise };
     }
 
     // 待った: 直前の自分の手（とそれに続くAIの手）を取り消す。局面は山札と着手列から作り直す
