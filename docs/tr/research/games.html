@@ -458,11 +458,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     // ミスの少ない対局の特徴（human_findings.clean、20局たまってから出す）
     const C = s.clean;
     if (C) {
-      $("fClean").textContent = `En az kayıplı ${C.quarter} oyun (oyun başına ${C.loss[0]} puan) ile en çok kayıplı ${C.quarter} oyun (${C.loss[1]}) arasında açılıştaki kayıp neredeyse aynıydı (${C.phase.early[0]}'a karşı ${C.phase.early[1]} puan); fark oyun ortasında (${C.phase.middle[0]}'a karşı ${C.phase.middle[1]}) ve oyun sonunda (${C.phase.late[0]}'a karşı ${C.phase.late[1]}) açıldı. Oyun sonu kaybının içinde, yapay zekânın piyon koyacağı yere piyon koymamak ${C.no_meeple_late[0]}'a karşı ${C.no_meeple_late[1]} puandı; 5 puan veya daha fazla kaybettiren hamleler ${C.dubious[0]}'a karşı ${C.dubious[1]} idi.`;
-      $("fCleanMeeple").textContent = `Az kayıplı oyunlarda oyun sonunda (49. hamleden itibaren) ${C.late_put[0]} piyon kondu, çok kayıplı oyunlarda ${C.late_put[1]}. Açılışta (24. hamleye kadar) tarlalara konan piyonlar: ${C.early_farm[0]}'a karşı ${C.early_farm[1]}.`;
+      $("fClean").textContent = `En az kayıplı ${C.quarter} oyun (oyun başına ${C.loss[0]} puan) ile en çok kayıplı ${C.quarter} oyun (${C.loss[1]}) arasında açılıştaki kayıp neredeyse aynıydı (${C.phase.early[0]} ve ${C.phase.early[1]} puan); fark oyun ortasında (${C.phase.middle[0]} ve ${C.phase.middle[1]}) ve oyun sonunda (${C.phase.late[0]} ve ${C.phase.late[1]}) açıldı. Oyun sonu kaybının içinde, yapay zekânın piyon koyacağı yere piyon koymamak ${C.no_meeple_late[0]} ve ${C.no_meeple_late[1]} puandı; 5 puan veya daha fazla kaybettiren hamleler ${C.dubious[0]} ve ${C.dubious[1]} idi.`;
+      $("fCleanMeeple").textContent = `Az kayıplı oyunlarda oyun sonunda (49. hamleden itibaren) ${C.late_put[0]} piyon kondu, çok kayıplı oyunlarda ${C.late_put[1]}. Açılışta (24. hamleye kadar) tarlalara konan piyonlar: ${C.early_farm[0]} ve ${C.early_farm[1]}.`;
       const W = C.win_vs.pct;
       if (W) {
-        $("fCleanWin").textContent = `Sharakussonne'a karşı ${C.win_vs.games} oyunu daha az ve daha çok kayıplı iki yarıya bölünce insanın kazanma oranı %${W[0]}'a karşı %${W[1]} oldu.`;
+        $("fCleanWin").textContent = `Sharakussonne ve ${C.win_vs.games} oyunu daha az ve daha çok kayıplı iki yarıya bölünce insanın kazanma oranı %${W[0]} ve %${W[1]} oldu.`;
         $("fCleanWin").hidden = false;
       }
       $("fCleanBox").hidden = false;
