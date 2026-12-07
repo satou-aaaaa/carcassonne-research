@@ -89,7 +89,7 @@ function listPages(prefix) {
     for (const e of fs.readdirSync(path.join(DOCS, prefix, rel), { withFileTypes: true })) {
       const r = rel + e.name;
       if (e.isDirectory()) {
-        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share") walk(r + "/");
+        if (!LANG_DIRS.includes(r) && r !== "human_games" && r !== "results" && r !== "share" && r !== "diag") walk(r + "/");
       } else if (e.name.endsWith(".html")) {
         const text = fs.readFileSync(path.join(DOCS, prefix, r), "utf8");
         if (!text.includes('http-equiv="refresh"')) out.push(prefix + r);

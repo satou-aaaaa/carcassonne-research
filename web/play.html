@@ -247,7 +247,7 @@
   #nextBox[hidden] { display:none; }
   body.over #btnNew { display:none; }  /* 終局後は「次の対局」の欄から始める（「ほかの設定」で同じ窓も開ける） */
   #nextBox .nrow { display:flex; gap:8px; }
-  #nextBox .nrow label { flex:1; margin:0; min-width:0; }
+  #nextBox .nrow label { flex:1; margin:0; min-width:0; overflow:hidden; }  /* Safari は選択欄の中の長い文字で label の中身が広がる（2026-12-07 ui-iphone） */
   #nextBox label.chk { margin-top:0; color:var(--ink); }
   #result .again { margin-top:8px; }
   #endDlg { width:760px; max-width:calc(100vw - 24px); max-height:calc(100dvh - 24px); padding:18px; overflow:auto; }

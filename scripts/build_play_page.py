@@ -296,6 +296,13 @@ def versioned(html: str, out: Path) -> str:
     return re.sub(r'<script src="([\w.-]+\.js)"></script>', tag, html)
 
 
+def write_diag() -> None:
+    """動作点検のページ（scripts/ios_sim/selftest.html）を docs/diag/ へ写す。iPhone シミュレーターの点検（ios-sim.yml）と、
+    実機で開いて1手の時間・落ちたかを見るのに使う（2026-12-07 iPhone 16 で思考中に落ちた件）。"""
+    (DOCS / "diag").mkdir(exist_ok=True)
+    shutil.copyfile(ROOT / "scripts" / "ios_sim" / "selftest.html", DOCS / "diag" / "selftest.html")
+
+
 def write_deep() -> None:
     """web/deep/（シャラクソンヌのスクリプトと WASM）を docs/deep/ へ写す。網は docs/deep/ に置いたまま。"""
     (DOCS / "deep").mkdir(exist_ok=True)
@@ -305,6 +312,7 @@ def write_deep() -> None:
 
 def build() -> None:
     write_deep()
+    write_diag()
     write_scripts(DOCS, "ja")
     for lang in ("en", *EXTRA):
         write_scripts(DOCS / ldir(lang), lang)
