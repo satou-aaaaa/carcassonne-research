@@ -217,7 +217,8 @@
       pump();
     };
     // 読み込めなかったときは画面側の計算に切り替え、待っている計算もやり直す
-    w.onerror = () => {
+    w.onerror = e => {
+      if (typeof window !== "undefined" && window.bugNote) window.bugNote("worker", "play_worker: " + ((e && e.message) || "error"));  // 画面側で続けるが、不具合として知らせられるように
       useWorkers = false;
       const pend = workers.filter(s => s.job).map(s => s.job).concat(queue.splice(0));
       workers.length = 0;
@@ -343,6 +344,7 @@
     const fail = detail => {
       if (deepWorker !== w) return;
       clearInterval(watch);
+      if (typeof window !== "undefined" && window.bugNote) window.bugNote("deep", "deep_worker: " + detail);
       w.terminate();
       deepWorker = null;
       deepStatus({ stage: "ready" });
