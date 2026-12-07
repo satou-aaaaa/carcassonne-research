@@ -1,0 +1,7 @@
+seed 282 turn 16: gap 2.9
+seed 283 done: 0 candidates
+seed 281 done: 0 candidates
+seed 282 done: 1 candidates
+seed 280 done: 0 candidates
+seed 284 done: 0 candidates
+seed 285 done: 0 candidates
