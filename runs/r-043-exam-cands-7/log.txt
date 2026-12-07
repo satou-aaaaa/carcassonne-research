@@ -1,0 +1,11 @@
+seed 245 turn 27: gap 6.2
+seed 242 turn 30: gap 4.2
+seed 244 turn 30: gap 3.4
+seed 245 turn 31: gap 2.7
+seed 243 turn 37: gap 2.8
+seed 242 done: 1 candidates
+seed 243 done: 1 candidates
+seed 245 done: 2 candidates
+seed 244 done: 1 candidates
+seed 247 done: 0 candidates
+seed 246 done: 0 candidates
