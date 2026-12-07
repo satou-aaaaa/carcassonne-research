@@ -1,0 +1,10 @@
+seed 238 turn 7: gap 2.6
+seed 239 turn 20: gap 2.8
+seed 239 turn 38: gap 5.4
+seed 236 turn 39: gap 2.5
+seed 237 done: 0 candidates
+seed 238 done: 1 candidates
+seed 239 done: 2 candidates
+seed 236 done: 1 candidates
+seed 240 done: 0 candidates
+seed 241 done: 0 candidates
