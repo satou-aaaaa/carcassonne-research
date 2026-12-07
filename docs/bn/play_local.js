@@ -285,13 +285,11 @@
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
   // この端末では動かさない理由（null なら動かしてよい）。"memory": メモリが足りずブラウザごと落ちる端末。
-  // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直す（動画で確認）。
-  // 測ると網と WebGPU で約650MB 増え、対局が進むほど増える。iPhone・iPad（iPadOS は Mac と名乗る）では使わない。
-  // ほかの端末でも、計算の途中でページが落ちたら（DEEP_BUSY が残ったまま開き直されたら）、その端末では使わない
+  // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直した（利用者の動画で確認。
+  // 網と WebGPU で数百MB 使う。docs/PLAY_DEEP.md「メモリ」）。計算の途中でページが落ちたら（DEEP_BUSY が残ったまま
+  // 開き直されたら）、その端末ではしばらく使わない（落ちては読み込み直すのを繰り返さないように）
   const DEEP_BUSY = "cc_deep_busy", DEEP_OFF = "cc_deep_off";
-  const isIos = () => { const n = root.navigator || {}; return /iPhone|iPad|iPod/.test(n.userAgent || "") || (/Macintosh/.test(n.userAgent || "") && n.maxTouchPoints > 1); };
   function deepBlocked() {
-    if (isIos()) return "memory";
     try {
       const st = root.localStorage;
       if (st.getItem(DEEP_BUSY)) { st.removeItem(DEEP_BUSY); st.setItem(DEEP_OFF, String(Date.now())); }

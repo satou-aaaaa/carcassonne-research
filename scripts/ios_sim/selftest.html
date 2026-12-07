@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- iPhone シミュレーターの Safari で対戦ページ（play.html）をシャラクソンヌ相手に自動で指す点検用のページ（scripts/ios_sim/run.sh が docs/ に写して開く）。
+     同じサイトの iframe なので、中の G・sendMove などを呼べる。進み具合は /log?… を読みに行って、サーバーのログに残す。公開はしない -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>selftest</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
+<iframe id="f" src="play.html"></iframe>
+<script>
+const P = new URLSearchParams(location.search), MOVES = +(P.get("moves") || 30);
+const log = (k, v) => fetch(`log?${k}=${encodeURIComponent(v)}&t=${Date.now()}`).catch(() => {});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// 前回の点検の途中でページが落ちて開き直されたら、それを知らせる（Safari は落ちたページを自動で読み込み直す）
+if (sessionStorage.getItem("selftest_running")) log("reloaded", sessionStorage.getItem("selftest_running"));
+(async () => {
+  const f = document.getElementById("f");
+  await new Promise(r => f.onload = r);
+  const w = f.contentWindow, ev = (x) => w.eval(x), $ = (id) => w.document.getElementById(id);  // play.html の let の変数（G など）は window に載らないので eval で読む
+  const until = async (fn, ms) => { const t0 = Date.now(); while (!fn()) { if (Date.now() - t0 > ms) throw new Error("timeout"); await sleep(200); } };
+  try {
+    w.onerror = (m) => log("error", m);
+    const gpu = !!(w.navigator.gpu && await w.navigator.gpu.requestAdapter());
+    log("gpu", gpu);
+    await until(() => w.document.querySelector("#dlg[open]"), 30000);
+    const opt = w.document.querySelector('#fLevel option[value="deep"]');
+    log("deep_option", opt ? (opt.disabled ? "disabled" : "enabled") : "none");
+    if (!opt || opt.disabled) { log("done", "no-deep"); return; }
+    $("fSeed").value = "5"; $("fSeat").value = "0"; $("fLevel").value = "deep"; $("fCoach").checked = true;
+    w.document.querySelector("#dlg button.primary").click();
+    const b = $("btnRead"); if (b && !b.hidden) b.click();  // 勝率表示も出す（利用者の動画と同じ使い方）
+    for (let k = 0; k < MOVES; k++) {
+      sessionStorage.setItem("selftest_running", String(k));
+      await until(() => ev("G && G.board && (G.over || myTurn())"), 180000);
+      if (ev("G.over")) break;
+      await sleep(1500);
+      log("move", `${k} level=${ev("lastForm && lastForm.level")} log=${(w.document.body.innerText.match(/小江戸くんが指します/) || ["-"])[0]}`);
+      ev(`(() => { const ps = G.placements, p = ps[(${k} * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); })()`);
+    }
+    sessionStorage.removeItem("selftest_running");
+    log("done", "ok");
+  } catch (e) { log("error", String(e && e.message || e)); log("done", "error"); }
+})();
+</script>

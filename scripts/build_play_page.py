@@ -86,6 +86,9 @@ DEEP = {
         "jsSha256": "c90275ffcd0e74e8929f527840ce9339399bfd45f11a74887e4b81a893907b70",
         "wasm": "ort-wasm-simd-threaded.asyncify.wasm",
         "wasmSha256": "ca319e9539cd0f1e291cf56074760121eaf39650f5dbf84b6e52c07f4b2944ec",
+        # WebGPU の実行の設定（deep_worker.js）。作業用バッファを計算ごとに返し、対局中にメモリが増え続けないように
+        # （2026-12-07 iPhone 16 で思考中に Safari が落ちた。docs/PLAY_DEEP.md「メモリ」）
+        "ep": {"storageBufferCacheMode": "lazyRelease"},
     },
 }
 DEEP_LABEL = {

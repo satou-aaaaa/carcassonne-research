@@ -375,11 +375,8 @@ async function exerciseDeepFallback(browser, base, file) {
   const log = await page.evaluate(() => document.body.innerText);
   if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push("シャラクソンヌから小江戸くんに替えたことが棋譜の欄に出ない");
   await ctx.close();
-  // メモリが足りずに落ちる端末では、シャラクソンヌを選べない（WebGPU があっても）:
-  // iPhone（UA で判断）と、前回シャラクソンヌの計算中にページが落ちた端末（cc_deep_busy が残っている）
-  const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+  // 前回シャラクソンヌの計算中にページが落ちた端末（cc_deep_busy が残っている）では、シャラクソンヌを選べない（WebGPU があっても）
   for (const [what, opts, init] of [
-    ["iPhone", { userAgent: IPHONE_UA }, () => {}],
     ["前回計算中に落ちた端末", {}, () => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem("cc_deep_busy", "1"); } }],
   ]) {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file), ...opts });
