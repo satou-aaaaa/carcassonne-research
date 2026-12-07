@@ -54,6 +54,11 @@
  "次によい手より約${d}点よい見込み。": "Apie ${d} taškų geriau nei antras geriausias ėjimas.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Įvertinta beveik taip pat kaip kiti ėjimai – sunkus pasirinkimas.",
  "AIの考え: ${why}": "DI mintis: ${why}",
+ "先に引いたタイルを選んでください": "Pirmiausia pasirinkite ištrauktą plytelę",
+ "入力を始めていません": "Jokia partija neįvedama",
+ "最後まで入力済みです": "Partija jau įvesta visa",
+ "そのタイルはもう残っていません": "Tokių plytelių nebeliko",
+ "このタイルは今の盤に置ける場所がありません": "Šios plytelės negalima niekur padėti lentoje",
  "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Koedo-kun",
  "（この端末ではメモリが足りず使えません）": " (šiame įrenginyje negalimas: nepakanka atminties)"
 }
