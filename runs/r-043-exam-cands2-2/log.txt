@@ -1,0 +1,7 @@
+seed 265 turn 11: gap 3.2
+seed 263 done: 0 candidates
+seed 262 done: 0 candidates
+seed 264 done: 0 candidates
+seed 265 done: 1 candidates
+seed 266 done: 0 candidates
+seed 267 done: 0 candidates
