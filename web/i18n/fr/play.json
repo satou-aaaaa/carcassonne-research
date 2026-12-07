@@ -340,13 +340,13 @@
  "感想": "Avis",
  "要望": "Suggestion",
  "内容（何をしていたときか、など）": "Détails (ce que vous faisiez, etc.)",
- "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "N'indiquez ni nom, ni e-mail, ni coordonnées. Les informations ci-dessous sont aussi envoyées (rien ne permet d'identifier l'expéditeur).",
+ "名前・メール・連絡先は書かないでください。下の情報も一緒に送ります（誰が送ったかが分かるものは入っていません）。": "N’indiquez ni nom, ni e-mail, ni coordonnées. Les informations ci-dessous sont aussi envoyées (rien ne permet d’identifier l’expéditeur).",
  "一緒に送る情報を見る": "Voir les informations envoyées",
  "送る": "Envoyer",
  "内容を書いてください。": "Veuillez écrire quelque chose.",
  "送っています…": "Envoi…",
  "✓ 送りました。ありがとうございます！": "✓ Envoyé. Merci !",
  "もう一度送る": "Renvoyer",
- "送れませんでした。通信を確かめてもう一度押してください。": "Échec de l'envoi. Vérifiez la connexion et réessayez.",
- "Google フォームを開いて送る": "Ouvrir le formulaire Google et l'envoyer"
+ "送れませんでした。通信を確かめてもう一度押してください。": "Échec de l’envoi. Vérifiez la connexion et réessayez.",
+ "Google フォームを開いて送る": "Ouvrir le formulaire Google et l’envoyer"
 }

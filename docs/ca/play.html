@@ -411,12 +411,12 @@
 <script id="bugReport">
 "use strict";
 // 不具合のお知らせ。ページで起きたエラー（window の error・unhandledrejection、Worker の失敗）を拾い、
-// 画面の下に「Informa d'un error」の帯を出す。Enviaのはページの中から（Google フォームの formResponse へ直接 POST、
+// 画面の下に「Informa d’un error」の帯を出す。Enviaのはページの中から（Google フォームの formResponse へ直接 POST、
 // 別タブを開かない）。エラーの内容・ページの版・端末とブラウザの情報を付属情報の欄に自動で入れる。
 // 名前・メールは聞かず、盤の外の個Humàの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"90ad4510"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1f5dee9c"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -462,7 +462,7 @@
     bar = document.createElement("div");
     bar.id = "bugBar"; bar.setAttribute("role", "status");
     bar.innerHTML = `<span><span aria-hidden="true">⚠️</span> Alguna cosa ha fallat. Informar-ne ens ajuda a arreglar-ho.</span>` +
-      `<button type="button" id="bugOpen">Informa d'un error</button><button type="button" class="x" id="bugHide" aria-label="Tanca aquesta nota" title="Tanca aquesta nota">✕</button>`;
+      `<button type="button" id="bugOpen">Informa d’un error</button><button type="button" class="x" id="bugHide" aria-label="Tanca aquesta nota" title="Tanca aquesta nota">✕</button>`;
     place();
     el("bugOpen").onclick = () => openDlg(true);
     el("bugHide").onclick = () => { bar.remove(); bar = null; barClosed = true; };
@@ -480,11 +480,11 @@
     if (!dlg) {
       dlg = document.createElement("dialog");
       dlg.id = "bugDlg";
-      dlg.innerHTML = `<form method="dialog"><h3 style="margin-top:0">Envia una opinió o informa d'un error</h3>` +
+      dlg.innerHTML = `<form method="dialog"><h3 style="margin-top:0">Envia una opinió o informa d’un error</h3>` +
         `<label for="bugKind">Tipus</label><select id="bugKind"><option value="bug">Error (no funciona / es veu malament)</option><option value="opinion">Opinió</option><option value="request">Suggeriment</option></select>` +
         `<label for="bugText">Detalls (què estaves fent, etc.)</label><textarea id="bugText" maxlength="2000"></textarea>` +
-        `<p class="note">No escriguis el nom, el correu ni dades de contacte. També s'envia la informació de sota (no conté res que identifiqui qui l'envia).</p>` +
-        `<details><summary>Mostra la informació que s'enviarà</summary><pre id="bugInfo"></pre></details>` +
+        `<p class="note">No escriguis el nom, el correu ni dades de contacte. També s’envia la informació de sota (no conté res que identifiqui qui l’envia).</p>` +
+        `<details><summary>Mostra la informació que s’enviarà</summary><pre id="bugInfo"></pre></details>` +
         `<p id="bugMsg" class="note" role="status"></p>` +
         `<div class="row" style="margin-top:10px;justify-content:flex-end;display:flex;gap:8px"><button value="close" id="bugClose">Tanca</button><button type="button" class="primary" id="bugSend">Envia</button></div></form>`;
       document.body.appendChild(dlg);
@@ -506,7 +506,7 @@
     body.set(FORM.text, text || "[auto] " + errs[0].msg);
     body.set(FORM.info, info);
     const btn = el("bugSend");
-    btn.disabled = true; btn.textContent = "S'està enviant…";
+    btn.disabled = true; btn.textContent = "S’està enviant…";
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
     // 返事は別ドメインなので中身は読めない（no-cors）。届けば成功、通信が切れていれば失敗になる
     fetch(FORM.post, {method: "POST", mode: "no-cors", body, signal: ctl.signal}).finally(() => clearTimeout(timer)).then(() => {
@@ -516,7 +516,7 @@
     }, () => {
       btn.disabled = false; btn.textContent = "Torna a enviar";
       const url = `${FORM.open}&${body.toString()}`.slice(0, 7000);
-      el("bugMsg").innerHTML = `No s'ha pogut enviar. Comprova la connexió i torna a prémer.<br><a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">Obre el formulari de Google i envia'l allà</a>`;
+      el("bugMsg").innerHTML = `No s’ha pogut enviar. Comprova la connexió i torna a prémer.<br><a href="${url.replace(/"/g, "&quot;")}" target="_blank" rel="noopener">Obre el formulari de Google i envia’l allà</a>`;
     });
   }
 })();
