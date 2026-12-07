@@ -283,8 +283,32 @@
   const DEEP_SILENT_MS = 60000;
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
+  // この端末では動かさない理由（null なら動かしてよい）。"memory": メモリが足りずブラウザごと落ちる端末。
+  // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直す（動画で確認）。
+  // 測ると網と WebGPU で約650MB 増え、対局が進むほど増える。iPhone・iPad（iPadOS は Mac と名乗る）では使わない。
+  // ほかの端末でも、計算の途中でページが落ちたら（DEEP_BUSY が残ったまま開き直されたら）、その端末では使わない
+  const DEEP_BUSY = "cc_deep_busy", DEEP_OFF = "cc_deep_off";
+  const isIos = () => { const n = root.navigator || {}; return /iPhone|iPad|iPod/.test(n.userAgent || "") || (/Macintosh/.test(n.userAgent || "") && n.maxTouchPoints > 1); };
+  function deepBlocked() {
+    if (isIos()) return "memory";
+    try {
+      const st = root.localStorage;
+      if (st.getItem(DEEP_BUSY)) { st.removeItem(DEEP_BUSY); st.setItem(DEEP_OFF, String(Date.now())); }
+      const off = Number(st.getItem(DEEP_OFF) || 0);
+      if (off && Date.now() - off < 14 * 864e5) return "memory";  // 2週間たったら（ブラウザが新しくなっているかもしれないので）また試す
+    } catch (err) { /* 保存できないブラウザでは見張らない */ }
+    return null;
+  }
+  const deepBlock = deepBlocked();
+  function markDeepBusy(on) {
+    try { if (on) root.localStorage.setItem(DEEP_BUSY, String(Date.now())); else root.localStorage.removeItem(DEEP_BUSY); } catch (err) { /* 同上 */ }
+  }
+  // 閉じる・移るのは落ちたのではないので消す（落ちたときは pagehide が来ない）
+  // 裏に回したときも消す（裏のタブは OS がメモリのために閉じることがあり、それは計算で落ちたのではない）
+  if (root.addEventListener) root.addEventListener("pagehide", () => markDeepBusy(false));
+  if (root.document) root.document.addEventListener("visibilitychange", () => markDeepBusy(root.document.visibilityState === "visible" && deepJobs.size > 0));
   function deepSupport() {
-    if (deepBroken) return Promise.resolve(false);
+    if (deepBroken || deepBlock) return Promise.resolve(false);
     if (!deepOk) deepOk = (async () => {
       try { return typeof Worker !== "undefined" && !!root.navigator.gpu && !!(await root.navigator.gpu.requestAdapter()); }
       catch (err) { return false; }
@@ -305,7 +329,7 @@
       if (deepBroken) return reject(new Error("disabled on this device"));
       if (!deepWorker) deepWorker = startDeepWorker(DATA.levels.deep.deep.base);
       const id = ++deepId;
-      if (!deepJobs.size) deepWorker.heard = Date.now();
+      if (!deepJobs.size) { deepWorker.heard = Date.now(); markDeepBusy(true); }
       deepJobs.set(id, { job, retried, resolve, reject });
       deepWorker.postMessage({ id, kind: job.kind, deck: job.deck, history: job.history, seed: job.seed, after: !!job.after, played: job.played || null });
     });
@@ -324,6 +348,7 @@
       deepStatus({ stage: "ready" });
       const pend = Array.from(deepJobs.values());
       deepJobs.clear();
+      markDeepBusy(false);
       if (pend.some(j => j.retried)) deepBroken = true;
       for (const j of pend) {
         if (j.retried || deepBroken) j.reject(new Error("Nu s-a putut rula Sharakussonne: " + detail));
@@ -337,6 +362,7 @@
       if (e.data.error) return fail(e.data.error);
       if (e.data.progress) return deepStatus(e.data.progress);
       deepJobs.delete(e.data.id);
+      if (!deepJobs.size) markDeepBusy(false);
       j.resolve(e.data.result);
     };
     w.onerror = e => fail(e.message || "worker");
@@ -679,7 +705,11 @@
   // このブラウザに残した途中の対局を読み込む（AIの手番で閉じられていたら、AIの手を進める）
   async function loadLive() {
     let g = restoreLive();
-    if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;  // シャラクソンヌを動かせない端末では続けられない
+    // シャラクソンヌを動かせない端末（途中で落ちた端末を含む）では、途中の対局を小江戸くんで続ける
+    if (g && DATA.levels[g.level].deep && DATA.levels.strong && !(await deepSupport())) {
+      g.level = "strong";
+      g.events.push({ player: 1 - g.human_seat, text: DEEP_FALLBACK });
+    } else if (g && DATA.levels[g.level].deep && !(await deepSupport())) g = null;
     if (g && !g.S.sc[C.SC_OVER] && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
   }
@@ -772,7 +802,7 @@
       for (const [k, v] of Object.entries(DATA.levels)) levels[k] = v.label;
       // unavailable: この端末では選べない強さと、選択肢に添える理由
       const unavailable = {};
-      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = " (indisponibil pe acest dispozitiv: necesită WebGPU)";
+      if (DATA.levels.deep && !(await deepSupport())) unavailable.deep = deepBlock ? " (indisponibil pe acest dispozitiv: memorie insuficientă)" : " (indisponibil pe acest dispozitiv: necesită WebGPU)";
       return { tiles: LIB, levels, unavailable };
     }
     if (path === "/api/state") {
@@ -782,7 +812,7 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Nivel necunoscut");
       // 開いている間に一度動かせなかったなら、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
-      const fellBack = DATA.levels[body.level].deep && deepBroken && DATA.levels.strong;
+      const fellBack = DATA.levels[body.level].deep && (deepBroken || deepBlock) && DATA.levels.strong;
       if (DATA.levels[body.level].deep && !fellBack && !(await deepSupport())) throw new Error("Sharakussonne nu este disponibil pe acest dispozitiv (necesită WebGPU)");
       game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });

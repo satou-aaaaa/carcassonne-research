@@ -54,5 +54,6 @@
  "次によい手より約${d}点よい見込み。": "Cu circa ${d} puncte mai bună decât a doua cea mai bună mutare.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Evaluată aproape la fel ca alte mutări – alegere strânsă.",
  "AIの考え: ${why}": "Gândul AI-ului: ${why}",
- "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Koedo-kun"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (indisponibil pe acest dispozitiv: memorie insuficientă)"
 }

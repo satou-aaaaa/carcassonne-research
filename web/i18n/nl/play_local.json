@@ -54,5 +54,6 @@
  "次によい手より約${d}点よい見込み。": "Ongeveer ${d} punten beter dan de op één na beste zet.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Ongeveer even goed als andere zetten: een lastige keuze.",
  "AIの考え: ${why}": "Gedachte van de AI: ${why}",
- "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kon niet op dit apparaat draaien, dus vanaf nu speelt Koedo-kun"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne kon niet op dit apparaat draaien, dus vanaf nu speelt Koedo-kun",
+ "（この端末ではメモリが足りず使えません）": " (niet beschikbaar op dit apparaat: te weinig geheugen)"
 }

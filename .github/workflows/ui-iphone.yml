@@ -27,4 +27,11 @@ jobs:
           done
           npx playwright install webkit
       - name: "確認: iPhone 16（WebKit）で対戦ページ（日本語・英語）"
-        run: node scripts/ui_check.mjs --browser webkit --device "iPhone 16" play.html en/play.html
+        run: mkdir -p ui-shots && node scripts/ui_check.mjs --browser webkit --device "iPhone 16" --shots ui-shots play.html en/play.html
+      - name: "スクリーンショット"
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ui-iphone-shots
+          path: ui-shots/
+          retention-days: 7

@@ -54,5 +54,6 @@
  "次によい手より約${d}点よい見込み。": "Environ ${d} points de mieux que le deuxième meilleur coup.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Évalué presque comme d’autres coups : choix serré.",
  "AIの考え: ${why}": "Raisonnement de l’IA : ${why}",
- "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne n’a pas pu fonctionner sur cet appareil, Koedo-kun joue donc à partir d’ici"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne n’a pas pu fonctionner sur cet appareil, Koedo-kun joue donc à partir d’ici",
+ "（この端末ではメモリが足りず使えません）": " (indisponible sur cet appareil : mémoire insuffisante)"
 }

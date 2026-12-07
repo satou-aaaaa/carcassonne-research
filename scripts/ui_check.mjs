@@ -375,6 +375,23 @@ async function exerciseDeepFallback(browser, base, file) {
   const log = await page.evaluate(() => document.body.innerText);
   if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push("シャラクソンヌから小江戸くんに替えたことが棋譜の欄に出ない");
   await ctx.close();
+  // メモリが足りずに落ちる端末では、シャラクソンヌを選べない（WebGPU があっても）:
+  // iPhone（UA で判断）と、前回シャラクソンヌの計算中にページが落ちた端末（cc_deep_busy が残っている）
+  const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+  for (const [what, opts, init] of [
+    ["iPhone", { userAgent: IPHONE_UA }, () => {}],
+    ["前回計算中に落ちた端末", {}, () => { if (!sessionStorage.getItem("x")) { sessionStorage.setItem("x", "1"); localStorage.setItem("cc_deep_busy", "1"); } }],
+  ]) {
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, locale: localeOf(file), ...opts });
+    await c.addInitScript(() => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } }));
+    await c.addInitScript(init);
+    const p = await c.newPage();
+    await p.goto(base + file, { waitUntil: "load" });
+    await p.waitForSelector("#dlg[open]");
+    const off = await p.evaluate(() => { const o = $("fLevel").querySelector('option[value="deep"]'); return !o || o.disabled; });
+    if (!off) problems.push(`${what}でシャラクソンヌを選べてしまう（メモリが足りずブラウザが落ちる）`);
+    await c.close();
+  }
   return problems;
 }
 
@@ -492,7 +509,15 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       const dr = d.getBoundingClientRect().right;
       const over = [...d.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().right > dr + 1 && el.getClientRects().length)
         .slice(0, 3).map((el) => `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""}${el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : ""} ${Math.round(el.getBoundingClientRect().width)}px`);
-      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")}`;
+      // 部品の箱は収まっていて文字だけがはみ出すこともあるので、文字も調べる
+      const tw = document.createTreeWalker(d, NodeFilter.SHOW_TEXT);
+      for (let n; (n = tw.nextNode()) && over.length < 4;) {
+        const r = document.createRange(); r.selectNodeContents(n);
+        const b = r.getBoundingClientRect();
+        if (b.width && b.right > dr + 1) over.push(`文字「${n.textContent.trim().slice(0, 24)}」(${n.parentElement.tagName.toLowerCase()}${n.parentElement.id ? "#" + n.parentElement.id : ""}) ${Math.round(b.width)}px`);
+      }
+      const kids = [...d.children].map((el) => `${el.id || el.tagName.toLowerCase()}:${el.scrollWidth}/${Math.round(el.getBoundingClientRect().width)}`).join(" ");
+      return `wide ${d.scrollWidth}/${d.clientWidth} ${over.join(", ")} [${kids}]`;
     }
     return "ok";
   });

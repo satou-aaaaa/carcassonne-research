@@ -54,5 +54,6 @@
  "次によい手より約${d}点よい見込み。": "Sekitar ${d} poin lebih baik daripada langkah terbaik kedua.",
  "ほかの手とほぼ同じ評価で、迷うところ。": "Nilainya hampir sama dengan langkah lain; pilihan yang ketat.",
  "AIの考え: ${why}": "Pemikiran AI: ${why}",
- "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne tidak bisa berjalan di perangkat ini, jadi mulai sekarang Koedo-kun yang bermain"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからは小江戸くんが指します": "Sharakussonne tidak bisa berjalan di perangkat ini, jadi mulai sekarang Koedo-kun yang bermain",
+ "（この端末ではメモリが足りず使えません）": " (tidak tersedia di perangkat ini: memori tidak cukup)"
 }
