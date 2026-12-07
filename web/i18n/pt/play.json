@@ -331,5 +331,18 @@
  "配置を確定": "Confirmar colocação",
  "戻る": "Voltar",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Toque na peça para girá-la. Quando estiver certa, toque em “Confirmar colocação”${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Controles (igual ao Board Game Arena): toque numa casa verde para colocar a peça → toque nela de novo para girá-la (só passa pelas orientações válidas) → “Confirmar colocação” na barra de cima → toque no círculo onde quer um meeple (ele é colocado na hora e seu turno termina; para não colocar, toque em “Nenhum”). “Voltar” retorna à colocação da peça.",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Refazer lance a lance uma partida jogada na BGA ou à mesa e perguntar à IA",
+ "対局を入力": "Inserir uma partida",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Escolha a peça comprada</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Rever os lances inseridos com a nota da IA para cada um",
+ "入れた手をすべて消して、最初から入れ直す": "Apagar todos os lances inseridos e recomeçar",
+ "最初から": "Recomeçar",
+ "入力を終える": "Terminar a inserção",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Refaça lance a lance uma partida jogada na BGA ou à mesa. Em cada turno, escolha a peça comprada e coloque-a pelo jogador da vez. «Dica» mostra onde a IA jogaria e «Rever» mostra a nota da IA para cada lance inserido. Só o jogo base (sem expansões nem rio) para 2 jogadores é suportado, com cada campo valendo 3 pontos por cidade completa. O que você inserir fica só neste navegador.",
+ "対局の入力": "Inserindo uma partida",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "Vez de ${sideName(G.player)}: escolha na lista a peça comprada",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "Vez de ${sideName(G.player)}: toque numa casa verde para colocar a peça («Dica» mostra a escolha da IA)",
+ "このタイルを引いた": "Esta peça foi comprada",
+ "もう一度押すと消えます": "Toque de novo para apagar"
 }

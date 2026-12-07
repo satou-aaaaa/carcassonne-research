@@ -331,5 +331,18 @@
  "配置を確定": "Platzierung bestätigen",
  "戻る": "Zurück",
  "タイルを押すと向きが変わります。よければ「配置を確定」${keys}": "Tippe auf die Karte, um sie zu drehen. Passt es, tippe auf „Platzierung bestätigen“${keys}",
- "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte."
+ "操作（Board Game Arena と同じ流れ）: 緑のマスを押してタイルを仮置き → タイルをもう一度押して向きを変える（置ける向きだけを順に回ります） → 上の帯の「配置を確定」 → ミープルを置く場所の円を押す（その場で置いて手番が終わります。置かないなら「置かない」）。「戻る」でタイルの置き方に戻れます。": "Bedienung (wie bei Board Game Arena): Tippe auf ein grünes Feld, um die Karte zu legen → tippe erneut auf die Karte, um sie zu drehen (nur erlaubte Drehungen) → „Platzierung bestätigen“ in der Leiste oben → tippe auf den Kreis, auf den ein Gefolgsmann soll (er wird sofort eingesetzt und dein Zug endet; ohne Gefolgsmann tippe auf „Keiner“). „Zurück“ führt zurück zum Legen der Karte.",
+ "BGAや盤で遊んだ対局を一手ずつ並べ直して、AIに聞く": "Eine auf BGA oder am Tisch gespielte Partie Zug für Zug nachlegen und die KI fragen",
+ "対局を入力": "Partie eingeben",
+ "<b>引いたタイルを選ぶ</b> <span id=\"edWho\"></span>": "<b>Gezogene Karte wählen</b> <span id=\"edWho\"></span>",
+ "入れた手を、AIが一手ずつ採点しながら再生する": "Die eingegebenen Züge abspielen, die KI bewertet jeden Zug",
+ "入れた手をすべて消して、最初から入れ直す": "Alle eingegebenen Züge löschen und neu beginnen",
+ "最初から": "Von vorn",
+ "入力を終える": "Eingabe beenden",
+ "BGAや盤で遊んだ対局を、一手ずつ並べ直せます。手番ごとに引いたタイルを選び、両方の手を置いてください。「ヒント」でAIならどこに置くか、「振り返る」で入れた手のAIの採点が見られます。対応するのは基本セット（拡張・川なし）の2人対戦で、草原は1つにつき完成した都市1つごとに3点のルールです。入れた手はこのブラウザにだけ残ります。": "Hier kannst du eine auf BGA oder am Tisch gespielte Partie Zug für Zug nachlegen. Wähle in jedem Zug die gezogene Karte und lege die Züge beider Spieler. „Tipp“ zeigt, wo die KI legen würde, „Nachbetrachten“ zeigt die Bewertung der KI für jeden eingegebenen Zug. Unterstützt wird nur das Grundspiel (ohne Erweiterungen und Fluss) zu zweit; jede Wiese zählt 3 Punkte pro fertiger Stadt. Deine Eingaben bleiben nur in diesem Browser.",
+ "対局の入力": "Partie eingeben",
+ "${sideName(G.player)}の番: 引いたタイルを一覧から選んでください": "${sideName(G.player)} ist dran: gezogene Karte aus der Liste wählen",
+ "${sideName(G.player)}の番: 緑のマスを押してタイルを置きます（「ヒント」でAIならどこか）": "${sideName(G.player)} ist dran: grünes Feld antippen, um die Karte zu legen („Tipp“ zeigt den Zug der KI)",
+ "このタイルを引いた": "Diese Karte wurde gezogen",
+ "もう一度押すと消えます": "Zum Löschen noch einmal drücken"
 }
