@@ -280,7 +280,7 @@
   let deepOk = null, deepWorker = null, deepId = 0, deepBroken = false;
   // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして作り直す
   // （iOS では GPU の処理が落ちても Worker にエラーが来ず、AIの手番のまま止まることがある）
-  const DEEP_SILENT_MS = 45000;
+  const DEEP_SILENT_MS = 60000;
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
   function deepSupport() {
@@ -376,7 +376,7 @@
   // 引いたタイルがどこにも置けないときの棋譜ログ（web/i18n/*/play_local.json に訳がある）
   const DISCARD_PREDRAW = "Votre tuile piochée d’avance ne peut être posée nulle part : elle a été défaussée et repiochée";
   const DISCARD_DRAW = "La tuile piochée ne peut être posée nulle part : elle a été défaussée et repiochée";
-  const DEEP_FALLBACK = "Sharakussonne n'a pas pu fonctionner sur cet appareil, Koedo-kun joue donc à partir d'ici";
+  const DEEP_FALLBACK = "Sharakussonne n’a pas pu fonctionner sur cet appareil, Koedo-kun joue donc à partir d’ici";
   // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のpréを経て、
   // 盤を回り込んで農民のいるpréに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するpréには誰もいない農民
   function recordedMoveOk(S, cell, g, piece) {
@@ -781,8 +781,11 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Niveau inconnu");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne n’est pas disponible sur cet appareil (WebGPU requis)");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      // 開いている間に一度動かせなかったなら、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
+      const fellBack = DATA.levels[body.level].deep && deepBroken && DATA.levels.strong;
+      if (DATA.levels[body.level].deep && !fellBack && !(await deepSupport())) throw new Error("Sharakussonne n’est pas disponible sur cet appareil (WebGPU requis)");
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });
       await game.advanceAi();
       saveLive(game);
       return game.view();

@@ -280,7 +280,7 @@
   let deepOk = null, deepWorker = null, deepId = 0, deepBroken = false;
   // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして作り直す
   // （iOS では GPU の処理が落ちても Worker にエラーが来ず、AIの手番のまま止まることがある）
-  const DEEP_SILENT_MS = 45000;
+  const DEEP_SILENT_MS = 60000;
   const deepJobs = new Map();
   // この端末で動かせるか（Worker と WebGPU があるか）
   function deepSupport() {
@@ -781,8 +781,11 @@
     }
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Tuntematon vahvuus");
-      if (DATA.levels[body.level].deep && !(await deepSupport())) throw new Error("Sharakussonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)");
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      // 開いている間に一度動かせなかったなら、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
+      const fellBack = DATA.levels[body.level].deep && deepBroken && DATA.levels.strong;
+      if (DATA.levels[body.level].deep && !fellBack && !(await deepSupport())) throw new Error("Sharakussonne ei ole käytettävissä tällä laitteella (vaatii WebGPU:n)");
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });
       await game.advanceAi();
       saveLive(game);
       return game.view();
