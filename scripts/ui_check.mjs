@@ -956,6 +956,13 @@ async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) 
   return problems;
 }
 const navigatorUA = () => "Mozilla/";
+// iPhone の Safari 以外のブラウザの名乗り（2026-12 時点の各ブラウザの UA の形。中身はどれも iPhone の WebKit）
+const IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+const UAS = {
+  "edge-ios": `${IOS} Version/18.0 EdgiOS/143.3650.51 Mobile/15E148 Safari/605.1.15`,
+  "chrome-ios": `${IOS} CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1`,
+  "firefox-ios": `${IOS} FxiOS/146.0 Mobile/15E148 Safari/605.1.15`,
+};
 
 async function main() {
   const args = process.argv.slice(2);
@@ -979,7 +986,7 @@ async function main() {
   ).filter((_, i) => i % shardN === shardK);
 
   const pw = loadPlaywright();
-  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-iphone ジョブ）。
+  // --browser webkit --device "iPhone 16": iPhone の Safari と同じ WebKit・画面・UA で点検する（CI の ui-browsers の iphone-safari）。
   // 2026-12-07「iPhone 16 だとエラーが多く対戦ページが動かない」は Chromium だけの点検では見つからなかった
   const engine = args.includes("--browser") ? args[args.indexOf("--browser") + 1] : "chromium";
   const deviceName = args.includes("--device") ? args[args.indexOf("--device") + 1] : null;
@@ -989,13 +996,25 @@ async function main() {
     const { defaultBrowserType, ...opts } = d;
     VIEWPORTS = [{ name: deviceName.replace(/\s+/g, ""), width: d.viewport.width, height: d.viewport.height, isMobile: true, hasTouch: true, device: opts }];
   }
+  // --ua edge-ios など: iPhone の Safari 以外のブラウザの名乗り（UA）で点検する（CI の ui-browsers ジョブ）。
+  // 2026-12-08 落ちる動画のブラウザは iPhone の Edge だった。iPhone のブラウザは中身が全部 WebKit で、違うのは名乗りと周りの作り
+  const uaName = args.includes("--ua") ? args[args.indexOf("--ua") + 1] : null;
+  if (uaName) {
+    if (!UAS[uaName]) throw new Error(`--ua は ${Object.keys(UAS).join("・")} のどれか`);
+    if (!deviceName) throw new Error("--ua は --device と一緒に使う（例 --device \"iPhone 16\" --ua edge-ios）");
+    for (const vp of VIEWPORTS) vp.device = { ...(vp.device || {}), userAgent: UAS[uaName] };
+  }
+  // Firefox は Playwright で isMobile を使えないので、スマホ幅は画面の大きさとタッチだけ合わせる
+  if (engine === "firefox") for (const vp of VIEWPORTS) if (vp.device) delete vp.device.isMobile;
+  // --channel msedge: Playwright の Chromium ではなく、入っている本物の Microsoft Edge で開く（PC の Edge）
+  const launchOpts = args.includes("--channel") ? { channel: args[args.indexOf("--channel") + 1] } : {};
   if (args.includes("--probe")) {
     // Playwright と Chromium が使えるかだけ確かめる（tests/test_ui.py が使う）
-    const b = await pw[engine].launch();
+    const b = await pw[engine].launch(launchOpts);
     await b.close();
     return;
   }
-  const browser = await pw[engine].launch();
+  const browser = await pw[engine].launch(launchOpts);
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
@@ -1045,7 +1064,7 @@ async function main() {
       if (ctxs[locale]) return ctxs[locale];
       const c = await browser.newContext(vp.device ? { ...vp.device, deviceScaleFactor: 1, locale } : {
         viewport: { width: vp.width, height: vp.height },
-        isMobile: vp.isMobile,
+        isMobile: engine === "firefox" ? undefined : vp.isMobile,
         hasTouch: vp.hasTouch,
         deviceScaleFactor: 1,
         locale,
