@@ -574,6 +574,77 @@ async function exerciseResign(browser, base, file, isMobile, shotDir = null) {
 //   - 結果の欄（ページの下の方）から再生を始めても画面が下のままで、盤が見えない
 //   - 1手目の盤の欄が空白ばかり（タイルが小さい。MAX_TOUCH_TILE）
 //   - 終局後も「山札に残るタイル」が全部 ×0 のまま場所を取る
+// 欄の並べ替え（「見た目」→「並べ替える」、2026-12 satou）: 帯をドラッグしてかたまりの順番が変わるか・↑↓ でも動くか・
+// 読み込み直しても順番が残るか・「元の並びに戻す」で戻るか・スマホで得点と引いたタイルが盤のすぐ下のままか
+async function exercisePanelOrder(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  await page.evaluate(() => { $("fSeed").value = "2"; $("fLevel").value = "greedy"; });
+  await page.locator("#dlg button.primary").click();
+  await page.waitForFunction(() => G && G.board && !busy, null, { timeout: 30000 });
+  // 並び = 帯（.mvBar）の DOM 上の順番
+  const order = () => page.evaluate(() => [...document.querySelectorAll("aside .mvBar")].map((b) => b.dataset.blk).join());
+  const def = await order();
+  if (await page.locator(".mvBar").first().isVisible()) problems.push("並べ替えを始める前から帯（⠿）が見えている");
+  await page.locator("#btnLook").click();
+  await page.locator("#arrStart").click();
+  if (!(await page.locator("#arrHead").isVisible())) { problems.push("「並べ替える」を押しても並べ替えの案内が出ない"); await ctx.close(); return problems; }
+  // 「AIのおすすめ・説明」（ai）を一番上の動かせる帯の上までドラッグする（指でもマウスでも同じ pointer の操作）
+  const movable = await page.evaluate(() => [...document.querySelectorAll("aside .mvBar")].filter((b) => b.getClientRects().length).map((b) => b.dataset.blk));
+  const target = movable[0];
+  const src = page.locator('.mvBar[data-blk="info"] b');
+  await src.scrollIntoViewIfNeeded();
+  const from = await src.boundingBox();
+  await page.locator(`.mvBar[data-blk="${target}"]`).scrollIntoViewIfNeeded();
+  const to = await page.locator(`.mvBar[data-blk="${target}"]`).boundingBox();
+  const fb = await src.boundingBox();
+  await page.mouse.move(fb.x + 10, fb.y + fb.height / 2);
+  await page.mouse.down();
+  for (let k = 1; k <= 8; k++) await page.mouse.move(fb.x + 10, fb.y + fb.height / 2 + ((to.y - 4) - (fb.y + fb.height / 2)) * k / 8);
+  await page.mouse.up();
+  const dragged = await order();
+  if (dragged.split(",").indexOf("info") >= dragged.split(",").indexOf(target))
+    problems.push(`帯をドラッグしても順番が変わらない（${def} → ${dragged}、from y=${Math.round(from.y)}）`);
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${file.replace(/[\/]/g, "_")}_arrange_${isMobile ? "mobile" : "pc"}.png` });
+  // ↑↓ のボタン（ドラッグできない人・キーボード向け）
+  const before = await order();
+  await page.locator('.mvBar[data-blk="info"] .mvDn').click();
+  const after = await order();
+  if (before === after) problems.push("帯の ↓ を押しても順番が変わらない");
+  for (const b of await page.locator(".mvBar button").all()) {
+    if (!(await b.isVisible())) continue;
+    const bb = await b.boundingBox();
+    if (bb && (bb.width < 24 || bb.height < (isMobile ? 44 : 24))) { problems.push(`帯の ↑↓ のボタンが小さい（${Math.round(bb.width)}×${Math.round(bb.height)}px）`); break; }
+  }
+  await page.locator("#arrDone").click();
+  if (await page.locator(".mvBar").first().isVisible()) problems.push("「完了」を押しても帯が消えない");
+  await page.reload({ waitUntil: "load" });
+  await page.waitForFunction(() => G && G.board, null, { timeout: 30000 });
+  if ((await order()) !== after) problems.push(`読み込み直すと欄の順番が戻ってしまう（${after} → ${await order()}）`);
+  if (isMobile) {
+    // スマホは得点・引いたタイルが盤のすぐ下（欄の一番上）のまま
+    const top = await page.evaluate(() => {
+      const vis = [...document.querySelector("aside").children].filter((e) => e.getClientRects().length && e.offsetHeight > 0);
+      vis.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      return vis.slice(0, 2).map((e) => e.id).join();
+    });
+    if (!top.includes("scoreSec")) problems.push(`スマホで並べ替えると得点が盤のすぐ下から外れた（上から ${top}）`);
+  }
+  await page.locator("#btnLook").click();
+  if (!(await page.locator("#arrReset2").isVisible())) problems.push("並びを変えたのに「見た目」に「元の並びに戻す」が出ない");
+  else await page.locator("#arrReset2").click();
+  if ((await order()) !== def) problems.push("「元の並びに戻す」で元の順番に戻らない");
+  await ctx.close();
+  return problems;
+}
+
 // 対局の入力（play.html#edit、BGA や盤で遊んだ対局を並べ直す）: スマホで、引いたタイルを一覧から選ぶ → 盤の緑のマスを押して
 // 置く → 次の手番の人の番になる、を3手。タイルを選ぶ欄が1画面に見えるか・選ぶ前は置けないか・振り返りから入力に戻れるか
 async function exerciseEditGame(browser, base, file, shotDir = null) {
@@ -1326,6 +1397,12 @@ async function main() {
           console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of rs) console.log(`    ✗ ${e}`);
           failed += rs.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const po = await crashRetry("PanelOrder", () => exercisePanelOrder(browser, base, file, m, shotDir));
+          console.log(`${po.length ? "✗" : "✓"} ${file} 欄の並べ替え [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of po) console.log(`    ✗ ${e}`);
+          failed += po.length ? 1 : 0;
         }
         const end = await crashRetry("EndGame", () => exerciseEndGame(browser, base, file, shotDir));
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
