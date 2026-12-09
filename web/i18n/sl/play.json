@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Lahko potrdite takoj ali spremenite.",
  "このタイルにはミープルを置ける場所がありません。": "Na tej ploščici ni prostora za možica.",
  "手持ちのミープルがありません。": "V zalogi nimate možicev.",
- "予測 ${G.projected[h]}": "napoved ${G.projected[h]}",
- "予測 ${G.projected[a]}": "napoved ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "s ploščo ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "s ploščo ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "možici ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "možici ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Shrani sliko plošče",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "To le odpre zaslon za objavo; nič se ne objavi, dokler ne pritisnete Objavi. Vsebuje le rezultat, moč UI in povezavo na to stran z igro. Povezava pokaže slikovno kartico glede na izid, razliko in moč UI (28 vrst). Če želite pokazati končno ploščo te partije, objavi priložite shranjeno sliko.",
  "得点": "Točke",
- "「予測」は今終局した場合の点": "„napoved“ = točke, če bi se igra končala zdaj",
  "棋譜ログ": "Dnevnik potez",
  "行を押すと盤上の場所を示します": "Tapnite vrstico, da jo pokažete na plošči",
  "投稿される内容": "Kaj se objavi",
@@ -364,5 +363,6 @@
  "もう一度押すと消えます": "Za brisanje pritisni znova",
  "▼ ${op}有利": "▼ ${op} vodi",
  "${op}が取りそう": "verjetno ${op}",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„s ploščo“ = točke, če bi se igra končala zdaj"
 }

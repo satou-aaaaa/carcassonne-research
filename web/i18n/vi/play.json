@@ -63,8 +63,8 @@
  "}）。そのまま確定しても、変えてもかまいません。": "}). Bạn có thể xác nhận luôn hoặc đổi cách đặt.",
  "このタイルにはミープルを置ける場所がありません。": "Không có chỗ nào để đặt meeple trên mảnh này.",
  "手持ちのミープルがありません。": "Bạn không còn meeple trong tay.",
- "予測 ${G.projected[h]}": "dự kiến ${G.projected[h]}",
- "予測 ${G.projected[a]}": "dự kiến ${G.projected[a]}",
+ "盤面込み ${G.projected[h]}": "tính cả bàn ${G.projected[h]}",
+ "盤面込み ${G.projected[a]}": "tính cả bàn ${G.projected[a]}",
  "手持ちミープル ${G.supply[h]}": "meeple ${G.supply[h]}",
  "手持ちミープル ${G.supply[a]}": "meeple ${G.supply[a]}",
  "}（${h === 0 ?": "} (${h === 0 ?",
@@ -189,7 +189,6 @@
  "盤面の画像を保存": "Lưu ảnh bàn chơi",
  "投稿画面が開くだけで、押すまで投稿されません。入るのは点数・AIの強さ・対戦ページへのリンクだけです。リンクには勝ち負けと点差・AIの強さに合わせた絵のカードが付きます（28種類）。この対局の最終盤面を載せたいときは、保存した画像を投稿に添付してください。": "Thao tác này chỉ mở màn hình đăng bài; chưa có gì được đăng cho đến khi bạn bấm Đăng. Nội dung chỉ gồm điểm số, độ mạnh AI và liên kết đến trang đấu. Liên kết hiển thị thẻ hình ảnh phù hợp với kết quả, cách biệt và độ mạnh AI (28 loại). Muốn khoe bàn chơi cuối của ván này, hãy đính kèm ảnh đã lưu vào bài đăng.",
  "得点": "Điểm",
- "「予測」は今終局した場合の点": "“dự kiến” = điểm nếu ván kết thúc lúc này",
  "棋譜ログ": "Nhật ký nước đi",
  "行を押すと盤上の場所を示します": "Chạm vào một dòng để chỉ vị trí trên bàn",
  "投稿される内容": "Nội dung sẽ được đăng",
@@ -364,5 +363,6 @@
  "もう一度押すと消えます": "Nhấn lần nữa để xóa",
  "▼ ${op}有利": "▼ ${op} dẫn",
  "${op}が取りそう": "${op} có khả năng",
- "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})"
+ "（${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])}）": " (${me} ${Math.round(r.score[h])} − ${op} ${Math.round(r.score[1 - h])})",
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“tính cả bàn” = điểm nếu ván kết thúc lúc này"
 }
