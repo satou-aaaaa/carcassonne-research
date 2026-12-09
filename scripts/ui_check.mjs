@@ -262,6 +262,12 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
   if (marks.length) moveProblems.push(`仮置き中に盤の上へ操作のボタンが重なっている: ${marks.join(", ")}`);
   if (shotDir) await page.screenshot({ path: path.join(shotDir, `play_pending_${vpName}.png`) });
   // タイルを押すと向きが変わり、仮置きは消えない（BGA と同じ「タイルを押して回す」）
+  // 盤が動いている途中（仮置きで盤を寄せる動き）に場所を測ると、押す場所がずれる（Firefox は動きが遅い。2026-12-08 ui-pc-firefox）
+  await page.waitForFunction(() => !viewAnim, null, { timeout: 3000 }).catch(() => {});
+  await page.evaluate(() => {
+    window.__evs = [];
+    for (const t of ["pointerdown", "pointerup", "click"]) window.addEventListener(t, (e) => window.__evs.push(`${t}:${e.pointerType || ""}:${e.target && (e.target.id || e.target.tagName)}:${e.button}`), true);
+  });
   const rot = await page.evaluate(() => {
     const p = pending, n = cellPlacements(p.x, p.y).length, r = document.getElementById("board").getBoundingClientRect();
     return { n, v: p.v, x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
@@ -272,7 +278,10 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     const after = await page.evaluate(() => (pending ? pending.v : null));
     if (after === null || after === rot.v) {
       // 原因を探す手がかり（押している指の数・2本指の途中か・ドラッグの途中か・押せない時間か）
-      const st = await page.evaluate(() => ({ touches: touches.size, pinch: !!pinch, drag: !!drag, stage: pending && pending.stage }));
+      const st = await page.evaluate(({ x, y }) => {
+        const r = document.getElementById("board").getBoundingClientRect();
+        return { touches: touches.size, pinch: !!pinch, drag: !!drag, stage: pending && pending.stage, anim: !!viewAnim, at: [pending && pending.x, pending && pending.y], hit: cellAt(x - r.left, y - r.top), top: document.elementFromPoint(x, y)?.id, evs: window.__evs };
+      }, rot);
       moveProblems.push(`仮置きのタイルを押しても向きが変わらない ${JSON.stringify(st)}`);
     }
   }
