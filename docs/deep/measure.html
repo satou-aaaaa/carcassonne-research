@@ -59,7 +59,8 @@ function measure(name, job, limit = 120000) {
       end(e.data.error ? { error: e.data.error, ...(e.data.result || {}) } : e.data.result);
     };
     w.onerror = (e) => end({ error: e.message || "worker error" });
-    w.postMessage({ ort: DEEP.ort, ...job });
+    // Lite を WASM で測るときは対戦ページと同じ Lite 用の作り（素の WASM）を使う
+    w.postMessage({ ort: job.ep === "wasm" && DEEP.lite?.ort ? DEEP.lite.ort : DEEP.ort, ...job });
   });
 }
 function row(name, item) {
