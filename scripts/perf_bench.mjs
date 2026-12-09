@@ -265,8 +265,6 @@ async function measure(browser, base, ri, prof) {
   const heap = mGc.JSHeapUsedSize;
   clearInterval(sampler);
   await ctx.close();
-  // 閉じたページのプロセスが消えるのを待つ（次の回の基準のメモリに混ざらないように）
-  await new Promise((r) => setTimeout(r, 1500));
 
   const gz = files.reduce((s, f) => s + f.gz, 0);
   if (timedOut) errors.push(`時間切れ: AIの手を ${opt.budget}ms 待っても ${opt.moves} 手が終わらない`);
@@ -287,8 +285,10 @@ async function measure(browser, base, ri, prof) {
       replyMs: median(replies),
       firstReplyMs: replies[0],
       replies,
-      taskMs: (mEnd.TaskDuration - mStart.TaskDuration) * 1000,
-      longMs: longGame.reduce((s, [, d]) => s + d, 0),
+      // 1手あたり（前の版が時間切れで途中までしか指せなかったときも、同じ物差しで比べられるように）
+      moves: replies.length,
+      taskMs: ((mEnd.TaskDuration - mStart.TaskDuration) * 1000) / Math.max(1, replies.length),
+      longMs: longGame.reduce((s, [, d]) => s + d, 0) / Math.max(1, replies.length),
       maxLongMs: longGame.reduce((m, [, d]) => Math.max(m, d), 0),
     },
     mem: { heapMB: heap / 1e6, nodes: mGc.Nodes, peakMB: memPeak == null ? null : memPeak - mem0 },
@@ -305,8 +305,9 @@ const KEYS = [
   ["load.longMs", "読み込み中に固まった ms", 0],
   ["game.firstReplyMs", "最初の手が返るまで ms", 0],
   ["game.replyMs", "AIの手が返るまで ms（中央値）", 0],
-  ["game.taskMs", "対局中の画面スレッド ms", 0],
-  ["game.longMs", "対局中に固まった ms", 0],
+  ["game.moves", "指せた手の数", 0],
+  ["game.taskMs", "対局中の画面スレッド ms（1手あたり）", 0],
+  ["game.longMs", "対局中に固まった ms（1手あたり）", 0],
   ["game.maxLongMs", "一番長く固まった ms", 0],
   ["mem.heapMB", "JSヒープ MB", 1],
   ["mem.nodes", "DOM の数", 0],
@@ -322,8 +323,8 @@ const LIMITS = {
   "load.scriptMs": { rel: 0.25, abs: 100 },
   "load.longMs": { rel: 0.3, abs: 150 },
   "game.replyMs": { rel: 0.25, abs: 300 },
-  "game.taskMs": { rel: 0.3, abs: 300 },
-  "game.longMs": { rel: 0.35, abs: 300 },
+  "game.taskMs": { rel: 0.3, abs: 60 },
+  "game.longMs": { rel: 0.35, abs: 100 },
   "mem.heapMB": { rel: 0.15, abs: 5 },
   "mem.nodes": { rel: 0.15, abs: 300 },
   "mem.peakMB": { rel: 0.2, abs: 40 },
@@ -335,13 +336,19 @@ async function main() {
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}/`;
   const gpuArgs = ["--enable-unsafe-webgpu", "--enable-features=Vulkan", "--use-angle=swiftshader", "--use-webgpu-adapter=swiftshader"];
-  const browser = await chromium.launch({ args: ["--js-flags=--expose-gc", "--enable-precise-memory-info", ...(opt.gpu ? gpuArgs : [])] });
-  // Playwright が起こしたブラウザのプロセス（メモリを測る根）
-  try {
-    const ps = execFileSync("ps", ["-eo", "pid,ppid,args"], { encoding: "utf8" }).split("\n").map((l) => l.trim().split(/\s+/));
-    const root = ps.find((c) => +c[1] === process.pid && /chrom/i.test(c.slice(2).join(" ")));
-    if (root) browserPid = +root[0];
-  } catch {}
+  // 1回ごとにブラウザを起こし直す。GPU のプロセスはブラウザで1つなので、前の回（重い版）の GPU の計算が残ると
+  // 次の回の盤の描画まで遅くなる（2026-12-09 CI で、軽い版の「固まった時間」が前の重い版の直後だけ増えた）
+  const launch = async () => {
+    const browser = await chromium.launch({ args: ["--js-flags=--expose-gc", "--enable-precise-memory-info", ...(opt.gpu ? gpuArgs : [])] });
+    // Playwright が起こしたブラウザのプロセス（メモリを測る根）
+    browserPid = null;
+    try {
+      const ps = execFileSync("ps", ["-eo", "pid,ppid,args"], { encoding: "utf8" }).split("\n").map((l) => l.trim().split(/\s+/));
+      const root = ps.filter((c) => +c[1] === process.pid && /chrom/i.test(c.slice(2).join(" "))).pop();
+      if (root) browserPid = +root[0];
+    } catch {}
+    return browser;
+  };
   const results = {}; // results[prof][ri] = [run, ...]
   for (const prof of PROFILES) {
     results[prof.name] = opt.revs.map(() => []);
@@ -350,17 +357,18 @@ async function main() {
       const order = opt.revs.map((_, i) => i);
       if (run % 2) order.reverse();
       for (const ri of order) {
+        const browser = await launch();
         try {
           const r = await measure(browser, base, ri, prof);
           results[prof.name][ri].push(r);
-          process.stderr.write(`${prof.name} ${opt.revs[ri]} #${run + 1}: AI ${Math.round(r.game.replyMs)}ms 固まり ${Math.round(r.game.longMs)}ms 読み込み ${Math.round(r.load.gzKB)}KB\n`);
+          process.stderr.write(`${prof.name} ${opt.revs[ri]} #${run + 1}: AI ${Math.round(r.game.replyMs)}ms 固まり ${Math.round(r.game.longMs)}ms/手 読み込み ${Math.round(r.load.gzKB)}KB\n`);
         } catch (e) {
           process.stderr.write(`${prof.name} ${opt.revs[ri]} #${run + 1}: 失敗 ${e.message.split("\n")[0]}\n`);
         }
+        await browser.close();
       }
     }
   }
-  await browser.close();
   server.close();
 
   // 表にする
@@ -383,9 +391,13 @@ async function main() {
     if (opt.check) {
       const [b, h] = summary[prof.name];
       if (!h.n) bad.push(`${prof.name}: 今の版を測れなかった`);
+      // 前の版だけ時間切れなら、対局中の数字（AIを待つ間は画面が暇なので少なく出る）は比べない。今の版の方が速いのは明らか
+      const baseOut = results[prof.name][0].some((r) => r.timedOut) && !results[prof.name][1].some((r) => r.timedOut);
+      if (baseOut) out += `\n${prof.name}: 前の版は時間切れだったので、対局中の数字は比べない\n`;
       for (const [k, label] of KEYS) {
         const L = LIMITS[k];
         if (!L || b[k] == null || h[k] == null) continue;
+        if (baseOut && k.startsWith("game.")) continue;
         const lim = b[k] * (1 + L.rel) + L.abs;
         if (h[k] > lim) bad.push(`${prof.name}: ${label} ${b[k].toFixed(1)} → ${h[k].toFixed(1)}（上限 ${lim.toFixed(1)}）`);
       }
