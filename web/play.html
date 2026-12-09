@@ -134,6 +134,7 @@
   #remain div.zero { opacity:.3; }
   #remain div.fit { outline:2px solid #ff9800; border-radius:3px; color:var(--ink); font-weight:600; }
   #remain canvas { width:34px; height:34px; display:block; }
+  #holesLbl { margin-top:8px; }
   label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
   input, select { width:100%; font:inherit; padding:5px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   dialog { border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); max-width:420px; }
@@ -367,6 +368,8 @@
     #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
     #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
     .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
+    /* 「枚数」は残りタイルのタブのチェックで切り替える（盤の上のボタンを増やすと 320px 幅で置けるマスを隠した） */
+    #btnHoles { display:none; }
     /* 再生中の操作欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
@@ -664,6 +667,7 @@
   <div id="remainSec" class="tabPanel">
     <h2>山札に残るタイル（公開情報）</h2>
     <div id="remain"></div>
+    <label class="chk" id="holesLbl"><input type="checkbox" id="chkHoles"> 空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）</label>
   </div>
   <div id="rulesSec" class="tabPanel">
     <h2>この対戦ページのルール（版によって違う所があります）</h2>
@@ -681,7 +685,7 @@
       <li>「同じ山札で席替え再戦」は、タイルの出る順番をそのままに、AIと先手・後手を入れ替えてもう一度指します。終局の窓と「新しい対局」の窓から選べます。同じタイルをAIならどう使ったかと比べると、運に左右されずに上達できます。</li>
       <li>棋譜の再生中は「この山札で対局する」で、その棋譜と同じタイルの順番で指せます（みんなの対局の棋譜でも使えます）。終局すると元の棋譜の点数と並べて出ます。</li>
       <li>盤の空きマスにカーソルを合わせる（スマホは押す）と、そこに合うタイルが山札に何枚残っているかが出ます。</li>
-      <li>「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。</li>
+      <li>「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。スマホでは「残りタイル」のタブのチェックで切り替えます。</li>
       <li>盤の移動はドラッグ、拡大縮小はホイール（スマホは2本指でつまむ・広げる。そのまま動かせば移動も）か＋－のボタン。置いたミープルにカーソルを合わせる（スマホは押す）と、その特徴の範囲と点数が出ます。</li>
     </ul>
   </div>
@@ -1500,7 +1504,7 @@ function drawHoles() {
   const s = view.s;
   if (s < 20) return;
   ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = `bold ${Math.round(Math.max(11, s * .34))}px system-ui, sans-serif`;
+  ctx.font = `bold ${Math.round(Math.max(11, Math.min(26, s * .3)))}px system-ui, sans-serif`;
   for (const h of holes()) {
     const L = cellLeft(h.x), T = cellTop(h.y);
     if (h.n === 0) {
@@ -1514,7 +1518,7 @@ function drawHoles() {
   ctx.restore();
 }
 function setHoles(on) {
-  showHoles = on; $("btnHoles").setAttribute("aria-pressed", on ? "true" : "false");
+  showHoles = on; $("btnHoles").setAttribute("aria-pressed", on ? "true" : "false"); $("chkHoles").checked = on;
   store.set("cc_holes", on ? "1" : "0"); requestDraw();
 }
 function markFits() {
@@ -1677,6 +1681,7 @@ $("btnZoomOut").onclick = () => zoomCenter(1/1.25);
 $("btnFit").onclick = () => fitAll(true, null, true);
 $("btnAreas").onclick = () => setAreas(!showAreas);
 $("btnHoles").onclick = () => setHoles(!showHoles);
+$("chkHoles").onchange = e => setHoles(e.target.checked);
 $("btnRead").onclick = () => setRead(!showRead);
 window.addEventListener("keydown", e => {
   if (document.querySelector("dialog[open]")) return;

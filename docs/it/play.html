@@ -134,6 +134,7 @@
   #remain div.zero { opacity:.3; }
   #remain div.fit { outline:2px solid #ff9800; border-radius:3px; color:var(--ink); font-weight:600; }
   #remain canvas { width:34px; height:34px; display:block; }
+  #holesLbl { margin-top:8px; }
   label { display:block; margin:6px 0 2px; color:var(--muted); font-size:12px; }
   input, select { width:100%; font:inherit; padding:5px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
   dialog { border:1px solid var(--line); border-radius:12px; background:var(--panel); color:var(--ink); max-width:420px; }
@@ -367,6 +368,8 @@
     #viewBtns { top:auto; bottom:8px; right:8px; flex-direction:row; align-items:stretch; gap:4px; }
     #viewBtns button { padding:2px 10px; font-size:13px; min-height:44px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:0 1px 4px rgba(0,0,0,.18); }
     .touch #btnZoomIn, .touch #btnZoomOut { display:none; }
+    /* 「Incastri」は残りタイルのタブのチェックで切り替える（盤の上のボタンを増やすと 320px 幅で置けるマスを隠した） */
+    #btnHoles { display:none; }
     /* 再生中のAzioni欄を低くして盤を広く取る（形勢グラフは細く、説明文は高さを決めて盤の高さが手ごとに変わらないように） */
     #rpPos { white-space:nowrap; font-size:13px; }
     #rpGraphBox .cap { display:none; }
@@ -446,7 +449,7 @@
 // 名前・メールは聞かず、盤の外の個Personaの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"8ddee9af"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"fe1de31e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -680,6 +683,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="remainSec" class="tabPanel">
     <h2>Tessere rimaste nel mazzo (informazione pubblica)</h2>
     <div id="remain"></div>
+    <label class="chk" id="holesLbl"><input type="checkbox" id="chkHoles"> Mostra su ogni casella vuota quante tessere rimaste ci entrano (una casella rossa con 0 non sarà mai riempita)</label>
   </div>
   <div id="rulesSec" class="tabPanel">
     <h2>Regole usate da questo motore (le edizioni differiscono)</h2>
@@ -697,7 +701,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <li>«Rivincita, stesse tessere, posti scambiati» rigioca lo stesso ordine di tessere scambiando primo e secondo giocatore con l’IA. Sceglilo dalla finestra di fine partita o dalla finestra «Nuova partita». Confrontare come l’IA ha usato le stesse tessere ti fa migliorare senza la fortuna della pesca.</li>
       <li>Mentre rivedi una partita, «Gioca con questa pila» ti fa giocare lo stesso ordine di tessere (funziona anche con le partite di tutti). Alla fine il punteggio della partita originale appare accanto al tuo.</li>
       <li>Passa sopra una casella vuota (tocca sul telefono) per vedere quante tessere rimaste nel mazzo ci entrano.</li>
-      <li>Il pulsante Incastri mostra, su ogni casella vuota accanto al tabellone, quante tessere rimaste ci entrano. Uno 0 rosso è un buco che non sarà mai riempito: la città o la strada che lo tocca non sarà mai completata. Un 1–2 arancione è difficile da riempire. Usalo per non lasciare buchi nelle tue città e crearne in quelle dell’avversario.</li>
+      <li>Il pulsante Incastri mostra, su ogni casella vuota accanto al tabellone, quante tessere rimaste ci entrano. Uno 0 rosso è un buco che non sarà mai riempito: la città o la strada che lo tocca non sarà mai completata. Un 1–2 arancione è difficile da riempire. Usalo per non lasciare buchi nelle tue città e crearne in quelle dell’avversario. Sul telefono usa la casella nella scheda «Tessere rimaste».</li>
       <li>Trascina per spostare il tabellone; zoom con la rotellina (sul telefono, pizzica con due dita e muovile per spostarti nello stesso momento) o con i pulsanti +/−. Passa sopra un meeple piazzato (tocca sul telefono) per vederne l’elemento e i punti.</li>
     </ul>
   </div>
@@ -1520,7 +1524,7 @@ function drawHoles() {
   const s = view.s;
   if (s < 20) return;
   ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.font = `bold ${Math.round(Math.max(11, s * .34))}px system-ui, sans-serif`;
+  ctx.font = `bold ${Math.round(Math.max(11, Math.min(26, s * .3)))}px system-ui, sans-serif`;
   for (const h of holes()) {
     const L = cellLeft(h.x), T = cellTop(h.y);
     if (h.n === 0) {
@@ -1534,7 +1538,7 @@ function drawHoles() {
   ctx.restore();
 }
 function setHoles(on) {
-  showHoles = on; $("btnHoles").setAttribute("aria-pressed", on ? "true" : "false");
+  showHoles = on; $("btnHoles").setAttribute("aria-pressed", on ? "true" : "false"); $("chkHoles").checked = on;
   store.set("cc_holes", on ? "1" : "0"); requestDraw();
 }
 function markFits() {
@@ -1697,6 +1701,7 @@ $("btnZoomOut").onclick = () => zoomCenter(1/1.25);
 $("btnFit").onclick = () => fitAll(true, null, true);
 $("btnAreas").onclick = () => setAreas(!showAreas);
 $("btnHoles").onclick = () => setHoles(!showHoles);
+$("chkHoles").onchange = e => setHoles(e.target.checked);
 $("btnRead").onclick = () => setRead(!showRead);
 window.addEventListener("keydown", e => {
   if (document.querySelector("dialog[open]")) return;
