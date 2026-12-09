@@ -2847,7 +2847,8 @@ async function start(form) {
 }
 async function init() {
   const lib = await api("/api/tiles"); LIB = lib.tiles; LEVELS = lib.levels; ICONS = lib.icons || {};
-  for (const im of document.querySelectorAll("img[data-ai]")) setAiIcon(im, im.dataset.ai);
+  // AIの紹介（畳んだ欄）の絵は、開いたときに読む（初めの読み込みのファイルを増やさない。docs/PERF.md）
+  for (const im of document.querySelectorAll("img[data-ai]")) { im.loading = "lazy"; setAiIcon(im, im.dataset.ai); }
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
   for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めての人向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
