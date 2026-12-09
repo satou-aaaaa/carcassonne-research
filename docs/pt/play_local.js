@@ -190,7 +190,7 @@
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy, isMobile };
+    module.exports = { aiMove, analyzeMoves, runJob, gameRecord, nnOf, moveWhy, isMobile, analyzeNets };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -266,15 +266,11 @@
     const net = job.kind === "move" && DATA.levels[job.level].net;
     if (net) return deepCompute(net, job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
     // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、ふだんは JS エンジンの最強設定（小江戸くん）が出す。
-    // 網（シャラクソンヌ・Lite）が出すのは、この端末で既にその網を使っているとき（その強さで対局中・「勝率を表示」の後・「深く読む」）だけ。
-    // 2026-12-09 satou「前の版より重くなった」: 既定の「やさしい」＋初心者モードでも毎手シャラクソンヌで採点し、AIの手がその解析を待っていた（docs/PERF.md）。
-    // スマホで毎手 Lite を読み込むのも同じ重さになるので、同じ決まりにする（#419 の取り込み）
-    if (job.kind === "analyze") return (useDeepAnalyze(job) ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
+    // 網のAI（シャラクソンヌ・シャラクソンヌLite）が出すのは、その網をこの端末で既に使っているときだけ（下の analyzeNets・deepAnalyze）。
+    // 2026-12-09 satou「前の版より重くなった」: 12/1 から既定の「やさしい」＋初心者モードでも毎手シャラクソンヌ（網29MB・メモリ約+0.9GB）で採点し、
+    // AIの手がその解析を待っていた（scripts/perf_bench.mjs で 11/29 の版と比べて分かった。docs/PERF.md）
+    if (job.kind === "analyze") return deepAnalyze(job);
     return computeJs(job);
-  }
-  // 網でおすすめを出すか: その網で対局中（job.net）・「深く読む」（job.reread）・どれかの網を既に動かしている（「勝率を表示」の後など）とき
-  function useDeepAnalyze(job) {
-    return !!DATA.levels.deep && (!!job.net || !!job.reread || Object.values(NETS).some(n => !!n.worker));
   }
   function computeJs(job) {
     if (!useWorkers) return computeHere(job);
@@ -283,13 +279,15 @@
       pump();
     });
   }
-  // おすすめの手: シャラクソンヌ（PC で WebGPU があるとき）→ シャラクソンヌLite → JS エンジンの最強設定、の順に、動かせる最初のAIで出す。
-  // 計算に失敗したら次のAIで出す。「深く読む」（job.reread）は Lite だけで、代わりのAIでは出さない
+  // おすすめの手を出してよい網（強い順）: 対局中の強さの網（job.net）と、ページを開いてから読み込んだ網（used。「勝率を表示」を押した・その強さと対局した）。
+  // 使っていない網を、おすすめの手のために読み込むことはしない。「深く読む」（job.reread）は Lite のおすすめにだけ出るので Lite だけ
+  function analyzeNets(job, nets) {
+    return job.reread ? ["lite"] : ["deep", "lite"].filter(net => job.net === net || nets[net].used);
+  }
+  // おすすめの手: 上の網のうち動かせる最初のAIで出し、無ければ・計算に失敗したら JS エンジンの最強設定で出す。「深く読む」は代わりのAIでは出さない
   async function deepAnalyze(job) {
-    const sup = await deepSupport();
-    // 使うのは、対局中の網か既に動かしている網だけ（ほかの網を新しく読み込まない）
-    for (const net of job.reread ? ["lite"] : ["deep", "lite"]) {
-      if (!sup[net] || !(net === job.net || job.reread || NETS[net].worker)) continue;
+    for (const net of analyzeNets(job, NETS)) {
+      if (!(await deepSupport())[net]) continue;
       try { return byAi(await deepCompute(net, job), net); }
       catch (err) { if (job.reread) throw err; }  // やめたときもここに来る
     }
@@ -308,8 +306,8 @@
   // plan は試す方式の順（lite1 は1スレッド）。失敗か音沙汰なしで次の方式へ進み、戻らない。最後の方式も失敗したら dead:
   // 開いている間はその網を使わない（失敗のたびに網を読み直し、エラーを出し続けないように。指し手は小江戸くん、おすすめの手は次のAIへ）
   const NETS = {
-    deep: { plan: ["gpu", "gpu"], step: 0, worker: null, jobs: new Map(), rate: null, dead: false },
-    lite: { plan: ["lite", "lite1"], step: 0, worker: null, jobs: new Map(), rate: null, dead: false },
+    deep: { plan: ["gpu", "gpu"], step: 0, worker: null, used: false, jobs: new Map(), rate: null, dead: false },
+    lite: { plan: ["lite", "lite1"], step: 0, worker: null, used: false, jobs: new Map(), rate: null, dead: false },
   };
   let deepOk = null, deepId = 0;
   // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして次の方式でやり直す
@@ -370,11 +368,6 @@
     const can = await deepCan();
     return { deep: can.deep && !NETS.deep.dead && !deepBlock.deep, lite: can.lite && !NETS.lite.dead && !deepBlock.lite };
   }
-  // おすすめの手を出す網（使える強いほう。どちらも無ければ null）
-  async function hintNet() {
-    const sup = await deepSupport();
-    return ["deep", "lite"].find(net => sup[net]) || null;
-  }
   // Lite が主役の端末（スマホと、WebGPU の無い PC）で、ページを隔離して WASM の複数スレッドを使えるようにする（coi_sw.js）。初めてのときは
   // Service Worker を入れてから1度だけ読み直す（途中の対局はこのブラウザに残してあるので続きから）。入れられない環境（アプリ内ブラウザなど）では何もしない ＝ 1スレッド
   function isolate() {
@@ -421,6 +414,7 @@
       if (N.dead) return reject(new Error("disabled on this device"));
       const mode = N.plan[N.step];
       if (!N.worker) N.worker = startDeepWorker(net, DATA.levels.deep.deep.base);
+      N.used = true;
       const id = ++deepId;
       if (!N.jobs.size) { N.worker.heard = Date.now(); markDeepBusy(net, true); }
       N.jobs.set(id, { job, resolve, reject });
@@ -642,7 +636,7 @@
     async requestHint(reread = false) {
       const S = this.S;
       if (this.isOver() || S.sc[C.SC_PL] !== this.human_seat) throw new Error("Não é a sua vez");
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, reread, net: DATA.levels[this.level].net });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, net: DATA.levels[this.level].net, reread });
       this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
       if (!reread) this.hints++;
     }
@@ -780,7 +774,7 @@
       this.ply = 0;
       this.goto(0);
     }
-    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。シャラクソンヌか最強設定）
+    // ply 手目（1始まり）を、その手の直前の局面で解析して採点する（初心者モードと同じ。最強設定、網のAIを使っている端末ではそのAI）
     async analyze(ply, reread = false) {
       ply = ply | 0;
       if (ply < 1 || ply > this.plays.length || (this.analysis[ply] && !reread)) return;
@@ -1087,8 +1081,7 @@
         const d = DATA.levels.deep.deep;
         for (const [who, file] of d.icons) icons[who] = d.base + file;
       }
-      // hint_ai: おすすめの手を出す網（"deep"・"lite"。どちらも使えなければ null）
-      return { tiles: LIB, levels, unavailable, icons, hint_ai: await hintNet() };
+      return { tiles: LIB, levels, unavailable, icons };
     }
     if (path === "/api/state") {
       if (!game) game = await loadLive();

@@ -380,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Padošanās: ${G.scores[h]} − ${G.scores[a]} (uzvar MI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkti ir padošanās brīža stāvoklis. Līdzšinējais ieraksts saglabājas.",
  "・投了": " · padošanās",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„ar galdu” = punkti, ja spēle beigtos tagad"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„ar galdu” = punkti, ja spēle beigtos tagad",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne. Spēlējot pret Sharakussonne Lite, ieteikumus sniedz Sharakussonne Lite."
 }

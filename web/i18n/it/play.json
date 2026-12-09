@@ -380,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Abbandono: ${G.scores[h]} − ${G.scores[a]} (vince l’IA)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "I punti sono quelli al momento dell’abbandono. La partita finora resta salvata.",
  "・投了": " · abbandono",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“con tabellone” = punti se la partita finisse ora"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“con tabellone” = punti se la partita finisse ora",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: una versione leggera di Sharakussonne. Funziona su telefoni, tablet e computer senza WebGPU. Esamina meno continuazioni, quindi è più debole di Sharakussonne. Mentre giochi contro Sharakussonne Lite, i suggerimenti li dà Sharakussonne Lite."
 }

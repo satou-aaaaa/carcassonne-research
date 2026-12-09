@@ -1144,21 +1144,16 @@ async function main() {
       return await fn();
     }
   };
-  // Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）。点検のどこで作る窓も、
-  // 画面の大きさとタッチだけ合わせるように、ここで1か所で外す（2026-12-08 ui-pc-firefox で途中の窓が失敗した）
-  if (engine === "firefox") {
-    const newContext = browser.newContext.bind(browser);
-    browser.newContext = (o = {}) => {
-      const { isMobile, ...rest } = o;
-      return newContext(rest);
-    };
-  }
-  // 点検の間は、(1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
-  // 1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
+  // 点検のどこで作る窓も、ここで1か所でそろえる:
+  // (1) Service Worker を入れさせない: シャラクソンヌLite が主役の端末では、対戦ページが複数スレッド用の Service Worker（coi_sw.js）を入れて
+  //     1度だけ読み直す（docs/PLAY_DEEP.md「複数スレッド」）。操作の途中で読み直されると結果がぶれる。
   // (2) シャラクソンヌ・Lite の網を使わせない（「落ちた端末」の印 cc_<網>_off を立てる）: 網と ONNX Runtime（外の CDN）の読み込みに点検が左右されないように。
-  // おすすめの手は小江戸くんが出す（この変更の前の点検と同じ）。網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる
+  //     網の出し分けと動かせないときは exerciseDeepFallback が nets: true で確かめる。
+  // (3) Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）ので外し、画面の大きさとタッチだけ合わせる
+  //     （2026-12-08 ui-pc-firefox で途中の窓が失敗した）
   const newContext = browser.newContext.bind(browser);
   browser.newContext = async ({ nets = false, ...opts } = {}) => {
+    if (engine === "firefox") delete opts.isMobile;
     const c = await newContext({ serviceWorkers: "block", ...opts });
     if (!nets) await c.addInitScript(() => { try { for (const net of ["deep", "lite"]) localStorage.setItem(`cc_${net}_off`, String(Date.now())); } catch { /* 保存できないページ */ } });
     return c;

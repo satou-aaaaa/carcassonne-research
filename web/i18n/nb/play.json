@@ -380,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Gitt opp: ${G.scores[h]} − ${G.scores[a]} (KI vinner)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Poengene er stillingen da det ble gitt opp. Partiet så langt er lagret.",
  "・投了": " · gitt opp",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "«m. brett» = poeng hvis spillet sluttet nå"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "«m. brett» = poeng hvis spillet sluttet nå",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: en lettere versjon av Sharakussonne. Den kjører på telefoner, nettbrett og datamaskiner uten WebGPU. Den ser på færre fortsettelser og er derfor svakere enn Sharakussonne. Når du spiller mot Sharakussonne Lite, gir Sharakussonne Lite forslagene."
 }

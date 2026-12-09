@@ -380,5 +380,6 @@
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Resigned: ${G.scores[h]} − ${G.scores[a]} (AI wins)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "The scores are those at the moment of resignation. The record so far is kept.",
  "・投了": " · resigned",
- "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“incl. board” = points if the game ended now, also counting unfinished cities, roads, monasteries and fields on the board (bold = points already scored)"
+ "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "“incl. board” = points if the game ended now, also counting unfinished cities, roads, monasteries and fields on the board (bold = points already scored)",
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: a lighter version of Sharakussonne. It runs on phones, tablets and computers without WebGPU. It looks at fewer continuations, so it is weaker than Sharakussonne. While you play Sharakussonne Lite, Sharakussonne Lite gives the suggestions."
 }
