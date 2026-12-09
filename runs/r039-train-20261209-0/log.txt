@@ -1,0 +1,10 @@
+variant 0 files 96
+file:///home/runner/work/carcassonne-research/carcassonne-research/scripts/deep_dataset.mjs:84
+          if (j === undefined) throw new Error(`seed ${g.seed} ply ${ply}: root move not legal`);
+                                     ^
+
+Error: seed 801002 ply 14: root move not legal
+    at file:///home/runner/work/carcassonne-research/carcassonne-research/scripts/deep_dataset.mjs:84:38
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+Node.js v24.22.3
