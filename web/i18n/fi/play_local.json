@@ -66,5 +66,6 @@
  "（この端末では使えません）": " (ei käytettävissä tällä laitteella)",
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ei ole käytettävissä tällä laitteella",
  "もう終局しています": "Peli on jo päättynyt",
- "あなた: 投了しました": "Sinä: luovutit"
+ "あなた: 投了しました": "Sinä: luovutit",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite"
 }

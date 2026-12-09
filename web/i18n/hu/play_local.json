@@ -66,5 +66,6 @@
  "（この端末では使えません）": " (ezen az eszközön nem érhető el)",
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ezen az eszközön nem érhető el",
  "もう終局しています": "A játszma már véget ért",
- "あなた: 投了しました": "Te: feladtad"
+ "あなた: 投了しました": "Te: feladtad",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Sharakussonne Lite játszik"
 }

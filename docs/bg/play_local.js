@@ -317,10 +317,6 @@
   function isMobile(nav) {
     return !!(nav.userAgentData && nav.userAgentData.mobile) || /Android|iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
   }
-  // iOS・iPadOS か（WebKit で動く。iPadOS は Mac と名乗るので、タッチの点の数で見分ける）
-  function isIOS(nav) {
-    return /iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
-  }
   // WASM の SIMD があるか（ONNX Runtime Web に必須。v128 を返すだけの関数が通るかで見る）
   function hasSimd() {
     try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); }
@@ -352,11 +348,12 @@
     if (!deepOk) deepOk = (async () => {
       const nav = root.navigator || {}, can = { deep: false, lite: false };
       if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return can;
-      // iPhone・iPad（iOS の WebKit。iOS のブラウザは全部これ）では Lite も使わない: iPhone シミュレーターで Lite と30手指すと、
-      // 画面の処理のメモリが 1.1→4.5→6.6GB と増え続けた（小江戸くんは約0.1GB、iPhone が落とす目安は約1.4GB。2026-12-09 #425 の ios-sim）。
-      // Chromium では約0.35GB のまま増えないので、WebKit の WASM の扱いによるもの。軽くできるまでは小江戸くんで指す（docs/PLAY_DEEP.md「端末の区分」）
-      can.lite = !!DATA.levels.lite && !isIOS(nav);
-      if (!isMobile(nav)) try { can.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { can.deep = false; }
+      // どの端末でも「シャラクソンヌ → Lite → 小江戸くん」の順に、動くものを使う（2026-12-09 satou「iPhone でもできる限りシャラクソンヌ、
+      // できなければ Lite、それもできなければ小江戸くん」）。スマホでも WebGPU があればシャラクソンヌを選べる。メモリが足りずに落ちた端末は、
+      // その網を2週間使わない（deepBlock）ので、次に開いたときは1つ下の AI になる。iPhone の WebKit では Lite のメモリが増え続けることがある
+      // （iPhone シミュレーターで30手 6.6GB。#425 の ios-sim。docs/PLAY_DEEP.md「メモリ」）が、そのときも落ちた後は小江戸くんになる
+      can.lite = !!DATA.levels.lite;
+      try { can.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { can.deep = false; }
       if (can.lite && !can.deep && deepConfig("lite").coi) isolate();
       else if (!deepConfig("lite").coi) unisolate();
       return can;
@@ -501,6 +498,12 @@
   const DISCARD_PREDRAW = "Изтеглената предварително плочка не пасва никъде, затова е изхвърлена и е изтеглена нова";
   const DISCARD_DRAW = "Изтеглената плочка не пасва никъде, затова е изхвърлена и е изтеглена нова";
   const DEEP_FALLBACK = "Sharakussonne не можа да работи на това устройство, затова оттук нататък играе Коедо-кун";
+  const DEEP_FALLBACK_LITE = "Sharakussonne не можа да работи на това устройство, затова оттук нататък играе Sharakussonne Lite";
+  // 網の強さを動かせなかったときに替える強さ（シャラクソンヌ → Lite → 小江戸くん）と、棋譜の欄に出す1行。null なら替えられない
+  async function fallbackOf(level) {
+    if (level === "deep" && DATA.levels.lite && (await deepSupport()).lite) return { level: "lite", text: DEEP_FALLBACK_LITE };
+    return DATA.levels.strong ? { level: "strong", text: DEEP_FALLBACK } : null;
+  }
   // 棋譜の手として通すか。合法手のほかに、2026-12-06 より前のページが置かせていた農民の手（同じタイルの別のполянаを経て、
   // 盤を回り込んで農民のいるполянаに繋がる。docs/RULES.md「検証の状況」）も通す: じかに接するполянаには誰もいない農民
   function recordedMoveOk(S, cell, g, piece) {
@@ -608,12 +611,16 @@
       const job = { kind: "move", deck: this.deck, history: this.history, level: this.level, seed: (this.seed * 2 + 1 - this.human_seat) * 1000 + ply };
       // シャラクソンヌ・シャラクソンヌLite を動かせなかったら（網の計算に失敗した・止まった）、対局を止めずに小江戸くん（JS の「強い」）に替えて続ける。
       // 棋譜の強さも替える（2026-12-07 iPhone 16 で「エラーが多く動かない」: 失敗のたびに画面にエラーが出て対局が止まっていた）
-      const promise = compute(job).catch(err => {
-        if (!DATA.levels[this.level].net || !DATA.levels.strong) throw err;
-        if (this.level !== "strong") this.events.push({ player: 1 - this.human_seat, text: DEEP_FALLBACK });
-        this.level = "strong";
-        return compute({ ...job, level: "strong" });
+      // シャラクソンヌが動かなければ Lite、Lite も動かなければ小江戸くん（2026-12-09 satou）
+      const run = (j) => compute(j).catch(async err => {
+        if (!DATA.levels[j.level].net) throw err;
+        const fb = await fallbackOf(j.level);
+        if (!fb) throw err;
+        this.events.push({ player: 1 - this.human_seat, text: fb.text });
+        this.level = fb.level;
+        return run({ ...j, level: fb.level });
       });
+      const promise = run(job);
       return { ply, promise };
     }
 
@@ -969,12 +976,11 @@
   async function loadLive() {
     let g = restoreLive();
     // その強さの網を使えない端末（途中で落ちた端末を含む）では、途中の対局を小江戸くんで続ける
-    const net = g && DATA.levels[g.level].net;
-    if (net && !(await deepSupport())[net]) {
-      if (DATA.levels.strong) {
-        g.level = "strong";
-        g.events.push({ player: 1 - g.human_seat, text: DEEP_FALLBACK });
-      } else g = null;
+    while (g && DATA.levels[g.level].net && !(await deepSupport())[DATA.levels[g.level].net]) {
+      const fb = await fallbackOf(g.level);
+      if (!fb) { g = null; break; }
+      g.level = fb.level;
+      g.events.push({ player: 1 - g.human_seat, text: fb.text });
     }
     if (g && !g.isOver() && g.S.sc[C.SC_PL] !== g.human_seat) { await g.advanceAi(); saveLive(g); }
     return g;
@@ -1090,11 +1096,18 @@
     if (path === "/api/new") {
       if (!DATA.levels[body.level]) throw new Error("Непозната сила");
       // 開いている間に一度動かせなかった網（と、落ちた端末として止めている網）の強さは、次の対局も止めずに小江戸くんで始める（同じ設定で再戦したとき）
-      const net = DATA.levels[body.level].net, fellBack = net && (NETS[net].dead || deepBlock[net]) && DATA.levels.strong;
-      if (net && !fellBack && !(await deepSupport())[net]) throw new Error("Sharakussonne не е наличен на това устройство");
+      const net = DATA.levels[body.level].net;
+      let level = body.level;
+      const notes = [];
+      while (DATA.levels[level].net && (NETS[DATA.levels[level].net].dead || deepBlock[DATA.levels[level].net])) {
+        const fb = await fallbackOf(level);
+        if (!fb) break;
+        level = fb.level; notes.push(fb.text);
+      }
+      if (net && level === body.level && !(await deepSupport())[net]) throw new Error("Sharakussonne не е наличен на това устройство");
       editBack = null;
-      game = new LocalGame(Number(body.seed), Number(body.human_seat), fellBack ? "strong" : body.level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
-      if (fellBack) game.events.push({ player: 1 - game.human_seat, text: DEEP_FALLBACK });
+      game = new LocalGame(Number(body.seed), Number(body.human_seat), level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
+      for (const text of notes) game.events.push({ player: 1 - game.human_seat, text });
       await game.advanceAi();
       saveLive(game);
       return game.view();

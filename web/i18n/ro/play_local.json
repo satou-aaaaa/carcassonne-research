@@ -66,5 +66,6 @@
  "（この端末では使えません）": " (indisponibil pe acest dispozitiv)",
  "この端末ではシャラクソンヌを使えません": "Sharakussonne nu este disponibil pe acest dispozitiv",
  "もう終局しています": "Partida s-a încheiat deja",
- "あなた: 投了しました": "Tu: abandon"
+ "あなた: 投了しました": "Tu: abandon",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Sharakussonne Lite"
 }

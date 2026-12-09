@@ -369,7 +369,8 @@ async function exerciseDeepFallback(browser, base, file) {
   const problems = [];
   const fakeGpu = () => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
   // スマホは UA で見分ける（docs/PLAY_DEEP.md「端末の区分」）ので、スマホの UA を名乗らせる
-  // スマホは Android（iPhone・iPad は Lite も使わず小江戸くん。2026-12-09 iPhone シミュレーターで Lite のメモリが 6.6GB まで増えた。下で別に確かめる）
+  // どの端末でも「シャラクソンヌ → Lite → 小江戸くん」の順（2026-12-09 satou）。PC はシャラクソンヌ、スマホは WebGPU の無い Android で Lite を確かめ、
+  // WebGPU のある iPhone ではシャラクソンヌも Lite も選べることを下で別に確かめる
   const UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
   const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
   const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: UA, nets: true }, PC = { viewport: { width: 1280, height: 800 }, nets: true };
@@ -381,13 +382,13 @@ async function exerciseDeepFallback(browser, base, file) {
     await page.goto(base + file, { waitUntil: "load" });
     await page.waitForSelector("#dlg[open]");
     for (const [lv, nm] of [["deep", "シャラクソンヌ"], ["lite", "シャラクソンヌLite"]]) {
-      if ((await usable(page, lv)) === true) problems.push(`iPhone で${nm}を選べてしまう（iPhone の WebKit ではメモリが増え続けて落ちる）`);
+      if ((await usable(page, lv)) === false) problems.push(`WebGPU のある iPhone で${nm}を選べない（iPhone でもできる限りシャラクソンヌ、だめなら Lite）`);
     }
     await ctx.close();
   }
   for (const [level, name, device] of [["deep", "シャラクソンヌ", PC], ["lite", "シャラクソンヌLite", PHONE]]) {
     const ctx = await browser.newContext({ ...device, locale: localeOf(file) });
-    await ctx.addInitScript(fakeGpu);
+    if (device === PC) await ctx.addInitScript(fakeGpu);  // スマホは WebGPU の無い端末（Lite が一番上）
     await ctx.route(/\/deep\/deep_worker\.js$/, (r) =>
       r.fulfill({ contentType: "text/javascript", body: 'self.onmessage = (e) => self.postMessage({ id: e.data.id, error: "it does not run in the worker" });' }));
     const page = await ctx.newPage();
@@ -397,7 +398,7 @@ async function exerciseDeepFallback(browser, base, file) {
     await page.waitForSelector("#dlg[open]");
     const can = await usable(page, level);
     if (can === null) { await ctx.close(); continue; }  // その強さの無い版
-    if (device === PHONE && (await usable(page, "deep")) !== false) problems.push("スマホで「最強」（シャラクソンヌ）を選べてしまう（WebGPU があっても Lite にする）");
+    if (device === PHONE && (await usable(page, "deep")) !== false) problems.push("WebGPU の無いスマホで「最強」（シャラクソンヌ）を選べてしまう");
     if (!can) { problems.push(`${device === PHONE ? "スマホ" : "PC"}で${name}を選べない`); await ctx.close(); continue; }
     await page.evaluate((lv) => { $("fSeed").value = "3"; $("fSeat").value = "1"; $("fLevel").value = lv; $("fCoach").checked = true; }, level);
     await page.locator("#dlg button.primary").click();
@@ -412,6 +413,8 @@ async function exerciseDeepFallback(browser, base, file) {
     }
     const log = await page.evaluate(() => document.body.innerText);
     if (!/小江戸くんが指します|Koedo-kun plays from here/.test(log)) problems.push(`${name}から小江戸くんに替えたことが棋譜の欄に出ない`);
+    // シャラクソンヌが動かなければ、まず Lite に替える（この点検では Lite も動かないので、その後で小江戸くん）
+    if (level === "deep" && !/シャラクソンヌLite が指します|Sharakussonne Lite plays from here/.test(log)) problems.push("シャラクソンヌから Lite に替えたことが棋譜の欄に出ない（シャラクソンヌ → Lite → 小江戸くん の順）");
     await ctx.close();
     // 前回その網の計算中にページが落ちた端末（cc_<網>_busy が残っている）では、その強さを選べない
     const c = await browser.newContext({ ...device, locale: localeOf(file) });

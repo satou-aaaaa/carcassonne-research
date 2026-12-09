@@ -66,5 +66,6 @@
  "（この端末では使えません）": " (ikke tilgængelig på denne enhed)",
  "この端末ではシャラクソンヌを使えません": "Sharakussonne er ikke tilgængelig på denne enhed",
  "もう終局しています": "Spillet er allerede slut",
- "あなた: 投了しました": "Du: gav op"
+ "あなた: 投了しました": "Du: gav op",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunne ikke køre på denne enhed, så Sharakussonne Lite spiller herfra"
 }

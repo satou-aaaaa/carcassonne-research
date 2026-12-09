@@ -66,5 +66,6 @@
  "（この端末では使えません）": " (na tomto zariadení nie je dostupná)",
  "この端末ではシャラクソンヌを使えません": "Sharakussonne nie je na tomto zariadení dostupná",
  "もう終局しています": "Partia sa už skončila",
- "あなた: 投了しました": "Vy: vzdané"
+ "あなた: 投了しました": "Vy: vzdané",
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne sa na tomto zariadení nepodarilo spustiť, preto odteraz hrá Sharakussonne Lite"
 }

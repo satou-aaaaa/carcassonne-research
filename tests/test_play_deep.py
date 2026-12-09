@@ -191,7 +191,7 @@ def test_lite_level_is_left_out_without_its_model(tmp_path, monkeypatch):
 
 
 def test_phones_and_tablets_are_told_apart_from_pcs():
-    """スマホ・タブレット（iPadOS は Mac と名乗る）では シャラクソンヌ（WebGPU）を使わない。その見分け（docs/PLAY_DEEP.md「端末の区分」）。"""
+    """スマホ・タブレットの見分け（iPadOS は Mac と名乗る）。2026-12-09 から強さの選択には使わない（docs/PLAY_DEEP.md「端末の区分」）が、関数は残す。"""
     cases = {
         "iphone": {"userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) Safari/604.1", "platform": "iPhone", "maxTouchPoints": 5},
         "ipad": {"userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", "platform": "MacIntel", "maxTouchPoints": 5},
