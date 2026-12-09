@@ -596,15 +596,17 @@ async function exercisePanelOrder(browser, base, file, isMobile, shotDir = null)
   await page.locator("#btnLook").click();
   await page.locator("#arrStart").click();
   if (!(await page.locator("#arrHead").isVisible())) { problems.push("「並べ替える」を押しても並べ替えの案内が出ない"); await ctx.close(); return problems; }
-  // 「AIのおすすめ・説明」（ai）を一番上の動かせる帯の上までドラッグする（指でもマウスでも同じ pointer の操作）
+  // 「棋譜・残りタイル・ルール」（info）の帯を、すぐ上の動かせる帯の上までドラッグする（指でもマウスでも同じ pointer の操作）。
+  // 2つとも画面の中に見えている帯にする（Firefox は画面の外の座標へのマウス操作を届けないので、離れた帯だと落ちた）
   const movable = await page.evaluate(() => [...document.querySelectorAll("aside .mvBar")].filter((b) => b.getClientRects().length).map((b) => b.dataset.blk));
-  const target = movable[0];
+  const target = movable[movable.indexOf("info") - 1];
   const src = page.locator('.mvBar[data-blk="info"] b');
-  await src.scrollIntoViewIfNeeded();
-  const from = await src.boundingBox();
-  await page.locator(`.mvBar[data-blk="${target}"]`).scrollIntoViewIfNeeded();
+  await page.evaluate((t) => document.querySelector(`.mvBar[data-blk="${t}"]`).scrollIntoView({ block: "start" }), target);
   const to = await page.locator(`.mvBar[data-blk="${target}"]`).boundingBox();
   const fb = await src.boundingBox();
+  const from = fb;
+  const vh = page.viewportSize().height;
+  if (!fb || !to || fb.y + fb.height > vh || to.y < 0) problems.push(`ドラッグを試す帯が画面に収まらない（${target} y=${to && Math.round(to.y)}, info y=${fb && Math.round(fb.y)}）`);
   await page.mouse.move(fb.x + 10, fb.y + fb.height / 2);
   await page.mouse.down();
   for (let k = 1; k <= 8; k++) await page.mouse.move(fb.x + 10, fb.y + fb.height / 2 + ((to.y - 4) - (fb.y + fb.height / 2)) * k / 8);
@@ -615,9 +617,9 @@ async function exercisePanelOrder(browser, base, file, isMobile, shotDir = null)
   if (shotDir) await page.screenshot({ path: `${shotDir}/${file.replace(/[\/]/g, "_")}_arrange_${isMobile ? "mobile" : "pc"}.png` });
   // ↑↓ のボタン（ドラッグできない人・キーボード向け）
   const before = await order();
-  await page.locator('.mvBar[data-blk="info"] .mvDn').click();
+  await page.locator('.mvBar[data-blk="info"] .mvUp').click();
   const after = await order();
-  if (before === after) problems.push("帯の ↓ を押しても順番が変わらない");
+  if (before === after) problems.push("帯の ↑ を押しても順番が変わらない");
   for (const b of await page.locator(".mvBar button").all()) {
     if (!(await b.isVisible())) continue;
     const bb = await b.boundingBox();
