@@ -13,7 +13,7 @@
     :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   }
   /* Оформлення поля（「Оформлення」の窓 #lookDlg で選び cc_theme に覚える。何もなければ端末の明るさに合わせる）。
-     Дерев'яний стіл・Кам'яний стілは盤の下地だけ模様（boardFill）で、札や窓はСвітле色のまま。プレイヤーのЧервоний・СинійはЧерговістьの名前（Перший (червоний)）と結びつくので変えない */
+     Дерев’яний стіл・Кам’яний стілは盤の下地だけ模様（boardFill）で、札や窓はСвітле色のまま。プレイヤーのЧервоний・СинійはЧерговістьの名前（Перший (червоний)）と結びつくので変えない */
   :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
@@ -472,7 +472,7 @@
 // 名前・メールは聞かず、盤の外の個Людинаの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"562b278a"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"4cf80e5e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -830,8 +830,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Як завжди (як на пристрої)</span></label>
       <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f4f1ea"></i><span>Світле</span></label>
       <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Ніч</span></label>
-      <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Дерев'яний стіл</span></label>
-      <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Кам'яний стіл</span></label>
+      <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Дерев’яний стіл</span></label>
+      <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Кам’яний стіл</span></label>
     </div>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button value="close">Закрити</button></div>
   </form>
@@ -2698,7 +2698,7 @@ function boardFill() {
   if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(boardTexture(t), "repeat")];
   return boardPat[1];
 }
-// Дерев'яний стіл（横向きの板と木目）・Кам'яний стіл（ずらして並べた石板）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
+// Дерев’яний стіл（横向きの板と木目）・Кам’яний стіл（ずらして並べた石板）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
 function boardTexture(t) {
   const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
   const g = c.getContext("2d");

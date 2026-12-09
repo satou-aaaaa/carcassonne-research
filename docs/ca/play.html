@@ -472,7 +472,7 @@
 // 名前・メールは聞かず、盤の外の個Humàの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1c6ce871"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9b0053ba"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -814,8 +814,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h4>La teva icona</h4>
     <div class="row"><img id="myIconPrev" alt=""><button type="button" id="myIconPick">Tria una imatge</button><button type="button" id="myIconDel" hidden>Restableix</button></div>
     <input id="myIconFile" type="file" accept="image/*" hidden>
-    <p class="note">La imatge es redueix i es desa només en aquest navegador. No s'envia enlloc.</p>
-    <p class="note" id="myIconErr" role="alert" hidden>No s'ha pogut llegir aquesta imatge.</p>
+    <p class="note">La imatge es redueix i es desa només en aquest navegador. No s’envia enlloc.</p>
+    <p class="note" id="myIconErr" role="alert" hidden>No s’ha pogut llegir aquesta imatge.</p>
     <h4>Color dels teus seguidors</h4>
     <div id="colorList" class="themeList" role="radiogroup" aria-label="Color dels teus seguidors">
       <label><input type="radio" name="mycol" value=""><i class="sw" style="background:linear-gradient(135deg,#d64541 50%,#2f6fd6 50%)"></i><span>Color de la posició</span></label>

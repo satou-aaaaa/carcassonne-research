@@ -472,7 +472,7 @@
 // 名前・メールは聞かず、盤の外の個Humainの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b97c2b34"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"84b31dc8"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -814,7 +814,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h4>Votre icône</h4>
     <div class="row"><img id="myIconPrev" alt=""><button type="button" id="myIconPick">Choisir une image</button><button type="button" id="myIconDel" hidden>Réinitialiser</button></div>
     <input id="myIconFile" type="file" accept="image/*" hidden>
-    <p class="note">L'image est réduite et enregistrée uniquement dans ce navigateur. Elle n'est jamais envoyée.</p>
+    <p class="note">L’image est réduite et enregistrée uniquement dans ce navigateur. Elle n’est jamais envoyée.</p>
     <p class="note" id="myIconErr" role="alert" hidden>Impossible de lire cette image.</p>
     <h4>Couleur de vos meeples</h4>
     <div id="colorList" class="themeList" role="radiogroup" aria-label="Couleur de vos meeples">
@@ -824,10 +824,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <label><input type="radio" name="mycol" value="yellow"><i class="sw" style="background:#e6b000"></i><span>Jaune</span></label>
       <label><input type="radio" name="mycol" value="black"><i class="sw" style="background:#333"></i><span>Noir</span></label>
     </div>
-    <p class="note">La couleur de l'IA change pour ne jamais être la vôtre.</p>
+    <p class="note">La couleur de l’IA change pour ne jamais être la vôtre.</p>
     <h4>Style du plateau</h4>
     <div id="themeList" class="themeList" role="radiogroup" aria-label="Style du plateau">
-      <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Par défaut (selon l'appareil)</span></label>
+      <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Par défaut (selon l’appareil)</span></label>
       <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f4f1ea"></i><span>Clair</span></label>
       <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Nuit</span></label>
       <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Table en bois</span></label>
