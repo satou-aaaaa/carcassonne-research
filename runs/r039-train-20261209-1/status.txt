@@ -1,0 +1,6 @@
+finished: 2026-12-09T02:40Z
+exit_code: 1
+commit: e994a129064711d26cc1ecd030790f648299dac6
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/48214697537
+command: S=${RESEARCH_OUT##*-}; git fetch -q --depth=1 origin research-results && mkdir -p sp && for r in $(git ls-tree --name-only FETCH_HEAD runs/ | grep -E 'r039-sp'); do for j in 0 1 2 3; do git show FETCH_HEAD:$r/sp$j.jsonl > sp/$(basename $r)-$j.jsonl; done; done && if [ "$S" = 1 ]; then for i in $(seq 0 14); do for j in 0 1 2 3; do git show FETCH_HEAD:runs/r035-sp-$i-20261201/sp$j.jsonl > sp/r035-$i-$j.jsonl; done; done; fi && echo "variant $S files $(ls sp | wc -l)" && node scripts/deep_dataset.mjs "{\"inputs\":[$(ls sp/*.jsonl | sed "s/.*/\"&\"/" | paste -sd,)],\"out\":\"ds\"}" && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx && python scripts/deep_train.py --data ds --out $RESEARCH_OUT/train --epochs 2 --lr 2e-5 --batch 64 --minutes 290 --value-weight 0 --value-anchor 1 && rm -f $RESEARCH_OUT/train/ckpt.pt
+
