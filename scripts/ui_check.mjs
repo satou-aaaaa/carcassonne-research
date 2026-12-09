@@ -607,10 +607,25 @@ async function exercisePanelOrder(browser, base, file, isMobile, shotDir = null)
   const from = fb;
   const vh = page.viewportSize().height;
   if (!fb || !to || fb.y + fb.height > vh || to.y < 2) problems.push(`ドラッグを試す帯が画面に収まらない（${target} y=${to && Math.round(to.y)}, info y=${fb && Math.round(fb.y)}）`);
-  await page.mouse.move(fb.x + 10, fb.y + fb.height / 2);
-  await page.mouse.down();
-  for (let k = 1; k <= 8; k++) await page.mouse.move(fb.x + 10, fb.y + fb.height / 2 + ((to.y + 2) - (fb.y + fb.height / 2)) * k / 8);
-  await page.mouse.up();
+  const x0 = fb.x + 10, y0 = fb.y + fb.height / 2, y1 = to.y + 2;
+  if (isMobile) {
+    // 指のドラッグ。Playwright の Firefox はタッチありの窓でマウス操作に pointer の出来事を出さないので（exercisePlay の注）、
+    // 指の pointer の出来事（pointerType "touch"）をページの中で順に出す
+    await page.evaluate(({ x0, y0, y1 }) => {
+      const fire = (type, y) => {
+        const t = type === "pointerdown" ? document.querySelector('.mvBar[data-blk="info"] b') : document.elementFromPoint(x0, y) || document.body;
+        t.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: 7, pointerType: "touch", isPrimary: true, clientX: x0, clientY: y, button: type === "pointermove" ? -1 : 0, buttons: type === "pointerup" ? 0 : 1 }));
+      };
+      fire("pointerdown", y0);
+      for (let k = 1; k <= 8; k++) fire("pointermove", y0 + (y1 - y0) * k / 8);
+      fire("pointerup", y1);
+    }, { x0, y0, y1 });
+  } else {
+    await page.mouse.move(x0, y0);
+    await page.mouse.down();
+    for (let k = 1; k <= 8; k++) await page.mouse.move(x0, y0 + (y1 - y0) * k / 8);
+    await page.mouse.up();
+  }
   const dragged = await order();
   if (dragged.split(",").indexOf("info") >= dragged.split(",").indexOf(target))
     problems.push(`帯をドラッグしても順番が変わらない（${def} → ${dragged}、from y=${Math.round(from.y)}）`);
