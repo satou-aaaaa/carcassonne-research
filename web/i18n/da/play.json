@@ -372,7 +372,6 @@
  "続ける": "Spil videre",
  "投了する": "Giv op",
  "投了（AIの勝ち）": "Opgivet (AI vinder)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Du gav op. Se spillet med »Genafspil dette parti«",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Genafspilning: ${sideName(G.replay.resigned)} gav op efter træk ${G.replay.ply}. ◀ for at gå tilbage",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Opgivet: ${G.scores[h]} − ${G.scores[a]} (AI vinder)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Pointene er stillingen, da der blev givet op. Spillet indtil nu er gemt.",

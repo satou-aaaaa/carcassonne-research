@@ -372,7 +372,6 @@
  "続ける": "Tęsti",
  "投了する": "Pasiduoti",
  "投了（AIの勝ち）": "Pasidavė (laimi DI)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Pasidavėte. Įrašą peržiūrėkite mygtuku „Peržiūrėti šią partiją“",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Atkūrimas: ${sideName(G.replay.resigned)} pasidavė po ${G.replay.ply} ėjimo. ◀ atgal",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pasidavė: ${G.scores[h]} − ${G.scores[a]} (laimi DI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Taškai – pasidavimo akimirkos. Iki šiol užrašyti ėjimai išlieka.",

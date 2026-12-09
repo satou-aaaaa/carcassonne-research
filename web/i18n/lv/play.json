@@ -372,7 +372,6 @@
  "続ける": "Turpināt",
  "投了する": "Padoties",
  "投了（AIの勝ち）": "Padošanās (uzvar MI)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Jūs padevāties. Ierakstu skatiet ar pogu “Atkārtot šo spēli”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Atskaņošana: ${sideName(G.replay.resigned)} padevās pēc ${G.replay.ply}. gājiena. ◀ atpakaļ",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Padošanās: ${G.scores[h]} − ${G.scores[a]} (uzvar MI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkti ir padošanās brīža stāvoklis. Līdzšinējais ieraksts saglabājas.",

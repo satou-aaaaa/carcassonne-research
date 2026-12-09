@@ -372,7 +372,6 @@
  "続ける": "Nastavi igrati",
  "投了する": "Predaj se",
  "投了（AIの勝ち）": "Predaja (pobjeđuje UI)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Predali ste se. Zapis pogledajte gumbom „Pregledaj ovu partiju”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Reprodukcija: ${sideName(G.replay.resigned)} se predao/la nakon poteza ${G.replay.ply}. ◀ za natrag",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Predaja: ${G.scores[h]} − ${G.scores[a]} (pobjeđuje UI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Bodovi su stanje u trenutku predaje. Dosadašnji zapis ostaje.",

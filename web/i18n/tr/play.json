@@ -372,7 +372,6 @@
  "続ける": "Devam et",
  "投了する": "Pes et",
  "投了（AIの勝ち）": "Pes edildi (YZ kazanır)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Pes ettiniz. Kaydı “Bu oyunu tekrar izle” ile görebilirsiniz",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Tekrar: ${sideName(G.replay.resigned)}, ${G.replay.ply}. hamleden sonra pes etti. Geri gitmek için ◀",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Pes edildi: ${G.scores[h]} − ${G.scores[a]} (YZ kazanır)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Puanlar pes edildiği andaki puanlardır. Şimdiye kadarki kayıt saklanır.",

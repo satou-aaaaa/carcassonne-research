@@ -372,7 +372,6 @@
  "続ける": "Doorspelen",
  "投了する": "Opgeven",
  "投了（AIの勝ち）": "Opgegeven (AI wint)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Je hebt opgegeven. Bekijk de partij met ‘Deze partij terugkijken’",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Naspelen: ${sideName(G.replay.resigned)} gaf op na zet ${G.replay.ply}. Met ◀ terug",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Opgegeven: ${G.scores[h]} − ${G.scores[a]} (AI wint)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "De punten zijn de stand bij het opgeven. De partij tot nu toe blijft bewaard.",

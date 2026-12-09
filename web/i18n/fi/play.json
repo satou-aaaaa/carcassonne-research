@@ -372,7 +372,6 @@
  "続ける": "Jatka peliä",
  "投了する": "Luovuta",
  "投了（AIの勝ち）": "Luovutus (tekoäly voittaa)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Luovutit. Katso pelikirjaus painikkeella ”Katso tämä peli uudelleen”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Toisto: ${sideName(G.replay.resigned)} luovutti siirron ${G.replay.ply} jälkeen. ◀ palaa taaksepäin",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Luovutus: ${G.scores[h]} − ${G.scores[a]} (tekoäly voittaa)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Pisteet ovat luovutushetken tilanne. Tähänastinen pelikirjaus säilyy.",

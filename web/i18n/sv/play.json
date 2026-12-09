@@ -372,7 +372,6 @@
  "続ける": "Spela vidare",
  "投了する": "Ge upp",
  "投了（AIの勝ち）": "Uppgivet (AI vinner)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Du gav upp. Se partiet med ”Spela upp det här partiet”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Uppspelning: ${sideName(G.replay.resigned)} gav upp efter drag ${G.replay.ply}. ◀ för att backa",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Uppgivet: ${G.scores[h]} − ${G.scores[a]} (AI vinner)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Poängen är ställningen när det gavs upp. Partiet hittills är sparat.",

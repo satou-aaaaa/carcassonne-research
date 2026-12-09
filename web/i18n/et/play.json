@@ -372,7 +372,6 @@
  "続ける": "Jätka mängu",
  "投了する": "Alistu",
  "投了（AIの勝ち）": "Alistumine (TI võidab)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Sa alistusid. Vaata kirjet nupuga „Vaata seda mängu uuesti“",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Taasesitus: ${sideName(G.replay.resigned)} alistus pärast käiku ${G.replay.ply}. ◀ tagasi",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Alistumine: ${G.scores[h]} − ${G.scores[a]} (TI võidab)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punktid on alistumise hetke seis. Seniste käikude kirje jääb alles.",

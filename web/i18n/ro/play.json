@@ -372,7 +372,6 @@
  "続ける": "Continuă",
  "投了する": "Abandonează",
  "投了（AIの勝ち）": "Abandon (câștigă IA)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Ai abandonat. Vezi înregistrarea cu „Revezi această partidă”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Reluare: ${sideName(G.replay.resigned)} a abandonat după mutarea ${G.replay.ply}. ◀ pentru înapoi",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Abandon: ${G.scores[h]} − ${G.scores[a]} (câștigă IA)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punctele sunt cele din momentul abandonului. Înregistrarea de până acum se păstrează.",

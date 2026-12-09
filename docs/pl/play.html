@@ -111,7 +111,6 @@
      （押し間違えると対局が消えるため。Koniec partii後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
-  #btnResign { color:var(--muted); }
   #newWarn { margin:0 0 8px; padding:6px 8px; border-left:4px solid #d9822b; background:var(--bg); font-size:13.5px; }
   kbd { font:11px/1 system-ui, sans-serif; border:1px solid var(--line); border-radius:3px; padding:1px 4px; margin-left:4px; color:var(--muted); }
   .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
@@ -434,7 +433,7 @@
 // 名前・メールは聞かず、盤の外の個Człowiekの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"3e96d433"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0ca0a722"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2071,7 +2070,7 @@ function refresh() {
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
-    setHint(G.replay ? "Odtwarzanie: koniec partii. Użyj ◀, aby się cofnąć" : isResigned(G) ? "Poddałeś się. Obejrzyj zapis przyciskiem „Odtwórz tę partię”" : "Koniec partii. Szczegóły punktacji są w sekcji wyników");
+    setHint(G.replay ? "Odtwarzanie: koniec partii. Użyj ◀, aby się cofnąć" : isResigned(G) ? "Poddanie (wygrywa SI)" : "Koniec partii. Szczegóły punktacji są w sekcji wyników");
   } else if (G.replay) { res.hidden = true;
     const rsg = G.replay.resigned !== null && G.replay.resigned !== undefined && G.replay.ply === G.replay.total;
     setHint(rsg ? `Odtwarzanie: ${sideName(G.replay.resigned)} poddał(a) się po ruchu ${G.replay.ply}. ◀ cofa` : `Odtwarzanie: po ruchu ${G.replay.ply}. Użyj ◀ ▶, aby przechodzić ruch po ruchu`);

@@ -164,19 +164,8 @@ def is_resigned(rec: dict) -> bool:
     return rec.get("resigned") is not None
 
 
-KEEP = (
-    "v",
-    "deck",
-    "moves",
-    "human_seat",
-    "level",
-    "ai",
-    "coach",
-    "hints",
-    "undos",
-    "scores",
-    "resigned",
-)
+KEEP = ("v", "deck", "moves", "human_seat", "level", "ai", "coach", "hints", "undos", "scores")
+# 投了した局だけ、これに "resigned" が付く
 MAX_BODY = 20000  # Issue 本文の上限（これより長いものは読まない）
 
 

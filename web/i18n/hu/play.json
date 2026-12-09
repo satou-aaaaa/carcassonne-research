@@ -372,7 +372,6 @@
  "続ける": "Folytatom",
  "投了する": "Feladom",
  "投了（AIの勝ち）": "Feladva (az MI nyer)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Feladtad. Az eddigi lejegyzést a „A játszma visszajátszása” gombbal nézheted meg",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Visszajátszás: ${sideName(G.replay.resigned)} feladta a(z) ${G.replay.ply}. lépés után. ◀ vissza",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Feladva: ${G.scores[h]} − ${G.scores[a]} (az MI nyer)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "A pontszám a feladás pillanatáé. Az eddigi lejegyzés megmarad.",

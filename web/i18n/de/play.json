@@ -372,7 +372,6 @@
  "続ける": "Weiterspielen",
  "投了する": "Aufgeben",
  "投了（AIの勝ち）": "Aufgegeben (KI gewinnt)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Du hast aufgegeben. Mit „Diese Partie nachspielen“ siehst du die bisherige Partie",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Wiedergabe: ${sideName(G.replay.resigned)} hat nach Zug ${G.replay.ply} aufgegeben. Mit ◀ zurück",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Aufgegeben: ${G.scores[h]} − ${G.scores[a]} (KI gewinnt)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Die Punkte sind der Stand bei der Aufgabe. Die bisherige Partie bleibt gespeichert.",

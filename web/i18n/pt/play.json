@@ -372,7 +372,6 @@
  "続ける": "Continuar",
  "投了する": "Desistir",
  "投了（AIの勝ち）": "Desistência (a IA vence)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Você desistiu. Veja o registro com “Rever esta partida”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Replay: ${sideName(G.replay.resigned)} desistiu após o lance ${G.replay.ply}. Use ◀ para voltar",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Desistência: ${G.scores[h]} − ${G.scores[a]} (a IA vence)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Os pontos são os do momento da desistência. O registro até aqui é mantido.",

@@ -372,7 +372,6 @@
  "続ける": "Teruskan bermain",
  "投了する": "Menyerah",
  "投了（AIの勝ち）": "Menyerah (AI menang)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Anda menyerah. Lihat rekod dengan “Main semula permainan ini”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Main semula: ${sideName(G.replay.resigned)} menyerah selepas langkah ${G.replay.ply}. Tekan ◀ untuk berundur",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Menyerah: ${G.scores[h]} − ${G.scores[a]} (AI menang)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Mata ialah mata ketika menyerah. Rekod setakat ini disimpan.",

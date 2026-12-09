@@ -372,7 +372,6 @@
  "続ける": "Spill videre",
  "投了する": "Gi opp",
  "投了（AIの勝ち）": "Gitt opp (KI vinner)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Du ga opp. Se partiet med «Spill av dette partiet»",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Avspilling: ${sideName(G.replay.resigned)} ga opp etter trekk ${G.replay.ply}. ◀ for å gå tilbake",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Gitt opp: ${G.scores[h]} − ${G.scores[a]} (KI vinner)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Poengene er stillingen da det ble gitt opp. Partiet så langt er lagret.",

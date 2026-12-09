@@ -372,7 +372,6 @@
  "続ける": "Graj dalej",
  "投了する": "Poddaj się",
  "投了（AIの勝ち）": "Poddanie (wygrywa SI)",
- "投了しました。ここまでの棋譜は「この対局を再生」で見られます": "Poddałeś się. Obejrzyj zapis przyciskiem „Odtwórz tę partię”",
  "棋譜の再生: ${G.replay.ply}手目のあと、${sideName(G.replay.resigned)}が投了しました。◀ で戻せます": "Odtwarzanie: ${sideName(G.replay.resigned)} poddał(a) się po ruchu ${G.replay.ply}. ◀ cofa",
  "投了: ${G.scores[h]} − ${G.scores[a]}（AIの勝ち）": "Poddanie: ${G.scores[h]} − ${G.scores[a]} (wygrywa SI)",
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkty to stan w chwili poddania. Dotychczasowy zapis zostaje zachowany.",
