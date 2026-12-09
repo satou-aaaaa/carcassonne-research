@@ -97,7 +97,8 @@ jobs:
   # 必須の検査 ui がこのジョブの結果も見る（Ruleset を変えずに必須にする）。対戦ページに関わるファイルが変わらない PR は測らない
   perf:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 重い版（12/1〜12/8 の main）を測ると1回3分ほどかかる。1回の対局は perf_bench.mjs の --budget（60秒）で打ち切る
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

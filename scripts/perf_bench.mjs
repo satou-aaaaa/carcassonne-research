@@ -7,6 +7,7 @@
 // オプション: --runs N（1版あたりの回数。版を交互に回して中央値）・--moves N（自分の手の数）・
 //             --level K（AIの強さ。既定は standard。default ならページの既定＝初めての人と同じ「やさしい」＋初心者モード）・
 //             --json FILE（結果を保存）・--only mobile|pc・--no-gpu（WebGPU の無い端末として測る）・
+//             --budget MS（1回の対局でAIを待つ合計の上限。超えたらそこで打ち切り「時間切れ」にする。既定 60000。CI が時間切れで止まらないように）・
 //             --ort-dir DIR（CDN に出られない所では、npm pack onnxruntime-web@版 の package/dist を DIR に置いてそこから出す）
 // WebGPU は既定で有り（今の PC・Android・iOS 26 の多くは WebGPU があり、シャラクソンヌが動く）。ヘッドレスの Chromium では
 // SwiftShader（CPU で GPU をまねる）で動かすので、GPU の計算の時間は実機より長く出る。版どうしの比べには使える。
@@ -47,7 +48,7 @@ function loadPlaywright() {
 
 // ---- 引数 --------------------------------------------------------------------
 const args = process.argv.slice(2);
-const opt = { revs: [], runs: 3, moves: 8, level: "standard", json: null, check: false, only: null, base: null, head: null, gpu: true };
+const opt = { revs: [], runs: 3, moves: 8, level: "standard", json: null, check: false, only: null, base: null, head: null, gpu: true, budget: 60000 };
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
   if (a === "--rev") opt.revs.push(args[++i]);
@@ -61,6 +62,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === "--check") opt.check = true;
   else if (a === "--no-gpu") opt.gpu = false;
   else if (a === "--ort-dir") opt.ortDir = args[++i];
+  else if (a === "--budget") opt.budget = +args[++i];
   else {
     console.error("知らないオプション: " + a);
     process.exit(2);
@@ -233,6 +235,7 @@ async function measure(browser, base, ri, prof) {
 
   // 自分の手を置く（置ける場所の最初・ミープルなし）→ AIが返すまでの時間
   const replies = [];
+  let waited = 0, timedOut = false;
   for (let k = 0; k < opt.moves; k++) {
     const done = await page.evaluate(() => !G || G.over || !G.placements || !G.placements.length);
     if (done) break;
@@ -241,8 +244,17 @@ async function measure(browser, base, ri, prof) {
       const p = G.placements[0];
       sendMove(p.x, p.y, p.v, null);
     });
-    await page.waitForFunction(() => G && (G.over || (myTurn() && G.placements && G.placements.length)), null, { timeout: 180000, polling: 50 });
+    try {
+      await page.waitForFunction(() => G && (G.over || (myTurn() && G.placements && G.placements.length)), null, { timeout: Math.max(1000, opt.budget - waited), polling: 50 });
+    } catch {
+      timedOut = true;
+    }
     replies.push(Date.now() - t);
+    waited += Date.now() - t;
+    if (timedOut || waited >= opt.budget) {
+      timedOut = timedOut || k + 1 < opt.moves;
+      break;
+    }
   }
   // おすすめの手の解析（初心者モード）が裏で終わるのを少し待ってから測る
   await page.waitForTimeout(1000);
@@ -257,9 +269,11 @@ async function measure(browser, base, ri, prof) {
   await new Promise((r) => setTimeout(r, 1500));
 
   const gz = files.reduce((s, f) => s + f.gz, 0);
+  if (timedOut) errors.push(`時間切れ: AIの手を ${opt.budget}ms 待っても ${opt.moves} 手が終わらない`);
   return {
     level,
     errors,
+    timedOut,
     load: {
       gzKB: gz / 1024,
       rawKB: files.reduce((s, f) => s + f.raw, 0) / 1024,
@@ -360,7 +374,7 @@ async function main() {
       for (const [k] of KEYS) s[k] = median(runs.map((r) => get(r, k)));
       return s;
     });
-    out += `\n## ${prof.name === "mobile" ? "スマホ（390px・CPU 4倍遅く）" : "PC（1280px）"}\n\n| 項目 | ${opt.revs.join(" | ")} |\n|---|${opt.revs.map(() => "---:").join("|")}|\n`;
+    out += `\n## ${prof.name === "mobile" ? "スマホ（390px・CPU 4倍遅く）" : "PC（1280px）"}\n\n| 項目 | ${opt.revs.map((r) => r.slice(0, 10)).join(" | ")} |\n|---|${opt.revs.map(() => "---:").join("|")}|\n`;
     for (const [k, label, dp] of KEYS) {
       out += `| ${label} | ${summary[prof.name].map((s) => (s[k] == null ? "-" : s[k].toFixed(dp))).join(" | ")} |\n`;
     }
@@ -376,6 +390,7 @@ async function main() {
         if (h[k] > lim) bad.push(`${prof.name}: ${label} ${b[k].toFixed(1)} → ${h[k].toFixed(1)}（上限 ${lim.toFixed(1)}）`);
       }
       if (h.errors.length && !b.errors.length) bad.push(`${prof.name}: 前の版に無いエラー: ${h.errors[0]}`);
+      if (results[prof.name][1].some((r) => r.timedOut) && !results[prof.name][0].some((r) => r.timedOut)) bad.push(`${prof.name}: 今の版だけ時間切れ`);
     }
   }
   console.log(out);
