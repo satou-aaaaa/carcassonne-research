@@ -24,8 +24,11 @@ WebGPU の無い端末（スマホ・PC）では、シャラクソンヌの代�
   **どの端末でも「シャラクソンヌ → Lite → 小江戸くん」の順**（2026-12-09 satou「iPhone でもできる限りシャラクソンヌ、できなければ Lite、それもできなければ小江戸くん」）。
   WebGPU があればスマホでもシャラクソンヌを選べる。対局中にシャラクソンヌが動かなくなったら Lite に、Lite も動かなければ小江戸くんに替えて続け、棋譜の欄に1行ずつ出す
   （`play_local.js` の `fallbackOf`）。計算中にページが落ちた端末は、その網を2週間使わないので、次に開いたときは1つ下のAIになる。
-  既知の問題: iPhone シミュレーター（WebGPU なし）で Lite と30手指すと、画面の処理のメモリが 1.1→4.5→6.6GB と増え続けた（#425 の ios-sim。Chromium では約0.35GB のまま）。
-  実機の iPhone ではページが落とされ、次から小江戸くんになる見込み。原因は作者に質問中（#419）。ios-sim が赤いのはこのため。
+  Lite の ONNX Runtime の作り（2026-12-09、#425）: はじめは WebGPU 用の作り（JSEP・asyncify、wasm 28.7MB）で動かしていたが、iPhone シミュレーター（WebGPU なし）で
+  Lite と30手指すと画面の処理のメモリが 1.1→4.5→6.6GB と増え続けた（Chromium では約0.35GB のまま）。Lite は CPU だけなので素の WASM の作り
+  （`ort.wasm.bundle.min.mjs`・`ort-wasm-simd-threaded.wasm`、14.8MB。`DEEP_LITE["ort"]`）に替えたら、Safari・Edge・Chrome とも30手で最大 287〜400MB、1手の中央 14〜15秒になった。
+  予備のスイッチ `DEEP_LITE["recycle"]`（AIの手を N 回考えたら Worker を作り直す。いまは 0 ＝ 使わない）と、ios-sim を手で起こすときの切り替え
+  （`query` に recycle・coach・read。`scripts/ios_sim/selftest.html`）がある。
   動かせなくなったとき・落ちたときの扱いは、シャラクソンヌと Lite で1つの仕組み（下の「動かせないとき・落ちたとき」）。
   点検は `scripts/ui_check.mjs` の exerciseDeepFallback（PC のシャラクソンヌとスマホの Lite。点検のほかの所では網を使わせない）、CI の ui-browsers（iPhone の Safari・Edge・Chrome・Firefox の名乗りの WebKit、
   Android の Chrome、PC の Edge・Firefox）、実機に近い点検は ios-sim.yml（GitHub の Mac の iPhone シミュレーターで、本物の Safari と、
