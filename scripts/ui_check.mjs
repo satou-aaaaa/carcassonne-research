@@ -369,9 +369,22 @@ async function exerciseDeepFallback(browser, base, file) {
   const problems = [];
   const fakeGpu = () => Object.defineProperty(navigator, "gpu", { configurable: true, value: { requestAdapter: async () => ({}) } });
   // スマホは UA で見分ける（docs/PLAY_DEEP.md「端末の区分」）ので、スマホの UA を名乗らせる
-  const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
+  // スマホは Android（iPhone・iPad は Lite も使わず小江戸くん。2026-12-09 iPhone シミュレーターで Lite のメモリが 6.6GB まで増えた。下で別に確かめる）
+  const UA = "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36";
+  const IPHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1";
   const PHONE = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, userAgent: UA, nets: true }, PC = { viewport: { width: 1280, height: 800 }, nets: true };
   const usable = (page, level) => page.evaluate((lv) => { const o = $("fLevel").querySelector(`option[value="${lv}"]`); return !o ? null : !o.disabled; }, level);
+  {
+    const ctx = await browser.newContext({ ...PHONE, userAgent: IPHONE_UA, locale: localeOf(file) });
+    await ctx.addInitScript(fakeGpu);
+    const page = await ctx.newPage();
+    await page.goto(base + file, { waitUntil: "load" });
+    await page.waitForSelector("#dlg[open]");
+    for (const [lv, nm] of [["deep", "シャラクソンヌ"], ["lite", "シャラクソンヌLite"]]) {
+      if ((await usable(page, lv)) === true) problems.push(`iPhone で${nm}を選べてしまう（iPhone の WebKit ではメモリが増え続けて落ちる）`);
+    }
+    await ctx.close();
+  }
   for (const [level, name, device] of [["deep", "シャラクソンヌ", PC], ["lite", "シャラクソンヌLite", PHONE]]) {
     const ctx = await browser.newContext({ ...device, locale: localeOf(file) });
     await ctx.addInitScript(fakeGpu);
@@ -1051,7 +1064,7 @@ async function exerciseIsolatedPost(browser, base, file) {
   const sink = http.createServer((q, r) => { got++; r.end("ok"); });
   await new Promise((r) => sink.listen(0, "127.0.0.1", r));
   const ctx = await browser.newContext({ serviceWorkers: "allow", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
-    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1" });
+    userAgent: "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36" });
   const page = await ctx.newPage();
   // 別ドメインにするため、ページは localhost で開く（送り先は 127.0.0.1）
   await page.goto(base.replace("127.0.0.1", "localhost") + file, { waitUntil: "load" });

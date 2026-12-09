@@ -319,6 +319,10 @@
   function isMobile(nav) {
     return !!(nav.userAgentData && nav.userAgentData.mobile) || /Android|iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
   }
+  // iOS・iPadOS か（WebKit で動く。iPadOS は Mac と名乗るので、タッチの点の数で見分ける）
+  function isIOS(nav) {
+    return /iPhone|iPad|iPod/.test(nav.userAgent || "") || (nav.platform === "MacIntel" && nav.maxTouchPoints > 1);
+  }
   // WASM の SIMD があるか（ONNX Runtime Web に必須。v128 を返すだけの関数が通るかで見る）
   function hasSimd() {
     try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); }
@@ -350,7 +354,10 @@
     if (!deepOk) deepOk = (async () => {
       const nav = root.navigator || {}, can = { deep: false, lite: false };
       if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return can;
-      can.lite = !!DATA.levels.lite;
+      // iPhone・iPad（iOS の WebKit。iOS のブラウザは全部これ）では Lite も使わない: iPhone シミュレーターで Lite と30手指すと、
+      // 画面の処理のメモリが 1.1→4.5→6.6GB と増え続けた（小江戸くんは約0.1GB、iPhone が落とす目安は約1.4GB。2026-12-09 #425 の ios-sim）。
+      // Chromium では約0.35GB のまま増えないので、WebKit の WASM の扱いによるもの。軽くできるまでは小江戸くんで指す（docs/PLAY_DEEP.md「端末の区分」）
+      can.lite = !!DATA.levels.lite && !isIOS(nav);
       if (!isMobile(nav)) try { can.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { can.deep = false; }
       if (can.lite && !can.deep && deepConfig("lite").coi) isolate();
       else if (!deepConfig("lite").coi) unisolate();
