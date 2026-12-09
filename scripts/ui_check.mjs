@@ -601,15 +601,15 @@ async function exercisePanelOrder(browser, base, file, isMobile, shotDir = null)
   const movable = await page.evaluate(() => [...document.querySelectorAll("aside .mvBar")].filter((b) => b.getClientRects().length).map((b) => b.dataset.blk));
   const target = movable[movable.indexOf("info") - 1];
   const src = page.locator('.mvBar[data-blk="info"] b');
-  await page.evaluate((t) => document.querySelector(`.mvBar[data-blk="${t}"]`).scrollIntoView({ block: "start" }), target);
+  await page.evaluate((t) => document.querySelector(`.mvBar[data-blk="${t}"]`).scrollIntoView({ block: "center" }), target);
   const to = await page.locator(`.mvBar[data-blk="${target}"]`).boundingBox();
   const fb = await src.boundingBox();
   const from = fb;
   const vh = page.viewportSize().height;
-  if (!fb || !to || fb.y + fb.height > vh || to.y < 0) problems.push(`ドラッグを試す帯が画面に収まらない（${target} y=${to && Math.round(to.y)}, info y=${fb && Math.round(fb.y)}）`);
+  if (!fb || !to || fb.y + fb.height > vh || to.y < 2) problems.push(`ドラッグを試す帯が画面に収まらない（${target} y=${to && Math.round(to.y)}, info y=${fb && Math.round(fb.y)}）`);
   await page.mouse.move(fb.x + 10, fb.y + fb.height / 2);
   await page.mouse.down();
-  for (let k = 1; k <= 8; k++) await page.mouse.move(fb.x + 10, fb.y + fb.height / 2 + ((to.y - 4) - (fb.y + fb.height / 2)) * k / 8);
+  for (let k = 1; k <= 8; k++) await page.mouse.move(fb.x + 10, fb.y + fb.height / 2 + ((to.y + 2) - (fb.y + fb.height / 2)) * k / 8);
   await page.mouse.up();
   const dragged = await order();
   if (dragged.split(",").indexOf("info") >= dragged.split(",").indexOf(target))
