@@ -270,7 +270,11 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     await page.mouse.click(rot.x, rot.y);
     await page.waitForTimeout(300);
     const after = await page.evaluate(() => (pending ? pending.v : null));
-    if (after === null || after === rot.v) moveProblems.push("仮置きのタイルを押しても向きが変わらない");
+    if (after === null || after === rot.v) {
+      // 原因を探す手がかり（押している指の数・2本指の途中か・ドラッグの途中か・押せない時間か）
+      const st = await page.evaluate(() => ({ touches: touches.size, pinch: !!pinch, drag: !!drag, stage: pending && pending.stage }));
+      moveProblems.push(`仮置きのタイルを押しても向きが変わらない ${JSON.stringify(st)}`);
+    }
   }
   // 「配置を確定」はタイルだけを確定し、ミープルの段（戻る・置かない、円を押すと置いて手番が終わる）に進む（BGA と同じ2段階）
   await page.click("#tbOk");
