@@ -250,8 +250,13 @@ def test_the_page_routes_each_level_to_its_net_and_never_swaps_silently():
     assert "if (net) return deepCompute(net, job)" in js
     assert "return byAi(await deepCompute(net, job), net);" in js
     assert 'deep: { plan: ["gpu", "gpu"]' in js and 'lite: { plan: ["lite", "lite1"]' in js
-    # 動かせなくなったら黙って別の網に替えず、棋譜の欄に1行出して小江戸くんに替える（docs/PLAY_DEEP.md「動かせないとき・落ちたとき」）
-    assert "if (!DATA.levels[this.level].net || !DATA.levels.strong) throw err;" in js
+    # 動かせなくなったら、黙らずに棋譜の欄に1行出して1つ下のAIに替える: シャラクソンヌ → Lite → 小江戸くん（2026-12-09 satou。
+    # docs/PLAY_DEEP.md「メモリ」・「動かせないとき・落ちたとき」）
+    assert (
+        'if (level === "deep" && DATA.levels.lite && (await deepSupport()).lite) return { level: "lite", text: DEEP_FALLBACK_LITE };'
+        in js
+    )
+    assert "this.events.push({ player: 1 - this.human_seat, text: fb.text });" in js
     assert 'const deepBlock = { deep: deepBlocked("deep"), lite: deepBlocked("lite") };' in js
     worker = (ROOT / "web" / "deep" / "deep_worker.js").read_text(encoding="utf-8")
     assert (
