@@ -273,7 +273,10 @@ async function exercisePlay(page, shotDir, vpName, moveProblems = []) {
     return { n, v: p.v, x: r.left + cellLeft(p.x) + view.s / 2, y: r.top + cellTop(p.y) + view.s / 2 };
   });
   if (rot.n > 1) {
-    await page.mouse.click(rot.x, rot.y);
+    // スマホ幅は指で押す（1回目の仮置きと同じ）。Playwright の Firefox はタッチありの窓でマウスのクリックに
+    // pointerdown・pointerup を出さず click だけを出す（2026-12-08 ui-pc-firefox で確認。本物の Firefox の動きではない）
+    if (vpName === "mobile") await page.touchscreen.tap(rot.x, rot.y);
+    else await page.mouse.click(rot.x, rot.y);
     await page.waitForTimeout(300);
     const after = await page.evaluate(() => (pending ? pending.v : null));
     if (after === null || after === rot.v) {
