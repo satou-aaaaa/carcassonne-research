@@ -110,6 +110,15 @@ DEEP_LITE = {
     # False なら入れない（いつも1スレッド）
     "coi": True,
     "icon": "icon_lite.png",
+    # Lite は WASM（CPU）だけなので、WebGPU 用の作り（JSEP・asyncify。wasm 28.7MB）ではなく素の WASM の作り（14.8MB）を読む。
+    # 2026-12-09 iPhone シミュレーターで、asyncify の作りの Lite と30手指すと画面の処理のメモリが 6.6GB まで増えた（#425 の ios-sim）
+    "ort": {
+        "base": DEEP["ort"]["base"],
+        "js": "ort.wasm.bundle.min.mjs",
+        "jsSha256": "51bd7168175767324ab0acfcfc4ca94a096a3826e3ebac9ccc4f195eb865f8dd",
+        "wasm": "ort-wasm-simd-threaded.wasm",
+        "wasmSha256": "4b884c203b0fa48d057be3332c65513ff85aa3c5bddd6946acc0fab7ecda001d",
+    },
 }
 DEEP_LITE_LABEL = {
     "ja": "とても強い: シャラクソンヌLite（シャラクソンヌの軽量版。WebGPU 不要、1手10秒以内）",
