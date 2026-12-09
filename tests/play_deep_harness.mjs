@@ -113,6 +113,11 @@ if (args.cmd === "replay") {
       };
       const off = await run(null, true, {}), shallow = await run(null, false, { rereadSims: 50 }), on = await run(null, true, { rereadSims: 50 });
       const mine = off.opts[4], withMine = await run([mine.cell, mine.g, mine.piece], true, { rereadSims: 50 });
+      // 浅い探索で1度も訪れなかった人の手も読み直して4番目に置く（2026-12-09 Codex の指摘）
+      const S = engine.newGame(deck);
+      for (const m of history) engine.applyMove(S, ...m);
+      const seen = new Set(off.opts.map(key)), cold = engine.legalMoves(S).find((m) => !seen.has([m[0], m[1], m[2]].join()));
+      const withCold = cold ? await run([cold[0], cold[1], cold[2]], true, { rereadSims: 50 }) : null;
       const top = on.opts.slice(0, 3), last = on.progress[on.progress.length - 1];
       out.cases.push({
         seed, left, moreEvals: on.evals > off.evals, evenMore: withMine.evals > on.evals,
@@ -128,6 +133,8 @@ if (args.cmd === "replay") {
         mineFourth: key(withMine.opts[3]) === key(mine), mineDiff: withMine.opts[3].diff,
         mineTop: keys(withMine.opts.slice(0, 3)).join("|") === keys(top).join("|"),
         mineRest: keys(withMine.opts.slice(4)).join("|") === keys(off.opts.filter((o) => key(o) !== key(mine)).slice(3)).join("|"),
+        coldFourth: !cold || (key(withCold.opts[3]) === [cold[0], cold[1], cold[2]].join() && Number.isFinite(withCold.opts[3].diff) && withCold.opts[3].visits === 0),
+        hasCold: !!cold,
       });
     }
   }

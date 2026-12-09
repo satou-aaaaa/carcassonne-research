@@ -182,7 +182,8 @@ export class DeepPlayer {
     const s = this.session, key = (o) => `${o.cell},${o.g},${o.piece}`;
     const order = Array.from(r.moves.keys()).filter((i) => r.visits[i] >= 1).sort((a, b) => r.visits[b] - r.visits[a] || r.q[b] - r.q[a]);
     const moves = order.slice(0, 3).map((i) => r.moves[i]), mine = played ? this.bridge.toMove(played) : -1;
-    if (!moves.includes(mine) && order.some((i) => r.moves[i] === mine)) moves.push(mine);
+    // 人の手は、浅い探索で1度も訪れなかった手でも読み直す（採点で損を出すため。2026-12-09 Codex の指摘）
+    if (mine >= 0 && !moves.includes(mine) && Array.from(r.moves).includes(mine)) moves.push(mine);
     const kinds = g.info().remaining.filter((n) => n > 0).length, total = moves.length * kinds * sims;  // 見込み（置く手は同じ種類を引かないので、種類の数は変わらない）
     const again = new Map();  // 手 → 読み直した diff
     let evals = 0;
@@ -220,7 +221,11 @@ export class DeepPlayer {
     const read = (o) => (again.has(key(o)) ? { ...o, diff: again.get(key(o)) } : o);
     const top = opts.slice(0, 3).map(read).sort((a, b) => b.diff - a.diff), rest = opts.slice(3);
     const k = played ? rest.findIndex((o) => o.cell === played[0] && o.g === played[1] && o.piece === played[2]) : -1;
-    return k < 0 ? [...top, ...rest] : [...top, read(rest[k]), ...rest.slice(0, k), ...rest.slice(k + 1)];
+    if (k >= 0) return [...top, read(rest[k]), ...rest.slice(0, k), ...rest.slice(k + 1)];
+    // 訪れなかった人の手（opts に無い）は、読み直した値で足す
+    const p = played && { cell: played[0], g: played[1], piece: played[2] };
+    if (p && !top.some((o) => key(o) === key(p)) && again.has(key(p))) return [...top, { ...this.moveDict(mine, type), visits: 0, diff: again.get(key(p)) }, ...rest];
+    return [...top, ...rest];
   }
 
   // 根の訪問した手ごとの { cell, g, piece, visits, diff }（analyze の説明）。move も返す（対戦ページの「手の理由」に使う）

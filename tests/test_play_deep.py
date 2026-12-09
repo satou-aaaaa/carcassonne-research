@@ -257,7 +257,11 @@ def test_the_page_routes_each_level_to_its_net_and_never_swaps_silently():
         in js
     )
     assert "this.events.push({ player: 1 - this.human_seat, text: fb.text });" in js
-    assert 'const deepBlock = { deep: deepBlocked("deep"), lite: deepBlocked("lite") };' in js
+    # 落ちた端末の印は網ごと。ほかのタブで計算中なら落ちたとみなさない（BroadcastChannel で聞く）
+    assert "deepBlock[net] = deepBlocked(net, alive);" in js
+    assert (
+        'if (job.reread) throw new Error("reread needs Lite");' in js
+    )  # 「深く読む」を小江戸くんで代えない
     worker = (ROOT / "web" / "deep" / "deep_worker.js").read_text(encoding="utf-8")
     assert (
         'executionProviders: [mode === "lite" ? "wasm" : { name: "webgpu", ...(lib.ep || {}) }]'
@@ -378,6 +382,8 @@ def test_analyze_reads_the_top_moves_again_only_when_asked():
             and c["mineTop"]
             and c["mineRest"]
         )
+        assert c["coldFourth"]  # 浅い探索で訪れなかった人の手も読み直して4番目に
+    assert any(c["hasCold"] for c in res["cases"])
 
 
 def test_page_data_has_the_solve_budget():

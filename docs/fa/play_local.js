@@ -291,6 +291,8 @@
       try { return byAi(await deepCompute(net, job), net); }
       catch (err) { if (job.reread) throw err; }  // やめたときもここに来る
     }
+    // 「深く読む」は Lite でしか出せない。Lite を使えなくなっていたら、小江戸くんの浅い結果を「読み直し済み」として返さず失敗にする（元のおすすめのまま）
+    if (job.reread) throw new Error("reread needs Lite");  // 画面には出ない（deepRead が受けて元のおすすめのまま）
     return byAi(await computeJs(job), "js");
   }
   // おすすめの手を出したAI（"deep" シャラクソンヌ／"lite" シャラクソンヌLite／"js" 小江戸くん＝JS エンジンの「強い」）を候補手ごとに書く。画面にどのAIの手かを出すため
@@ -326,16 +328,44 @@
   // 2026-12-07 iPhone 16 で、シャラクソンヌの思考中に Safari がページを落として読み込み直した（利用者の動画で確認。
   // 網と WebGPU で数百MB 使う。docs/PLAY_DEEP.md「メモリ」）。計算の途中でページが落ちたら（cc_<網>_busy が残ったまま
   // 開き直されたら）、その端末ではその網をしばらく使わない（落ちては読み込み直すのを繰り返さないように）。網ごとに見張る
-  function deepBlocked(net) {
+  function deepBlocked(net, alive = false) {
     try {
       const st = root.localStorage, busy = `cc_${net}_busy`, offKey = `cc_${net}_off`;
-      if (st.getItem(busy)) { st.removeItem(busy); st.setItem(offKey, String(Date.now())); }
+      if (st.getItem(busy) && !alive) { st.removeItem(busy); st.setItem(offKey, String(Date.now())); }
       const off = Number(st.getItem(offKey) || 0);
       if (off && Date.now() - off < 14 * 864e5) return "memory";  // 2週間たったら（ブラウザが新しくなっているかもしれないので）また試す
     } catch (err) { /* 保存できないブラウザでは見張らない */ }
     return null;
   }
-  const deepBlock = { deep: deepBlocked("deep"), lite: deepBlocked("lite") };
+  // 印が残っていても、ほかのタブでその網がいま計算中なら落ちたのではない（localStorage はタブで共有。2026-12-09 Codex の指摘）。
+  // BroadcastChannel で「計算中のタブはあるか」を聞き、0.3秒で返事が無ければ落ちたとみなす。deepCan（deepSupport）の前に1度だけ決める
+  const deepBlock = { deep: null, lite: null };
+  const BUSY_CH = "cc_deep_busy";
+  const busyListen = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(BUSY_CH) : null;
+  if (busyListen) busyListen.onmessage = (e) => {
+    const net = e.data && e.data.ping;
+    if (NETS[net] && NETS[net].jobs.size > 0) busyListen.postMessage({ pong: net });
+  };
+  function busyElsewhere(net) {
+    return new Promise(resolve => {
+      const ch = new BroadcastChannel(BUSY_CH);
+      const done = (v) => { clearTimeout(timer); ch.close(); resolve(v); };
+      const timer = setTimeout(() => done(false), 300);
+      ch.onmessage = (e) => { if (e.data && e.data.pong === net) done(true); };
+      ch.postMessage({ ping: net });
+    });
+  }
+  let busyChecked = null;
+  function checkBusy() {
+    if (!busyChecked) busyChecked = (async () => {
+      for (const net of ["deep", "lite"]) {
+        let alive = false;
+        try { if (busyListen && root.localStorage.getItem(`cc_${net}_busy`)) alive = await busyElsewhere(net); } catch (err) { /* 保存できないブラウザ */ }
+        deepBlock[net] = deepBlocked(net, alive);
+      }
+    })();
+    return busyChecked;
+  }
   function markDeepBusy(net, on) {
     try { if (on) root.localStorage.setItem(`cc_${net}_busy`, String(Date.now())); else root.localStorage.removeItem(`cc_${net}_busy`); } catch (err) { /* 同上 */ }
   }
@@ -346,6 +376,7 @@
   // この端末にその網を動かす力があるか { deep, lite }。deep は PC で WebGPU があるとき、lite は Worker と WASM の SIMD があるとき
   function deepCan() {
     if (!deepOk) deepOk = (async () => {
+      await checkBusy();
       const nav = root.navigator || {}, can = { deep: false, lite: false };
       if (typeof Worker === "undefined" || !hasSimd() || !DATA.levels.deep) return can;
       // どの端末でも「シャラクソンヌ → Lite → 小江戸くん」の順に、動くものを使う（2026-12-09 satou「iPhone でもできる限りシャラクソンヌ、
