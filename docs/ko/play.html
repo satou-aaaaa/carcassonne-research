@@ -159,9 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* BGA の対局の読み込みの窓: 長いアドレスはスマホ幅で折り返す */
+  /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
-  #bgaDlg code { word-break:break-all; font-size:12px; }
   /* 대국 입력（BGA や盤で遊んだ対局を並べ直す）: 뽑은 타일を選ぶ欄と、入力の조작 */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -449,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個사람の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b53d2c37"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"678a8f4d"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -760,10 +759,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 id="bgaHead" style="margin-top:0">BGA 대국 복기</h3>
     <p class="note">Board Game Arena에서 끝난 카르카손 대국(기본판, 2인)을 불러와 AI와 한 수씩 복기합니다. BGA에서 먼저 타일을 놓은 사람이 선(빨강)입니다. 이름은 불러오지 않습니다.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>BGA에 로그인하고 끝난 대국의 페이지를 열어 주소의 “table=” 뒤에 있는 숫자를 확인합니다.</li>
-      <li>아래 주소의 “NUMBER”를 그 숫자로 바꿔 열고, 나온 페이지를 저장합니다(컴퓨터는 Ctrl+S).<br><code id="bgaUrl">https://boardgamearena.com/archive/archive/logs.html?table=NUMBER&amp;translated=true</code></li>
+      <li>BGA에서 끝난 대국의 리플레이 페이지를 열고, 확장 프로그램 “BGA review”의 “Save record”로 파일에 저장합니다.</li>
       <li>아래 “저장한 파일 선택”으로 그 파일을 고릅니다.</li>
     </ol>
+    <p class="note">확장 프로그램의 “Review with AI”를 누르면 저장하지 않아도 이 페이지에서 열립니다.</p>
     <p class="note">끝난 대국만 불러올 수 있습니다. 대국 중에 AI의 도움을 받는 것은 BGA 약관으로 금지되어 있습니다.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">저장한 파일 선택</button><button value="close">닫기</button></div>

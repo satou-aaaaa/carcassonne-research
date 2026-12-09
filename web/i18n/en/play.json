@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Load a BGA game",
  "BGA の対局を振り返る": "Review a BGA game",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Load a finished Carcassonne game (base game, 2 players) from Board Game Arena and review it move by move with the AI. The player who placed the first tile on BGA is First (red). Player names are not loaded.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Sign in to BGA, open the page of a finished game, and note the number after “table=” in the address.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Replace “NUMBER” in the address below with that number, open it, and save the page that appears (Ctrl+S on a computer).",
- "table=番号&amp;": "table=NUMBER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Pick that file with “Choose the saved file” below.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Only finished games can be loaded. Getting help from an AI during a game is against BGA's terms.",
  "保存したファイルを選ぶ": "Choose the saved file",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Could not load this file. Check that it is the record of a finished 2-player base-game.",
  "終局していない対局です。終わった対局だけ読み込めます。": "This game is not finished. Only finished games can be loaded.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "The final scores on BGA do not match the scores counted here. Games played with old field rules or similar options cannot be loaded."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "The final scores on BGA do not match the scores counted here. Games played with old field rules or similar options cannot be loaded.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Open the replay page of a finished game on BGA and save it to a file with “Save record” in the “BGA review” extension.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Pressing “Review with AI” in the extension opens the game on this page without saving."
 }

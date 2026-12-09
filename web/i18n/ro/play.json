@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Încarcă o partidă BGA",
  "BGA の対局を振り返る": "Analizează o partidă BGA",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Încarcă o partidă Carcassonne terminată (jocul de bază, 2 jucători) de pe Board Game Arena și analizeaz-o mutare cu mutare cu IA. Cine a pus primul tile pe BGA este Primul (roșu). Numele nu se încarcă.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Autentifică-te pe BGA, deschide pagina unei partide terminate și uită-te la numărul de după „table=” din adresă.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Înlocuiește „NUMAR” din adresa de mai jos cu acel număr, deschide-o și salvează pagina afișată (Ctrl+S pe calculator).",
- "table=番号&amp;": "table=NUMAR&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Alege acel fișier cu „Alege fișierul salvat” de mai jos.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Se pot încărca doar partide terminate. Ajutorul unei IA în timpul partidei este interzis de termenii BGA.",
  "保存したファイルを選ぶ": "Alege fișierul salvat",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nu s-a putut încărca. Verifică dacă este înregistrarea unei partide terminate de bază, cu 2 jucători.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Partida nu s-a terminat. Se pot încărca doar partide terminate.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Scorurile finale de pe BGA nu se potrivesc cu cele numărate aici. Partidele cu regulile vechi ale pajiștilor sau opțiuni similare nu pot fi încărcate."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Scorurile finale de pe BGA nu se potrivesc cu cele numărate aici. Partidele cu regulile vechi ale pajiștilor sau opțiuni similare nu pot fi încărcate.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Deschide pe BGA reluarea unei partide terminate și salveaz-o într-un fișier cu „Save record” din extensia „BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Butonul „Review with AI” din extensie deschide partida pe această pagină fără salvare."
 }

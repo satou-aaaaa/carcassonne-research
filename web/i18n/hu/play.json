@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "BGA-játszma betöltése",
  "BGA の対局を振り返る": "BGA-játszma áttekintése",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Tölts be egy befejezett Carcassonne-játszmát (alapjáték, 2 játékos) a Board Game Arenáról, és nézd át lépésről lépésre az MI-vel. Aki a BGA-n az első lapkát lerakta, az a Kezdő (piros). A neveket nem töltjük be.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Jelentkezz be a BGA-ra, nyisd meg egy befejezett játszma oldalát, és nézd meg a címben a „table=” utáni számot.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Cseréld le az alábbi címben a „SZAM” részt erre a számra, nyisd meg, és mentsd el a megjelenő oldalt (számítógépen Ctrl+S).",
- "table=番号&amp;": "table=SZAM&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Ezt a fájlt lent a „Mentett fájl kiválasztása” gombbal válaszd ki.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Csak befejezett játszmák tölthetők be. Játszma közben MI segítségét kérni a BGA feltételei szerint tilos.",
  "保存したファイルを選ぶ": "Mentett fájl kiválasztása",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nem sikerült betölteni. Ellenőrizd, hogy egy befejezett, 2 játékosos alapjátszma felvétele-e.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Ez a játszma nem fejeződött be. Csak befejezett játszmák tölthetők be.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "A BGA végső pontjai nem egyeznek az itt számoltakkal. A régi mezőszabályokkal vagy hasonló beállításokkal játszott játszmák nem tölthetők be."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "A BGA végső pontjai nem egyeznek az itt számoltakkal. A régi mezőszabályokkal vagy hasonló beállításokkal játszott játszmák nem tölthetők be.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Nyisd meg a BGA-n egy befejezett játszma visszajátszását, és mentsd fájlba a „BGA review” bővítmény „Save record” gombjával.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "A bővítmény „Review with AI” gombja mentés nélkül ezen az oldalon nyitja meg a játszmát."
 }

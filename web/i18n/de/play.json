@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "BGA-Partie laden",
  "BGA の対局を振り返る": "BGA-Partie nachbetrachten",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Lade eine beendete Carcassonne-Partie (Grundspiel, 2 Spieler) von Board Game Arena und betrachte sie Zug für Zug mit der KI. Wer auf BGA das erste Plättchen gelegt hat, ist Startspieler (Rot). Namen werden nicht geladen.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Melde dich bei BGA an, öffne die Seite einer beendeten Partie und merke dir die Zahl nach „table=“ in der Adresse.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Ersetze „NUMMER“ in der Adresse unten durch diese Zahl, öffne sie und speichere die angezeigte Seite (am Computer Strg+S).",
- "table=番号&amp;": "table=NUMMER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Wähle diese Datei unten mit „Gespeicherte Datei wählen“.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Nur beendete Partien können geladen werden. KI-Hilfe während einer Partie ist laut den BGA-Nutzungsbedingungen verboten.",
  "保存したファイルを選ぶ": "Gespeicherte Datei wählen",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Laden fehlgeschlagen. Prüfe, ob es die Aufzeichnung einer beendeten Grundspiel-Partie zu zweit ist.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Diese Partie ist nicht beendet. Nur beendete Partien können geladen werden.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Die Endpunkte auf BGA stimmen nicht mit den hier gezählten überein. Partien mit alten Wiesenregeln o. Ä. können nicht geladen werden."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Die Endpunkte auf BGA stimmen nicht mit den hier gezählten überein. Partien mit alten Wiesenregeln o. Ä. können nicht geladen werden.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Öffne auf BGA die Wiederholung einer beendeten Partie und speichere sie mit „Save record“ der Erweiterung „BGA review“ in eine Datei.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Mit „Review with AI“ in der Erweiterung öffnet sich die Partie ohne Speichern direkt auf dieser Seite."
 }

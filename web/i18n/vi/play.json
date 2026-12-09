@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Tải ván BGA",
  "BGA の対局を振り返る": "Nhìn lại một ván BGA",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Tải một ván Carcassonne đã kết thúc (bản cơ bản, 2 người) từ Board Game Arena và nhìn lại từng nước với AI. Người đặt mảnh đầu tiên trên BGA là Đi trước (đỏ). Tên người chơi không được tải.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Đăng nhập BGA, mở trang của một ván đã kết thúc và xem con số sau “table=” trong địa chỉ.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Thay “NUMBER” trong địa chỉ bên dưới bằng con số đó, mở ra và lưu trang hiện ra (Ctrl+S trên máy tính).",
- "table=番号&amp;": "table=NUMBER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Chọn tệp đó bằng nút “Chọn tệp đã lưu” bên dưới.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Chỉ tải được ván đã kết thúc. Nhờ AI giúp trong lúc chơi là bị cấm theo điều khoản của BGA.",
  "保存したファイルを選ぶ": "Chọn tệp đã lưu",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Không tải được. Hãy kiểm tra đó là bản ghi của một ván cơ bản 2 người đã kết thúc.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Ván này chưa kết thúc. Chỉ tải được ván đã kết thúc.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Điểm cuối trên BGA không khớp với điểm tính ở đây. Không tải được các ván dùng luật cánh đồng cũ hoặc tùy chọn tương tự."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Điểm cuối trên BGA không khớp với điểm tính ở đây. Không tải được các ván dùng luật cánh đồng cũ hoặc tùy chọn tương tự.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Mở trang phát lại của một ván đã kết thúc trên BGA và lưu thành tệp bằng nút “Save record” của tiện ích “BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Nút “Review with AI” của tiện ích mở ván ngay trên trang này mà không cần lưu."
 }

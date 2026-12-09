@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Muat permainan BGA",
  "BGA の対局を振り返る": "Tinjau permainan BGA",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Muat permainan Carcassonne yang sudah selesai (permainan dasar, 2 pemain) dari Board Game Arena lalu tinjau langkah demi langkah dengan AI. Yang menaruh ubin pertama di BGA adalah Pertama (merah). Nama tidak dimuat.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Masuk ke BGA, buka halaman permainan yang sudah selesai, dan lihat angka setelah “table=” di alamat.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Ganti “NOMOR” di alamat di bawah dengan angka itu, buka, lalu simpan halaman yang muncul (Ctrl+S di komputer).",
- "table=番号&amp;": "table=NOMOR&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Pilih berkas itu dengan “Pilih berkas yang disimpan” di bawah.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Hanya permainan yang sudah selesai yang bisa dimuat. Meminta bantuan AI saat bermain dilarang oleh ketentuan BGA.",
  "保存したファイルを選ぶ": "Pilih berkas yang disimpan",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Gagal dimuat. Periksa bahwa ini catatan permainan dasar 2 pemain yang sudah selesai.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Permainan ini belum selesai. Hanya permainan yang sudah selesai yang bisa dimuat.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Skor akhir di BGA tidak cocok dengan skor yang dihitung di sini. Permainan dengan aturan padang lama atau opsi serupa tidak bisa dimuat."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Skor akhir di BGA tidak cocok dengan skor yang dihitung di sini. Permainan dengan aturan padang lama atau opsi serupa tidak bisa dimuat.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Buka halaman putar ulang permainan yang sudah selesai di BGA, lalu simpan ke berkas dengan “Save record” dari ekstensi “BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Tombol “Review with AI” di ekstensi membuka permainan di halaman ini tanpa menyimpan."
 }

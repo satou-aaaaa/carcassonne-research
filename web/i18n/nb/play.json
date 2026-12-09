@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Last inn BGA-parti",
  "BGA の対局を振り返る": "Gå gjennom et BGA-parti",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Last inn et ferdig Carcassonne-parti (grunnspill, 2 spillere) fra Board Game Arena og gå gjennom det trekk for trekk med AI-en. Den som la den første brikken på BGA, er Startspiller (rød). Navn lastes ikke inn.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Logg inn på BGA, åpne siden for et ferdig parti, og se tallet etter «table=» i adressen.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Bytt ut «NUMMER» i adressen nedenfor med det tallet, åpne den og lagre siden som vises (Ctrl+S på en datamaskin).",
- "table=番号&amp;": "table=NUMMER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Velg den filen med «Velg den lagrede filen» nedenfor.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Bare ferdige partier kan lastes inn. Hjelp fra en AI under et parti er forbudt etter BGAs vilkår.",
  "保存したファイルを選ぶ": "Velg den lagrede filen",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Kunne ikke lastes inn. Sjekk at det er opptaket av et ferdig grunnspill for 2 spillere.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Partiet er ikke ferdig. Bare ferdige partier kan lastes inn.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Sluttpoengene på BGA stemmer ikke med poengene som er telt her. Partier med de gamle engreglene eller lignende valg kan ikke lastes inn."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Sluttpoengene på BGA stemmer ikke med poengene som er telt her. Partier med de gamle engreglene eller lignende valg kan ikke lastes inn.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Åpne reprisen av et ferdig parti på BGA, og lagre den i en fil med «Save record» i utvidelsen «BGA review».",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "«Review with AI» i utvidelsen åpner partiet på denne siden uten å lagre."
 }

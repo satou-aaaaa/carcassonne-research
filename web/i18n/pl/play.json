@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Wczytaj partię z BGA",
  "BGA の対局を振り返る": "Przejrzyj partię z BGA",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Wczytaj zakończoną partię Carcassonne (gra podstawowa, 2 graczy) z Board Game Arena i przejrzyj ją ruch po ruchu z AI. Kto na BGA położył pierwszy kafelek, jest graczem Pierwszy (czerwony). Nazwy graczy nie są wczytywane.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Zaloguj się na BGA, otwórz stronę zakończonej partii i sprawdź liczbę po „table=” w adresie.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Zamień „NUMER” w adresie poniżej na tę liczbę, otwórz go i zapisz wyświetloną stronę (Ctrl+S na komputerze).",
- "table=番号&amp;": "table=NUMER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Wybierz ten plik przyciskiem „Wybierz zapisany plik” poniżej.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Można wczytać tylko zakończone partie. Korzystanie z pomocy AI w trakcie partii jest zabronione przez regulamin BGA.",
  "保存したファイルを選ぶ": "Wybierz zapisany plik",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nie udało się wczytać. Sprawdź, czy to zapis zakończonej partii podstawowej dla 2 graczy.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Ta partia nie jest zakończona. Można wczytać tylko zakończone partie.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Końcowe wyniki z BGA nie zgadzają się z policzonymi tutaj. Partii ze starymi zasadami łąk lub podobnymi opcjami nie można wczytać."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Końcowe wyniki z BGA nie zgadzają się z policzonymi tutaj. Partii ze starymi zasadami łąk lub podobnymi opcjami nie można wczytać.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Otwórz na BGA powtórkę zakończonej partii i zapisz ją do pliku przyciskiem „Save record” rozszerzenia „BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Przycisk „Review with AI” w rozszerzeniu otwiera partię na tej stronie bez zapisywania."
 }

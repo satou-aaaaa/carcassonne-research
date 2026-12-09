@@ -159,9 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* BGA の対局の読み込みの窓: 長いアドレスはスマホ幅で折り返す */
+  /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
-  #bgaDlg code { word-break:break-all; font-size:12px; }
   /* Унос партије（BGA や盤で遊んだ対局を並べ直す）: Извучена плочицаを選ぶ欄と、入力のРадње */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -449,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Човекの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9c8a96d8"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"7de71f93"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -760,10 +759,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 id="bgaHead" style="margin-top:0">Прегледај партију са BGA</h3>
     <p class="note">Учитајте завршену партију Каркасона (основна игра, 2 играча) са Board Game Arena и прегледајте је потез по потез са AI. Ко је на BGA поставио прву плочицу, тај је Први (црвени). Имена се не учитавају.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>Пријавите се на BGA, отворите страницу завршене партије и погледајте број после „table=” у адреси.</li>
-      <li>У адреси испод замените „BROJ” тим бројем, отворите је и сачувајте приказану страницу (Ctrl+S на рачунару).<br><code id="bgaUrl">https://boardgamearena.com/archive/archive/logs.html?table=BROJ&amp;translated=true</code></li>
+      <li>На BGA отворите снимак завршене партије и сачувајте га у датотеку дугметом „Save record” проширења „BGA review”.</li>
       <li>Изаберите ту датотеку дугметом „Изабери сачувану датотеку” испод.</li>
     </ol>
+    <p class="note">Дугме „Review with AI” у проширењу отвара партију на овој страници без чувања.</p>
     <p class="note">Могу се учитати само завршене партије. Помоћ AI током партије забрањена је условима BGA.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Изабери сачувану датотеку</button><button value="close">Затвори</button></div>

@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Läs in BGA-parti",
  "BGA の対局を振り返る": "Gå igenom ett BGA-parti",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Läs in ett avslutat Carcassonne-parti (grundspel, 2 spelare) från Board Game Arena och gå igenom det drag för drag med AI:n. Den som lade första brickan på BGA är Först (röd). Namn läses inte in.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Logga in på BGA, öppna sidan för ett avslutat parti och se talet efter ”table=” i adressen.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Byt ”NUMMER” i adressen nedan mot det talet, öppna den och spara sidan som visas (Ctrl+S på en dator).",
- "table=番号&amp;": "table=NUMMER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Välj den filen med ”Välj den sparade filen” nedan.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Bara avslutade partier kan läsas in. Hjälp från en AI under ett parti är förbjudet enligt BGA:s villkor.",
  "保存したファイルを選ぶ": "Välj den sparade filen",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Kunde inte läsas in. Kontrollera att det är protokollet från ett avslutat grundspel för 2 spelare.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Partiet är inte avslutat. Bara avslutade partier kan läsas in.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Slutpoängen på BGA stämmer inte med poängen som räknats här. Partier med de gamla ängsreglerna eller liknande val kan inte läsas in."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Slutpoängen på BGA stämmer inte med poängen som räknats här. Partier med de gamla ängsreglerna eller liknande val kan inte läsas in.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Öppna repriset av ett avslutat parti på BGA och spara det i en fil med ”Save record” i tillägget ”BGA review”.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "”Review with AI” i tillägget öppnar partiet på den här sidan utan att spara."
 }

@@ -159,9 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* BGA の対局の読み込みの窓: 長いアドレスはスマホ幅で折り返す */
+  /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
-  #bgaDlg code { word-break:break-all; font-size:12px; }
   /* 対局の入力（BGA や盤で遊んだ対局を並べ直す）: 引いたタイルを選ぶ欄と、入力の操作 */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -744,10 +743,10 @@
     <h3 id="bgaHead" style="margin-top:0">BGA の対局を振り返る</h3>
     <p class="note">Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。</li>
-      <li>次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。<br><code id="bgaUrl">https://boardgamearena.com/archive/archive/logs.html?table=番号&amp;translated=true</code></li>
+      <li>BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。</li>
       <li>下の「保存したファイルを選ぶ」で、そのファイルを選びます。</li>
     </ol>
+    <p class="note">拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。</p>
     <p class="note">終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">保存したファイルを選ぶ</button><button value="close">閉じる</button></div>

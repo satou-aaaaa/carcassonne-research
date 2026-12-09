@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Įkelti BGA partiją",
  "BGA の対局を振り返る": "Peržiūrėti BGA partiją",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Įkelkite baigtą Carcassonne partiją (bazinis žaidimas, 2 žaidėjai) iš Board Game Arena ir peržiūrėkite ją ėjimas po ėjimo su DI. Kas BGA padėjo pirmą plytelę, tas yra Pirmas (raudonas). Vardai neįkeliami.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Prisijunkite prie BGA, atidarykite baigtos partijos puslapį ir pažiūrėkite skaičių po „table=“ adrese.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Toliau esančiame adrese pakeiskite „NUMERIS“ tuo skaičiumi, atidarykite jį ir išsaugokite rodomą puslapį (kompiuteryje Ctrl+S).",
- "table=番号&amp;": "table=NUMERIS&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Pasirinkite tą failą mygtuku „Pasirinkti išsaugotą failą“ žemiau.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Galima įkelti tik baigtas partijas. DI pagalba partijos metu draudžiama BGA sąlygose.",
  "保存したファイルを選ぶ": "Pasirinkti išsaugotą failą",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Nepavyko įkelti. Patikrinkite, ar tai baigtos 2 žaidėjų bazinės partijos įrašas.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Ši partija nebaigta. Galima įkelti tik baigtas partijas.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Galutiniai BGA taškai nesutampa su čia suskaičiuotais. Partijų su senomis pievų taisyklėmis ar panašiais nustatymais įkelti negalima."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Galutiniai BGA taškai nesutampa su čia suskaičiuotais. Partijų su senomis pievų taisyklėmis ar panašiais nustatymais įkelti negalima.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Atidarykite BGA baigtos partijos pakartojimą ir išsaugokite jį faile plėtinio „BGA review“ mygtuku „Save record“.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Plėtinio mygtukas „Review with AI“ atidaro partiją šiame puslapyje be išsaugojimo."
 }

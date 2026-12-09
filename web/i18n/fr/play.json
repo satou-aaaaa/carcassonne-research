@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Charger une partie BGA",
  "BGA の対局を振り返る": "Revoir une partie BGA",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Chargez une partie de Carcassonne terminée (jeu de base, 2 joueurs) sur Board Game Arena et revoyez-la coup par coup avec l'IA. Le joueur qui a posé la première tuile sur BGA est Premier (rouge). Les noms ne sont pas chargés.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Connectez-vous à BGA, ouvrez la page d'une partie terminée et notez le nombre après « table= » dans l'adresse.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Remplacez « NUMERO » dans l'adresse ci-dessous par ce nombre, ouvrez-la et enregistrez la page affichée (Ctrl+S sur ordinateur).",
- "table=番号&amp;": "table=NUMERO&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Choisissez ce fichier avec « Choisir le fichier enregistré » ci-dessous.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Seules les parties terminées peuvent être chargées. Se faire aider par une IA pendant une partie est interdit par les conditions de BGA.",
  "保存したファイルを選ぶ": "Choisir le fichier enregistré",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Chargement impossible. Vérifiez qu'il s'agit d'une partie terminée du jeu de base à 2 joueurs.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Cette partie n'est pas terminée. Seules les parties terminées peuvent être chargées.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Les scores finaux de BGA ne correspondent pas à ceux calculés ici. Les parties avec les anciennes règles des prés ou options similaires ne peuvent pas être chargées."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "Les scores finaux de BGA ne correspondent pas à ceux calculés ici. Les parties avec les anciennes règles des prés ou options similaires ne peuvent pas être chargées.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Ouvrez sur BGA la page de rediffusion d'une partie terminée et enregistrez-la dans un fichier avec « Save record » de l'extension « BGA review ».",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Le bouton « Review with AI » de l'extension ouvre la partie sur cette page sans l'enregistrer."
 }

@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "BGA-partij laden",
  "BGA の対局を振り返る": "Een BGA-partij terugkijken",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laad een afgelopen Carcassonne-partij (basisspel, 2 spelers) van Board Game Arena en bekijk hem zet voor zet met de AI. Wie op BGA de eerste tegel legde, is Eerste (rood). Namen worden niet geladen.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Log in op BGA, open de pagina van een afgelopen partij en noteer het getal na ‘table=’ in het adres.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Vervang ‘NUMMER’ in het adres hieronder door dat getal, open het en sla de pagina op (Ctrl+S op een computer).",
- "table=番号&amp;": "table=NUMMER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Kies dat bestand hieronder met ‘Opgeslagen bestand kiezen’.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Alleen afgelopen partijen kunnen worden geladen. Hulp van een AI tijdens een partij is volgens de voorwaarden van BGA verboden.",
  "保存したファイルを選ぶ": "Opgeslagen bestand kiezen",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Laden mislukt. Controleer of het de registratie is van een afgelopen basisspel met 2 spelers.",
  "終局していない対局です。終わった対局だけ読み込めます。": "Deze partij is niet afgelopen. Alleen afgelopen partijen kunnen worden geladen.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "De eindscores op BGA komen niet overeen met de hier getelde scores. Partijen met oude weideregels of vergelijkbare opties kunnen niet worden geladen."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "De eindscores op BGA komen niet overeen met de hier getelde scores. Partijen met oude weideregels of vergelijkbare opties kunnen niet worden geladen.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Open op BGA de herhaling van een afgelopen partij en sla die op in een bestand met ‘Save record’ van de extensie ‘BGA review’.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Met ‘Review with AI’ in de extensie opent de partij zonder opslaan op deze pagina."
 }

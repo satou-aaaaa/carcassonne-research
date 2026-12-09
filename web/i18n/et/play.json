@@ -385,13 +385,12 @@
  "BGA の対局を読み込む": "Laadi BGA mäng",
  "BGA の対局を振り返る": "Vaata üle BGA mäng",
  "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laadi Board Game Arenast lõppenud Carcassonne'i mäng (põhimäng, 2 mängijat) ja vaata see tehisintellektiga käik-käigult üle. Kes pani BGA-s esimese plaadi, on Alustaja (punane). Nimesid ei laadita.",
- "BGA にログインし、終わった対局のページを開いて、アドレスの「table=」の後ろの数字を確かめます。": "Logi BGA-sse sisse, ava lõppenud mängu leht ja vaata aadressis numbrit pärast „table=“.",
- "次のアドレスの「番号」をその数字に変えて開き、出てきたページを保存します（パソコンは Ctrl+S）。": "Asenda allolevas aadressis „NUMBER“ selle numbriga, ava see ja salvesta avanev leht (arvutis Ctrl+S).",
- "table=番号&amp;": "table=NUMBER&amp;",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Vali see fail allpool nupuga „Vali salvestatud fail“.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Laadida saab ainult lõppenud mänge. Tehisintellekti abi mängu ajal on BGA tingimustega keelatud.",
  "保存したファイルを選ぶ": "Vali salvestatud fail",
  "読み込めませんでした。基本セット・2人の、終わった対局の記録か確かめてください。": "Laadimine ebaõnnestus. Kontrolli, et see on lõppenud 2 mängijaga põhimängu salvestis.",
  "終局していない対局です。終わった対局だけ読み込めます。": "See mäng pole lõppenud. Laadida saab ainult lõppenud mänge.",
- "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "BGA lõpppunktid ei klapi siin loetutega. Vanade niidureeglite või sarnaste valikutega mänge ei saa laadida."
+ "BGA の最終得点と、こちらで数えた得点が合いません。草原の古いルールなどを使った対局は読み込めません。": "BGA lõpppunktid ei klapi siin loetutega. Vanade niidureeglite või sarnaste valikutega mänge ei saa laadida.",
+ "BGA で終わった対局のリプレイのページを開き、拡張「BGA review」の「記録を保存」でファイルに保存します。": "Ava BGA-s lõppenud mängu kordus ja salvesta see laienduse „BGA review“ nupuga „Save record“ faili.",
+ "拡張の「AIで振り返る」を押すと、保存しなくてもこのページで開きます。": "Laienduse nupp „Review with AI“ avab mängu sellel lehel ilma salvestamata."
 }

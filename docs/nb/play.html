@@ -159,9 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* BGA の対局の読み込みの窓: 長いアドレスはスマホ幅で折り返す */
+  /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
-  #bgaDlg code { word-break:break-all; font-size:12px; }
   /* Legger inn et parti（BGA や盤で遊んだ対局を並べ直す）: Trukket brikkeを選ぶ欄と、入力のHandlinger */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -449,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Menneskeの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"c205e24c"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"770d508e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -760,10 +759,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 id="bgaHead" style="margin-top:0">Gå gjennom et BGA-parti</h3>
     <p class="note">Last inn et ferdig Carcassonne-parti (grunnspill, 2 spillere) fra Board Game Arena og gå gjennom det trekk for trekk med AI-en. Den som la den første brikken på BGA, er Startspiller (rød). Navn lastes ikke inn.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>Logg inn på BGA, åpne siden for et ferdig parti, og se tallet etter «table=» i adressen.</li>
-      <li>Bytt ut «NUMMER» i adressen nedenfor med det tallet, åpne den og lagre siden som vises (Ctrl+S på en datamaskin).<br><code id="bgaUrl">https://boardgamearena.com/archive/archive/logs.html?table=NUMMER&amp;translated=true</code></li>
+      <li>Åpne reprisen av et ferdig parti på BGA, og lagre den i en fil med «Save record» i utvidelsen «BGA review».</li>
       <li>Velg den filen med «Velg den lagrede filen» nedenfor.</li>
     </ol>
+    <p class="note">«Review with AI» i utvidelsen åpner partiet på denne siden uten å lagre.</p>
     <p class="note">Bare ferdige partier kan lastes inn. Hjelp fra en AI under et parti er forbudt etter BGAs vilkår.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Velg den lagrede filen</button><button value="close">Lukk</button></div>

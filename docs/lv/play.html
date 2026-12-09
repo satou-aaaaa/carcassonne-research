@@ -159,9 +159,8 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* BGA の対局の読み込みの窓: 長いアドレスはスマホ幅で折り返す */
+  /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
-  #bgaDlg code { word-break:break-all; font-size:12px; }
   /* Spēles ievade（BGA や盤で遊んだ対局を並べ直す）: Paņemtais lauciņšを選ぶ欄と、入力のDarbības */
   #editPick { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; }
   #editPick[hidden], #editBar[hidden] { display:none; }
@@ -449,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Cilvēksの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0e9a2c2e"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9ec681ff"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -760,10 +759,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 id="bgaHead" style="margin-top:0">Pārskatīt BGA spēli</h3>
     <p class="note">Ielādējiet pabeigtu Carcassonne spēli (pamatspēle, 2 spēlētāji) no Board Game Arena un pārskatiet to gājienu pa gājienam ar MI. Kurš BGA nolika pirmo flīzi, tas ir Pirmais (sarkanais). Vārdi netiek ielādēti.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>Piesakieties BGA, atveriet pabeigtas spēles lapu un apskatiet skaitli aiz “table=” adresē.</li>
-      <li>Aizstājiet “NUMURS” zemāk esošajā adresē ar šo skaitli, atveriet to un saglabājiet parādīto lapu (datorā Ctrl+S).<br><code id="bgaUrl">https://boardgamearena.com/archive/archive/logs.html?table=NUMURS&amp;translated=true</code></li>
+      <li>Atveriet BGA pabeigtas spēles atkārtojumu un saglabājiet to failā ar paplašinājuma “BGA review” pogu “Save record”.</li>
       <li>Izvēlieties šo failu ar pogu “Izvēlēties saglabāto failu” zemāk.</li>
     </ol>
+    <p class="note">Paplašinājuma poga “Review with AI” atver spēli šajā lapā bez saglabāšanas.</p>
     <p class="note">Ielādēt var tikai pabeigtas spēles. MI palīdzība spēles laikā ir aizliegta BGA noteikumos.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Izvēlēties saglabāto failu</button><button value="close">Aizvērt</button></div>
