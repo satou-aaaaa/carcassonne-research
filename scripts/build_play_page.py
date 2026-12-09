@@ -79,7 +79,7 @@ DEEP = {
     "analyzeMs": 5000,
     # おすすめの手は、山札の残りが3枚以下なら探索の前に読み切る。その1回の上限（ミリ秒）
     "solveMs": 1000,
-    # アイコン（docs/deep/。docs/PLAY_DEEP.md「アイコンと名前」）: シャラクソンヌと、ほかの強さ・人（icons は [強さの名前か "human", ファイル名] の並び。仮の絵）
+    # アイコン（docs/deep/。docs/PLAY_DEEP.md「アイコンと名前」）: シャラクソンヌと、ほかの強さ・人（icons は [強さの名前か "human", ファイル名] の並び。web/icon_src/ の SVG から描いた絵）
     "icon": "icon.png",
     "icons": [
         ["strong", "icon_koedo.png"],
