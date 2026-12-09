@@ -448,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Humainの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6053cc19"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b16e2032"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -757,12 +757,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="bgaDlg" aria-labelledby="bgaHead">
   <form method="dialog">
     <h3 id="bgaHead" style="margin-top:0">Revoir une partie BGA</h3>
-    <p class="note">Chargez une partie de Carcassonne terminée (jeu de base, 2 joueurs) sur Board Game Arena et revoyez-la coup par coup avec l'IA. Le joueur qui a posé la première tuile sur BGA est Premier (rouge). Les noms ne sont pas chargés.</p>
+    <p class="note">Chargez une partie de Carcassonne terminée (jeu de base, 2 joueurs) sur Board Game Arena et revoyez-la coup par coup avec l’IA. Le joueur qui a posé la première tuile sur BGA est Premier (rouge). Les noms ne sont pas chargés.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>Ouvrez sur BGA la page de rediffusion d'une partie terminée et enregistrez-la dans un fichier avec « Save record » de l'extension « BGA review ».</li>
+      <li>Ouvrez sur BGA la page de rediffusion d’une partie terminée et enregistrez-la dans un fichier avec « Save record » de l’extension « BGA review ».</li>
       <li>Choisissez ce fichier avec « Choisir le fichier enregistré » ci-dessous.</li>
     </ol>
-    <p class="note">Le bouton « Review with AI » de l'extension ouvre la partie sur cette page sans l'enregistrer.</p>
+    <p class="note">Le bouton « Review with AI » de l’extension ouvre la partie sur cette page sans l’enregistrer.</p>
     <p class="note">Seules les parties terminées peuvent être chargées. Se faire aider par une IA pendant une partie est interdit par les conditions de BGA.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Choisir le fichier enregistré</button><button value="close">Fermer</button></div>
@@ -2838,8 +2838,8 @@ $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 const BGA_PUBLIC = false;  // 本物の BGA の記録で読み方を確かめるまで入口を出さない
 // 読めなかった理由（bga_import.js の code）。拡張・3Humain以上・記録の形の違い・読めない手は、まとめて format の文
 const BGA_ERR = {
-  format: "Chargement impossible. Vérifiez qu'il s'agit d'une partie terminée du jeu de base à 2 joueurs.",
-  unfinished: "Cette partie n'est pas terminée. Seules les parties terminées peuvent être chargées.",
+  format: "Chargement impossible. Vérifiez qu’il s’agit d’une partie terminée du jeu de base à 2 joueurs.",
+  unfinished: "Cette partie n’est pas terminée. Seules les parties terminées peuvent être chargées.",
   score: "Les scores finaux de BGA ne correspondent pas à ceux calculés ici. Les parties avec les anciennes règles des prés ou options similaires ne peuvent pas être chargées.",
 };
 let bgaConv = null;

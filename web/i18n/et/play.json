@@ -384,7 +384,7 @@
  "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: Sharakussonne’i kergem versioon. See töötab telefonides, tahvelarvutites ja WebGPU-ta arvutites. See uurib vähem jätke ja on seetõttu nõrgem kui Sharakussonne. Kui mängid Sharakussonne Lite vastu, annab soovitused Sharakussonne Lite.",
  "BGA の対局を読み込む": "Laadi BGA mäng",
  "BGA の対局を振り返る": "Vaata üle BGA mäng",
- "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laadi Board Game Arenast lõppenud Carcassonne'i mäng (põhimäng, 2 mängijat) ja vaata see tehisintellektiga käik-käigult üle. Kes pani BGA-s esimese plaadi, on Alustaja (punane). Nimesid ei laadita.",
+ "Board Game Arena で終わったカルカソンヌの対局（基本セット・2人）を読み込み、AIで一手ずつ振り返ります。BGA で先にタイルを置いた人が先手（赤）です。名前は読み込みません。": "Laadi Board Game Arenast lõppenud Carcassonne’i mäng (põhimäng, 2 mängijat) ja vaata see tehisintellektiga käik-käigult üle. Kes pani BGA-s esimese plaadi, on Alustaja (punane). Nimesid ei laadita.",
  "下の「保存したファイルを選ぶ」で、そのファイルを選びます。": "Vali see fail allpool nupuga „Vali salvestatud fail“.",
  "終局した対局だけ読み込めます。対局中にAIの助けを借りるのは BGA の規約で禁止されています。": "Laadida saab ainult lõppenud mänge. Tehisintellekti abi mängu ajal on BGA tingimustega keelatud.",
  "保存したファイルを選ぶ": "Vali salvestatud fail",

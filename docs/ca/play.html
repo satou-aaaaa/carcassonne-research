@@ -448,7 +448,7 @@
 // 名前・メールは聞かず、盤の外の個Humàの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"08f8ee55"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"aafd2428"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -759,10 +759,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <h3 id="bgaHead" style="margin-top:0">Revisa una partida de BGA</h3>
     <p class="note">Carrega una partida de Carcassonne acabada (joc bàsic, 2 jugadors) de Board Game Arena i revisa-la jugada a jugada amb la IA. Qui va col·locar la primera peça a BGA és Primer (vermell). Els noms no es carreguen.</p>
     <ol class="note" style="padding-left:1.4em">
-      <li>Obre a BGA la pàgina de repetició d'una partida acabada i desa-la en un fitxer amb «Save record» de l'extensió «BGA review».</li>
+      <li>Obre a BGA la pàgina de repetició d’una partida acabada i desa-la en un fitxer amb «Save record» de l’extensió «BGA review».</li>
       <li>Tria aquest fitxer amb «Tria el fitxer desat» a sota.</li>
     </ol>
-    <p class="note">Amb «Review with AI» de l'extensió, la partida s'obre en aquesta pàgina sense desar-la.</p>
+    <p class="note">Amb «Review with AI» de l’extensió, la partida s’obre en aquesta pàgina sense desar-la.</p>
     <p class="note">Només es poden carregar partides acabades. Fer-se ajudar per una IA durant la partida està prohibit per les condicions de BGA.</p>
     <p class="note" id="bgaErr" role="alert" hidden></p>
     <div class="row" style="margin-top:14px;justify-content:flex-end"><button type="button" id="bgaPick" class="primary">Tria el fitxer desat</button><button value="close">Tanca</button></div>
@@ -2838,7 +2838,7 @@ $("btnRecFile").onclick = () => { $("recDlg").close(); $("recFile").click(); };
 const BGA_PUBLIC = false;  // 本物の BGA の記録で読み方を確かめるまで入口を出さない
 // 読めなかった理由（bga_import.js の code）。拡張・3Humà以上・記録の形の違い・読めない手は、まとめて format の文
 const BGA_ERR = {
-  format: "No s'ha pogut carregar. Comprova que sigui el registre d'una partida acabada del joc bàsic a 2 jugadors.",
+  format: "No s’ha pogut carregar. Comprova que sigui el registre d’una partida acabada del joc bàsic a 2 jugadors.",
   unfinished: "Aquesta partida no ha acabat. Només es poden carregar partides acabades.",
   score: "Les puntuacions finals de BGA no coincideixen amb les comptades aquí. No es poden carregar partides amb les regles antigues dels camps o opcions semblants.",
 };
