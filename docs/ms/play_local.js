@@ -206,9 +206,20 @@
   const NWORKERS = Math.max(1, Math.min(2, cores - 1));
   const workers = [], queue = [];
   let jobId = 0, useWorkers = typeof Worker !== "undefined";
+  // Worker にも、画面が読んだのと同じ版（?v=中身のハッシュ）のスクリプトを読ませる。URL が違うとブラウザは別のファイルとみなし、
+  // 同じ3つのファイル（gzip で約70KB）を Worker ごとにもう一度読み込んでいた（2026-12-09 scripts/perf_bench.mjs で発見。docs/PERF.md）
+  function workerUrl() {
+    const doc = root.document;
+    const src = name => {
+      const el = doc && doc.querySelector && doc.querySelector(`script[src^="${name}"]`);
+      return el ? el.getAttribute("src") : name;
+    };
+    const q = new URLSearchParams({ d: src("play_data.js"), e: src("carcassonne_engine.js"), l: src("play_local.js") });
+    return "play_worker.js?" + q.toString();
+  }
   function startWorker() {
     let w;
-    try { w = new Worker("play_worker.js"); } catch (err) { return null; }
+    try { w = new Worker(workerUrl()); } catch (err) { return null; }
     const slot = { w, job: null };
     w.onmessage = e => {
       const j = slot.job;
@@ -254,9 +265,16 @@
     // シャラクソンヌ・シャラクソンヌLite の手は、探索で比べた候補手（opts。手の理由に使う）も手の配列に付けて返す
     const net = job.kind === "move" && DATA.levels[job.level].net;
     if (net) return deepCompute(net, job).then(r => Object.assign(r.move.slice(), { opts: r.opts || null }));
-    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、この端末で動くいちばん強いAIが出す（下の deepAnalyze）
-    if (job.kind === "analyze") return (DATA.levels.deep ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
+    // おすすめの手（ヒント・初心者モードの採点・再生の採点）は、ふだんは JS エンジンの最強設定（小江戸くん）が出す。
+    // 網（シャラクソンヌ・Lite）が出すのは、この端末で既にその網を使っているとき（その強さで対局中・「勝率を表示」の後・「深く読む」）だけ。
+    // 2026-12-09 satou「前の版より重くなった」: 既定の「やさしい」＋初心者モードでも毎手シャラクソンヌで採点し、AIの手がその解析を待っていた（docs/PERF.md）。
+    // スマホで毎手 Lite を読み込むのも同じ重さになるので、同じ決まりにする（#419 の取り込み）
+    if (job.kind === "analyze") return (useDeepAnalyze(job) ? deepAnalyze(job) : computeJs(job).then(r => byAi(r, "js")));
     return computeJs(job);
+  }
+  // 網でおすすめを出すか: その網で対局中（job.net）・「深く読む」（job.reread）・どれかの網を既に動かしている（「勝率を表示」の後など）とき
+  function useDeepAnalyze(job) {
+    return !!DATA.levels.deep && (!!job.net || !!job.reread || Object.values(NETS).some(n => !!n.worker));
   }
   function computeJs(job) {
     if (!useWorkers) return computeHere(job);
@@ -269,8 +287,9 @@
   // 計算に失敗したら次のAIで出す。「深く読む」（job.reread）は Lite だけで、代わりのAIでは出さない
   async function deepAnalyze(job) {
     const sup = await deepSupport();
+    // 使うのは、対局中の網か既に動かしている網だけ（ほかの網を新しく読み込まない）
     for (const net of job.reread ? ["lite"] : ["deep", "lite"]) {
-      if (!sup[net]) continue;
+      if (!sup[net] || !(net === job.net || job.reread || NETS[net].worker)) continue;
       try { return byAi(await deepCompute(net, job), net); }
       catch (err) { if (job.reread) throw err; }  // やめたときもここに来る
     }
@@ -450,7 +469,7 @@
     if (b.by === "deep") return " (cadangan Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
     if (b.by === "lite") return " (cadangan Sharakussonne Lite)" + (b.late ? " (akhir permainan belum dibaca semula: panduan)" : b.reread ? " (akhir permainan telah dibaca semula)" : "");
-    if (b.by === "js") return " (cadangan Koedo-kun, kerana Sharakussonne tidak boleh dijalankan pada peranti ini)";
+    if (b.by === "js") return " (cadangan Koedo-kun)";
     return "";
   }
   function coachText(c) {
@@ -541,7 +560,7 @@
       this.last_coach = null;
       this.hint = null;
       // コーチの解析（置く前の局面）とAIの返し手を同時に計算し始める
-      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length }) : null;
+      const coachJob = this.coach ? compute({ kind: "analyze", deck: this.deck, history: this.history, played: [cell, g, p], seed: this.seed * 1000 + this.history.length, net: DATA.levels[this.level].net }) : null;
       this.play(cell, g, p);
       saveLive(this);  // AIが考えている間に閉じられても、自分の手は残す
       const aiJob = this.startAiJob();
@@ -612,11 +631,11 @@
       this.events.push({ player: this.human_seat, text: "Buat asal: satu langkah ditarik balik" });
     }
 
-    // 置く前のヒント: 今の局面でのAIの最善手（シャラクソンヌ、動かせない端末では最強設定の解析）
+    // 置く前のヒント: 今の局面でのAIの最善手（最強設定の解析。シャラクソンヌ・Lite と対局中ならそのAI）
     async requestHint(reread = false) {
       const S = this.S;
       if (this.isOver() || S.sc[C.SC_PL] !== this.human_seat) throw new Error("Bukan giliran anda");
-      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, reread });
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, seed: this.seed * 1000 + 500 + this.history.length, reread, net: DATA.levels[this.level].net });
       this.hint = bestDict((g, p) => this.pieceKind(g, p), opts[0]);
       if (!reread) this.hints++;
     }
