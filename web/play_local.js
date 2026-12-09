@@ -309,7 +309,7 @@
   // 開いている間はその網を使わない（失敗のたびに網を読み直し、エラーを出し続けないように。指し手は小江戸くん、おすすめの手は次のAIへ）
   const NETS = {
     deep: { plan: ["gpu", "gpu"], step: 0, worker: null, used: false, jobs: new Map(), rate: null, dead: false },
-    lite: { plan: ["lite", "lite1"], step: 0, worker: null, used: false, jobs: new Map(), rate: null, dead: false },
+    lite: { plan: ["lite", "lite1"], step: 0, worker: null, used: false, jobs: new Map(), rate: null, dead: false, moves: 0 },
   };
   let deepOk = null, deepId = 0;
   // Worker から何も届かないまま DEEP_SILENT_MS たったら、止まったとみなして次の方式でやり直す
@@ -417,6 +417,15 @@
       if (w && /\/coi_sw\.js$/.test(new URL(w.scriptURL).pathname)) r.unregister();
     })).catch(() => {});
   }
+  // Lite の Worker を作り直すまでのAIの手の数（0 なら作り直さない）。点検のページ（diag/selftest.html）は sessionStorage の cc_diag で替えられる
+  function liteRecycle(net) {
+    if (net !== "lite") return 0;
+    try {
+      const d = JSON.parse((root.sessionStorage && root.sessionStorage.getItem("cc_diag")) || "{}");
+      if (Number.isFinite(d.recycle)) return d.recycle;
+    } catch (e) { /* 壊れた値は無視 */ }
+    return deepConfig("lite").recycle || 0;
+  }
   // 網ごとの設定（Lite は共通の設定に Lite の分を重ねる。deep_worker.js と同じ）
   function deepConfig(net) { const d = DATA.levels.deep.deep; return net === "lite" ? { ...d, ...d.lite } : d; }
   // 読み込みと「深く読む」の進み具合を画面の案内に出す（web/play.html の onLocalStatus。null で元の案内に戻す）
@@ -441,7 +450,12 @@
     return new Promise((resolve, reject) => {
       if (N.dead) return reject(new Error("disabled on this device"));
       const mode = N.plan[N.step];
-      if (!N.worker) N.worker = startDeepWorker(net, DATA.levels.deep.deep.base);
+      // Lite: AIの手を recycle 回考えた Worker は、手が空いていれば捨てて作り直す（網・ORT はブラウザのキャッシュから読み直す）。
+      // iPhone（WebKit）では Worker の中のメモリが1手ごとに増え続け、返らなかった（2026-12-09 #425 の ios-sim。docs/PLAY_DEEP.md「メモリ」）
+      const recycle = liteRecycle(net);
+      if (N.worker && recycle && job.kind === "move" && N.moves >= recycle && !N.jobs.size) N.worker.retire();
+      if (!N.worker) { N.worker = startDeepWorker(net, DATA.levels.deep.deep.base); N.moves = 0; }
+      if (job.kind === "move") N.moves++;
       N.used = true;
       const id = ++deepId;
       if (!N.jobs.size) { N.worker.heard = Date.now(); markDeepBusy(net, true); }
@@ -473,6 +487,13 @@
         if (stop || last) j.reject(new Error("シャラクソンヌを動かせませんでした: " + detail));
         else deepCompute(net, j.job).then(j.resolve, j.reject);
       }
+    };
+    // 手が空いている Worker を、失敗に数えずに捨てる（作り直しのため）
+    w.retire = () => {
+      if (N.worker !== w || N.jobs.size) return;
+      clearInterval(watch);
+      w.terminate();
+      N.worker = null;
     };
     w.onmessage = e => {
       w.heard = Date.now();

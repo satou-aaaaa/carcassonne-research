@@ -110,6 +110,9 @@ DEEP_LITE = {
     # False なら入れない（いつも1スレッド）
     "coi": True,
     "icon": "icon_lite.png",
+    # AIの手をこの回数考えたら、手の空いたときに Worker を捨てて作り直す（0 なら作り直さない）。
+    # 2026-12-09 iPhone シミュレーターで、Lite の Worker のメモリが1手ごとに約400MB増え、返らなかった（#425 の ios-sim、素の WASM の作りでも同じ）
+    "recycle": 1,
     # Lite は WASM（CPU）だけなので、WebGPU 用の作り（JSEP・asyncify。wasm 28.7MB）ではなく素の WASM の作り（14.8MB）を読む。
     # 2026-12-09 iPhone シミュレーターで、asyncify の作りの Lite と30手指すと画面の処理のメモリが 6.6GB まで増えた（#425 の ios-sim）
     "ort": {
