@@ -1018,6 +1018,35 @@ async function exerciseBugReport(browser, base, file, isMobile, shotDir = null) 
 }
 const navigatorUA = () => "Mozilla/";
 
+// スマホでは対戦ページを複数スレッド用に隔離する（coi_sw.js が COEP: require-corp を付ける）。隔離したページからの
+// 別ドメインへの no-cors の POST（「ご意見・不具合を送る」の Google フォーム）は、届いても返事に CORP が無いとブラウザがエラーにする
+// → 「送れませんでした」と出て二重に送られる（2026-12-09 #419 の取り込みで見つけた）。本物の Service Worker を入れたスマホで、
+// 別のサーバー（別ドメインの代わり）へ送れて、エラーにならないことを確かめる。通信が切れている先はエラーのまま
+async function exerciseIsolatedPost(browser, base, file) {
+  const problems = [];
+  let got = 0;
+  const sink = http.createServer((q, r) => { got++; r.end("ok"); });
+  await new Promise((r) => sink.listen(0, "127.0.0.1", r));
+  const ctx = await browser.newContext({ serviceWorkers: "allow", viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+    userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.1 Mobile/15E148 Safari/604.1" });
+  const page = await ctx.newPage();
+  // 別ドメインにするため、ページは localhost で開く（送り先は 127.0.0.1）
+  await page.goto(base.replace("127.0.0.1", "localhost") + file, { waitUntil: "load" });
+  const iso = await page.waitForFunction(() => self.crossOriginIsolated && navigator.serviceWorker.controller, null, { timeout: 20000 }).then(() => true, () => false);
+  if (!iso) problems.push("スマホで対戦ページが隔離されない（coi_sw.js が入らない。Lite が1スレッドになる）");
+  else {
+    const r = await page.evaluate(async (url) => {
+      const post = (u) => fetch(u, { method: "POST", mode: "no-cors", body: new URLSearchParams({ probe: "1" }) }).then(() => "ok", (e) => String(e));
+      return { ok: await post(url), down: await post("http://127.0.0.1:1/x") };
+    }, `http://127.0.0.1:${sink.address().port}/formResponse`);
+    if (r.ok !== "ok" || got !== 1) problems.push(`隔離したページから別ドメインへの送信がエラーになる（${r.ok}、届いた数 ${got}）。「ご意見・不具合を送る」が「送れませんでした」と出て二重に送られる`);
+    if (r.down === "ok") problems.push("通信できない送り先でも送れたことになる");
+  }
+  await ctx.close();
+  sink.close();
+  return problems;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const shotDir = args.includes("--shots") ? args[args.indexOf("--shots") + 1] : null;
@@ -1193,6 +1222,12 @@ async function main() {
         console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌ・Lite を動かせない端末でも対局が続く [PC・スマホ 390px]`);
         for (const e of fb) console.log(`    ✗ ${e}`);
         failed += fb.length ? 1 : 0;
+        if (engine === "chromium" && file === "play.html") {
+          const ip = await exerciseIsolatedPost(browser, base, file);
+          console.log(`${ip.length ? "✗" : "✓"} ${file} 隔離したスマホのページから不具合を送れる [スマホ 390px]`);
+          for (const e of ip) console.log(`    ✗ ${e}`);
+          failed += ip.length ? 1 : 0;
+        }
         const ed = await exerciseEditGame(browser, base, file, shotDir);
         console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
         for (const e of ed) console.log(`    ✗ ${e}`);
