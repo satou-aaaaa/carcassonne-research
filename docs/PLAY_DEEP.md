@@ -91,7 +91,7 @@ WebGPU の無い端末（iOS 26 より前の iPhone など）ではシャラク�
   ヘッダーを付けられないので、Service Worker `web/coi_sw.js`（→ `docs/coi_sw.js`、サイトの一番上に1つ）が、対戦ページ・計測ページそのものと Worker の
   スクリプトの応答にだけヘッダーを付ける（ほかのページ・ほかの読み込みには何もしない）。登録するのは Lite が主役の端末（シャラクソンヌを動かせない端末）だけで、
   初めてのときはページが1度だけ自動で読み直される（途中の対局は残る）。スレッドは `DEEP_LITE["threads"]`（4）と端末のコア数の小さいほう。
-  **入れる・入れないは `scripts/build_play_page.py` の `DEEP_LITE["coi"]`**（False で入れない ＝ いつも1スレッド）。Service Worker が使えない環境
+  **入れる・入れないは `scripts/build_play_page.py` の `DEEP_LITE["coi"]`**（False で入れない ＝ いつも1スレッド。False で公開し直すと、前に入れた端末からも外す `unisolate`）。Service Worker が使えない環境
   （アプリ内ブラウザなど）と、PC で WebGPU があって Lite を選んだときは1スレッド。対戦ページに外部のサイトから読み込むものは無いので、隔離で壊れるものは無い
   （外部の画像・スクリプトを対戦ページに足すときは、CORS か CORP の付いたものに限る）。
   ただし別ドメインへの no-cors の POST（「ご意見・不具合を送る」の Google フォーム）は、届いても返事に CORP が無いと隔離したページではエラーになる

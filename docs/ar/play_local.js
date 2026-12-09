@@ -334,6 +334,7 @@
       can.lite = !!DATA.levels.lite;
       if (!isMobile(nav)) try { can.deep = !!nav.gpu && !!(await nav.gpu.requestAdapter()); } catch (err) { can.deep = false; }
       if (can.lite && !can.deep && deepConfig("lite").coi) isolate();
+      else if (!deepConfig("lite").coi) unisolate();
       return can;
     })();
     return deepOk;
@@ -358,6 +359,16 @@
       root.sessionStorage.setItem("cc_coi", "1");
       root.location.reload();
     }).catch(() => {});
+  }
+  // 止めるためのスイッチ: DEEP_LITE["coi"] を False にして公開し直すと、前に入れた coi_sw.js をこの端末から外す
+  // （Service Worker は一度入るとサイトを読み直しても残るので、外す処理が無いと止められない）。次に開いたときから普通のページに戻る
+  function unisolate() {
+    const sw = root.navigator.serviceWorker;
+    if (!sw || !sw.getRegistrations) return;
+    sw.getRegistrations().then(rs => rs.forEach(r => {
+      const w = r.active || r.waiting || r.installing;
+      if (w && /\/coi_sw\.js$/.test(new URL(w.scriptURL).pathname)) r.unregister();
+    })).catch(() => {});
   }
   // 網ごとの設定（Lite は共通の設定に Lite の分を重ねる。deep_worker.js と同じ）
   function deepConfig(net) { const d = DATA.levels.deep.deep; return net === "lite" ? { ...d, ...d.lite } : d; }
