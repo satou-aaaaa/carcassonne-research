@@ -1004,8 +1004,6 @@ async function main() {
     if (!deviceName) throw new Error("--ua は --device と一緒に使う（例 --device \"iPhone 16\" --ua edge-ios）");
     for (const vp of VIEWPORTS) vp.device = { ...(vp.device || {}), userAgent: UAS[uaName] };
   }
-  // Firefox は Playwright で isMobile を使えないので、スマホ幅は画面の大きさとタッチだけ合わせる
-  if (engine === "firefox") for (const vp of VIEWPORTS) if (vp.device) delete vp.device.isMobile;
   // --channel msedge: Playwright の Chromium ではなく、入っている本物の Microsoft Edge で開く（PC の Edge）
   const launchOpts = args.includes("--channel") ? { channel: args[args.indexOf("--channel") + 1] } : {};
   if (args.includes("--probe")) {
@@ -1015,6 +1013,15 @@ async function main() {
     return;
   }
   const browser = await pw[engine].launch(launchOpts);
+  // Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）。点検のどこで作る窓も、
+  // 画面の大きさとタッチだけ合わせるように、ここで1か所で外す（2026-12-08 ui-pc-firefox で途中の窓が失敗した）
+  if (engine === "firefox") {
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = (o = {}) => {
+      const { isMobile, ...rest } = o;
+      return newContext(rest);
+    };
+  }
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
   let failed = 0;
@@ -1064,7 +1071,7 @@ async function main() {
       if (ctxs[locale]) return ctxs[locale];
       const c = await browser.newContext(vp.device ? { ...vp.device, deviceScaleFactor: 1, locale } : {
         viewport: { width: vp.width, height: vp.height },
-        isMobile: engine === "firefox" ? undefined : vp.isMobile,
+        isMobile: vp.isMobile,
         hasTouch: vp.hasTouch,
         deviceScaleFactor: 1,
         locale,
