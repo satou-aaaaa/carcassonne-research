@@ -1085,6 +1085,18 @@ async function main() {
     return;
   }
   const browser = await pw[engine].launch(launchOpts);
+  // Linux 版の WebKit は、長い通し対局の途中でページの処理ごと落ちることがまれにある（2026-12-07・12-09 の ui-iphone-safari で
+  // 終局の振り返りの途中に1回ずつ。iPhone の本物の WebKit とメモリは ios-sim で別に確かめている）。
+  // 落ちたときだけ1回やり直し、2回続けて落ちたら止める（たまたまの1回で点検全体を止めないため）
+  const crashRetry = async (label, fn) => {
+    try {
+      return await fn();
+    } catch (e) {
+      if (engine === "chromium" || !/has been closed|crash/i.test(String(e))) throw e;
+      console.log(`::warning::${label} の途中で ${engine} のページが落ちた（${String(e).split("\n")[0]}）。1回だけやり直す`);
+      return await fn();
+    }
+  };
   // Firefox は Playwright で isMobile を使えない（使うと newContext が失敗する）。点検のどこで作る窓も、
   // 画面の大きさとタッチだけ合わせるように、ここで1か所で外す（2026-12-08 ui-pc-firefox で途中の窓が失敗した）
   if (engine === "firefox") {
@@ -1212,31 +1224,31 @@ async function main() {
         for (const b of englishJoins(text)) problems.push(`英文の空白が抜けている: 「${b}」`);
       }
       if (file.endsWith("play.html") && vp.isMobile && isHeavy(file)) {
-        const mid = await exerciseMidGame(browser, base, file);
+        const mid = await crashRetry("MidGame", () => exerciseMidGame(browser, base, file));
         console.log(`${mid.length ? "✗" : "✓"} ${file} 対局の途中 ${MID_TURNS}手 [iPhone SE 320px]`);
         for (const e of mid) console.log(`    ✗ ${e}`);
         failed += mid.length ? 1 : 0;
-        const fb = await exerciseDeepFallback(browser, base, file);
+        const fb = await crashRetry("DeepFallback", () => exerciseDeepFallback(browser, base, file));
         console.log(`${fb.length ? "✗" : "✓"} ${file} シャラクソンヌを動かせない端末でも対局が続く [スマホ 390px]`);
         for (const e of fb) console.log(`    ✗ ${e}`);
         failed += fb.length ? 1 : 0;
-        const ed = await exerciseEditGame(browser, base, file, shotDir);
+        const ed = await crashRetry("EditGame", () => exerciseEditGame(browser, base, file, shotDir));
         console.log(`${ed.length ? "✗" : "✓"} ${file} 対局の入力 [スマホ 390px]`);
         for (const e of ed) console.log(`    ✗ ${e}`);
         failed += ed.length ? 1 : 0;
         for (const m of [true, false]) {
-          const bug = await exerciseBugReport(browser, base, file, m, shotDir);
+          const bug = await crashRetry("BugReport", () => exerciseBugReport(browser, base, file, m, shotDir));
           console.log(`${bug.length ? "✗" : "✓"} ${file} 不具合のお知らせ [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of bug) console.log(`    ✗ ${e}`);
           failed += bug.length ? 1 : 0;
         }
         for (const m of [true, false]) {
-          const rs = await exerciseResign(browser, base, file, m, shotDir);
+          const rs = await crashRetry("Resign", () => exerciseResign(browser, base, file, m, shotDir));
           console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of rs) console.log(`    ✗ ${e}`);
           failed += rs.length ? 1 : 0;
         }
-        const end = await exerciseEndGame(browser, base, file, shotDir);
+        const end = await crashRetry("EndGame", () => exerciseEndGame(browser, base, file, shotDir));
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);
         for (const e of end) console.log(`    ✗ ${e}`);
         failed += end.length ? 1 : 0;
