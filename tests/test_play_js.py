@@ -353,7 +353,9 @@ def test_replay_breakdown_adds_up_to_the_margin():
     h = rec.get("human_seat", 0)
     assert r["fin"] == r["scores"][h] - r["scores"][1 - h]
     assert r["lossMe"] >= 0 and r["lossOp"] >= 0
-    assert abs(r["start"] - r["lossMe"] + r["lossOp"] + r["luck"] - r["fin"]) <= 0.25  # 4つを0.1点に丸めた分だけずれる
+    assert (
+        abs(r["start"] - r["lossMe"] + r["lossOp"] + r["luck"] - r["fin"]) <= 0.25
+    )  # 4つを0.1点に丸めた分だけずれる
 
 
 def test_enter_game_by_hand_and_review():
