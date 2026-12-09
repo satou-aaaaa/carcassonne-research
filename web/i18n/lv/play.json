@@ -381,5 +381,8 @@
  "得点は投了した時点の点です。ここまでの棋譜は残っています。": "Punkti ir padošanās brīža stāvoklis. Līdzšinējais ieraksts saglabājas.",
  "・投了": " · padošanās",
  "「盤面込み」は、盤の上のまだ完成していない都市・道・修道院と草原も、今終局したとして数えた点（太字は確定した点）": "„ar galdu” = punkti, ja spēle beigtos tagad",
- "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne. Spēlējot pret Sharakussonne Lite, ieteikumus sniedz Sharakussonne Lite."
+ "<b>シャラクソンヌLite</b>: シャラクソンヌの軽量版。スマホ・タブレットと、WebGPU の無いパソコンでも動きます。調べる展開が少ないので、シャラクソンヌより弱くなります。シャラクソンヌLite と対局中は、おすすめの手もシャラクソンヌLite が出します。": "<b>Sharakussonne Lite</b>: vieglāka Sharakussonne versija. Tā darbojas tālruņos, planšetdatoros un datoros bez WebGPU. Tā aplūko mazāk turpinājumu, tāpēc ir vājāka par Sharakussonne. Spēlējot pret Sharakussonne Lite, ieteikumus sniedz Sharakussonne Lite.",
+ "空きマスごとに、山札に残っているタイルのうち入る枚数を表示する（0 の赤いマスは最後まで埋まらない）": "Rādīt katrā tukšajā laukā, cik maisā atlikušo lauciņu tam der (sarkans lauks ar 0 nekad netiks aizpildīts)",
+ "枚数": "Der",
+ "「枚数」ボタンで、盤に接する空きマスすべてに、入るタイルの残り枚数を出します。赤い 0 のマスはもう埋まらない穴で、そこに接する都市・道は最後まで完成しません。橙の 1〜2 は埋まりにくい穴です。自分の都市を穴だらけにしない・相手の都市に穴を作る判断に使えます。": "Poga “Der” katrā tukšajā laukā pie galda rāda, cik maisā atlikušo lauciņu tam der. Sarkana 0 ir caurums, kas nekad netiks aizpildīts, tāpēc pilsēta vai ceļš, kas tam pieskaras, nekad netiks pabeigts. Oranža 1–2 ir grūti aizpildāma. Izmanto to, lai neatstātu caurumus savās pilsētās un radītu tos pretinieka pilsētās."
 }
