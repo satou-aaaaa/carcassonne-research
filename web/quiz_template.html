@@ -98,6 +98,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -131,11 +133,13 @@ __SITE_NAV__
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>AIの評価の数字の見方</summary>
     AIの評価は、このプロジェクトの評価関数付きモンテカルロ木探索（1局面あたり約6万回の探索）が見積もった
     「この手を選んだ場合の最終的な点差（あなた−相手）」です。山札の順番は分からない前提で計算しているので、
     実際の対局ではAIの予想どおりにならないこともあります。数点の差は「どちらも悪くない」くらいに受け取ってください。
     __AI_NOTE__
     終盤編の勝つ確率（と終局の点差）はAIの予想ではなく、残りのタイルのすべての引き方と、両者のすべての手を終局まで読み切った値です（山札の順番は分からないので、残りのタイルはどれも同じ確率で出るとして計算）。
+    </details>
   </footer>
   __SITE_SUPPORT__
 </div>

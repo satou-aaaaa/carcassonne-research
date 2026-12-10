@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Как читать числа ИИ</summary>
     Оценка ИИ — это итоговая разница в очках (вы − соперник) при выборе этого хода по оценке поиска Монте-Карло по дереву с функцией оценки из этого проекта (около 60 000 симуляций на позицию).
     Порядок оставшихся квадратов считается неизвестным, поэтому в реальной партии всё может пойти не так, как предсказывает ИИ. Разницу в несколько очков понимайте как «оба хода хороши».
     Ответы перепроверены сильнейшим ИИ со страницы игры — Sharakussonne (e9-h384-060000, принят 2026-12-01). Это нейросетевой ИИ, который думает не разницей в очках, а шансами на победу; его оценка указана для каждого варианта. Прогнозируемая разница в очках взята у нашего прежнего поискового ИИ. Задачи, в которых Sharakussonne выбирает другой ответ, убраны до проверки.
      Шансы на победу (и итоговая разница) в эндшпильных задачах — не оценка ИИ: мы просчитали до конца партии все варианты выхода оставшихся квадратов и все ходы обоих игроков (порядок в стопке неизвестен, поэтому каждый оставшийся квадрат считается равновероятным).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Предыдущая и следующая страницы"><a class="prev" href="ai_tips.html"><span class="k">Назад</span><span class="t">Уроки сильного ИИ</span><span class="d">Как играет сильный ИИ — проверено цифрами.</span></a><a class="next" href="../play.html"><span class="k">Далее</span><span class="t">Играть с ИИ</span><span class="d">Играйте с сильным ИИ прямо в браузере.</span></a></nav>
 <div class="support">Если сайт вам помог, вы можете поддержать автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Поддержать на Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ru" target="_blank" rel="noopener">Отзыв или сообщение об ошибке (без имени и почты; форма на японском, но писать можно на любом языке)</a><a class="terms" href="../terms.html">Условия и данные</a></span></div>

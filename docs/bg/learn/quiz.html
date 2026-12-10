@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Как да четем числата на ИИ</summary>
     Оценката на ИИ е крайната разлика в точките (вие − противник), ако изберете този ход, според търсенето по дърво Монте Карло с оценъчна функция на този проект (около 60 000 симулации на позиция).
     Приема се, че редът на оставащите плочки е неизвестен, така че в реална партия нещата може да не станат както предвижда ИИ. Разлика от няколко точки приемайте като „и двата хода са добри“.
     Отговорите са проверени повторно с най-силния ИИ от страницата за игра – Sharakussonne (e9-h384-060000, приет 2026-12-01). Това е ИИ с дълбоко обучение, който мисли не в разлика в точките, а в шанс за победа; оценката му е показана за всеки вариант. Прогнозираната разлика в точките е от предишния ни търсещ ИИ. Задачите, в които Sharakussonne избира друг отговор, са махнати до преглед.
      Шансовете за победа (и крайните разлики в точките) в задачите от ендшпила не са оценки на ИИ: сметнахме всички начини, по които могат да се изтеглят оставащите плочки, и всички ходове на двамата играчи до края на играта (редът на теглене е неизвестен, затова всяка оставаща плочка се смята за еднакво вероятна).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Предишна и следваща страница"><a class="prev" href="ai_tips.html"><span class="k">Назад</span><span class="t">Уроци от ИИ</span><span class="d">Как играе силният ИИ – проверено с числа.</span></a><a class="next" href="../play.html"><span class="k">Напред</span><span class="t">Игра срещу ИИ</span><span class="d">Играйте срещу силния ИИ направо в браузъра.</span></a></nav>
 <div class="support">Ако сайтът ви е бил полезен, можете да подкрепите автора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Подкрепа в Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20bg" target="_blank" rel="noopener">Изпратете мнение или съобщете за грешка (без име и имейл; формулярът е на японски, но можете да пишете на всеки език)</a><a class="terms" href="../terms.html">Условия и данни</a></span></div>

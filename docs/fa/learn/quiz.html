@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>چطور عددهای هوش مصنوعی را بخوانیم</summary>
     ارزیابی هوش مصنوعی، اختلاف امتیاز نهایی (شما − حریف) در صورت انتخاب این حرکت است، به برآورد جست‌وجوی درختی مونت‌کارلو با تابع ارزیابیِ این پروژه (حدود 60,000 شبیه‌سازی برای هر موقعیت).
     فرض بر این است که ترتیب کاشی‌های باقی‌مانده معلوم نیست، پس بازی واقعی ممکن است مطابق پیش‌بینی هوش مصنوعی پیش نرود. اختلاف چند امتیازی را به معنای «هر دو خوب‌اند» بگیرید.
     پاسخ‌ها با قوی‌ترین هوش مصنوعی صفحهٔ بازی، Sharakussonne (e9-h384-060000، به‌کارگرفته در 2026-12-01)، دوباره بررسی شدند؛ این هوش مصنوعی یادگیری عمیق به‌جای امتیاز بر حسب شانس بُرد فکر می‌کند و برآورد آن برای هر گزینه نشان داده می‌شود. اختلاف امتیاز پیش‌بینی‌شده از هوش مصنوعی جست‌وجوی قبلی ماست. معماهایی که Sharakussonne پاسخ دیگری برایشان انتخاب کند، تا بازبینی برداشته می‌شوند.
      شانس بُرد (و اختلاف امتیاز نهایی) در مسئله‌های پایان بازی برآورد هوش مصنوعی نیست: همهٔ ترتیب‌های ممکن کشیدن کاشی‌های باقی‌مانده و همهٔ حرکت‌های هر دو بازیکن را تا پایان بازی حل کردیم (ترتیب کشیدن معلوم نیست، پس احتمال هر کاشی باقی‌مانده برابر گرفته می‌شود).
+    </details>
   </footer>
   <nav class="nextread" aria-label="صفحهٔ قبلی و بعدی"><a class="prev" href="ai_tips.html"><span class="k">قبلی</span><span class="t">درس‌هایی از هوش مصنوعی</span><span class="d">هوش مصنوعی قوی چگونه بازی می‌کند، با عدد و رقم.</span></a><a class="next" href="../play.html"><span class="k">بعدی</span><span class="t">بازی با هوش مصنوعی</span><span class="d">همین‌جا در مرورگر با هوش مصنوعی قوی بازی کنید.</span></a></nav>
 <div class="support">اگر این سایت به کارتان آمد، می‌توانید از نویسنده حمایت کنید.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>حمایت در Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20fa" target="_blank" rel="noopener">فرستادن نظر یا گزارش اشکال (بدون نام و ایمیل؛ فرم به زبان ژاپنی است، اما می‌توانید به هر زبانی بنویسید)</a><a class="terms" href="../terms.html">شرایط استفاده و حریم داده‌ها</a></span></div>

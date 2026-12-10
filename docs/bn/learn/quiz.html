@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>এআই-এর সংখ্যাগুলো কীভাবে পড়বেন</summary>
     AI-এর মূল্যায়ন হলো এই চাল বেছে নিলে খেলাশেষের পয়েন্টের ব্যবধান (আপনি − প্রতিপক্ষ), যা এই প্রকল্পের মূল্যায়ন-ফাংশনসহ মন্টে কার্লো ট্রি সার্চ দিয়ে হিসাব করা (প্রতি অবস্থানে প্রায় 60,000 সিমুলেশন)।
     বাকি টাইলের ক্রম অজানা ধরে নেওয়া হয়, তাই আসল খেলা AI-এর অনুমানমতো না-ও চলতে পারে। কয়েক পয়েন্টের ফারাককে “দুটোই ঠিক আছে” ভাবুন।
     উত্তরগুলো খেলার পাতার সবচেয়ে শক্তিশালী AI, Sharakussonne (e9-h384-060000, গৃহীত 2026-12-01) দিয়ে আবার যাচাই করা হয়েছে। এটি একটি ডিপ-লার্নিং AI যা পয়েন্টের বদলে জেতার সম্ভাবনায় ভাবে; প্রতিটি বিকল্পের জন্য তার অনুমানও দেখানো হয়েছে। প্রত্যাশিত ব্যবধানগুলো আমাদের আগের সার্চ AI-এর হিসাব। যেসব প্রশ্নে Sharakussonne অন্য উত্তর বেছে নেয়, সেগুলো পর্যালোচনা না হওয়া পর্যন্ত সরিয়ে রাখা হয়েছে।
      শেষপর্বের প্রশ্নে জেতার সম্ভাবনা (ও শেষ পয়েন্টের ব্যবধান) AI-এর অনুমান নয়: বাকি টাইল ওঠার সব ক্রম আর দুই খেলোয়াড়ের সব চাল খেলার শেষ পর্যন্ত হিসাব করা হয়েছে (ওঠার ক্রম অজানা, তাই বাকি প্রতিটি টাইলকে সমান সম্ভাব্য ধরা হয়েছে)।
+    </details>
   </footer>
   <nav class="nextread" aria-label="আগের ও পরের পাতা"><a class="prev" href="ai_tips.html"><span class="k">আগের পাতা</span><span class="t">AI-এর শিক্ষা</span><span class="d">শক্তিশালী AI কীভাবে খেলে, সংখ্যা দিয়ে যাচাই করা।</span></a><a class="next" href="../play.html"><span class="k">পরের পাতা</span><span class="t">AI-এর সঙ্গে খেলুন</span><span class="d">ব্রাউজারেই শক্তিশালী AI-এর সঙ্গে খেলুন।</span></a></nav>
 <div class="support">এই সাইট কাজে লাগলে লেখককে সমর্থন করতে পারেন।<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi-তে সমর্থন করুন</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20bn" target="_blank" rel="noopener">মতামত পাঠান বা ত্রুটি জানান (নাম বা ইমেল লাগবে না; ফর্মটি জাপানি ভাষায়, তবে যেকোনো ভাষায় লিখতে পারেন)</a><a class="terms" href="../terms.html">শর্তাবলি ও ডেটা নীতি</a></span></div>

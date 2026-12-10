@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Cách đọc các con số của AI</summary>
     Đánh giá của AI là chênh lệch điểm cuối ván (bạn − đối thủ) nếu bạn chọn nước này, do tìm kiếm cây Monte Carlo kèm hàm đánh giá của dự án này ước tính (khoảng 60.000 lần mô phỏng mỗi thế cờ).
     Cách tính giả định không biết thứ tự các mảnh còn lại, nên ván thật có thể không diễn ra như AI dự đoán. Chênh lệch vài điểm hãy hiểu là “cả hai đều ổn”.
     Đáp án đã được kiểm tra lại bằng AI mạnh nhất trên trang đấu, Sharakussonne (e9-h384-060000, áp dụng từ 2026-12-01), một AI học sâu suy nghĩ theo khả năng thắng chứ không theo điểm; ước tính của nó được ghi cho từng phương án. Chênh lệch điểm dự đoán lấy từ AI tìm kiếm trước đây của chúng tôi. Những bài Sharakussonne chọn đáp án khác được tạm gỡ cho đến khi xem xét lại.
      Khả năng thắng (và chênh lệch điểm cuối ván) trong các bài tàn cuộc không phải ước tính của AI: chúng tôi đã tính mọi cách rút các mảnh còn lại và mọi nước đi của cả hai người đến hết ván (thứ tự rút không biết trước, nên mỗi mảnh còn lại được coi là có khả năng như nhau).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Trang trước và trang sau"><a class="prev" href="ai_tips.html"><span class="k">Trước</span><span class="t">Bài học từ AI</span><span class="d">Cách AI mạnh chơi, đã được kiểm chứng bằng số liệu.</span></a><a class="next" href="../play.html"><span class="k">Tiếp</span><span class="t">Đấu với AI</span><span class="d">Đấu với AI mạnh ngay trên trình duyệt.</span></a></nav>
 <div class="support">Nếu trang web này có ích, bạn có thể ủng hộ tác giả.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ủng hộ trên Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20vi" target="_blank" rel="noopener">Gửi góp ý hoặc báo lỗi (không cần tên hay email; biểu mẫu bằng tiếng Nhật, nhưng bạn có thể viết bằng bất kỳ ngôn ngữ nào)</a><a class="terms" href="../terms.html">Điều khoản và dữ liệu</a></span></div>

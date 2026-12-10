@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Zo lees je de getallen van de AI</summary>
     De evaluatie van de AI is het uiteindelijke puntverschil (jij − tegenstander) als je deze zet kiest, geschat door de Monte-Carlo-boomzoektocht met evaluatiefunctie van dit project (ongeveer 60.000 simulaties per positie).
     De volgorde van de resterende tegels wordt als onbekend aangenomen, dus echte partijen lopen niet altijd zoals de AI voorspelt. Zie een verschil van een paar punten als „allebei prima”.
     De antwoorden zijn opnieuw gecontroleerd met de sterkste AI van de speelpagina, Sharakussonne (e9-h384-060000, in gebruik sinds 2026-12-01), een deep-learning-AI die in winkansen denkt in plaats van punten; zijn inschatting staat bij elke optie. De voorspelde verschillen komen van onze eerdere zoek-AI. Opgaven waarbij Sharakussonne een ander antwoord kiest, zijn weggehaald tot ze opnieuw bekeken zijn.
      De winkansen (en uiteindelijke puntverschillen) in de eindspelopgaven zijn geen AI-schattingen: we hebben elke volgorde waarin de resterende tegels getrokken kunnen worden en elke zet van beide spelers tot het einde van de partij doorgerekend (de trekvolgorde is onbekend, dus elke resterende tegel geldt als even waarschijnlijk).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Vorige en volgende pagina"><a class="prev" href="ai_tips.html"><span class="k">Vorige</span><span class="t">Lessen van de AI</span><span class="d">Hoe de sterke AI speelt, onderbouwd met cijfers.</span></a><a class="next" href="../play.html"><span class="k">Volgende</span><span class="t">Speel tegen de AI</span><span class="d">Speel direct in je browser tegen de sterke AI.</span></a></nav>
 <div class="support">Heb je iets aan deze site gehad? Dan kun je de maker steunen.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Steun via Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20nl" target="_blank" rel="noopener">Feedback geven of een fout melden (zonder naam of e-mail; het formulier is in het Japans, maar je mag in elke taal schrijven)</a><a class="terms" href="../terms.html">Voorwaarden & gegevensbeleid</a></span></div>

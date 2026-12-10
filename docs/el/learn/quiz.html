@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Πώς διαβάζονται οι αριθμοί της ΤΝ</summary>
     Η αξιολόγηση της ΤΝ είναι η τελική διαφορά πόντων (εσείς − αντίπαλος) αν διαλέξετε αυτή την κίνηση, όπως την εκτιμά η αναζήτηση δέντρου Monte Carlo του έργου με συνάρτηση αξιολόγησης (περίπου 60.000 προσομοιώσεις ανά θέση).
     Υποθέτει ότι η σειρά των υπόλοιπων πλακιδίων είναι άγνωστη, άρα οι πραγματικές παρτίδες μπορεί να μην εξελιχθούν όπως προβλέπει η ΤΝ. Μια διαφορά λίγων πόντων σημαίνει «και τα δύο είναι καλά».
     Οι απαντήσεις ελέγχθηκαν ξανά με την ισχυρότερη ΤΝ της σελίδας παιχνιδιού, τη Sharakussonne (e9-h384-060000, σε χρήση από 2026-12-01), μια ΤΝ βαθιάς μάθησης που σκέφτεται σε πιθανότητες νίκης και όχι σε πόντους· η εκτίμησή της φαίνεται για κάθε επιλογή. Οι προβλεπόμενες διαφορές προέρχονται από την παλαιότερη ΤΝ αναζήτησης. Προβλήματα όπου η Sharakussonne διαλέγει άλλη απάντηση αφαιρούνται μέχρι να ελεγχθούν.
      Οι πιθανότητες νίκης (και οι τελικές διαφορές) στα προβλήματα τέλους δεν είναι εκτιμήσεις της ΤΝ: λύσαμε κάθε τρόπο με τον οποίο μπορούν να βγουν τα υπόλοιπα πλακίδια και κάθε κίνηση και των δύο παικτών ως το τέλος (η σειρά είναι άγνωστη, οπότε κάθε υπόλοιπο πλακίδιο θεωρείται εξίσου πιθανό).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Προηγούμενη και επόμενη σελίδα"><a class="prev" href="ai_tips.html"><span class="k">Προηγούμενο</span><span class="t">Μαθήματα από την ΤΝ</span><span class="d">Πώς παίζει η δυνατή ΤΝ, με στοιχεία από αριθμούς.</span></a><a class="next" href="../play.html"><span class="k">Επόμενο</span><span class="t">Παίξτε με την ΤΝ</span><span class="d">Παίξτε με τη δυνατή ΤΝ κατευθείαν στο πρόγραμμα περιήγησης.</span></a></nav>
 <div class="support">Αν σας βοήθησε ο ιστότοπος, μπορείτε να στηρίξετε τον δημιουργό.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Στήριξη στο Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20el" target="_blank" rel="noopener">Στείλτε σχόλια ή αναφέρετε σφάλμα (χωρίς όνομα ή email· η φόρμα είναι στα ιαπωνικά, αλλά μπορείτε να γράψετε σε οποιαδήποτε γλώσσα)</a><a class="terms" href="../terms.html">Όροι και πολιτική δεδομένων</a></span></div>

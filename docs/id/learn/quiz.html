@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Cara membaca angka AI</summary>
     Evaluasi AI adalah selisih poin akhir (Anda − lawan) jika Anda memilih langkah ini, diperkirakan oleh Monte Carlo tree search proyek ini dengan fungsi evaluasi (sekitar 60.000 simulasi per posisi).
     AI mengasumsikan urutan ubin tersisa tidak diketahui, jadi permainan nyata bisa berjalan berbeda dari prediksi AI. Anggap selisih beberapa poin sebagai “keduanya bagus”.
     Jawaban diperiksa ulang dengan AI terkuat di halaman bermain, Sharakussonne (e9-h384-060000, dipakai sejak 2026-12-01), AI pembelajaran mendalam yang berpikir dalam peluang menang, bukan poin; perkiraannya ditampilkan untuk setiap pilihan. Prediksi selisih poin berasal dari AI pencarian kami sebelumnya. Soal yang jawabannya berbeda menurut Sharakussonne dihapus sampai ditinjau.
      Peluang menang (dan selisih poin akhir) di soal akhir permainan bukan perkiraan AI: kami menghitung setiap kemungkinan urutan pengambilan ubin tersisa dan setiap langkah kedua pemain sampai akhir permainan (urutan pengambilan tidak diketahui, jadi setiap ubin tersisa dianggap sama mungkin).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Halaman sebelumnya dan berikutnya"><a class="prev" href="ai_tips.html"><span class="k">Sebelumnya</span><span class="t">Pelajaran dari AI</span><span class="d">Cara AI kuat bermain, dibuktikan dengan angka.</span></a><a class="next" href="../play.html"><span class="k">Berikutnya</span><span class="t">Lawan AI</span><span class="d">Lawan AI kuat langsung di peramban Anda.</span></a></nav>
 <div class="support">Jika situs ini membantu, Anda bisa mendukung pembuatnya.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Dukung di Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20id" target="_blank" rel="noopener">Kirim masukan atau laporkan bug (tanpa nama atau email; formulirnya berbahasa Jepang, tetapi Anda boleh menulis dalam bahasa apa pun)</a><a class="terms" href="../terms.html">Ketentuan & kebijakan data</a></span></div>

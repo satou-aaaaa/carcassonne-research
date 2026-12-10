@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,11 +205,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>AIの評価の数字の見方</summary>
     AIの評価は、このプロジェクトの評価関数付きモンテカルロ木探索（1局面あたり約6万回の探索）が見積もった
     「この手を選んだ場合の最終的な点差（あなた−相手）」です。山札の順番は分からない前提で計算しているので、
     実際の対局ではAIの予想どおりにならないこともあります。数点の差は「どちらも悪くない」くらいに受け取ってください。
     答えは、対戦ページの「最強」と同じシャラクソンヌ（e9-h384-060000、2026-12-01 採用）で確かめ直したものです。シャラクソンヌは点差ではなく勝つ見込みで考えるAIなので、選択肢ごとにその値も載せています。予想点差は、その前の探索のAIが見積もった値です。シャラクソンヌが別の手を選んだ問題は、見直すまで外しています。
     終盤編の勝つ確率（と終局の点差）はAIの予想ではなく、残りのタイルのすべての引き方と、両者のすべての手を終局まで読み切った値です（山札の順番は分からないので、残りのタイルはどれも同じ確率で出るとして計算）。
+    </details>
   </footer>
   <nav class="nextread" aria-label="前後のページ"><a class="prev" href="ai_tips.html"><span class="k">前へ</span><span class="t">強いAIのコツ</span><span class="d">強いAIの打ち方を数字で確かめたコツ。</span></a><a class="next" href="../play.html"><span class="k">次へ</span><span class="t">AIと対戦</span><span class="d">ブラウザでそのまま強いAIと対戦する。</span></a></nav>
 <div class="support">このサイトが役に立ったら、作者を応援できます。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fiで応援する</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ja" target="_blank" rel="noopener">ご意見・不具合を送る（名前・メール不要）</a><a class="terms" href="../terms.html">利用規約・データの扱い</a></span></div>

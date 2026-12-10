@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Kako brati številke UI</summary>
     Ocena UI je končna razlika v točkah (vi − nasprotnik), če izberete to potezo, kot jo oceni drevesno iskanje Monte Carlo z ocenjevalno funkcijo tega projekta (približno 60.000 simulacij na pozicijo).
     Predpostavlja, da vrstni red preostalih ploščic ni znan, zato se resnične partije morda ne bodo odvile, kot napoveduje UI. Razliko nekaj točk razumite kot „obe sta v redu“.
     Odgovore smo ponovno preverili z najmočnejšo UI s strani za igro, Sharakussonne (e9-h384-060000, sprejeta 2026-12-01) – UI z globokim učenjem, ki razmišlja v možnostih za zmago, ne v točkah; njena ocena je navedena pri vsaki možnosti. Predvidene razlike v točkah so od naše prejšnje iskalne UI. Naloge, pri katerih Sharakussonne izbere drug odgovor, so umaknjene do pregleda.
      Možnosti za zmago (in končne razlike v točkah) pri nalogah za konec igre niso ocene UI: izračunali smo vse načine, kako se lahko izvlečejo preostale ploščice, in vse poteze obeh igralcev do konca igre (vrstni red ni znan, zato je vsaka preostala ploščica enako verjetna).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Prejšnja in naslednja stran"><a class="prev" href="ai_tips.html"><span class="k">Nazaj</span><span class="t">Nauki UI</span><span class="d">Kako igra močna UI, preverjeno s številkami.</span></a><a class="next" href="../play.html"><span class="k">Naprej</span><span class="t">Igraj proti UI</span><span class="d">Igrajte proti močni UI kar v brskalniku.</span></a></nav>
 <div class="support">Če vam je spletišče pomagalo, lahko podprete avtorja.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podprite na Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20sl" target="_blank" rel="noopener">Pošljite mnenje ali prijavite napako (brez imena in e-pošte; obrazec je v japonščini, pišete pa lahko v katerem koli jeziku)</a><a class="terms" href="../terms.html">Pogoji in ravnanje s podatki</a></span></div>

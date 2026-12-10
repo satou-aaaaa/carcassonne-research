@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Comment lire les chiffres de l'IA</summary>
     L’évaluation de l’IA est l’écart de points final (vous − adversaire) si vous choisissez ce coup, estimé par la recherche arborescente Monte-Carlo avec fonction d’évaluation de ce projet (environ 60 000 simulations par position).
     Elle suppose que l’ordre des tuiles restantes est inconnu : une vraie partie peut donc ne pas se dérouler comme l’IA le prévoit. Considérez qu’un écart de quelques points veut dire « les deux se valent ».
     Les réponses ont été revérifiées avec l’IA la plus forte de la page de jeu, Sharakussonne (e9-h384-060000, adoptée le 2026-12-01), une IA d’apprentissage profond qui raisonne en chances de victoire plutôt qu’en points ; son estimation est indiquée pour chaque option. Les écarts prévus viennent de notre ancienne IA de recherche. Les problèmes pour lesquels Sharakussonne choisit une autre réponse sont retirés en attendant leur révision.
      Les chances de victoire (et les écarts finaux) des problèmes de fin de partie ne sont pas des estimations de l’IA : nous avons résolu toutes les façons dont les tuiles restantes peuvent être piochées et tous les coups des deux joueurs jusqu’à la fin de la partie (l’ordre de pioche étant inconnu, chaque tuile restante est considérée comme également probable).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Pages précédente et suivante"><a class="prev" href="ai_tips.html"><span class="k">Précédent</span><span class="t">Leçons de l’IA</span><span class="d">Comment joue l’IA forte, vérifié par les chiffres.</span></a><a class="next" href="../play.html"><span class="k">Suivant</span><span class="t">Jouer contre l’IA</span><span class="d">Affrontez l’IA forte directement dans votre navigateur.</span></a></nav>
 <div class="support">Si ce site vous a aidé, vous pouvez soutenir son auteur.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Soutenir sur Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20fr" target="_blank" rel="noopener">Envoyer un avis ou signaler un bug (sans nom ni e-mail ; le formulaire est en japonais, mais vous pouvez écrire dans n’importe quelle langue)</a><a class="terms" href="../terms.html">Conditions et données</a></span></div>

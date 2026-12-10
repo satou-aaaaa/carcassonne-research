@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "${streak} dage i træk",
  "（最長${daily.best}日）": " (rekord: ${daily.best} dage)",
  "毎日1問、日付で変わります": "En ny opgave hver dag",
- "シャラクソンヌの勝つ見込み": "Sharakussonnes vurderede vinderchance"
+ "シャラクソンヌの勝つ見込み": "Sharakussonnes vurderede vinderchance",
+ "AIの評価の数字の見方": "Sådan læser du AI'ens tal"
 }

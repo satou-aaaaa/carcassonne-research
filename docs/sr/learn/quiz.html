@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Како читати бројеве вештачке интелигенције</summary>
     Процена ВИ је коначна разлика у поенима (ви − противник) ако изаберете овај потез, према процени Монте Карло претраге стабла са функцијом процене из овог пројекта (око 60.000 симулација по позицији).
     Претпоставља се да редослед преосталих плочица није познат, па стварна партија не мора тећи како ВИ предвиђа. Разлику од неколико поена схватите као „оба су добра“.
     Одговори су поново проверени најјачом ВИ са стране за игру, Sharakussonne (e9-h384-060000, усвојен 2026-12-01), ВИ са дубоким учењем која не размишља о разлици у поенима, већ о шансама за победу; њена процена је приказана за сваку опцију. Предвиђене разлике у поенима потичу од наше раније ВИ са претрагом. Задаци у којима Sharakussonne бира други одговор уклоњени су до провере.
      Шансе за победу (и коначне разлике) у задацима из завршнице нису процене ВИ: прорачунали смо до краја партије сваки начин на који преостале плочице могу бити извучене и сваки потез оба играча (редослед извлачења није познат, па се свака преостала плочица сматра једнако вероватном).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Претходна и следећа страна"><a class="prev" href="ai_tips.html"><span class="k">Претходно</span><span class="t">Савети јаке ВИ</span><span class="d">Како игра јака ВИ, проверено бројкама.</span></a><a class="next" href="../play.html"><span class="k">Следеће</span><span class="t">Играј против ВИ</span><span class="d">Играјте против јаке ВИ директно у прегледачу.</span></a></nav>
 <div class="support">Ако вам је сајт помогао, можете подржати аутора.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Подржите на Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20sr" target="_blank" rel="noopener">Пошаљите мишљење или пријавите грешку (без имена и имејла; образац је на јапанском, али можете писати на било ком језику)</a><a class="terms" href="../terms.html">Услови и подаци</a></span></div>

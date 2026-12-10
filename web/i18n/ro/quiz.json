@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "${streak} zile la rând",
  "（最長${daily.best}日）": " (record: ${daily.best} zile)",
  "毎日1問、日付で変わります": "O problemă nouă în fiecare zi",
- "シャラクソンヌの勝つ見込み": "Șansa de câștig estimată de Sharakussonne"
+ "シャラクソンヌの勝つ見込み": "Șansa de câștig estimată de Sharakussonne",
+ "AIの評価の数字の見方": "Cum citești cifrele IA"
 }

@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,11 +205,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>AI 평가 숫자 읽는 법</summary>
     AI의 평가는 이 프로젝트의 평가 함수를 쓴 몬테카를로 트리 탐색(상황 하나당 약 6만 회 탐색)이 추정한
     “이 수를 골랐을 때의 최종 점수 차(나 − 상대)”입니다. 타일 더미의 순서는 모른다는 전제로 계산하므로,
     실제 대국에서는 AI의 예상대로 되지 않을 수도 있습니다. 몇 점 차이는 “둘 다 나쁘지 않다” 정도로 받아들여 주세요.
     정답은 대전 페이지의 “최강”과 같은 Sharakussonne(e9-h384-060000, 2026-12-01 채택)로 다시 확인한 것입니다. Sharakussonne는 점수 차가 아니라 이길 가능성으로 생각하는 AI이므로, 선택지마다 그 값도 실었습니다. 예상 점수 차는 그 이전의 탐색 AI가 추정한 값입니다. Sharakussonne가 다른 수를 고른 문제는 재검토할 때까지 빼 두었습니다.
      종반편의 이길 확률(과 최종 점수 차)은 AI의 예상이 아니라, 남은 타일의 모든 뽑는 순서와 양쪽의 모든 수를 끝까지 완전 탐색한 값입니다(타일 더미의 순서는 모르므로 남은 타일은 모두 같은 확률로 나온다고 보고 계산).
+    </details>
   </footer>
   <nav class="nextread" aria-label="이전·다음 페이지"><a class="prev" href="ai_tips.html"><span class="k">이전</span><span class="t">강한 AI의 요령</span><span class="d">강한 AI의 플레이를 숫자로 확인한 요령.</span></a><a class="next" href="../play.html"><span class="k">다음</span><span class="t">AI와 대전</span><span class="d">브라우저에서 바로 강한 AI와 대전합니다.</span></a></nav>
 <div class="support">이 사이트가 도움이 되었다면 제작자를 응원할 수 있습니다.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi로 응원하기</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ko" target="_blank" rel="noopener">의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a><a class="terms" href="../terms.html">이용 약관·데이터 처리</a></span></div>

@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Cum citești cifrele IA</summary>
     Evaluarea AI-ului este diferența finală de puncte (tu − adversarul) dacă alegi această mutare, estimată de căutarea Monte Carlo în arbore a proiectului, cu o funcție de evaluare (circa 60.000 de simulări pe poziție).
     Presupune că ordinea plăcuțelor rămase este necunoscută, așa că partidele reale pot decurge altfel decât prevede AI-ul. O diferență de câteva puncte înseamnă „ambele sunt bune”.
     Răspunsurile au fost reverificate cu cel mai puternic AI de pe pagina de joc, Sharakussonne (e9-h384-060000, adoptat la 2026-12-01), un AI cu învățare profundă care gândește în șanse de câștig, nu în puncte; estimarea lui apare la fiecare variantă. Diferențele de puncte prognozate provin de la AI-ul nostru anterior bazat pe căutare. Problemele la care Sharakussonne alege alt răspuns sunt scoase până la reanalizare.
      Șansele de câștig (și diferențele finale de puncte) din problemele de final nu sunt estimări ale AI-ului: am calculat toate felurile în care pot fi trase plăcuțele rămase și toate mutările ambilor jucători până la finalul partidei (ordinea tragerii e necunoscută, deci fiecare plăcuță rămasă e considerată la fel de probabilă).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Pagina anterioară și următoarea"><a class="prev" href="ai_tips.html"><span class="k">Înapoi</span><span class="t">Lecții de la AI</span><span class="d">Cum joacă AI-ul puternic, verificat cu cifre.</span></a><a class="next" href="../play.html"><span class="k">Înainte</span><span class="t">Joacă cu AI-ul</span><span class="d">Joacă împotriva AI-ului puternic direct în browser.</span></a></nav>
 <div class="support">Dacă site-ul ți-a fost util, îl poți susține pe autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Susține pe Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ro" target="_blank" rel="noopener">Trimite o părere sau raportează o eroare (fără nume sau e-mail; formularul este în japoneză, dar poți scrie în orice limbă)</a><a class="terms" href="../terms.html">Termeni și date</a></span></div>

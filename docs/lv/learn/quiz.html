@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Kā lasīt MI skaitļus</summary>
     MI novērtējums ir galīgā punktu starpība (tu − pretinieks), ja izvēlies šo gājienu, kā to aplēsis šī projekta Montekarlo koka meklēšana ar novērtējuma funkciju (apmēram 60 000 simulāciju uz pozīciju).
     Tā pieņem, ka atlikušo lauciņu secība nav zināma, tāpēc īstās spēlēs viss var noritēt citādi, nekā MI paredz. Dažu punktu starpību uztver kā „abi ir labi”.
     Atbildes atkārtoti pārbaudītas ar spēļu lapas spēcīgāko MI Sharakussonne (e9-h384-060000, ieviests 2026-12-01) – dziļās mācīšanās MI, kas domā uzvaras izredzēs, nevis punktos; tā novērtējums ir dots katram variantam. Prognozētās starpības ir no mūsu agrākā meklēšanas MI. Uzdevumi, kuros Sharakussonne izvēlas citu atbildi, ir izņemti līdz pārskatīšanai.
      Uzvaras izredzes (un galīgās punktu starpības) beigu spēles uzdevumos nav MI aplēses: mēs izrēķinājām līdz spēles beigām visus veidus, kā var tikt paņemti atlikušie lauciņi, un visus abu spēlētāju gājienus (secība nav zināma, tāpēc katrs atlikušais lauciņš tiek uzskatīts par vienlīdz iespējamu).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Iepriekšējā un nākamā lapa"><a class="prev" href="ai_tips.html"><span class="k">Atpakaļ</span><span class="t">MI padomi</span><span class="d">Kā spēlē spēcīgais MI – pārbaudīts ar skaitļiem.</span></a><a class="next" href="../play.html"><span class="k">Tālāk</span><span class="t">Spēlēt pret MI</span><span class="d">Spēlē pret spēcīgo MI tieši pārlūkā.</span></a></nav>
 <div class="support">Ja šī vietne tev palīdzēja, vari atbalstīt autoru.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Atbalstīt Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20lv" target="_blank" rel="noopener">Sūtīt atsauksmi vai ziņot par kļūdu (bez vārda un e-pasta; veidlapa ir japāņu valodā, bet rakstīt vari jebkurā valodā)</a><a class="terms" href="../terms.html">Noteikumi un dati</a></span></div>

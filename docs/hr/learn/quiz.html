@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Kako čitati brojeve UI-ja</summary>
     Procjena AI-ja je konačna razlika bodova (vi − protivnik) ako odaberete taj potez, kako ju je procijenilo Monte Carlo pretraživanje stabla s funkcijom procjene ovog projekta (oko 60 000 simulacija po stanju).
     Pretpostavlja se da redoslijed preostalih pločica nije poznat, pa stvarne partije ne moraju ići kako AI predviđa. Razliku od nekoliko bodova shvatite kao „oba su dobra”.
     Odgovori su ponovno provjereni najjačim AI-jem sa stranice za igru, Sharakussonneom (e9-h384-060000, uveden 2026-12-01), AI-jem s dubokim učenjem koji razmišlja o izgledima za pobjedu, a ne o bodovima; njegova procjena prikazana je za svaku mogućnost. Predviđene razlike bodova potječu od našeg ranijeg AI-ja s pretraživanjem. Zadaci u kojima Sharakussonne bira drugi odgovor uklonjeni su do provjere.
      Izgledi za pobjedu (i konačne razlike bodova) u završnicama nisu procjene AI-ja: izračunali smo svaki mogući redoslijed izvlačenja preostalih pločica i svaki potez obaju igrača do kraja igre (redoslijed izvlačenja nije poznat, pa se svaka preostala pločica smatra jednako vjerojatnom).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Prethodna i sljedeća stranica"><a class="prev" href="ai_tips.html"><span class="k">Natrag</span><span class="t">Savjeti od AI-ja</span><span class="d">Kako igra jaki AI, provjereno brojkama.</span></a><a class="next" href="../play.html"><span class="k">Dalje</span><span class="t">Igraj protiv AI-ja</span><span class="d">Igrajte protiv jakog AI-ja izravno u pregledniku.</span></a></nav>
 <div class="support">Ako vam je stranica pomogla, možete podržati autora.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podržite na Ko-fiju</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20hr" target="_blank" rel="noopener">Pošaljite mišljenje ili prijavite grešku (bez imena i e-pošte; obrazac je na japanskom, ali možete pisati na bilo kojem jeziku)</a><a class="terms" href="../terms.html">Uvjeti i podaci</a></span></div>

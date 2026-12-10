@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +205,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Jak číst čísla od AI</summary>
     Hodnocení AI je konečný bodový rozdíl (vy − soupeř), pokud zvolíte tento tah, jak ho odhadlo prohledávání stromu Monte Carlo s hodnoticí funkcí z tohoto projektu (asi 60 000 simulací na pozici).
     Předpokládá, že pořadí zbývajících karet není známé, takže skutečné partie se nemusí vyvíjet podle předpovědi AI. Rozdíl několika bodů berte jako „obojí je v pořádku“.
     Odpovědi byly znovu ověřeny nejsilnější AI ze stránky pro hru, Sharakussonne (e9-h384-060000, nasazeno 2026-12-01) – AI s hlubokým učením, která uvažuje v šancích na výhru místo v bodech; její odhad je uveden u každé možnosti. Předpovězené rozdíly pocházejí z naší dřívější prohledávací AI. Úlohy, u nichž Sharakussonne volí jinou odpověď, jsou do kontroly vyřazeny.
      Šance na výhru (a konečné bodové rozdíly) v koncovkách nejsou odhady AI: propočítali jsme všechna možná pořadí tažení zbývajících karet a všechny tahy obou hráčů až do konce hry (pořadí tažení není známé, takže každá zbývající karta má stejnou pravděpodobnost).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Předchozí a další stránka"><a class="prev" href="ai_tips.html"><span class="k">Předchozí</span><span class="t">Lekce od AI</span><span class="d">Jak hraje silná AI, ověřeno čísly.</span></a><a class="next" href="../play.html"><span class="k">Další</span><span class="t">Hrát proti AI</span><span class="d">Zahrajte si proti silné AI přímo v prohlížeči.</span></a></nav>
 <div class="support">Pokud vám tento web pomohl, můžete autora podpořit.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Podpořit na Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20cs" target="_blank" rel="noopener">Poslat názor nebo nahlásit chybu (bez jména a e-mailu; formulář je v japonštině, ale psát můžete v jakémkoli jazyce)</a><a class="terms" href="../terms.html">Podmínky a zpracování dat</a></span></div>

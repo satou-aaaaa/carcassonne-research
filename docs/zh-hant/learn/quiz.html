@@ -103,6 +103,8 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,11 +205,13 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>AI 評估數值的看法</summary>
     AI的評估，是本專案附評估函數的蒙地卡羅樹搜尋（每個局面約 6 萬次模擬）所估計的
     「選擇這一手時最終的分差（你 − 對手）」。計算時假設不知道牌堆的順序，
     因此實際對局不一定會照AI的預測發展。差幾分請當作「兩手都不錯」。
     答案已用與對戰頁面「最強」相同的 Sharakussonne（e9-h384-060000，2026-12-01 採用）重新確認。Sharakussonne 是以獲勝機率而非分差來思考的AI，因此每個選項也附上這個數值。預測分差則是先前搜尋型AI估計的數值。Sharakussonne 選了其他手的題目，在重新檢討前暫不收錄。
     終局篇的獲勝機率（與終局分差）不是AI的預測，而是把剩餘板塊的所有抽法與雙方的所有手都讀到終局所得的數值（由於不知道牌堆順序，假設每片剩餘板塊出現的機率相同）。
+    </details>
   </footer>
   <nav class="nextread" aria-label="前後頁面"><a class="prev" href="ai_tips.html"><span class="k">上一頁</span><span class="t">強力AI的訣竅</span><span class="d">用數字驗證過的強力AI下法訣竅。</span></a><a class="next" href="../play.html"><span class="k">下一頁</span><span class="t">與AI對戰</span><span class="d">直接在瀏覽器裡與強力AI對戰。</span></a></nav>
 <div class="support">如果這個網站對你有幫助，歡迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 支持作者</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20zh-Hant" target="_blank" rel="noopener">傳送意見或回報問題（無需姓名與電子郵件；表單為日文，但可用任何語言填寫）</a><a class="terms" href="../terms.html">使用條款與資料處理</a></span></div>
