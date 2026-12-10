@@ -1,31 +1,31 @@
 {
- "games": 109,
- "human_moves": 3888,
+ "games": 111,
+ "human_moves": 3960,
  "human_wins": 46,
  "mean_loss": 1.0,
  "loss_bad_per_game": 17.3,
- "loss_small_per_game": 19.4,
- "bad_moves": 388,
+ "loss_small_per_game": 19.3,
+ "bad_moves": 396,
  "bad_per_game": 3.6,
  "by_cat": {
-  "no_meeple": 210,
+  "no_meeple": 214,
   "extra_meeple": 24,
-  "other_feature": 65,
-  "placement": 89,
+  "other_feature": 67,
+  "placement": 91,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 29,
-   "moves": 1308
+   "moves": 1332
   },
   "middle": {
-   "bad": 124,
-   "moves": 1308
+   "bad": 128,
+   "moves": 1332
   },
   "late": {
-   "bad": 235,
-   "moves": 1272
+   "bad": 239,
+   "moves": 1296
   }
  },
  "worst": [
@@ -90,25 +90,25 @@
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 45,
+  "games": 46,
   "human_wins": 12,
-  "margin": -8.9,
+  "margin": -8.8,
   "points": {
    "C": [
-    40.6,
+    40.7,
     40.6
    ],
    "R": [
-    16.5,
-    20.1
+    16.7,
+    20.0
    ],
    "F": [
-    14.5,
-    19.6
+    14.2,
+    19.7
    ],
    "M": [
-    16.0,
-    16.1
+    15.8,
+    15.9
    ]
   },
   "gap_kind": "F",
@@ -121,24 +121,24 @@
   "trend": true
  },
  "clean": {
-  "games": 109,
+  "games": 111,
   "quarter": 27,
   "loss": [
    24.4,
-   53.3
+   53.4
   ],
   "phase": {
    "early": [
     6.6,
-    7.0
+    7.2
    ],
    "middle": [
     8.8,
-    16.3
+    16.5
    ],
    "late": [
     9.0,
-    30.0
+    29.7
    ]
   },
   "no_meeple_late": [
@@ -151,7 +151,7 @@
   ],
   "late_put": [
    5.6,
-   4.4
+   4.5
   ],
   "early_farm": [
    0.2,
@@ -159,9 +159,9 @@
   ],
   "win_vs": {
    "level": "deep",
-   "games": 45,
+   "games": 46,
    "pct": [
-    41,
+    43,
     9
    ]
   }
@@ -179,9 +179,9 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "luck": {
-  "games": 45,
+  "games": 46,
   "human_wins": 11,
   "draws": 1,
   "win_kinds": {
@@ -189,29 +189,29 @@
    "skill": 2
   },
   "turned_win": 48,
-  "turned_loss": 12,
+  "turned_loss": 11,
   "slips": {
-   "ai_moves": 1595,
-   "count": 21,
-   "games": 11,
+   "ai_moves": 1630,
+   "count": 24,
+   "games": 12,
    "phase": {
-    "late": 20,
+    "late": 23,
     "mid": 1
    },
    "first_ply": 48,
    "tags": {
-    "見送り": 13,
+    "見送り": 15,
     "合流:草原": 5,
     "完成:道": 5,
-    "完成:都市": 3,
+    "完成:都市": 4,
     "置く:道": 3,
+    "置く:都市": 3,
     "置く:草原": 2,
-    "置く:都市": 2,
     "合流:都市": 1,
     "置く:修道院": 1
    },
    "result": {
-    "loss": 8,
+    "loss": 11,
     "win": 12,
     "draw": 1
    },
@@ -227,7 +227,7 @@
     3.2,
     3.8
    ],
-   "no_meeple": 13,
+   "no_meeple": 15,
    "farm": 7,
    "list": [
     {
