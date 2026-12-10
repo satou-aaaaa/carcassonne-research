@@ -173,12 +173,27 @@ def banner_html(exam: dict, href: str) -> str:
         text = f"{exam['title']} 受付 {jst(exam['open'])}〜{jst(exam['close'])}（日本時間）"
         if at:
             text += f"・結果発表 {jst(at)}"
+    # 締切から結果発表までの間も「受付・受験する」のままにならないよう、ブラウザの時計で締切後の文に替える
+    after = ""
+    if not done:
+        late = f"{exam['title']}の受付は終わりました" + (
+            f"・結果発表 {jst(at)}" if at else "・結果発表をお待ちください"
+        )
+        after = (
+            f"<script>(function(){{var b=document.currentScript.previousElementSibling;"
+            f'if(Date.now()>=Date.parse({json.dumps(exam["close"])})){{b.firstChild.lastChild.textContent="詳しく";'
+            f'b.firstChild.firstChild.textContent="📝 "+{json.dumps(late, ensure_ascii=False)}+" ";}}}})();</script>'
+        )
     return (
-        f'{B0}<p style="margin:10px auto;max-width:1180px;padding:0 16px"><a href="{href}" '
-        'style="display:block;padding:10px 14px;border:2px solid #d99a1e;border-radius:10px;'
-        'font-weight:700;text-decoration:none;color:inherit">📝 '
-        f'{html.escape(text)} <span style="text-decoration:underline">受験する</span></a></p>{B1}'
-    ).replace("受験する", "結果を見る" if done else "受験する")
+        (
+            f'{B0}<p style="margin:10px auto;max-width:1180px;padding:0 16px"><a href="{href}" '
+            'style="display:block;padding:10px 14px;border:2px solid #d99a1e;border-radius:10px;'
+            'font-weight:700;text-decoration:none;color:inherit">📝 '
+            f'{html.escape(text)} <span style="text-decoration:underline">受験する</span></a></p>'
+        ).replace("受験する", "結果を見る" if done else "受験する")
+        + after
+        + B1
+    )
 
 
 def put_banner(page: Path, block: str) -> None:

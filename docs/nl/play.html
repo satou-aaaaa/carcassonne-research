@@ -172,6 +172,7 @@
   details { font-size:12.5px; color:var(--muted); }
   #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   /* Sharakussonneと Sharakussonne Lite を見分けるアイコン（強さの選択・AIの名前・aanbevolenの手・AIの紹介） */
+  .lvDesc { display:block; margin:2px 0 6px; color:var(--muted); font-size:12.5px; line-height:1.45; }
   .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:50%; margin-inline-end:4px; }
   /* プレイヤー欄のアイコン（名前・Scoreの横。Getrokken tegelは欄の反対側の端に出るので重ならない大きさ） */
   .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
@@ -487,7 +488,7 @@
 // 名前・メールは聞かず、盤の外の個Mensの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"bf11ef7e"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"320465dd"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -760,7 +761,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="Pagina’s van de site"><a href="./">← Carcassonne-basiscursus</a><a href="learn/">Cursus</a><a href="research/">Onderzoek</a><a href="research/games.html">Partijen van spelers</a><details class="langs lang"><summary aria-label="Taal: Nederlands"><span aria-hidden="true">🌐</span>Nederlands</summary><div class="langmenu" role="group" aria-label="Taal"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="play.html" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>De AI denkt in je browser.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Steun deze site via Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Feedback geven of een fout melden (zonder naam of e-mail; het formulier is in het Japans, maar je mag in elke taal schrijven)</a></div>
+    <div id="home" class="local-only"><nav aria-label="Pagina’s van de site"><a href="./">← Carcassonne-basiscursus</a><a href="learn/">Cursus</a><a href="research/">Onderzoek</a><a href="research/games.html">Partijen van spelers</a><details class="langs lang"><summary aria-label="Taal: Nederlands"><span aria-hidden="true">🌐</span><span class="ln">Nederlands</span></summary><div class="langmenu" role="group" aria-label="Taal"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="play.html" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>De AI denkt in je browser.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Steun deze site via Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Feedback geven of een fout melden (zonder naam of e-mail; het formulier is in het Japans, maar je mag in elke taal schrijven)</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うActiesを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -879,7 +880,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Zelfde stapel als de huidige partij, revanche met gewisselde plaatsen</label>
     <label>Plaats</label>
     <select id="fSeat"><option value="0">Eerste (rood)</option><option value="1">Tweede (blauw)</option></select>
-    <label>Sterkte van de AI<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel"></select>
+    <label>Sterkte van de AI<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
     <label class="chk"><input type="checkbox" id="fCoach" checked> Beginnersmodus: na elke zet tonen waar de AI zou hebben gelegd en hoeveel punten je verloor</label>
     <label class="chk"><input type="checkbox" id="fPre" checked> Vooruit trekken: zie je volgende tegel zodra je je zet bevestigt (zo kun je nadenken terwijl de AI aan zet is)</label>
     <details>
@@ -1945,6 +1946,7 @@ function setAiIcon(img, ai) {
 // 強さの選択の横: Sharakussonneか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
+  $("fLevelDesc").textContent = levelDesc($("fLevel").value);
 }
 // 投了: 確認してから、この対局をAI wintで終える（ここまでのZettenは残り、Einde van de partijと同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");
@@ -2975,7 +2977,7 @@ $("newForm").addEventListener("submit", () => {
   start(lastForm);
 });
 // Einde van de partijの欄の「次の対局」: 選んだPlaats・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
-function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; syncLevelIcons(); }
 $("nextBox").addEventListener("submit", e => {
   e.preventDefault(); nextToForm(); endDlg.close();
   $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
@@ -3043,6 +3045,8 @@ function aiName(level) {
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
+// 強さの説明（名前のあとの括弧の中）。選択肢は名前だけにして、説明は選んだものだけ下に出す（長い説明が選択肢で切れないように）
+function levelDesc(k) { const v = String(LEVELS[k] || ""), i = v.search(/[\uFF08(]/); return i < 0 ? "" : v.slice(i + 1).replace(/[\uFF09)]\s*$/, "").trim(); }
 function showRecent() {
   const list = recentGames(), box = $("recList");
   box.innerHTML = "";
@@ -3299,7 +3303,7 @@ $("rpDeck").onclick = () => {
   $("btnNew").click();
   $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
   const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
-  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+  if (lv && !lv.disabled) { $("fLevel").value = replayRec.level; syncLevelIcons(); }
 };
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
@@ -3356,7 +3360,7 @@ async function init() {
   // AIの紹介（畳んだ欄）の絵は、開いたときに読む（初めの読み込みのファイルを増やさない。docs/PERF.md）
   for (const im of document.querySelectorAll("img[data-ai]")) { im.loading = "lazy"; setAiIcon(im, im.dataset.ai); }
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = levelShort(k) + (off[k] || ""); o.title = levelDesc(k); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めてのMens向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
   // 前回「最強」（Sharakussonne）を選んでいて、この端末では動かせないとき（スマホ・WebGPU なし）は「とても強い」（Lite）にする

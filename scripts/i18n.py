@@ -242,7 +242,7 @@ def lang_link(page: str, lang: str, cls: str = "") -> str:
     c = f' class="langs {cls}"' if cls else ' class="langs"'
     return (
         f'<details{c}><summary aria-label="{label}: {LANG_INFO[lang][0]}">'
-        f'<span aria-hidden="true">🌐</span>{LANG_INFO[lang][0]}</summary>'
+        f'<span aria-hidden="true">🌐</span><span class="ln">{LANG_INFO[lang][0]}</span></summary>'
         f'<div class="langmenu" role="group" aria-label="{label}">{links}</div></details>'
     )
 

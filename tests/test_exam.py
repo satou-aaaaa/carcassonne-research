@@ -204,3 +204,12 @@ def test_count_shows_only_the_number(tmp_path, monkeypatch, capsys):
     assert got["count"] == 2
     printed = capsys.readouterr().out
     assert "名人" not in printed and best_key(P1) not in printed and "points" not in printed
+
+
+def test_banner_stops_inviting_after_close():
+    """締切から結果発表までの間に「受付・受験する」のまま出さない（静的なページなのでブラウザの時計で文を替える）。"""
+    b = exam.banner_html(EXAM, "exam/")
+    if (exam.EXAM_DIR / f"{EXAM['id']}_results.json").exists():
+        return
+    assert json.dumps(EXAM["close"]) in b and "受付は終わりました" in b
+    assert b.endswith(exam.B1)
