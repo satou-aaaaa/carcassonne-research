@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne är inte tillgänglig på den här enheten",
  "もう終局しています": "Partiet är redan slut",
  "あなた: 投了しました": "Du: gav upp",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån",
+ "レッスンの手と違います": "Det är inte lektionens drag",
+ "レッスンの途中は戻せません": "Du kan inte ångra under lektionen"
 }

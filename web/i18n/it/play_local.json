@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne non è disponibile su questo dispositivo",
  "もう終局しています": "La partita è già finita",
  "あなた: 投了しました": "Tu: abbandono",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne non è riuscito a funzionare su questo dispositivo, quindi da qui gioca Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne non è riuscito a funzionare su questo dispositivo, quindi da qui gioca Sharakussonne Lite",
+ "レッスンの手と違います": "Questa non è la mossa della lezione",
+ "レッスンの途中は戻せません": "Durante la lezione non si può annullare"
 }

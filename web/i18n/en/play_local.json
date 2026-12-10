@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne is not available on this device",
  "もう終局しています": "The game is already over",
  "あなた: 投了しました": "You: resigned",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne could not run on this device, so Sharakussonne Lite plays from here on"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne could not run on this device, so Sharakussonne Lite plays from here on",
+ "レッスンの手と違います": "That is not the lesson move",
+ "レッスンの途中は戻せません": "You can’t undo during the lesson"
 }

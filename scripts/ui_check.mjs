@@ -570,6 +570,66 @@ async function exerciseResign(browser, base, file, isMobile, shotDir = null) {
   return problems;
 }
 
+// 入門レッスン（play.html#lesson、2026-12 satou が他のゲームの調査から選んだ）を最後まで遊んで確かめる。
+// 確かめること: 説明の欄が盤の置くマスを隠さない・違う向きで確定すると注意が出て置かれない・
+// 5手で 7対0 になる・終わると #lesson が消えて「このまま続ける」で普通の対局に戻る・途中は戻せない。
+async function exerciseLesson(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  const tag = `${file.replace(/[\/]/g, "_")}_lesson_${isMobile ? "mobile" : "pc"}`;
+  await page.goto(base + file + "#lesson", { waitUntil: "load" });
+  try {
+    await page.waitForFunction(() => typeof G !== "undefined" && G && G.lesson, null, { timeout: 30000 });
+  } catch { problems.push("#lesson で開いてもレッスンが始まらない"); await ctx.close(); return problems; }
+  for (let i = 0; i < 5; i++) {
+    try {
+      await page.waitForFunction(() => G.lesson && G.lesson.target && !busy && myTurn(), null, { timeout: 30000 });
+    } catch { problems.push(`${i + 1}手目の番にならない`); break; }
+    const r = await page.evaluate(() => {
+      const t = G.lesson.target, box = $("lessonBox").getBoundingClientRect();
+      const c = $("board").getBoundingClientRect();
+      const only = G.placements.every((p) => p.x === t.x && p.y === t.y);
+      const wrong = G.placements.find((p) => p.v !== t.v);
+      startPending(wrong || G.placements[0]);
+      const before = G.board.length;
+      let warned = false;
+      if (wrong) { confirmMove(); warned = !$("lessonBox").hidden && !!document.querySelector("#lessonBox .lsWarn") && G.board.length === before; }
+      return { only, wrong: !!wrong, warned, visible: !$("lessonBox").hidden, boxBottom: box.bottom, boardH: c.height, boardTop: c.top, undo: G.can_undo };
+    });
+    if (!r.visible) problems.push(`${i + 1}手目: レッスンの説明が出ない`);
+    if (!r.only) problems.push(`${i + 1}手目: レッスンのマス以外にも置ける`);
+    if (r.wrong && !r.warned) problems.push(`${i + 1}手目: 違う向きで確定しても注意が出ない（または置かれた）`);
+    if (r.undo) problems.push(`${i + 1}手目: レッスン中に「戻す」が押せる`);
+    if (r.boxBottom - r.boardTop > r.boardH * 0.6) problems.push(`${i + 1}手目: 説明の欄が盤の6割以上を隠す`);
+    await page.evaluate(() => { while (pending.v !== G.lesson.target.v) rotate(); });
+    if (shotDir && i === 0) await page.screenshot({ path: `${shotDir}/${tag}_step1.png` });
+    await page.evaluate(() => confirmMove());
+    await page.waitForTimeout(450);
+    if (await page.evaluate(() => pending && pending.stage === "meeple")) {
+      await page.evaluate(() => placeMeeple(G.lesson.target.piece));
+    }
+  }
+  try {
+    await page.waitForFunction(() => G.lesson && G.lesson.done && !busy, null, { timeout: 30000 });
+  } catch { problems.push("5手置いてもレッスンが終わらない"); await ctx.close(); return problems; }
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${tag}_done.png` });
+  const end = await page.evaluate(() => ({ scores: G.scores, hash: location.hash, go: !!$("lsGo") }));
+  if (String(end.scores) !== "7,0") problems.push(`レッスンのあとの点が 7対0 でない（${end.scores}）`);
+  if (end.hash) problems.push(`レッスンが終わっても URL に ${end.hash} が残る`);
+  if (!end.go) problems.push("終わりの欄に「このまま続ける」が無い");
+  else {
+    await page.locator("#lsGo").click();
+    if (await page.evaluate(() => !$("lessonBox").hidden)) problems.push("「このまま続ける」を押してもレッスンの欄が消えない");
+  }
+  await ctx.close();
+  return problems;
+}
+
 // 終局の「振り返り」（初心者モードの採点から、損の大きかった手を並べる）を、スマホ幅で終局まで指して確かめる。
 // 2026-11 の点検で見つかった問題の再発防止:
 //   - 終局後に学びが残らない（振り返りの欄・損の大きかった手のボタン・学習ページへの案内が無い）
@@ -1416,6 +1476,12 @@ async function main() {
           console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of rs) console.log(`    ✗ ${e}`);
           failed += rs.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const ls = await crashRetry("Lesson", () => exerciseLesson(browser, base, file, m, shotDir));
+          console.log(`${ls.length ? "✗" : "✓"} ${file} 入門レッスン [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of ls) console.log(`    ✗ ${e}`);
+          failed += ls.length ? 1 : 0;
         }
         for (const m of [true, false]) {
           const po = await crashRetry("PanelOrder", () => exercisePanelOrder(browser, base, file, m, shotDir));

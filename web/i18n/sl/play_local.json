@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne na tej napravi ni na voljo",
  "もう終局しています": "Partija je že končana",
  "あなた: 投了しました": "Vi: predaja",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne na tej napravi ni mogel delovati, zato od zdaj igra Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne na tej napravi ni mogel delovati, zato od zdaj igra Sharakussonne Lite",
+ "レッスンの手と違います": "To ni poteza iz lekcije",
+ "レッスンの途中は戻せません": "Med lekcijo potez ni mogoče razveljaviti"
 }

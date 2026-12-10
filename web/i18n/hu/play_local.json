@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ezen az eszközön nem érhető el",
  "もう終局しています": "A játszma már véget ért",
  "あなた: 投了しました": "Te: feladtad",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Sharakussonne Lite játszik"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Sharakussonne Lite játszik",
+ "レッスンの手と違います": "Ez nem a lecke lépése",
+ "レッスンの途中は戻せません": "A lecke közben nem lehet visszavonni"
 }

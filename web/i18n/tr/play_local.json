@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne bu cihazda kullanılamıyor",
  "もう終局しています": "Oyun zaten bitti",
  "あなた: 投了しました": "Siz: pes ettiniz",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Sharakussonne Lite oynuyor"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Sharakussonne Lite oynuyor",
+ "レッスンの手と違います": "Bu, dersin hamlesi değil",
+ "レッスンの途中は戻せません": "Ders sırasında hamle geri alınamaz"
 }

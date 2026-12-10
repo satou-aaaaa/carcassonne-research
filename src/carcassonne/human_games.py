@@ -190,6 +190,9 @@ def normalize(obj, ts: TileSet | None = None) -> dict:
         raise RecordError("棋譜が JSON のオブジェクトではありません")
     if obj.get("v") != VERSION:
         raise RecordError(f"棋譜の版が違います（v={obj.get('v')!r}）")
+    if obj.get("lesson"):
+        # 入門レッスン（play.html#lesson）から続けた対局。序盤は決めておいた手なので、人の打ち方の研究には使わない
+        raise RecordError("入門レッスンの対局は受け付けません")
     deck, moves = obj.get("deck"), obj.get("moves")
     if not (isinstance(deck, list) and all(isinstance(t, int) for t in deck)):
         raise RecordError("deck が整数の並びではありません")

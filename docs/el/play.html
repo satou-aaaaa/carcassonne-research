@@ -271,6 +271,22 @@
   /* 大きなΣοβαρό λάθοςの知らせ（盤の上の中央。初心者モードの採点で約10点以上の損の手） */
   #badPop { position:absolute; left:0; right:0; margin-inline:auto; width:fit-content; max-width:calc(100% - 24px); z-index:3; display:flex; align-items:center; gap:8px; padding:4px 4px 4px 12px; padding-inline:12px 4px; background:#c62828; color:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.3); font-size:14px; font-weight:600; line-height:1.35; }
   #badPop small { font-size:13px; font-weight:400; }
+  /* Εισαγωγικό μάθημα（play.html#lesson）: 盤の上に重ねる説明のカード。盤は safeArea でこの下に寄せる */
+  #lessonBox { position:absolute; top:64px; inset-inline:0; margin-inline:auto; width:min(600px, calc(100% - 24px)); margin-top:8px; z-index:3; padding:10px 14px; background:var(--panel); color:var(--ink); border:2px solid #e0a800; border-radius:12px; box-shadow:0 3px 14px rgba(0,0,0,.18); font-size:15px; line-height:1.5; }
+  #dlg .lessonLink { margin:0 0 10px; padding:8px 10px; border-radius:8px; background:rgba(224,168,0,.14); font-size:14px; }
+  #lessonBox .lsHead { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+  #lessonBox .lsStep { flex:none; padding:1px 8px; border-radius:999px; background:#e0a800; color:#1d1d1d; font-size:12.5px; font-weight:700; }
+  #lessonBox .lsTitle { flex:1; font-weight:700; }
+  #lessonBox .lsQuit { flex:none; min-height:32px; padding:2px 10px; font-size:13px; }
+  #lessonBox .lsPrev { color:var(--muted); font-size:13.5px; margin:2px 0; }
+  #lessonBox .lsDo { margin:2px 0 0; }
+  #lessonBox .lsWarn { margin:4px 0 0; color:#c62828; font-weight:600; }
+  #lessonBox .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  #lessonBox .row a { display:inline-flex; align-items:center; min-height:36px; padding:4px 14px; border:1px solid var(--line); border-radius:8px; color:inherit; text-decoration:none; background:var(--panel); }
+  @media (max-width: 760px) {
+    #lessonBox { top:56px; margin-top:4px; width:calc(100% - 12px); padding:6px 10px; font-size:13.5px; line-height:1.45; border-radius:10px; }
+    #lessonBox .lsPrev { font-size:12.5px; }
+  }
   @media (max-width: 760px) { #badPop { font-size:13px; padding-block:2px; } #badPop small { display:none; } }
   #badPop button { flex:none; min-width:36px; min-height:36px; padding:0; background:transparent; border:0; color:#fff; font-size:16px; }
   #result .review li.bad { background:rgba(198,40,40,.08); border-radius:6px; padding:2px 4px; }
@@ -488,7 +504,7 @@
 // 名前・メールは聞かず、盤の外の個Άνθρωποςの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"34cb9cea"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f0e97ae6"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -619,6 +635,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </span><button type="button" id="btnRematchBar" hidden title="Ίδια σειρά πλακιδίων: αλλάξτε με την ΤΝ πρώτο και δεύτερο παίκτη και παίξτε ξανά"><span aria-hidden="true">🔁</span> Ρεβάνς, ίδια πλακίδια, αντίστροφες θέσεις</button><button type="button" id="btnEndOpen" class="primary" hidden>Αποτέλεσμα και νέα παρτίδα</button></div>
   <div id="evalBar" hidden title="Πιθανότητα νίκης κατά τη Sharakussonne (αριστερά: εσείς, δεξιά: ΤΝ)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>Το μωβ διακεκομμένο τετράγωνο δείχνει την τοποθέτηση που προτείνει η ΤΝ</small></span><button type="button" id="badClose" aria-label="Κλείσιμο" title="Κλείσιμο">✕</button></div>
+  <div id="lessonBox" hidden role="region" aria-label="Εισαγωγικό μάθημα" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Μεγέθυνση" aria-label="Μεγέθυνση">+</button>
@@ -875,6 +892,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Νέα παρτίδα</h3>
     <p id="newWarn" role="alert" hidden>Υπάρχει παρτίδα σε εξέλιξη. Αν ξεκινήσετε νέα, αυτή τελειώνει και δεν μπορείτε να τη συνεχίσετε αργότερα.</p>
+    <p class="lessonLink local-only">Πρώτη φορά στο Carcassonne; Το <a href="#lesson">εισαγωγικό μάθημα (5 κινήσεις, περίπου 3 λεπτά)</a> σας μαθαίνει παίζοντας να τοποθετείτε πλακίδια και να μετράτε πόντους.</p>
     <label class="server-only">Το όνομά σας (για την καταγραφή)</label><input class="server-only" id="fName" placeholder="π.χ. Νίκος">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Παιχνίδι με την ίδια στοίβα με την παρτίδα που προβάλλεται</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Ίδια στοίβα με την τρέχουσα παρτίδα, ρεβάνς με αντίστροφες θέσεις</label>
@@ -898,9 +916,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=4b541716fb"></script>
+<script src="play_data.js?v=7d5aa208ae"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=0289758c08"></script>
+<script src="play_local.js?v=16c4f049a8"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1662,7 +1680,9 @@ function bounds(cells) {
 function safeArea() {
   const r = cv.getBoundingClientRect(), mob = matchMedia("(max-width: 760px)").matches;
   const dock = $("pieceDock"), dh = dock.childElementCount ? dock.offsetHeight : 0;
-  return {w: r.width, top: 0, bottom: r.height - dh};
+  // Εισαγωγικό μάθημαの説明のカードは盤の上に重なるので、その下を使う
+  const lb = $("lessonBox"), lt = lb.hidden ? 0 : Math.max(0, lb.getBoundingClientRect().bottom - r.top + 6);
+  return {w: r.width, top: Math.min(lt, r.height * .6), bottom: r.height - dh};
 }
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
 // スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
@@ -1824,7 +1844,7 @@ window.addEventListener("keydown", e => {
 // 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてΕπιβεβαίωση → ②ミープルの円を押すと置いて手番が終わる（「Κανένας」でパス）。
 // ②で「Πίσω」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
 function startPending(p) {
-  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
+  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null; lessonWarn = "";
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってΜεγέθυνσηする（ミープルの円を押しやすくする）。
   // スマホでは、タイルが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
@@ -1887,7 +1907,7 @@ function rotate() {
     const ps = cellPlacements(pending.x, pending.y);
     if (ps.length <= 1) return refresh();
     const i = ps.findIndex(p => p.v === pending.v), q = ps[(i + 1) % ps.length], from = pending.v;
-    pending.v = q.v; pending.pieces = q.pieces; selV = q.v;
+    pending.v = q.v; pending.pieces = q.pieces; selV = q.v; lessonWarn = "";
     const d = spinDeg(G.current, from, q.v);
     pending.spin = d ? {deg: d, t0: performance.now()} : null;
     refresh(); return requestDraw();
@@ -1898,6 +1918,7 @@ function rotate() {
 // ミープルの段なら「Κανένας」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
+  if (lessonBlock()) return;
   if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
     pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
   }
@@ -2201,7 +2222,7 @@ function refresh() {
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
-  $("btnHint").disabled = !mine || G.current === null;
+  $("btnHint").disabled = !mine || G.current === null || inLesson();
   $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「Επιβεβαίωση τοποθέτησης」だけ（Περιστροφήはタイルを押す）、ミープルの段は「Πίσω」（タイルにΠίσω）・「Κανένας」
@@ -2323,6 +2344,7 @@ function refresh() {
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
+  syncLesson();
   layoutMobile();
   draw();
 }
@@ -2587,6 +2609,7 @@ function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">Επανάληψη αυτής της παρτίδας</button><button type="button" id="btnLinkThis">Αντιγραφή συνδέσμου επανάληψης</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
+  if (G && G.record && G.record.lesson) return "";  // Εισαγωγικό μάθημαから続けた対局は研究に送らない（序盤が決めておいた手のため）
   if (sent) {
     // Αποστολή画面を開いたあと。送信を押したかどうかはページからは分からないので、押さずに閉じたときのために開き直しは残す
     const reopen = sent.via === "form" && REC_FORM ? `<button type="button" id="btnFormRec">Ξανά άνοιγμα της σελίδας αποστολής</button>`
@@ -2682,6 +2705,92 @@ $("log").addEventListener("click", e => {
   addAnim({type: "ping", x, y, dur: 1600});
   if (matchMedia("(max-width: 760px)").matches) $("stage").scrollIntoView({behavior: "smooth"});
 });
+
+// ---------- Εισαγωγικό μάθημα（play.html#lesson。手順は data/lesson.json、進め方は play_local.js の LessonGame） ----------
+// 決まった山札で5手、置く場所を1マスに絞って手引きする（BGA・Wingspan のチュートリアルと同じく、遊びながら覚える）。
+// LESSON の i 番目はΆνθρωποςの i 番目の手。after の点数は tests/test_lesson.py がエンジンで検算する
+const LESSON = [
+  {title: "Ολοκληρώστε μια πόλη",
+   todo: "Τοποθετήστε το πλακίδιο που τραβήξατε (κομμάτι πόλης) στο πράσινο τετράγωνο, γυρισμένο ώστε να ενώνονται οι άκρες της πόλης. Πατήστε το τετράγωνο για προεπισκόπηση και μετά «Επιβεβαίωση τοποθέτησης».",
+   meeple: "Αφού τοποθετήσετε πλακίδιο, μπορείτε να βάλετε έναν ακόλουθο. Πατήστε τον κύκλο στην πόλη για να τον βάλετε εκεί.",
+   after: "Η πόλη ολοκληρώθηκε: 4 πόντοι! Μια ολοκληρωμένη πόλη δίνει 2 πόντους ανά πλακίδιο. Μετά τη βαθμολόγηση ο ακόλουθος επιστρέφει σε εσάς."},
+  {title: "Βάλτε ακόλουθο σε δρόμο",
+   todo: "Τοποθετήστε το πλακίδιο με το μοναστήρι στο τετράγωνο αριστερά, ώστε ο δρόμος του να ενώνεται με τον δρόμο δεξιά.",
+   meeple: "Πατήστε τον κύκλο στον δρόμο για να βάλετε εκεί ακόλουθο. Ένας δρόμος δίνει 1 πόντο ανά πλακίδιο όταν κλείσουν και τα δύο άκρα του.",
+   after: "Το αριστερό άκρο του δρόμου σταματά στο μοναστήρι. Το δεξί άκρο είναι ακόμα ανοιχτό."},
+  {title: "Ολοκληρώστε τον δρόμο",
+   todo: "Τοποθετήστε τη διασταύρωση στο τετράγωνο δεξιά για να κλείσει το δεξί άκρο του δρόμου. Γυρίστε την ώστε επάνω να είναι λιβάδι (πατήστε το πλακίδιο της προεπισκόπησης για να το γυρίσετε). Επιβεβαιώστε χωρίς να βάλετε ακόλουθο.",
+   meeple: null,
+   after: "Ο δρόμος ολοκληρώθηκε: 3 πόντοι (3 πλακίδια)! Ο ακόλουθός σας επέστρεψε κι αυτός."},
+  {title: "Μοναστήρι",
+   todo: "Τοποθετήστε το πλακίδιο με το μοναστήρι στο τετράγωνο από κάτω.",
+   meeple: "Πατήστε τον κύκλο στη μέση του μοναστηριού για να βάλετε ακόλουθο. Όταν γεμίσουν και τα 8 τετράγωνα γύρω του, δίνει 9 πόντους.",
+   after: "Μόνο 3 γείτονες προς το παρόν. Αν μείνει ημιτελές στο τέλος, δίνει 1 πόντο συν 1 για κάθε γεμάτο γειτονικό τετράγωνο (τώρα 4 πόντους)."},
+  {title: "Λιβάδι (αγρότης)",
+   todo: "Τοποθετήστε το πλακίδιο με την πόλη στο τετράγωνο πάνω δεξιά.",
+   meeple: "Πατήστε τον κύκλο στο λιβάδι για να ξαπλώσετε έναν ακόλουθο (αγρότη). Οι αγρότες μένουν ως το τέλος και τότε δίνουν 3 πόντους για κάθε ολοκληρωμένη πόλη που αγγίζει το λιβάδι τους.",
+   after: "Αυτό το λιβάδι αγγίζει την πόλη που ολοκληρώσατε πρώτη, άρα τώρα αξίζει 3 πόντους."},
+];
+const LESSON_NAME = "Εισαγωγικό μάθημα";
+let lessonClosed = false, lessonWarn = "";
+function inLesson() { return !!(G && G.lesson && !G.lesson.done && !G.replay && !G.over); }
+function lessonHtml() {
+  const L = G.lesson, n = L.total, k = L.step;
+  if (L.done) {
+    return `<div class="lsHead"><span class="lsStep">${n} / ${n}</span><b class="lsTitle">Το μάθημα ολοκληρώθηκε!</b></div>` +
+      `<p class="lsPrev">${LESSON[n - 1].after}</p>` +
+      `<p class="lsDo">Τώρα ξέρετε πώς βαθμολογούνται πόλεις, δρόμοι, μοναστήρια και λιβάδια. Το παιχνίδι τελειώνει όταν τελειώσουν τα πλακίδια· τότε μετρώνται οι ημιτελείς πόλεις, δρόμοι και μοναστήρια, καθώς και τα λιβάδια. Μπορείτε να τελειώσετε αυτή την παρτίδα απέναντι στην ΤΝ «Εύκολη».</p>` +
+      `<div class="row"><button type="button" class="primary" id="lsGo">Συνέχεια παιχνιδιού</button><a class="btn" href="learn/rules.html">Διαβάστε όλους τους κανόνες</a></div>`;
+  }
+  const t = LESSON[k] || LESSON[n - 1];
+  // 前の手の結果は、次の手を仮置きするまで出す（スマホで説明のカードが盤を隠しすぎないように）
+  const prev = k > 0 && !pending ? `<p class="lsPrev">${LESSON[k - 1].after}</p>` : "";
+  const meepleStage = !!(L.target && pending && pending.stage === "meeple");
+  const todo = !L.target ? "Σειρά της ΤΝ…" : meepleStage && t.meeple ? t.meeple : t.todo;
+  return `<div class="lsHead"><span class="lsStep">${k + (L.target ? 1 : 0)} / ${n}</span><b class="lsTitle">${LESSON_NAME}: ${L.target ? t.title : LESSON[k - 1].title}</b>` +
+    `<button type="button" class="lsQuit" id="lsQuit">Ακύρωση</button></div>` + prev +
+    `<p class="lsDo">${todo}</p>` + (lessonWarn ? `<p class="lsWarn">${lessonWarn}</p>` : "");
+}
+function syncLesson() {
+  const box = $("lessonBox"), show = !!(G && G.lesson && !G.replay && (!G.lesson.done || !lessonClosed));
+  box.hidden = !show;
+  if (!show) return;
+  const html = lessonHtml(), h0 = box.offsetHeight;
+  if (box.innerHTML !== html) box.innerHTML = html;
+  // カードの高さが変わったら、置くマスがカードの下に隠れないように盤を寄せる
+  const t = pending || G.lesson.target;
+  if (box.offsetHeight !== h0 && t && G.board.length) ensureVisible([{x: t.x, y: t.y}]);
+  if (G.lesson.done && /^#lesson$/.test(location.hash)) clearHash();  // 読み込み直してもレッスンをΑπό την αρχήやり直さない（続きはふつうの対局として残る）
+}
+// レッスンの手と違う置き方をΕπιβεβαίωσηしようとしたら、手番を進めずに知らせる（向き違い・ミープルをΚανένας）
+function lessonBlock() {
+  if (!inLesson() || !G.lesson.target || !pending) return false;
+  const t = G.lesson.target;
+  if (pending.stage === "tile" && pending.v !== t.v) lessonWarn = "Όχι έτσι. Πατήστε το πλακίδιο της προεπισκόπησης για να το γυρίσετε.";
+  else if (pending.stage === "meeple" && t.piece !== null) lessonWarn = "Σε αυτό το μάθημα βάζετε εδώ ακόλουθο. Πατήστε τον κύκλο στο πλακίδιο.";
+  else return false;
+  refresh();
+  return true;
+}
+$("lessonBox").addEventListener("click", async e => {
+  if (e.target.id === "lsGo") { lessonClosed = true; refresh(); fitAll(true); }
+  if (e.target.id === "lsQuit") {
+    // Ακύρωση: このブラウザに残した前の対局にΠίσω（無ければΝέα παρτίδαの窓）
+    clearHash(); busy = true;
+    try { await api("/api/lesson_quit", {}); const st = await api("/api/state"); setState(st); if (st) fitAll(false); }
+    catch (err) { alert(err.message); }
+    busy = false; refresh();
+    if (!G) { setHint("Πατήστε «Νέα παρτίδα»"); $("btnNew").click(); }
+  }
+});
+async function startLesson() {
+  const nd = $("dlg"); if (nd.open) nd.close();
+  replayRec = null; liveKept = false; lastForm = null; lessonClosed = false; lessonWarn = "";
+  busy = true; G = null; inflight = null; anims = []; stopThinking(); setHint("Προετοιμασία μαθήματος…"); draw();
+  try { setState(await api("/api/lesson", {})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
 
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
@@ -3323,6 +3432,7 @@ $("recFile").onchange = async e => {
 // play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク。#rec=…&ply=20 も可）
 async function openFromHash() {
   if (!window.LOCAL_API) return false;
+  if (/^#lesson$/.test(location.hash)) { if (!inLesson()) await startLesson(); return true; }  // play.html#lesson: Εισαγωγικό μάθημα
   const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
   const k = location.hash.match(/[#&]ply=(\d+)/);  // #rec=…&ply=20 も20手目から
   const bg = location.hash.match(/[#&]bga=([A-Za-z0-9_-]+)/);

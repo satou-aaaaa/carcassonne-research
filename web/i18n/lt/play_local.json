@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne šiame įrenginyje negalimas",
  "もう終局しています": "Partija jau baigta",
  "あなた: 投了しました": "Jūs: pasidavėte",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Sharakussonne Lite",
+ "レッスンの手と違います": "Tai ne pamokos ėjimas",
+ "レッスンの途中は戻せません": "Pamokos metu ėjimų atšaukti negalima"
 }

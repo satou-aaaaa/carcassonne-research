@@ -1,0 +1,16 @@
+{
+  "about": "対戦ページの入門レッスン（play.html#lesson）。決まった山札で、人（先手）とAI（後手）が下の順に置く。人の手は画面の説明文（web/play.html の LESSON）と1対1。expect はその手のあとの点数で、tests/test_lesson.py がエンジンで検算する。手が尽きたら、残りの山札で after_level のAIと最後まで対局する。",
+  "seed": 20261211,
+  "after_level": "greedy",
+  "moves": [
+    {"who": "human", "tile": "city_top", "x": 0, "y": 1, "v": 2, "piece": 0, "kind": "C", "expect": {"scores": [4, 0]}},
+    {"who": "ai", "tile": "city_top", "x": 0, "y": 2, "v": 0, "piece": 0},
+    {"who": "human", "tile": "chapel_with_road", "x": -1, "y": 0, "v": 1, "piece": 0, "kind": "R", "expect": {"scores": [4, 0], "projected_gain": 2}},
+    {"who": "ai", "tile": "city_top", "x": -1, "y": 1, "v": 0, "piece": 0},
+    {"who": "human", "tile": "three_split_road", "x": 1, "y": 0, "v": 0, "piece": null, "expect": {"scores": [7, 0], "gain": 3}},
+    {"who": "ai", "tile": "bent_road", "x": 2, "y": 0, "v": 1, "piece": 0},
+    {"who": "human", "tile": "chapel", "x": 0, "y": -1, "v": 0, "piece": 1, "kind": "M", "expect": {"scores": [7, 0], "projected_gain": 4}},
+    {"who": "ai", "tile": "straight_road", "x": 2, "y": 1, "v": 1, "piece": null},
+    {"who": "human", "tile": "city_top", "x": 1, "y": 1, "v": 0, "piece": 1, "kind": "F", "expect": {"scores": [7, 0], "projected_gain": 3}}
+  ]
+}

@@ -42,6 +42,7 @@ from site_nav import FEEDBACK_INFO, feedback_post, feedback_url
 
 from carcassonne.fast import build_tables
 from carcassonne.fast_eval import NF, load_eval
+from carcassonne.lesson import lesson_data
 from carcassonne.tiles import load_tileset
 from carcassonne.webplay import (
     ENDGAME,
@@ -222,6 +223,8 @@ def play_data(lang: str = "ja") -> dict:
             "nn": nn_data(),
         },
         "levels": levels,
+        # 入門レッスン（play.html#lesson。data/lesson.json、src/carcassonne/lesson.py）
+        "lesson": lesson_data(ts),
         "form": form_info(),
         # ご意見・不具合の共通フォーム（ゲーム名は入れておき、付属情報の欄はページが入れる）
         "feedback": {"url": feedback_url(), "info": FEEDBACK_INFO},

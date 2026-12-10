@@ -67,5 +67,7 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ei ole käytettävissä tällä laitteella",
  "もう終局しています": "Peli on jo päättynyt",
  "あなた: 投了しました": "Sinä: luovutit",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite",
+ "レッスンの手と違います": "Tämä ei ole oppitunnin siirto",
+ "レッスンの途中は戻せません": "Oppitunnin aikana ei voi perua siirtoja"
 }
