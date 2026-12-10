@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Hogyan olvasd az MI számait</summary>
     Az MI értékelése a végső pontkülönbség (te − ellenfél), ha ezt a lépést választod, a projekt értékelőfüggvényes Monte-Carlo-fakeresése alapján (állásonként kb. 60 000 szimuláció).
     A számítás feltételezi, hogy a hátralévő lapkák sorrendje ismeretlen, így a valódi játszma másképp alakulhat, mint az MI jósolja. Néhány pont különbséget úgy érts: „mindkettő jó”.
     A válaszokat a játékoldal legerősebb MI-jével, Sharakussonne-nal (e9-h384-060000, bevezetve: 2026-12-01) ellenőriztük újra. Ez a mélytanulásos MI nem pontokban, hanem nyerési esélyben gondolkodik; a becslése minden lehetőségnél szerepel. A várható pontkülönbségek korábbi kereső MI-nktől származnak. Azokat a feladatokat, ahol Sharakussonne mást választ, felülvizsgálatig kivettük.
      A végjáték-feladatok nyerési esélyei (és végső pontkülönbségei) nem MI-becslések: a hátralévő lapkák minden lehetséges húzási sorrendjét és mindkét játékos minden lépését a játék végéig kiszámoltuk (a húzási sorrend ismeretlen, ezért minden hátralévő lapkát egyformán valószínűnek vettünk).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Előző és következő oldal"><a class="prev" href="ai_tips.html"><span class="k">Vissza</span><span class="t">Tanulságok az MI-től</span><span class="d">Hogyan játszik az erős MI – számokkal alátámasztva.</span></a><a class="next" href="../play.html"><span class="k">Tovább</span><span class="t">Játék az MI ellen</span><span class="d">Játssz az erős MI ellen közvetlenül a böngésződben.</span></a></nav>
 <div class="support">Ha hasznos volt az oldal, támogathatod a szerzőt.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Támogatás a Ko-fin</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20hu" target="_blank" rel="noopener">Vélemény küldése vagy hiba jelentése (név és e-mail nélkül; az űrlap japán nyelvű, de bármilyen nyelven írhatsz)</a><a class="terms" href="../terms.html">Felhasználási feltételek és adatkezelés</a></span></div>

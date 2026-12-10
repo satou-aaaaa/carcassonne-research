@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>اے آئی کے نمبر کیسے پڑھیں</summary>
     اے آئی کی جانچ وہ آخری پوائنٹس کا فرق (آپ − حریف) ہے جو اس چال کو چننے پر اس منصوبے کی جانچ فنکشن والی مونٹی کارلو ٹری سرچ (ہر پوزیشن پر تقریباً 60,000 سمولیشنز) نے لگایا ہے۔
     یہ مان کر حساب ہوتا ہے کہ باقی ٹائلوں کی ترتیب نامعلوم ہے، اس لیے اصل کھیل اے آئی کی پیش گوئی کے مطابق نہ بھی چلے۔ چند پوائنٹس کے فرق کو “دونوں ٹھیک ہیں” سمجھیں۔
     جوابات کھیل کے صفحے کی سب سے طاقتور اے آئی Sharakussonne (e9-h384-060000، 2026-12-01 کو اپنائی گئی) سے دوبارہ پرکھے گئے ہیں، جو ڈیپ لرننگ اے آئی ہے اور پوائنٹس کے بجائے جیتنے کے امکان میں سوچتی ہے؛ ہر انتخاب کے لیے اس کا اندازہ دکھایا گیا ہے۔ متوقع فرق ہماری پچھلی تلاش والی اے آئی کے ہیں۔ جن سوالات میں Sharakussonne کوئی اور جواب چنتی ہے، وہ جائزے تک ہٹا دیے گئے ہیں۔
      آخری حصے کے سوالات میں جیتنے کے امکانات (اور آخری فرق) اے آئی کے اندازے نہیں: ہم نے باقی ٹائلوں کے نکلنے کے ہر طریقے اور دونوں کھلاڑیوں کی ہر چال کو کھیل کے آخر تک حل کیا (نکلنے کی ترتیب نامعلوم ہے، اس لیے ہر باقی ٹائل کو برابر امکان والا مانا گیا)۔
+    </details>
   </footer>
   <nav class="nextread" aria-label="پچھلا اور اگلا صفحہ"><a class="prev" href="ai_tips.html"><span class="k">پچھلا</span><span class="t">اے آئی سے سبق</span><span class="d">طاقتور اے آئی کیسے کھیلتی ہے، اعداد سے پرکھا ہوا۔</span></a><a class="next" href="../play.html"><span class="k">اگلا</span><span class="t">اے آئی سے کھیلیں</span><span class="d">براؤزر میں ہی طاقتور اے آئی سے کھیلیں۔</span></a></nav>
 <div class="support">اگر یہ سائٹ آپ کے کام آئی تو آپ مصنف کی مدد کر سکتے ہیں۔<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Ko-fi پر مدد کریں</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ur" target="_blank" rel="noopener">رائے بھیجیں یا خرابی کی اطلاع دیں (نام یا ای میل کی ضرورت نہیں؛ فارم جاپانی میں ہے، لیکن آپ کسی بھی زبان میں لکھ سکتے ہیں)</a><a class="terms" href="../terms.html">شرائط اور ڈیٹا پالیسی</a></span></div>

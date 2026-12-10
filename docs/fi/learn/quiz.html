@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Näin luet tekoälyn lukuja</summary>
     Tekoälyn arvio on lopullinen pisteero (sinä − vastustaja), jos valitset tämän siirron. Sen on arvioinut tämän projektin Monte Carlo -puuhaku arviointifunktiolla (noin 60 000 simulaatiota tilannetta kohden).
     Haku olettaa, ettei jäljellä olevien laattojen järjestystä tiedetä, joten oikea peli ei välttämättä mene tekoälyn ennusteen mukaan. Pidä muutaman pisteen eroa merkkinä siitä, että ”molemmat ovat hyviä”.
     Vastaukset on tarkistettu uudelleen pelisivun vahvimmalla tekoälyllä Sharakussonnella (e9-h384-060000, käyttöön 2026-12-01). Se on syväoppiva tekoäly, joka ajattelee voittomahdollisuuksina eikä pisteinä; sen arvio näytetään jokaiselle vaihtoehdolle. Ennustetut pisteerot ovat aiemmalta hakuun perustuvalta tekoälyltämme. Tehtävät, joissa Sharakussonne valitsee toisen vastauksen, on poistettu tarkistukseen asti.
      Loppupelitehtävien voittomahdollisuudet (ja lopulliset pisteerot) eivät ole tekoälyn arvioita: laskimme loppuun asti kaikki tavat nostaa jäljellä olevat laatat ja kaikki kummankin pelaajan siirrot (nostojärjestystä ei tiedetä, joten jokaista jäljellä olevaa laattaa pidetään yhtä todennäköisenä).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Edellinen ja seuraava sivu"><a class="prev" href="ai_tips.html"><span class="k">Edellinen</span><span class="t">Tekoälyn opit</span><span class="d">Miten vahva tekoäly pelaa – lukujen avulla tarkistettuna.</span></a><a class="next" href="../play.html"><span class="k">Seuraava</span><span class="t">Pelaa tekoälyä vastaan</span><span class="d">Pelaa vahvaa tekoälyä vastaan suoraan selaimessa.</span></a></nav>
 <div class="support">Jos sivustosta oli apua, voit tukea tekijää.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Tue Ko-fissä</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20fi" target="_blank" rel="noopener">Lähetä palautetta tai ilmoita virheestä (ei nimeä eikä sähköpostia; lomake on japaniksi, mutta voit kirjoittaa millä kielellä tahansa)</a><a class="terms" href="../terms.html">Käyttöehdot ja tietojen käsittely</a></span></div>

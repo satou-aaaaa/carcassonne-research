@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "${streak} hari berturut-turut",
  "（最長${daily.best}日）": " (rekor: ${daily.best} hari)",
  "毎日1問、日付で変わります": "Soal baru setiap hari",
- "シャラクソンヌの勝つ見込み": "Perkiraan peluang menang Sharakussonne"
+ "シャラクソンヌの勝つ見込み": "Perkiraan peluang menang Sharakussonne",
+ "AIの評価の数字の見方": "Cara membaca angka AI"
 }
