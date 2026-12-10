@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>How to read the AI’s numbers</summary>
     The AI's evaluation is the final point difference (you − opponent) if you choose this move, as estimated by this project's Monte Carlo tree search with an evaluation function (about 60,000 simulations per position).
     It assumes the order of the remaining tiles is unknown, so real games may not go as the AI predicts. Treat a gap of a few points as “both are fine”.
     The answers were rechecked with the strongest AI on the play page, Sharakussonne (e9-h384-060000, adopted 2026-12-01), a deep-learning AI that thinks in chances to win rather than points; its estimate is shown for each option. The predicted margins are from our earlier search AI. Problems where Sharakussonne picks another answer are removed until reviewed.
      The chances to win (and final point gaps) in the endgame problems are not AI estimates: we solved every way the remaining tiles can be drawn and every move by both players to the end of the game (the draw order is unknown, so each remaining tile is treated as equally likely).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Previous and next pages"><a class="prev" href="ai_tips.html"><span class="k">Previous</span><span class="t">Lessons from the AI</span><span class="d">How the strong AI plays, checked with numbers.</span></a><a class="next" href="../play.html"><span class="k">Next</span><span class="t">Play the AI</span><span class="d">Play the strong AI right in your browser.</span></a></nav>
 <div class="support">If this site helped you, you can support the author.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Support on Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20en" target="_blank" rel="noopener">Send feedback or report a bug (no name or email needed; the form is in Japanese, but any language is fine)</a><a class="terms" href="../terms.html">Terms & data policy</a></span></div>

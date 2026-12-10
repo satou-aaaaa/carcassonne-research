@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "${streak} päivän putki",
  "（最長${daily.best}日）": " (paras: ${daily.best} päivää)",
  "毎日1問、日付で変わります": "Uusi tehtävä joka päivä",
- "シャラクソンヌの勝つ見込み": "Sharakussonnen arvio voittomahdollisuudesta"
+ "シャラクソンヌの勝つ見込み": "Sharakussonnen arvio voittomahdollisuudesta",
+ "AIの評価の数字の見方": "Näin luet tekoälyn lukuja"
 }

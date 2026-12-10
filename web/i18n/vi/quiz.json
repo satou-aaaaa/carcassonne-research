@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "Chuỗi ${streak} ngày",
  "（最長${daily.best}日）": " (dài nhất: ${daily.best} ngày)",
  "毎日1問、日付で変わります": "Mỗi ngày một bài mới",
- "シャラクソンヌの勝つ見込み": "Khả năng thắng theo Sharakussonne"
+ "シャラクソンヌの勝つ見込み": "Khả năng thắng theo Sharakussonne",
+ "AIの評価の数字の見方": "Cách đọc các con số của AI"
 }

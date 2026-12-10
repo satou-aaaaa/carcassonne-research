@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "Séria: ${streak} dní po sebe",
  "（最長${daily.best}日）": " (rekord: ${daily.best} dní)",
  "毎日1問、日付で変わります": "Nová úloha každý deň",
- "シャラクソンヌの勝つ見込み": "Odhad šance na výhru podľa Sharakussonne"
+ "シャラクソンヌの勝つ見込み": "Odhad šance na výhru podľa Sharakussonne",
+ "AIの評価の数字の見方": "Ako čítať čísla od AI"
 }

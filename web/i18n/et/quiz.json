@@ -83,5 +83,6 @@
  "${streak}日続けて解いています": "${streak} päeva järjest",
  "（最長${daily.best}日）": " (parim: ${daily.best} päeva)",
  "毎日1問、日付で変わります": "Iga päev uus ülesanne",
- "シャラクソンヌの勝つ見込み": "Sharakussonne hinnatud võiduvõimalus"
+ "シャラクソンヌの勝つ見込み": "Sharakussonne hinnatud võiduvõimalus",
+ "AIの評価の数字の見方": "Kuidas lugeda tehisintellekti numbreid"
 }

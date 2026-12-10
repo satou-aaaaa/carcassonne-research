@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Så läser du AI:ns siffror</summary>
     AI:ns värdering är den slutliga poängskillnaden (du − motståndaren) om du väljer draget, uppskattad av projektets Monte Carlo-trädsökning med värderingsfunktion (cirka 60 000 simuleringar per ställning).
     Den förutsätter att ordningen på de återstående brickorna är okänd, så riktiga partier går inte alltid som AI:n tror. Se en skillnad på några poäng som ”båda är bra”.
     Svaren har kontrollerats igen med spelsidans starkaste AI, Sharakussonne (e9-h384-060000, antagen 2026-12-01), en djupinlärnings-AI som tänker i vinstchans snarare än poäng; dess bedömning visas för varje alternativ. Den förväntade poängskillnaden kommer från vår tidigare sök-AI. Uppgifter där Sharakussonne väljer ett annat svar tas bort tills de granskats.
      Vinstchanserna (och de slutliga poängskillnaderna) i slutspelsuppgifterna är inte AI-uppskattningar: vi har gått igenom alla sätt de återstående brickorna kan dras på och alla drag av båda spelarna till partiets slut (dragordningen är okänd, så varje återstående bricka räknas som lika sannolik).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Föregående och nästa sida"><a class="prev" href="ai_tips.html"><span class="k">Föregående</span><span class="t">Lärdomar från AI:n</span><span class="d">Hur den starka AI:n spelar, kontrollerat med siffror.</span></a><a class="next" href="../play.html"><span class="k">Nästa</span><span class="t">Spela mot AI:n</span><span class="d">Spela mot den starka AI:n direkt i webbläsaren.</span></a></nav>
 <div class="support">Om sidan hjälpte dig kan du stödja upphovspersonen.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Stöd på Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20sv" target="_blank" rel="noopener">Skicka synpunkter eller rapportera ett fel (inget namn eller e-post behövs; formuläret är på japanska, men du kan skriva på vilket språk som helst)</a><a class="terms" href="../terms.html">Villkor och datapolicy</a></span></div>

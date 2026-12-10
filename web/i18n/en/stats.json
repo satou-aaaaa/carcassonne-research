@@ -84,5 +84,6 @@
  "同じ山札でも、勝者が同じになるのは<b class=\"num\">{{same_winner}}</b>だけ。それでも何局も遊べば実力どおりの結果になります。": "With the same tiles, the same player wins only <b class=\"num\">{{same_winner}}</b> of the time. Over many games, though, skill decides.",
  "1手に選べる手は平均約<b class=\"num\">{{legal}}</b>通り。ゲーム木の大きさはチェスと同じくらいです。": "A turn offers about <b class=\"num\">{{legal}}</b> moves on average. The game tree is about as big as chess.",
  "後手に最初から3〜4点あげるか、山札を1枚減らすと、先手と後手の差はほぼ消えます。": "Give the second player 3–4 points at the start, or remove one tile from the bag, and the first-player edge almost disappears.",
- "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "In <b class=\"num\">{{eg_settled}}</b> of positions in the last 4 moves, no placement changes who wins. Save your thinking time for close endgames."
+ "最後の4手の<b class=\"num\">{{eg_settled}}</b>の局面は、どこに置いても勝ち負けが変わりません。考える時間は僅差の終盤に使いましょう。": "In <b class=\"num\">{{eg_settled}}</b> of positions in the last 4 moves, no placement changes who wins. Save your thinking time for close endgames.",
+ "集計の方法": "How the numbers were collected"
 }

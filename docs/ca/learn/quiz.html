@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Com llegir els números de la IA</summary>
     La valoració de la IA és la diferència de punts final (vós − rival) si trieu aquesta jugada, estimada per la cerca en arbre de Montecarlo amb funció d’avaluació d’aquest projecte (unes 60.000 simulacions per posició).
     Suposa que l’ordre de les peces restants és desconegut, així que les partides reals poden no anar com preveu la IA. Preneu una diferència de pocs punts com a «totes dues estan bé».
     Les respostes s’han tornat a comprovar amb la IA més forta de la pàgina de joc, Sharakussonne (e9-h384-060000, adoptada el 2026-12-01), una IA d’aprenentatge profund que pensa en possibilitats de guanyar i no en punts; se’n mostra l’estimació per a cada opció. Les diferències previstes provenen de la nostra IA de cerca anterior. Els problemes en què Sharakussonne tria una altra resposta es retiren fins que es revisin.
      Les possibilitats de guanyar (i les diferències finals) dels problemes de final no són estimacions de la IA: hem resolt totes les maneres de treure les peces restants i totes les jugades dels dos jugadors fins al final de la partida (l’ordre és desconegut, així que cada peça restant es considera igual de probable).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Pàgines anterior i següent"><a class="prev" href="ai_tips.html"><span class="k">Anterior</span><span class="t">Lliçons de la IA</span><span class="d">Com juga la IA forta, comprovat amb xifres.</span></a><a class="next" href="../play.html"><span class="k">Següent</span><span class="t">Juga contra la IA</span><span class="d">Jugueu contra la IA forta directament al navegador.</span></a></nav>
 <div class="support">Si aquest lloc us ha estat útil, podeu donar suport a l’autor.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Suport a Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20ca" target="_blank" rel="noopener">Envieu comentaris o informeu d’un error (sense nom ni correu; el formulari és en japonès, però podeu escriure en qualsevol llengua)</a><a class="terms" href="../terms.html">Condicions i dades</a></span></div>
