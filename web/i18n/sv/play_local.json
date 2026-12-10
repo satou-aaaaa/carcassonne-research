@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne är inte tillgänglig på den här enheten",
  "もう終局しています": "Partiet är redan slut",
  "あなた: 投了しました": "Du: gav upp",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån",
+ "やり直せる手がありません": "Inga drag att försöka igen",
+ "「もう一度置く」で置き直せます": "Använd ”Lägg igen” för att försöka igen",
+ "やり直し中は使えません": "Inte tillgängligt under omförsök"
 }

@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne is not available on this device",
  "もう終局しています": "The game is already over",
  "あなた: 投了しました": "You: resigned",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne could not run on this device, so Sharakussonne Lite plays from here on"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne could not run on this device, so Sharakussonne Lite plays from here on",
+ "やり直せる手がありません": "No moves to retry",
+ "「もう一度置く」で置き直せます": "Use “Place again” to try again",
+ "やり直し中は使えません": "Not available during a retry"
 }

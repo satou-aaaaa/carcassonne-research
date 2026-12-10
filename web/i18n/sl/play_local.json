@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne na tej napravi ni na voljo",
  "もう終局しています": "Partija je že končana",
  "あなた: 投了しました": "Vi: predaja",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne na tej napravi ni mogel delovati, zato od zdaj igra Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne na tej napravi ni mogel delovati, zato od zdaj igra Sharakussonne Lite",
+ "やり直せる手がありません": "Ni potez za ponovitev",
+ "「もう一度置く」で置き直せます": "Z »Postavi znova« poskusi še enkrat",
+ "やり直し中は使えません": "Med ponavljanjem ni na voljo"
 }

@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne tidak tersedia pada peranti ini",
  "もう終局しています": "Permainan sudah tamat",
  "あなた: 投了しました": "Anda: menyerah",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne tidak dapat dijalankan pada peranti ini, jadi mulai sekarang Sharakussonne Lite yang bermain"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne tidak dapat dijalankan pada peranti ini, jadi mulai sekarang Sharakussonne Lite yang bermain",
+ "やり直せる手がありません": "Tiada langkah untuk diulang",
+ "「もう一度置く」で置き直せます": "Guna “Letak semula” untuk mencuba lagi",
+ "やり直し中は使えません": "Tidak tersedia semasa mengulang"
 }

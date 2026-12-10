@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Không dùng được Sharakussonne trên thiết bị này",
  "もう終局しています": "Ván đấu đã kết thúc",
  "あなた: 投了しました": "Bạn: đầu hàng",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne không chạy được trên thiết bị này, nên từ đây Sharakussonne Lite sẽ chơi"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne không chạy được trên thiết bị này, nên từ đây Sharakussonne Lite sẽ chơi",
+ "やり直せる手がありません": "Không có nước nào để đi lại",
+ "「もう一度置く」で置き直せます": "Bấm “Đặt lại” để thử lại",
+ "やり直し中は使えません": "Không dùng được khi đang đi lại"
 }

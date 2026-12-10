@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne nu este disponibil pe acest dispozitiv",
  "もう終局しています": "Partida s-a încheiat deja",
  "あなた: 投了しました": "Tu: abandon",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Sharakussonne Lite",
+ "やり直せる手がありません": "Nu există mutări de reîncercat",
+ "「もう一度置く」で置き直せます": "Folosește „Plasează din nou” pentru a reîncerca",
+ "やり直し中は使えません": "Indisponibil în timpul reîncercării"
 }
