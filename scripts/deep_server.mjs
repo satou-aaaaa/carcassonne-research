@@ -44,8 +44,28 @@ const player = new DeepPlayer({ cc, api, engine, search: model.search, infer });
 const toJs = ([x, y, ti, vi, piece]) => [api.cellOf(x, y), engine.vbase[ti] + vi, piece === null ? -1 : piece];
 const toPy = ([cell, g, piece]) => [...api.xyOf(cell), engine.gVi[g], piece < 0 ? null : piece];
 
+// 山札と着手列を確かめてから JS の着手列にする。WASM の局面は着手をそのまま置く（applyTrusted）ので、確かめないと
+// 壊れた入力（山札の枚数違い・引いたタイルと違う種別・置けないマス）でも、それらしい手を黙って返してしまう
+// （2026-12-10 tests/test_deep_agent.py で発見）。ミープルは State.apply と同じくじかに接する範囲だけを見る
+// （2026-12-06 より前の棋譜には、いまは置けない草原の農民の手がある。docs/RULES.md「検証の状況」）
+const FULL_DECK = engine.shuffledDeck(0).slice().sort((a, b) => a - b).join();
+function checkedHistory(req) {
+  if (!Array.isArray(req.deck) || req.deck.slice().sort((a, b) => a - b).join() !== FULL_DECK) throw new Error("山札が基本セットの71枚になっていません");
+  const S = engine.newGame(req.deck);
+  return req.history.map((m, k) => {
+    const [x, y, ti, vi, piece] = m;
+    if (S.sc[api.SC_OVER]) throw new Error(`着手 ${k}: 終局のあとの手です`);
+    if (ti !== S.sc[api.SC_CUR] || !(vi >= 0 && vi < engine.nvar[ti])) throw new Error(`着手 ${k}: 引いたタイル（種別 ${S.sc[api.SC_CUR]}）と違います: ${JSON.stringify(m)}`);
+    const js = toJs(m);
+    if (!engine.legalMoves(S).some(l => l[0] === js[0] && l[1] === js[1])) throw new Error(`着手 ${k}: そこには置けません: ${JSON.stringify(m)}`);
+    if (js[2] >= 0 && (js[2] >= engine.npc[js[1]] || S.sc[api.SC_SUP0 + S.sc[api.SC_PL]] <= 0)) throw new Error(`着手 ${k}: ミープルを置けません: ${JSON.stringify(m)}`);
+    engine.applyMove(S, ...js);
+    return js;
+  });
+}
+
 async function handle(req) {
-  const history = req.history.map(toJs);
+  const history = checkedHistory(req);
   if (req.op === "read") {
     const now = await player.readNow({ deck: req.deck, history });
     const after = await player.readAfter({ deck: req.deck, history });

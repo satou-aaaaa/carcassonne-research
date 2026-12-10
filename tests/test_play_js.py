@@ -302,6 +302,9 @@ def test_levels_use_same_reselect_as_python():
         assert agent.reply_beam == rs["rb"]
         assert agent.reselect_k == rs["rk"] == lv["rk"]
         assert agent.n_sims == lv["sims"]
+        # 評価の前に進める手数と、終局まで読み切る残り枚数も同じ（ブラウザだけ時間の上限 egMs がある）
+        assert (agent.rollout_depth or 0) == lv["depth"]
+        assert agent.endgame == lv["eg"] == 3
         # 「標準」だけ NNUE 風の評価（R-028）。ブラウザ版も同じ（lv["nn"]）
         from carcassonne.nnue import MODE
 
