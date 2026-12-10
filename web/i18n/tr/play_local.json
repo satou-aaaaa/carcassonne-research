@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne bu cihazda çalıştırılamadı, bu yüzden buradan sonra Sharakussonne Lite oynuyor",
  "やり直せる手がありません": "Tekrar denenecek hamle yok",
  "「もう一度置く」で置き直せます": "Tekrar denemek için “Yeniden koy”a bas",
- "やり直し中は使えません": "Tekrar sırasında kullanılamaz"
+ "やり直し中は使えません": "Tekrar sırasında kullanılamaz",
+ "レッスンの手と違います": "Bu, dersin hamlesi değil",
+ "レッスンの途中は戻せません": "Ders sırasında hamle geri alınamaz"
 }

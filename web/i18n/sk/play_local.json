@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne sa na tomto zariadení nepodarilo spustiť, preto odteraz hrá Sharakussonne Lite",
  "やり直せる手がありません": "Žiadne ťahy na opakovanie",
  "「もう一度置く」で置き直せます": "Skús to znova tlačidlom „Položiť znova“",
- "やり直し中は使えません": "Počas opakovania nedostupné"
+ "やり直し中は使えません": "Počas opakovania nedostupné",
+ "レッスンの手と違います": "To nie je ťah z lekcie",
+ "レッスンの途中は戻せません": "Počas lekcie nemožno vracať ťahy"
 }

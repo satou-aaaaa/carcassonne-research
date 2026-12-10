@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne could not run on this device, so Sharakussonne Lite plays from here on",
  "やり直せる手がありません": "No moves to retry",
  "「もう一度置く」で置き直せます": "Use “Place again” to try again",
- "やり直し中は使えません": "Not available during a retry"
+ "やり直し中は使えません": "Not available during a retry",
+ "レッスンの手と違います": "That is not the lesson move",
+ "レッスンの途中は戻せません": "You can’t undo during the lesson"
 }

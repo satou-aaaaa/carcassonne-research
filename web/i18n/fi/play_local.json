@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite",
  "やり直せる手がありません": "Ei uusittavia siirtoja",
  "「もう一度置く」で置き直せます": "Yritä uudelleen painamalla ”Aseta uudelleen”",
- "やり直し中は使えません": "Ei käytettävissä uusinnan aikana"
+ "やり直し中は使えません": "Ei käytettävissä uusinnan aikana",
+ "レッスンの手と違います": "Tämä ei ole oppitunnin siirto",
+ "レッスンの途中は戻せません": "Oppitunnin aikana ei voi perua siirtoja"
 }

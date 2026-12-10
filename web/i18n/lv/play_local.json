@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šajā ierīcē neizdevās palaist, tāpēc turpmāk spēlē Sharakussonne Lite",
  "やり直せる手がありません": "Nav gājienu, ko atkārtot",
  "「もう一度置く」で置き直せます": "Mēģini vēlreiz ar “Novietot vēlreiz”",
- "やり直し中は使えません": "Atkārtošanas laikā nav pieejams"
+ "やり直し中は使えません": "Atkārtošanas laikā nav pieejams",
+ "レッスンの手と違います": "Tas nav nodarbības gājiens",
+ "レッスンの途中は戻せません": "Nodarbības laikā gājienus atsaukt nevar"
 }

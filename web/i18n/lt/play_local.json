@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Sharakussonne Lite",
  "やり直せる手がありません": "Nėra ėjimų kartoti",
  "「もう一度置く」で置き直せます": "Bandyk dar kartą mygtuku „Padėti iš naujo“",
- "やり直し中は使えません": "Nepasiekiama kartojant"
+ "やり直し中は使えません": "Nepasiekiama kartojant",
+ "レッスンの手と違います": "Tai ne pamokos ėjimas",
+ "レッスンの途中は戻せません": "Pamokos metu ėjimų atšaukti negalima"
 }

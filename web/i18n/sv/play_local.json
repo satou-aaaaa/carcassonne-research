@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunde inte köras på den här enheten, så Sharakussonne Lite spelar härifrån",
  "やり直せる手がありません": "Inga drag att försöka igen",
  "「もう一度置く」で置き直せます": "Använd ”Lägg igen” för att försöka igen",
- "やり直し中は使えません": "Inte tillgängligt under omförsök"
+ "やり直し中は使えません": "Inte tillgängligt under omförsök",
+ "レッスンの手と違います": "Det är inte lektionens drag",
+ "レッスンの途中は戻せません": "Du kan inte ångra under lektionen"
 }

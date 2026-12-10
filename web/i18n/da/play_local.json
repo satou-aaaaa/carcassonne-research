@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunne ikke køre på denne enhed, så Sharakussonne Lite spiller herfra",
  "やり直せる手がありません": "Ingen træk at prøve igen",
  "「もう一度置く」で置き直せます": "Brug »Læg igen« for at prøve igen",
- "やり直し中は使えません": "Ikke muligt under genforsøg"
+ "やり直し中は使えません": "Ikke muligt under genforsøg",
+ "レッスンの手と違います": "Det er ikke lektionens træk",
+ "レッスンの途中は戻せません": "Du kan ikke fortryde under lektionen"
 }

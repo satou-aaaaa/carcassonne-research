@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nije mogao raditi na ovom uređaju, pa od sada igra Sharakussonne Lite",
  "やり直せる手がありません": "Nema poteza za ponavljanje",
  "「もう一度置く」で置き直せます": "Pokušaj ponovno s „Postavi ponovno”",
- "やり直し中は使えません": "Nije dostupno tijekom ponavljanja"
+ "やり直し中は使えません": "Nije dostupno tijekom ponavljanja",
+ "レッスンの手と違います": "To nije potez iz lekcije",
+ "レッスンの途中は戻せません": "Tijekom lekcije poteze nije moguće vratiti"
 }

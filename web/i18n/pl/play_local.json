@@ -70,5 +70,7 @@
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nie mógł działać na tym urządzeniu, więc od teraz gra Sharakussonne Lite",
  "やり直せる手がありません": "Brak ruchów do poprawienia",
  "「もう一度置く」で置き直せます": "Użyj „Połóż ponownie”, aby spróbować jeszcze raz",
- "やり直し中は使えません": "Niedostępne podczas poprawiania"
+ "やり直し中は使えません": "Niedostępne podczas poprawiania",
+ "レッスンの手と違います": "To nie jest ruch z lekcji",
+ "レッスンの途中は戻せません": "W trakcie lekcji nie można cofać"
 }

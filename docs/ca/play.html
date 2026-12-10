@@ -280,6 +280,22 @@
   /* 大きなError greuの知らせ（盤の上の中央。初心者モードの採点で約10点以上の損の手） */
   #badPop { position:absolute; left:0; right:0; margin-inline:auto; width:fit-content; max-width:calc(100% - 24px); z-index:3; display:flex; align-items:center; gap:8px; padding:4px 4px 4px 12px; padding-inline:12px 4px; background:#c62828; color:#fff; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,.3); font-size:14px; font-weight:600; line-height:1.35; }
   #badPop small { font-size:13px; font-weight:400; }
+  /* Lliçó d’iniciació（play.html#lesson）: 盤の上に重ねる説明のカード。盤は safeArea でこの下に寄せる */
+  #lessonBox { position:absolute; top:64px; inset-inline:0; margin-inline:auto; width:min(600px, calc(100% - 24px)); margin-top:8px; z-index:3; padding:10px 14px; background:var(--panel); color:var(--ink); border:2px solid #e0a800; border-radius:12px; box-shadow:0 3px 14px rgba(0,0,0,.18); font-size:15px; line-height:1.5; }
+  #dlg .lessonLink { margin:0 0 10px; padding:8px 10px; border-radius:8px; background:rgba(224,168,0,.14); font-size:14px; }
+  #lessonBox .lsHead { display:flex; align-items:center; gap:8px; margin-bottom:2px; }
+  #lessonBox .lsStep { flex:none; padding:1px 8px; border-radius:999px; background:#e0a800; color:#1d1d1d; font-size:12.5px; font-weight:700; }
+  #lessonBox .lsTitle { flex:1; font-weight:700; }
+  #lessonBox .lsQuit { flex:none; min-height:32px; padding:2px 10px; font-size:13px; }
+  #lessonBox .lsPrev { color:var(--muted); font-size:13.5px; margin:2px 0; }
+  #lessonBox .lsDo { margin:2px 0 0; }
+  #lessonBox .lsWarn { margin:4px 0 0; color:#c62828; font-weight:600; }
+  #lessonBox .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+  #lessonBox .row a { display:inline-flex; align-items:center; min-height:36px; padding:4px 14px; border:1px solid var(--line); border-radius:8px; color:inherit; text-decoration:none; background:var(--panel); }
+  @media (max-width: 760px) {
+    #lessonBox { top:56px; margin-top:4px; width:calc(100% - 12px); padding:6px 10px; font-size:13.5px; line-height:1.45; border-radius:10px; }
+    #lessonBox .lsPrev { font-size:12.5px; }
+  }
   @media (max-width: 760px) { #badPop { font-size:13px; padding-block:2px; } #badPop small { display:none; } }
   #badPop button { flex:none; min-width:36px; min-height:36px; padding:0; background:transparent; border:0; color:#fff; font-size:16px; }
   #result .review li.bad { background:rgba(198,40,40,.08); border-radius:6px; padding:2px 4px; }
@@ -499,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個Humàの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5ed60e2e"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a888ba3c"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -630,6 +646,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </span><button type="button" id="btnRematchBar" hidden title="Mateix ordre de peces: intercanvia primer i segon jugador amb la IA i torna a jugar"><span aria-hidden="true">🔁</span> Revenja, mateixes peces, posicions intercanviades</button><button type="button" id="btnEndOpen" class="primary" hidden>Resultat i partida següent</button></div>
   <div id="evalBar" hidden title="Possibilitat de guanyar segons Sharakussonne (esquerra: vós, dreta: IA)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
   <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La casella puntejada lila mostra la col·locació que recomana la IA</small></span><button type="button" id="badClose" aria-label="Tanca" title="Tanca">✕</button></div>
+  <div id="lessonBox" hidden role="region" aria-label="Lliçó d’iniciació" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
     <button id="btnZoomIn" title="Apropa" aria-label="Apropa">+</button>
@@ -891,6 +908,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Partida nova</h3>
     <p id="newWarn" role="alert" hidden>Hi ha una partida en curs. Començar-ne una de nova l’acaba, i no la podreu continuar després.</p>
+    <p class="lessonLink local-only">Nou a Carcassonne? La <a href="#lesson">lliçó d’iniciació (5 jugades, uns 3 min)</a> t’ensenya a col·locar losetes i a puntuar mentre jugues.</p>
     <label class="server-only">El vostre nom (per a la partida)</label><input class="server-only" id="fName" placeholder="p. ex. Laia">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Juga amb la mateixa pila que la partida que es reprodueix</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Mateixa pila que la partida actual, revenja amb posicions intercanviades</label>
@@ -914,9 +932,9 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <script src="play_features.js?v=9902783343"></script>
 <script src="tile_art.js?v=436151d265"></script>
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
-<script src="play_data.js?v=91345d228f"></script>
+<script src="play_data.js?v=0d4a33f41a"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=f0f1fc0366"></script>
+<script src="play_local.js?v=80016445d7"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1678,7 +1696,9 @@ function bounds(cells) {
 function safeArea() {
   const r = cv.getBoundingClientRect(), mob = matchMedia("(max-width: 760px)").matches;
   const dock = $("pieceDock"), dh = dock.childElementCount ? dock.offsetHeight : 0;
-  return {w: r.width, top: 0, bottom: r.height - dh};
+  // Lliçó d’iniciacióの説明のカードは盤の上に重なるので、その下を使う
+  const lb = $("lessonBox"), lt = lb.hidden ? 0 : Math.max(0, lb.getBoundingClientRect().bottom - r.top + 6);
+  return {w: r.width, top: Math.min(lt, r.height * .6), bottom: r.height - dh};
 }
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
 // スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
@@ -1840,7 +1860,7 @@ window.addEventListener("keydown", e => {
 // 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてConfirma → ②ミープルの円を押すと置いて手番がAcaba（「Cap」でパス）。
 // ②で「Torna」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
 function startPending(p) {
-  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
+  pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null; lessonWarn = "";
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってApropaする（ミープルの円を押しやすくする）。
   // スマホでは、タイルが下のミープル選び（#pieceDock）や画面の端に隠れるときも、見える所へ寄せる
@@ -1903,7 +1923,7 @@ function rotate() {
     const ps = cellPlacements(pending.x, pending.y);
     if (ps.length <= 1) return refresh();
     const i = ps.findIndex(p => p.v === pending.v), q = ps[(i + 1) % ps.length], from = pending.v;
-    pending.v = q.v; pending.pieces = q.pieces; selV = q.v;
+    pending.v = q.v; pending.pieces = q.pieces; selV = q.v; lessonWarn = "";
     const d = spinDeg(G.current, from, q.v);
     pending.spin = d ? {deg: d, t0: performance.now()} : null;
     refresh(); return requestDraw();
@@ -1914,6 +1934,7 @@ function rotate() {
 // ミープルの段なら「Cap」で手番を終える
 function confirmMove() {
   if (!pending || !myTurn()) return;
+  if (lessonBlock()) return;
   if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
     pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
   }
@@ -2218,7 +2239,7 @@ function refresh() {
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
-  $("btnHint").disabled = !mine || G.current === null || !!G.retry;
+  $("btnHint").disabled = !mine || G.current === null || !!G.retry || inLesson();
   $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「Confirma la col·locació」だけ（Giraはタイルを押す）、ミープルの段は「Torna」（タイルにTorna）・「Cap」
@@ -2349,6 +2370,7 @@ function refresh() {
   document.body.classList.toggle("playing", playing());
   $("btnNew").classList.toggle("primary", !playing());
   refreshInfo();
+  syncLesson();
   layoutMobile();
   draw();
 }
@@ -2680,6 +2702,7 @@ function againHtml() {
   return `<div class="row again"><button type="button" id="btnReplayThis">Reprodueix aquesta partida</button><button type="button" id="btnLinkThis">Copia l’enllaç de repetició</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
+  if (G && G.record && G.record.lesson) return "";  // Lliçó d’iniciacióから続けた対局は研究に送らない（序盤が決めておいた手のため）
   if (sent) {
     // Envia画面を開いたあと。送信を押したかどうかはページからは分からないので、押さずに閉じたときのために開き直しは残す
     const reopen = sent.via === "form" && REC_FORM ? `<button type="button" id="btnFormRec">Torna a obrir la pàgina d’enviament</button>`
@@ -2776,6 +2799,92 @@ $("log").addEventListener("click", e => {
   addAnim({type: "ping", x, y, dur: 1600});
   if (matchMedia("(max-width: 760px)").matches) $("stage").scrollIntoView({behavior: "smooth"});
 });
+
+// ---------- Lliçó d’iniciació（play.html#lesson。手順は data/lesson.json、進め方は play_local.js の LessonGame） ----------
+// 決まった山札で5手、置く場所を1マスに絞って手引きする（BGA・Wingspan のチュートリアルと同じく、遊びながら覚える）。
+// LESSON の i 番目はHumàの i 番目の手。after の点数は tests/test_lesson.py がエンジンで検算する
+const LESSON = [
+  {title: "Completar una ciutat",
+   todo: "Col·loca la loseta que has robat (un tros de ciutat) a la casella verda, girada perquè les vores de ciutat s’uneixin. Toca la casella per veure-la i després «Confirma la col·locació».",
+   meeple: "Després de col·locar una loseta pots col·locar un seguidor. Toca el cercle de la ciutat per posar-lo-hi.",
+   after: "Ciutat completada: 4 punts! Una ciutat completada dona 2 punts per loseta. Després de puntuar, el seguidor torna a la teva reserva."},
+  {title: "Posar un seguidor en un camí",
+   todo: "Col·loca la loseta de monestir a la casella de l’esquerra, amb el camí unit al camí de la dreta.",
+   meeple: "Toca el cercle del camí per posar-hi un seguidor. Un camí dona 1 punt per loseta quan els dos extrems estan tancats.",
+   after: "L’extrem esquerre del camí acaba al monestir. L’extrem dret encara és obert."},
+  {title: "Completar el camí",
+   todo: "Col·loca l’encreuament a la casella de la dreta per tancar l’extrem dret del camí. Gira’l perquè el prat quedi a dalt (toca la loseta per girar-la). Confirma sense posar seguidor.",
+   meeple: null,
+   after: "Camí completat: 3 punts (3 losetes)! El teu seguidor també ha tornat."},
+  {title: "Monestir",
+   todo: "Col·loca la loseta de monestir a la casella de sota.",
+   meeple: "Toca el cercle del mig del monestir per posar-hi un seguidor. Quan les 8 caselles del voltant són plenes, dona 9 punts.",
+   after: "De moment només té 3 veïnes. Si al final encara no està completat, dona 1 punt més 1 per cada casella veïna ocupada (ara, 4 punts)."},
+  {title: "Prat (pagès)",
+   todo: "Col·loca la loseta de ciutat a la casella de dalt a la dreta.",
+   meeple: "Toca el cercle del prat per ajeure-hi un seguidor (un pagès). Els pagesos s’hi queden fins al final de la partida i llavors donen 3 punts per cada ciutat completada que toqui el seu prat.",
+   after: "Aquest prat toca la ciutat que has completat primer, així que ara mateix val 3 punts."},
+];
+const LESSON_NAME = "Lliçó d’iniciació";
+let lessonClosed = false, lessonWarn = "";
+function inLesson() { return !!(G && G.lesson && !G.lesson.done && !G.replay && !G.over); }
+function lessonHtml() {
+  const L = G.lesson, n = L.total, k = L.step;
+  if (L.done) {
+    return `<div class="lsHead"><span class="lsStep">${n} / ${n}</span><b class="lsTitle">Lliçó completada!</b></div>` +
+      `<p class="lsPrev">${LESSON[n - 1].after}</p>` +
+      `<p class="lsDo">Ja saps com puntuen les ciutats, els camins, els monestirs i els prats. La partida s’acaba quan s’esgoten les losetes; llavors es compten les ciutats, camins i monestirs sense completar, i els prats. Pots acabar aquesta partida contra la IA Fàcil.</p>` +
+      `<div class="row"><button type="button" class="primary" id="lsGo">Continua jugant</button><a class="btn" href="learn/rules.html">Llegeix totes les regles</a></div>`;
+  }
+  const t = LESSON[k] || LESSON[n - 1];
+  // 前の手の結果は、次の手を仮置きするまで出す（スマホで説明のカードが盤を隠しすぎないように）
+  const prev = k > 0 && !pending ? `<p class="lsPrev">${LESSON[k - 1].after}</p>` : "";
+  const meepleStage = !!(L.target && pending && pending.stage === "meeple");
+  const todo = !L.target ? "Torn de la IA…" : meepleStage && t.meeple ? t.meeple : t.todo;
+  return `<div class="lsHead"><span class="lsStep">${k + (L.target ? 1 : 0)} / ${n}</span><b class="lsTitle">${LESSON_NAME}: ${L.target ? t.title : LESSON[k - 1].title}</b>` +
+    `<button type="button" class="lsQuit" id="lsQuit">Cancel·la</button></div>` + prev +
+    `<p class="lsDo">${todo}</p>` + (lessonWarn ? `<p class="lsWarn">${lessonWarn}</p>` : "");
+}
+function syncLesson() {
+  const box = $("lessonBox"), show = !!(G && G.lesson && !G.replay && (!G.lesson.done || !lessonClosed));
+  box.hidden = !show;
+  if (!show) return;
+  const html = lessonHtml(), h0 = box.offsetHeight;
+  if (box.innerHTML !== html) box.innerHTML = html;
+  // カードの高さが変わったら、置くマスがカードの下に隠れないように盤を寄せる
+  const t = pending || G.lesson.target;
+  if (box.offsetHeight !== h0 && t && G.board.length) ensureVisible([{x: t.x, y: t.y}]);
+  if (G.lesson.done && /^#lesson$/.test(location.hash)) clearHash();  // 読み込み直してもレッスンをTorna a començarやり直さない（続きはふつうの対局として残る）
+}
+// レッスンの手と違う置き方をConfirmaしようとしたら、手番を進めずに知らせる（向き違い・ミープルをCap）
+function lessonBlock() {
+  if (!inLesson() || !G.lesson.target || !pending) return false;
+  const t = G.lesson.target;
+  if (pending.stage === "tile" && pending.v !== t.v) lessonWarn = "Així no. Toca la loseta per girar-la.";
+  else if (pending.stage === "meeple" && t.piece !== null) lessonWarn = "En aquesta lliçó hi poses un seguidor. Toca el cercle de la loseta.";
+  else return false;
+  refresh();
+  return true;
+}
+$("lessonBox").addEventListener("click", async e => {
+  if (e.target.id === "lsGo") { lessonClosed = true; refresh(); fitAll(true); }
+  if (e.target.id === "lsQuit") {
+    // Cancel·la: このブラウザに残した前の対局にTorna（無ければPartida novaの窓）
+    clearHash(); busy = true;
+    try { await api("/api/lesson_quit", {}); const st = await api("/api/state"); setState(st); if (st) fitAll(false); }
+    catch (err) { alert(err.message); }
+    busy = false; refresh();
+    if (!G) { setHint("Premeu «Partida nova»"); $("btnNew").click(); }
+  }
+});
+async function startLesson() {
+  const nd = $("dlg"); if (nd.open) nd.close();
+  replayRec = null; liveKept = false; lastForm = null; lessonClosed = false; lessonWarn = "";
+  busy = true; G = null; inflight = null; anims = []; stopThinking(); setHint("Preparant la lliçó…"); draw();
+  try { setState(await api("/api/lesson", {})); fitAll(false); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
 
 // ---------- 新規対局 ----------
 const dlg = $("dlg");
@@ -3417,6 +3526,7 @@ $("recFile").onchange = async e => {
 // play.html#replay=3（送ってもらった対局の3局目）、#replay=3&ply=20 で20手目から、#rec=…（再生リンク。#rec=…&ply=20 も可）
 async function openFromHash() {
   if (!window.LOCAL_API) return false;
+  if (/^#lesson$/.test(location.hash)) { if (!inLesson()) await startLesson(); return true; }  // play.html#lesson: Lliçó d’iniciació
   const m = location.hash.match(/replay=(\d+)(?:&ply=(\d+))?/), r = location.hash.match(/rec=([A-Za-z0-9_-]+)/);
   const k = location.hash.match(/[#&]ply=(\d+)/);  // #rec=…&ply=20 も20手目から
   const bg = location.hash.match(/[#&]bga=([A-Za-z0-9_-]+)/);

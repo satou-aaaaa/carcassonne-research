@@ -207,6 +207,8 @@
       // 投了した対局（Člověkが自分の手番で投了。AIの勝ち）: 投了したČlověkの席。棋譜は投了までの手、得点はその時点の点。
       // 終局まで指した対局には付けない（human_games.normalize は投了の局を学習の終局得点差には使わない）
       ...(g.resigned !== null && g.resigned !== undefined ? { resigned: g.resigned } : {}),
+      // 入門レッスンから続けた対局（序盤は決めておいた手なので、研究には送らない。human_games.normalize も断る）
+      ...(g.lesson ? { lesson: true } : {}),
     };
   }
 
@@ -1160,6 +1162,57 @@
     }
   }
 
+  // ---- 入門レッスン（play.html#lesson。data/lesson.json、src/carcassonne/lesson.py） ----
+  // 決まった山札で、Člověk（先手）とAI（後手）が決まった手を交互に置き、město・cesta・klášter・loukaの点の入り方を1つずつ見せる
+  // （BGA・Wingspan のチュートリアルと同じく、遊びながら覚える）。Člověkの手は置ける場所を1マスに絞り、AIの手は決めておいた手。
+  // 手順が終わったら、そのまま残りの山札で「やさしい」AIと最後まで対局する。手順の途中はこのブラウザに残さない
+  class LessonGame extends LocalGame {
+    constructor() {
+      const L = DATA.lesson;
+      super(L.seed, 0, DATA.levels[L.level] ? L.level : "greedy", "", false, L.deck);
+      this.lesson = true;
+    }
+    scriptAt() { return DATA.lesson.moves[this.history.length] || null; }
+    inLesson() { return this.history.length < DATA.lesson.moves.length; }
+    // Člověkが置く番の手順の手 [x, y, 向き, 断片 or null, 1]（手順が終わっていれば null）
+    target() {
+      const m = this.scriptAt();
+      return m && m[4] && !this.isOver() && this.S.sc[C.SC_PL] === this.human_seat ? m : null;
+    }
+    async humanMove(x, y, v, piece) {
+      const t = this.target();
+      if (t && (x !== t[0] || y !== t[1] || v !== t[2] || (piece === null ? null : piece) !== t[3])) throw new Error("To není tah z lekce");
+      return super.humanMove(x, y, v, piece);
+    }
+    // AIの番: 手順の手を少し待ってから置く（Člověkが自分の置いたタイルを見てから、AIの手が出るように）
+    startAiJob() {
+      const m = this.scriptAt(), S = this.S;
+      if (!m || m[4] || S.sc[C.SC_OVER] || S.sc[C.SC_PL] === this.human_seat) return super.startAiJob();
+      const move = [C.cellOf(m[0], m[1]), eng.vbase[S.sc[C.SC_CUR]] + m[2], m[3] === null ? -1 : m[3]];
+      return { ply: this.history.length, promise: new Promise(res => setTimeout(() => res(move), 700)) };
+    }
+    undo() {
+      if (this.inLesson()) throw new Error("Během lekce nelze vracet tahy");
+      return super.undo();
+    }
+    view() {
+      const v = super.view(), t = this.target(), moves = DATA.lesson.moves;
+      if (t) {
+        // 置けるのは手順のマスだけ。向きは回して選べる（違う向きで確定しようとしたら画面が知らせる）。ミープルは手順の場所だけ
+        v.placements = v.placements.filter(p => p.x === t[0] && p.y === t[1])
+          .map(p => p.v === t[2] ? { ...p, pieces: t[3] === null ? [] : [t[3]] } : p);
+      }
+      v.lesson = {
+        step: moves.slice(0, this.history.length).filter(m => m[4]).length,  // 済んだČlověkの手の数
+        total: moves.filter(m => m[4]).length,
+        target: t ? { x: t[0], y: t[1], v: t[2], piece: t[3] } : null,
+        done: !this.inLesson(),
+      };
+      v.can_undo = v.can_undo && !this.inLesson();
+      return v;
+    }
+  }
+
   // ---- 途中の対局をこのブラウザに残す ----------------------------------------
   // スマホでは別のアプリに切り替えただけでタブが読み込み直されることがあり、残さないと対局が最初から消える。
   // 山札は seed で決まるので、設定と着手列だけを残し、開き直したら同じ手を順に置いて作り直す（待ったも続けて使える）。
@@ -1167,9 +1220,10 @@
   function saveLive(g) {
     try {
       if (!g || g instanceof ReplayGame || g instanceof EditGame) return;
+      if (g instanceof LessonGame && g.inLesson()) return;  // レッスンの途中は残さない（前の対局を消さない）
       root.localStorage.setItem(LIVE_KEY, JSON.stringify({
         v: 1, seed: g.seed, deck: g.fixedDeck ? Array.from(g.deck) : null, human_seat: g.human_seat, level: g.level, name: g.name, coach: g.coach,
-        hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews, resigned: g.resigned,
+        hints: g.hints, undos: g.undos, moves: g.history, reviews: g.reviews, resigned: g.resigned, lesson: !!g.lesson,
       }));
     } catch (err) { /* 保存できなくても対局は続ける */ }
   }
@@ -1201,6 +1255,7 @@
         g.last_ai = who !== g.human_seat ? { x, y } : null;
       }
       g.hints = s.hints | 0; g.undos = s.undos | 0;
+      g.lesson = !!s.lesson;  // 入門レッスンの続き（棋譜を研究に送らない）
       if ((s.resigned === 0 || s.resigned === 1) && !g.S.sc[C.SC_OVER]) { g.resigned = s.resigned; g.end_meeples = g.meeples.slice(); }
       // 振り返り用の採点（古い記録には無い）。今の盤より先の手の採点は捨てる
       if (Array.isArray(s.reviews)) g.reviews = s.reviews.filter(r => r && r.ply >= 1 && r.ply <= g.history.length && r.best && (r.loss === null || typeof r.loss === "number"));
@@ -1313,6 +1368,17 @@
       await game.advanceAi();
       saveLive(game);
       return game.view();
+    }
+    if (path === "/api/lesson") {
+      // 入門レッスンを始める。途中の対局はこのブラウザに残したまま（レッスンを終えて続きを打つまで上書きしない）
+      editBack = null;
+      game = new LessonGame();
+      return game.view();
+    }
+    if (path === "/api/lesson_quit") {
+      // レッスンをやめる。次の /api/state でこのブラウザに残した前の対局を読み込む
+      if (game instanceof LessonGame) game = null;
+      return null;
     }
     if (path === "/api/retry_start") {
       const rg = new RetryGame(body.record, body.items);
