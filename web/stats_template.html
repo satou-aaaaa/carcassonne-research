@@ -108,6 +108,7 @@ sup { font-size: max(12px, .75em); }
 .learn { border-left: 4px solid var(--field); }
 .learn .k { display: block; font-size: 12px; letter-spacing: .1em; color: var(--field); font-weight: 700; margin-bottom: 4px; }
 .note { font-size: 14px; color: var(--muted); }
+details.method > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); }
 .next { display: flex; flex-wrap: wrap; gap: 10px; }
 .next a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; background: var(--field); color: var(--paper); text-decoration: none; font-weight: 700; }
 .next a.sub { background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
@@ -281,7 +282,9 @@ __NAV__
 
 <section id="method">
   <h2>測り方について</h2>
+  <details class="method"><summary>集計の方法</summary>
   <p class="note">1〜6節と8節、9節の試算は、シャラクソンヌ（{{ai}}）同士の自己対戦{{games}}局です（{{date}}時点）。1手ごとに 25% の確率で800回、ほかは160回読み、最初の12手は読んだ回数に比例して手を選び、読みの始めに少しの揺らぎを入れています（AIを学び直すための対局なので、いろいろな形が出るようにしています。AlphaZero と同じやり方）。山札は1局ごとに違います。7節（山札の運・強さ別の対戦）と9節の表（ルールを変えて実際に指した対局）は、ひとつ前のAI（対戦ページの「標準」と同じ1手2000回の探索＋線形の評価関数 {{legacy_ai}}）で測りました。{{legacy_decks}}通りの山札を、指し手の乱数だけ変えて2回ずつ指しています。勝率の範囲はWilsonの95%信頼区間、先手有利の検定は引き分けを除いた二項検定（{{fp_p}}）。「見込みの点」は、その時点でゲームが終わったとして未完成の場所と草原を数えた点です。強さ別の対戦は、同じ山札で先後を入れ替えた2局を1組にしています。ルールを変えた対局は、AIもそのルールを知ったうえで指しています（コミは後手の初期点、70枚は山札の最後の1枚を伏せたまま使わない）。人間同士の対局とは数字が違うかもしれません。集計は <code>scripts/deep_selfplay.mjs</code>・<code>scripts/deep_game_stats.py</code>・<code>scripts/summarize_game_stats.py</code>（前のAIは <code>scripts/collect_game_stats.py</code>）、集計結果は <code>docs/results/game_stats.json</code>。</p>
+  </details>
   <div class="next">
     <a href="ai_tips.html">強いAIに学ぶコツ</a>
     <a class="sub" href="play.html">AIと対戦する</a>
