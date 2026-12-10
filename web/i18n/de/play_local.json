@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ist auf diesem Gerät nicht verfügbar",
  "もう終局しています": "Die Partie ist bereits beendet",
  "あなた: 投了しました": "Du: aufgegeben",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne konnte auf diesem Gerät nicht laufen, daher spielt ab jetzt Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne konnte auf diesem Gerät nicht laufen, daher spielt ab jetzt Sharakussonne Lite",
+ "やり直せる手がありません": "Keine Züge zum Wiederholen",
+ "「もう一度置く」で置き直せます": "Mit „Nochmal legen“ neu versuchen",
+ "やり直し中は使えません": "Während der Wiederholung nicht möglich"
 }

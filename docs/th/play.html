@@ -190,6 +190,15 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
+  /* ลองแก้ตาที่พลาดหนัก（振り返りの「พลาดหนักをやり直す」）: 問題の番号・採点の結果・การกระทำ */
+  #retryBar { border:2px solid #7b1fa2; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:6px; }
+  #retryBar[hidden] { display:none; }
+  #retryBar .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; }
+  #rtMsg { margin:0; font-size:14px; line-height:1.5; }
+  #rtMsg.ok { color:#2e7d32; font-weight:600; } #rtMsg.ng { color:#c62828; font-weight:600; }
+  #retryBar .row { flex-wrap:wrap; gap:6px; }
+  #retryBar button { min-height:44px; }
+  .review .rtStart, #endBad .rtStart { margin-top:6px; }
   /* BGA の対局の読み込みの窓 */
   #bgaDlg { max-width:min(560px, calc(100vw - 24px)); box-sizing:border-box; }
   /* การป้อนเกม（BGA や盤で遊んだ対局を並べ直す）: ไทล์ที่จั่วได้を選ぶ欄と、入力のการกระทำ */
@@ -419,6 +428,8 @@
     #scoreSec { order:-3; } #tileSec { order:-2; } #nextBox, #result { order:-1; } #recPop { order:-4; } #foot { order:10; }
     /* 再生中は ◀ ▶ をคะแนนのすぐ下に出し、盤と同じ1画面に収める（ไทล์ที่จั่วได้の欄は畳む） */
     body.replaying #replayBar { order:-2; } body.replaying #tileSec { display:none; }
+    /* やり直しの欄は盤のすぐ下（คะแนนより上）。高さは layoutMobile が盤の高さから引く */
+    #retryBar { order:-4; } #rtMsg { font-size:13px; }
     /* 入力中は、ไทล์ที่จั่วได้を選ぶ欄をคะแนนのすぐ下に1行で出す（横にส่ง） */
     #editPick { order:-2; } #edTiles { flex-wrap:nowrap; overflow-x:auto; } #edTiles button { flex:none; }
     #scoreSec h2, #coachBox { display:none; }
@@ -488,7 +499,7 @@
 // 名前・メールは聞かず、盤の外の個คนの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"bf474b34"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"350c04e8"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -649,7 +660,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="rpNext" aria-label="เดินหน้า 1 ตา" title="เดินหน้า 1 ตา (→)">▶</button>
       <button type="button" id="rpLast" aria-label="ไปจุดจบ" title="ไปจุดจบ">▶|</button>
     </div>
-    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="เล่นตาต่าง ๆ อัตโนมัติ (Space)">⏵ อัตโนมัติ</button><button type="button" id="rpBad" hidden title="ไปยังตาพลาดหนักถัดไป">⚠ ตาพลาดหนักถัดไป</button><input id="rpRange" type="range" min="0" value="0" aria-label="แสดงตาไหน"></div>
+    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="เล่นตาต่าง ๆ อัตโนมัติ (Space)">⏵ อัตโนมัติ</button><button type="button" id="rpBad" hidden title="ไปยังตาพลาดหนักถัดไป">⚠ ตาพลาดหนักถัดไป</button><button type="button" id="rpRetry" hidden>✎ ลองใหม่</button><input id="rpRange" type="range" min="0" value="0" aria-label="แสดงตาไหน"></div>
     <div id="rpGraphBox"><div class="cap">สมดุล: ส่วนต่างที่คาดไว้ของคน (ถ้าเกมจบตอนนี้) แตะเพื่อไปยังตานั้น</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="กราฟสมดุล"></svg><span class="lead up" id="rpLeadUp">▲ คนนำ</span><span class="lead dn" id="rpLeadDn">▼ AI นำ</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> แสดงการประเมินของ AI ในแต่ละตา (AI จะวางตรงไหนและเสียไปกี่แต้ม)</label>
     <div id="rpNote" aria-live="polite"></div>
@@ -657,6 +668,11 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="เล่นลำดับไทล์เดียวกับเกมนี้ด้วยตัวเอง (เลือกที่นั่งได้)"><span aria-hidden="true">🔁</span> เล่นด้วยกองนี้</button>
     <div class="row"><button type="button" id="rpLink" title="คัดลอกลิงก์ที่ใครก็ใช้ดูเกมนี้ย้อนหลังได้">คัดลอกลิงก์ดูย้อนหลัง</button><button type="button" id="rpClose">หยุดดูย้อนหลัง</button></div>
+  </div>
+  <div id="retryBar" hidden>
+    <div class="head"><b>ลองแก้ตาที่พลาดหนัก</b><span id="rtNum"></span></div>
+    <p id="rtMsg" aria-live="polite"></p>
+    <div class="row"><button type="button" id="rtAnswer">ดูเฉลย</button><button type="button" id="rtAgain">วางใหม่</button><button type="button" id="rtNext" class="primary">ข้อต่อไป</button><button type="button" id="rtClose">ยกเลิก</button></div>
   </div>
   <div id="editPick" hidden><div class="head"><b>เลือกไทล์ที่จั่วได้</b> <span id="edWho"></span></div><div id="edTiles" role="group" aria-label="ไทล์ที่จั่วได้"></div></div>
   <div id="editBar" hidden>
@@ -900,7 +916,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=e6f41efee9"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=befa18d0db"></script>
+<script src="play_local.js?v=66cc1d64c2"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -984,7 +1000,7 @@ function resize() {
   const r = cv.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; draw();
 }
 function cellAt(px, py) { return [Math.floor((px - view.ox)/view.s), -Math.floor((py - view.oy)/view.s)]; }
-function playing() { return !!(G && !G.replay && !G.over); }
+function playing() { return !!(G && !G.replay && !G.over && !G.retry); }  // ลองแก้ตาที่พลาดหนัก（G.retry）は対局ではない
 function myTurn() { return G && !G.replay && !G.over && (G.edit ? !G.edit.pick : G.player === G.human_seat) && !busy; }  // 入力中は両方の手を置く
 function curVariants() { return G && G.current !== null ? LIB[G.current].variants.length : 0; }
 // そのマスに置ける向き（置き方）の一覧
@@ -1238,7 +1254,7 @@ function drawOffMarks(W, H) {
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
   const t = offMarks.length ? (vis ? `แตะช่องสีเขียวเพื่อวางไทล์ ยังมีช่องอื่นนอกจอ: แตะลูกศรสีเขียว` : `ช่องที่วางไทล์ได้อยู่นอกจอ แตะลูกศรสีเขียวเพื่อไปที่นั่น`) : "แตะช่องสีเขียวเพื่อวางไทล์ (หมุนได้ภายหลัง)";
-  if (G.edit && !offMarks.length) return;  // 入力中は「เล่นก่อน (แดง)の番: …」の案内（refresh）を残す
+  if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「เล่นก่อน (แดง)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
 // 仮置き中だけ、上の帯に「ยืนยันการวาง」などのボタンを出す（BGA と同じく盤の上にはการกระทำの記号を出さない）
@@ -1353,7 +1369,7 @@ function setRead(on) {
 // 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
 function refreshRead() {
   const sec = $("readSec");
-  if (!showRead || !G || !window.DEEP_READ) { sec.hidden = true; setBar(false); markLog(null); return; }
+  if (!showRead || !G || G.retry || !window.DEEP_READ) { sec.hidden = true; setBar(false); markLog(null); return; }
   sec.hidden = false;
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
@@ -1400,7 +1416,7 @@ function coachPlayed() {
 // ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
 let badClosed = null, badShown = null;
 function badKey() {
-  if (!G || pending || !G.last_coach || (G.over && !G.replay) || !isBlunder(G.last_coach.loss) || !coachJudge()) return null;
+  if (!G || pending || G.retry || !G.last_coach || (G.over && !G.replay) || !isBlunder(G.last_coach.loss) || !coachJudge()) return null;
   return G.replay ? "r" + G.replay.ply + ":" + G.replay.total : "g" + G.board.length;
 }
 function syncBadPop() {
@@ -1821,7 +1837,7 @@ window.addEventListener("keydown", e => {
   if (G && G.replay && e.key === " " && !["INPUT", "BUTTON", "SELECT", "TEXTAREA"].includes(e.target.tagName)) { e.preventDefault(); rpToggle(); }
   if (e.key === "Enter" && pending && myTurn()) { e.preventDefault(); confirmMove(); }
 });
-// 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてยืนยัน → ②ミープルの円を押すと置いて手番が終わる（「ไม่มี」でパス）。
+// 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてยืนยัน → ②ミープルの円を押すと置いて手番がจบ（「ไม่มี」でパス）。
 // ②で「กลับ」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
 function startPending(p) {
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null;
@@ -1851,7 +1867,7 @@ function onClick(e) {
     }
   }
   if (mine && pending && pending.stage === "meeple") {
-    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ。押したらそこに置いて手番が終わる
+    // 円はタイルの端にもあるので、マスの外側（となりのマス）を押しても近い円を選ぶ。押したらそこに置いて手番がจบ
     const pi = candidateNear(px, py);
     if (pi !== null) return placeMeeple(pi);
     return;  // 円の外を押しても何もしない（「กลับ」か「ไม่มี」を押す）
@@ -2004,6 +2020,7 @@ window.onLocalStatus = t => {
   if (t && showRead && !$("readSec").hidden && !(readNow && readNow.key === readKeyOf())) $("readLine").textContent = t;
 };
 function thinkingText() {
+  if (G && G.retry) return "AI กำลังให้คะแนน…";
   if (localStatus) return localStatus;
   const sec = thinkT0 ? Math.floor((Date.now() - thinkT0) / 1000) : 0;
   const endgame = G && !G.over && G.deck_left <= 3 && lastForm && !["greedy", "deep", "lite"].includes(lastForm.level);
@@ -2021,7 +2038,7 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay && !prev.retry))) showEnd();
 }
 // จบเกมしたら、盤の正面にจบเกมの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
@@ -2055,7 +2072,7 @@ function syncEnd() {
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
   $("endBad").innerHTML = bads.length ? `<b>${badTag(LOSS_JUDGES[0])} ตาพลาดหนักในเกมนี้: ${bads.length}</b><div class="row">` +
-    bads.slice(0, 4).map(r => `<button type="button" class="rvGo" data-ply="${r.ply}">ดูตาที่ ${r.ply}</button>`).join("") + `</div>` : "";
+    bads.slice(0, 4).map(r => `<button type="button" class="rvGo" data-ply="${r.ply}">ดูตาที่ ${r.ply}</button>`).join("") + `</div>` + retryButton(bads.length) : "";
 }
 // 同じ山札のほかの対局と点数を比べる: 元にしたตาเดิน（再生から「เล่นด้วยกองนี้」）があればその点、
 // なければこのブラウザの最近の対局から、ที่นั่งを入れ替えた局は2局のรวม、同じที่นั่งの局は前回の点
@@ -2184,7 +2201,7 @@ function refresh() {
   if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「ไทล์ของคุณ」、ตาของ AI＝AIの色で「ไทล์ของ AI」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
-  const who = G.over || G.replay ? null : G.edit ? G.player : mine && !inflight ? h : a;
+  const who = G.over || G.replay ? null : G.retry ? (G.current === null ? null : h) : G.edit ? G.player : mine && !inflight ? h : a;
   const ts = $("tileSec");
   if (who === null) { delete ts.dataset.who; ts.style.removeProperty("--who"); }
   else { ts.dataset.who = who === h ? "me" : "ai"; ts.style.setProperty("--who", PCOL[who]); }
@@ -2195,13 +2212,13 @@ function refresh() {
   curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
-  tag.hidden = !G.replay && who === null && !G.over;
-  tag.textContent = G.replay ? "ดูย้อนหลัง" : G.edit ? "การป้อนเกม" : G.over ? "จบเกม" : who === h ? "ตาของคุณ" : "ตาของ AI";
+  tag.hidden = !G.replay && !G.retry && who === null && !G.over;
+  tag.textContent = G.replay ? "ดูย้อนหลัง" : G.retry ? "ลองแก้ตาที่พลาดหนัก" : G.edit ? "การป้อนเกม" : G.over ? "จบเกม" : who === h ? "ตาของคุณ" : "ตาของ AI";
   if (who === null) st.style.removeProperty("--who"); else st.style.setProperty("--who", PCOL[who]);
   $("btnRot").disabled = !mine || (pending ? cellPlacements(pending.x, pending.y).length <= 1 : curVariants() <= 1);
   $("btnUndo").disabled = !(mine && pending);
   $("btnOk").disabled = !(mine && pending);
-  $("btnHint").disabled = !mine || G.current === null;
+  $("btnHint").disabled = !mine || G.current === null || !!G.retry;
   $("btnBack").disabled = !(G.can_undo && !busy && (G.player === h || G.edit));
   $("navHint").disabled = $("btnHint").disabled; $("navBack").disabled = $("btnBack").disabled;
   // 上の帯のボタン: タイルの段は「ยืนยันการวาง」だけ（หมุนはタイルを押す）、ミープルの段は「ย้อนกลับ」（タイルにย้อนกลับ）・「ไม่มี」
@@ -2242,6 +2259,8 @@ function refresh() {
   const keys = TOUCH ? "" : " (R: หมุน, Enter: ยืนยัน, Esc: ยกเลิก)";
   $("replayBar").hidden = !G.replay;
   document.body.classList.toggle("replaying", !!G.replay);
+  document.body.classList.toggle("retrying", !!G.retry);
+  syncRetry();
   document.body.classList.toggle("over", !!(G.over && !G.replay));
   document.body.classList.toggle("editing", !!G.edit);
   syncEdit();
@@ -2266,6 +2285,7 @@ function refresh() {
     const rj = r.ply && $("rpEval").checked && r.analysis && (r.analysis.human || isAva()) ? lossJudge(r.analysis.loss) : null;
     if (rj) $("rpNote").insertAdjacentHTML("afterbegin", badTag(rj) + " ");
     $("rpBad").hidden = !rpBlunders().length;
+    $("rpRetry").hidden = !rpRetryItems().length;
   }
   if (G.over) {
     res.hidden = false; res.innerHTML = resultHtml();
@@ -2273,6 +2293,12 @@ function refresh() {
   } else if (G.replay) { res.hidden = true;
     const rsg = G.replay.resigned !== null && G.replay.resigned !== undefined && G.replay.ply === G.replay.total;
     setHint(rsg ? `เล่นซ้ำ: ${sideName(G.replay.resigned)} ยอมแพ้หลังตาที่ ${G.replay.ply} กด ◀ เพื่อย้อนกลับ` : `ดูย้อนหลัง: หลังตาที่ ${G.replay.ply} ใช้ ◀ ▶ เพื่อเลื่อนทีละตา`);
+  } else if (G.retry) { res.hidden = true;
+    if (busy) setHint(thinkingText());
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "ลองแก้ตาที่พลาดหนัก" : "ช่องเส้นประสีม่วงคือการวางที่ AI แนะนำ");
+    else if (pending && pending.stage === "meeple") setHint("แตะวงกลมที่จะวางมีเพิล ถ้าไม่วางให้แตะ “ไม่มี”");
+    else if (pending) setHint(`แตะไทล์เพื่อหมุน เมื่อพอใจแล้วแตะ “ยืนยันการวาง”${keys}`);
+    else setHint("หาวิธีวางที่ดีกว่าด้วยไทล์เดิม");
   } else if (G.edit) { res.hidden = true;
     if (busy) setHint("AI กำลังคิด…");
     else if (G.edit.pick) setHint(`ตาของ${sideName(G.player)}: เลือกไทล์ที่จั่วได้จากรายการ`);
@@ -2287,7 +2313,7 @@ function refresh() {
     else setHint("แตะช่องสีเขียวเพื่อวางไทล์ (หมุนได้ภายหลัง)");
   }
   const cb = $("coachBox");
-  cb.hidden = !G.last_coach || !!G.replay;
+  cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
   if (G.last_coach) {
     const j = coachJudge();
     cb.innerHTML = j ? badTag(j) + " " : "";
@@ -2472,8 +2498,75 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>ในตาที่คุณเสียมาก AI มักเลือก “${tk}” (${tn} ตา)` : "";
-  return `<div class="review"><b>ทบทวน</b> (ค่าประเมินของ AI)<br>จาก ${scored.length} ตาที่ให้คะแนน มี ${good} ตาที่ดีพอ ๆ กับตาที่ดีที่สุดของ AI เสียรวมราว ${total} แต้ม${trend}` + counts +
+  return `<div class="review"><b>ทบทวน</b> (ค่าประเมินของ AI)<br>จาก ${scored.length} ตาที่ให้คะแนน มี ${good} ตาที่ดีพอ ๆ กับตาที่ดีที่สุดของ AI เสียรวมราว ${total} แต้ม${trend}` + counts + retryButton(nBad) +
     (items ? `<div class="sub">ตาที่เสียมากที่สุด (แตะเพื่อดูกระดานย้อนหลังทันทีหลังตานั้น)</div><ol>${items}</ol>` : `<br>ไม่มีการเสียแต้มมาก`) + more + `</div>`;
+}
+// ---- ลองแก้ตาที่พลาดหนัก（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
+// 2026-12 satou が選択。docs/PLAY_DEEP.md「ลองแก้ตาที่พลาดหนัก」）。จบเกมまで指した自分の対局のพลาดหนักを、直前の局面・同じタイルで置き直し、
+// AIが採点してからแนะนำを見せる。答えを先に見せないのがねらい。局面は web/play_local.js の RetryGame（このブラウザに残さない）
+const canRetry = () => !!(window.LOCAL_API && G && G.record && !isResigned(G) && !G.replay);
+// 振り返り（初心者モードの採点）のพลาดหนัก
+function reviewRetryItems() { return (G && G.review || []).filter(r => isBlunder(r.loss)).map(r => ({ply: r.ply, loss: r.loss})); }
+function retryButton(n) { return n && canRetry() ? `<button type="button" class="rtStart primary">✎ ลองแก้ตาที่พลาดหนัก (${n} ข้อ)</button>` : ""; }
+// 再生中: 採点が済んだคนのพลาดหนัก（AI同士のตาเดิน・จบเกมしていないตาเดินは出さない）
+function rpRetryItems() {
+  if (!window.LOCAL_API || !G || !G.replay || !G.replay.complete || isAva() || !replayRec) return [];
+  return (G.replay.bad || []).filter(b => b.human && isBlunder(b.loss)).map(b => ({ply: b.ply, loss: b.loss}));
+}
+async function retryStart(record, items) {
+  if (!record || !items.length || busy) return;
+  if (endDlg.open) endDlg.close();
+  rpStop();
+  busy = true; pending = null; refresh();
+  try { setState(await api("/api/retry_start", {record, items})); fitAll(false, G.last_ai && [G.last_ai]); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  catch (err) { alert(err.message); }
+  busy = false; refresh();
+}
+async function retryApi(path) {
+  if (!G || !G.retry || busy) return;
+  busy = true; pending = null; if (path === "/api/retry_answer") startThinking(); refresh();
+  try { const v = await api(path, {}); if (v) setState(v); }
+  catch (err) { alert(err.message); }
+  busy = false; stopThinking(); refresh();
+}
+$("rtAnswer").onclick = () => retryApi("/api/retry_answer");
+$("rtAgain").onclick = () => retryApi("/api/retry_again");
+$("rtNext").onclick = () => retryApi("/api/retry_next");
+$("rtClose").onclick = async () => {
+  if (busy) return;
+  const st = await api("/api/retry_close");
+  if (st) { setState(st); fitAll(false, G.replay ? G.replay.last && [G.replay.last] : G.last_ai && [G.last_ai]); }
+  else { G = null; $("retryBar").hidden = true; document.body.classList.remove("retrying"); setHint("กด “เกมใหม่”"); draw(); $("btnNew").click(); }
+};
+$("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
+function retryMessage(r) {
+  const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `มีเพิลบน${b.kind}` : "ไม่มีมีเพิล") : "";
+  const ai = G.last_coach && G.last_coach.best ? `AI แนะนำ (เส้นประสีม่วง): ${put(G.last_coach.best)}` : "";
+  if (r.done) return { cls: "", text: `แก้ได้ ${r.fixed} จาก ${r.total} ข้อ (เสียน้อยกว่าประมาณ 5 แต้ม)` };
+  const x = r.result;
+  if (!x) return { cls: "", text: `ตาที่ ${r.ply} เสียไปประมาณ ${orig} แต้มตรงนี้ มีวิธีวางที่ดีกว่าไหม?` };
+  if (x.gave_up || x.loss === null) return { cls: "", text: ai };
+  const l = Math.round(x.loss);
+  if (x.same) return { cls: "ng", text: `เหมือนตาเดิม (เสียประมาณ ${orig} แต้ม) ${ai}` };
+  if (x.loss < 1) return { cls: "ok", text: `ถูกต้อง! เกือบดีเท่าตาที่ดีที่สุดของ AI (ตาเดิมเสียประมาณ ${orig} แต้ม)` };
+  if (x.loss < 5) return { cls: "ok", text: `ตาที่ดี เสียประมาณ ${l} แต้ม (ตาเดิมประมาณ ${orig}) ${ai}` };
+  if (!isBlunder(x.loss)) return { cls: "ng", text: `น่าสงสัย: เสียประมาณ ${l} แต้ม (ตาเดิมประมาณ ${orig}) อีกนิดเดียว ${ai}` };
+  return { cls: "ng", text: `ยังพลาดหนัก: เสียประมาณ ${l} แต้ม (ตาเดิมประมาณ ${orig}) ${ai}` };
+}
+function syncRetry() {
+  const bar = $("retryBar"), r = G && G.retry;
+  bar.hidden = !r;
+  if (!r) return;
+  $("rtNum").textContent = `${r.n} / ${r.total} (ตาที่ ${r.ply})`;
+  const m = retryMessage(r);
+  $("rtMsg").textContent = m.text; $("rtMsg").className = m.cls;
+  const shown = !!(r.result || r.done);
+  $("rtAnswer").hidden = shown; $("rtAgain").hidden = !r.result || r.done; $("rtNext").hidden = r.done;
+  $("rtNext").textContent = r.n === r.total ? "ดูผล" : "ข้อต่อไป";
+  $("rtNext").classList.toggle("primary", shown);
+  $("rtClose").textContent = r.done ? "จบ" : "ยกเลิก";
+  $("rtClose").classList.toggle("primary", r.done);
+  for (const id of ["rtAnswer", "rtAgain", "rtNext", "rtClose"]) $(id).disabled = busy;
 }
 // 送った対局はこのブラウザに覚えておき、同じ対局を何度も送らないように「送信済み」と出す（PR: 重複送信を防ぐ）。
 // 受け取る側も同じ対局（山札・指し手・คนのที่นั่งが同じ）は1局にまとめる（src/carcassonne/human_games.py の key）。
@@ -2646,6 +2739,7 @@ function onResultClick(e) {
   if (fbLink) feedbackClick(e, fbLink);
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
+  if (e.target.classList.contains("rtStart")) retryStart(G.record, reviewRetryItems());
   if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
@@ -2663,7 +2757,7 @@ function layoutMobile() {
   const mob = matchMedia("(max-width: 760px)").matches;
   // 再生中は ◀ ▶・グラフ・説明文までを1画面に入れる（評価の切り替え・リンクのボタンはลงส่ง）
   const rb = $("replayBar"), rp = rb.hidden ? 0 : $("rpNote").getBoundingClientRect().bottom - rb.getBoundingClientRect().top + 8;
-  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + rp + 30 : 0;
+  const barh = mob ? $("scoreSec").offsetHeight + $("tileSec").offsetHeight + $("editPick").offsetHeight + $("botNav").offsetHeight + $("retryBar").offsetHeight + rp + 30 : 0;
   const cur = document.documentElement.style.getPropertyValue("--barh");
   if (mob && cur !== barh + "px") {
     document.documentElement.style.setProperty("--barh", barh + "px");
@@ -3176,7 +3270,7 @@ async function replayGoto(ply) {
   if (G.replay.last) { ensureVisible([G.replay.last], [G.replay.last]); addAnim({type: "ping", x: G.replay.last.x, y: G.replay.last.y, dur: 1200}); }
   if (!rpThinking) replayAnalyze();
 }
-// 自動再生: 1手ずつ進め、盤で今の手を見る間を取る（評価を出すときは採点が終わるのを待ってから次へ）
+// 自動再生: 1手ずつ進め、盤で今の手を見る間を取る（評価を出すときは採点がจบのを待ってから次へ）
 const RP_STEP_MS = 1600;
 function rpStop() { if (rpTimer) { clearTimeout(rpTimer); rpTimer = null; if (G && G.replay) refresh(); } }
 function rpTick() {

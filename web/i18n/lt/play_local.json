@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne šiame įrenginyje negalimas",
  "もう終局しています": "Partija jau baigta",
  "あなた: 投了しました": "Jūs: pasidavėte",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne šiame įrenginyje nepavyko paleisti, todėl toliau žaidžia Sharakussonne Lite",
+ "やり直せる手がありません": "Nėra ėjimų kartoti",
+ "「もう一度置く」で置き直せます": "Bandyk dar kartą mygtuku „Padėti iš naujo“",
+ "やり直し中は使えません": "Nepasiekiama kartojant"
 }

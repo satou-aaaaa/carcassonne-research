@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne ei ole käytettävissä tällä laitteella",
  "もう終局しています": "Peli on jo päättynyt",
  "あなた: 投了しました": "Sinä: luovutit",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne ei toiminut tällä laitteella, joten tästä eteenpäin pelaa Sharakussonne Lite",
+ "やり直せる手がありません": "Ei uusittavia siirtoja",
+ "「もう一度置く」で置き直せます": "Yritä uudelleen painamalla ”Aseta uudelleen”",
+ "やり直し中は使えません": "Ei käytettävissä uusinnan aikana"
 }

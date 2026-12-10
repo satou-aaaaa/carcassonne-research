@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne nie je na tomto zariadení dostupná",
  "もう終局しています": "Partia sa už skončila",
  "あなた: 投了しました": "Vy: vzdané",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne sa na tomto zariadení nepodarilo spustiť, preto odteraz hrá Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne sa na tomto zariadení nepodarilo spustiť, preto odteraz hrá Sharakussonne Lite",
+ "やり直せる手がありません": "Žiadne ťahy na opakovanie",
+ "「もう一度置く」で置き直せます": "Skús to znova tlačidlom „Položiť znova“",
+ "やり直し中は使えません": "Počas opakovania nedostupné"
 }

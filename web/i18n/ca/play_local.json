@@ -67,5 +67,8 @@
  "この端末ではシャラクソンヌを使えません": "Sharakussonne no està disponible en aquest dispositiu",
  "もう終局しています": "La partida ja s’ha acabat",
  "あなた: 投了しました": "Tu: rendició",
- "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne no s’ha pogut executar en aquest dispositiu, així que a partir d’ara juga Sharakussonne Lite"
+ "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne no s’ha pogut executar en aquest dispositiu, així que a partir d’ara juga Sharakussonne Lite",
+ "やり直せる手がありません": "No hi ha jugades per repetir",
+ "「もう一度置く」で置き直せます": "Fes servir «Col·loca de nou» per tornar-ho a provar",
+ "やり直し中は使えません": "No disponible mentre repeteixes"
 }
