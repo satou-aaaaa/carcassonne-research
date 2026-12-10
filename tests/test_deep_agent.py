@@ -35,3 +35,81 @@ def test_moves_are_legal_in_python_state():
             assert plies > 60
     finally:
         agent.close()
+
+
+def _midgame(seed: int, plies: int) -> State:
+    st = State.new_game(seed)
+    rng = random.Random(seed)
+    for _ in range(plies):
+        st.apply(rng.choice(st.legal_moves()))
+    return st
+
+
+def test_analyze_lists_legal_options_by_visits():
+    """analyze（コツ集・人の手の採点に使う）: 候補は合法手で重複なく、訪問数の多い順、値は [-1, 1]。"""
+    agent = DeepAgent(sims=64, fake=True)
+    try:
+        st = _midgame(5, 12)
+        legal = {tuple(m) for m in st.legal_moves()}
+        opts = agent.analyze(st, seed=1)
+        assert len(opts) >= 2
+        assert all(tuple(o.move) in legal for o in opts)
+        assert len({tuple(o.move) for o in opts}) == len(opts)
+        visits = [o.visits for o in opts]
+        assert visits == sorted(visits, reverse=True) and sum(visits) > 0
+        assert all(-1.0 <= o.q <= 1.0 for o in opts)
+        # 同じ種と回数なら同じ結果（コツ集の作り直しで本文が揺れない）
+        again = agent.analyze(st, seed=1)
+        assert [(tuple(o.move), o.visits) for o in again] == [
+            (tuple(o.move), o.visits) for o in opts
+        ]
+    finally:
+        agent.close()
+
+
+def test_read_gives_win_rates_for_both_points():
+    """read（対戦ページの「読み」と同じ）: 網の価値が0なら、今の局面・直前の手の直後とも先手の勝率は 0.5。"""
+    agent = DeepAgent(sims=16, fake=True)
+    try:
+        res = agent.read(_midgame(7, 9))
+        assert res["now"] == pytest.approx(0.5) and res["after"] == pytest.approx(0.5)
+        # 1手も指していない局面には「直後」が無い
+        assert agent.read(State.new_game(7))["after"] is None
+    finally:
+        agent.close()
+
+
+def _broken(kind: str) -> State:
+    st = _midgame(2, 6)
+    x, y, ti, vi, piece = st.history[-1]
+    if kind == "short_deck":
+        st.deck = st.deck[:5]
+    elif kind == "far_cell":
+        st.history[-1] = (40, 40, ti, vi, piece)
+    elif kind == "wrong_tile":
+        st.history[-1] = (x, y, (ti + 1) % 24, 0, None)
+    elif kind == "bad_variant":
+        st.history[-1] = (x, y, ti, 9, None)
+    elif kind == "bad_piece":
+        st.history[-1] = (x, y, ti, vi, 30)
+    return st
+
+
+@pytest.mark.parametrize(
+    "kind", ["short_deck", "far_cell", "wrong_tile", "bad_variant", "bad_piece"]
+)
+def test_broken_position_is_refused_and_the_server_keeps_answering(kind: str):
+    """壊れた局面は RuntimeError になり（黙ってそれらしい手を返さない）、子プロセスは落ちずに次に答える。
+
+    WASM の局面は着手をそのまま置くので、以前は山札の枚数違いや置けないマスでも手を返していた（2026-12-10）。
+    """
+    agent = DeepAgent(sims=16, fake=True)
+    try:
+        with pytest.raises(RuntimeError):
+            agent.ask(_broken(kind))
+        with pytest.raises(RuntimeError):
+            agent.read(_broken(kind))
+        st = _midgame(2, 6)
+        assert tuple(agent.ask(st, sims=16)["move"]) in {tuple(m) for m in st.legal_moves()}
+    finally:
+        agent.close()
