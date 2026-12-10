@@ -68,6 +68,9 @@
  "もう終局しています": "Permainan sudah selesai",
  "あなた: 投了しました": "Anda: menyerah",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne tidak bisa berjalan di perangkat ini, jadi mulai sekarang Sharakussonne Lite yang bermain",
+ "やり直せる手がありません": "Tidak ada langkah untuk diulang",
+ "「もう一度置く」で置き直せます": "Pakai “Letakkan lagi” untuk mencoba lagi",
+ "やり直し中は使えません": "Tidak tersedia saat mengulang",
  "レッスンの手と違います": "Itu bukan langkah pelajaran",
  "レッスンの途中は戻せません": "Tidak bisa membatalkan selama pelajaran"
 }

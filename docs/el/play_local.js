@@ -955,6 +955,91 @@
     }
   }
 
+  // ---- 悪手の局面に再挑戦（docs/PLAY_DEEP.md「悪手のやり直し」） ----
+  // 終わった自分の対局で、悪手を置いた直前の局面を同じタイルで出し、置き直した手をAIが採点してから、おすすめを見せる。
+  // lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え（2026-12 satou が選択）。
+  // 答えを見る前に自分で考えさせるのがねらい。終局まで指した棋譜の、Άνθρωποςの手だけ（対局中の局面をAIに聞く使い方はできない）。
+  // items: [{ ply: 悪手の手数（1始まり）, loss: 元の手の損 }]。対局を進めない・このブラウザに残さない（saveLive しない）
+  const RETRY_MAX = 20;
+  class RetryGame extends LocalGame {
+    constructor(rec, items) {
+      const src = new ReplayGame(rec);  // 棋譜の形とルールの検査は再生と同じ
+      if (!src.complete) throw new Error("Δεν υπάρχουν κινήσεις για επανάληψη");
+      super(0, src.human_seat, src.level, "", false);
+      this.deck = src.deck;
+      this.src = src.plays;
+      const S = eng.newGame(this.deck), mover = [];
+      for (const m of this.src) { mover.push(S.sc[C.SC_PL]); eng.applyMove(S, m[0], m[1], m[2]); }
+      const seen = new Set();
+      this.items = (Array.isArray(items) ? items : []).map(it => ({ ply: Number(it && it.ply) | 0, loss: Number(it && it.loss) }))
+        .filter(it => it.ply >= 1 && it.ply <= this.src.length && mover[it.ply - 1] === this.human_seat && Number.isFinite(it.loss) && !seen.has(it.ply) && seen.add(it.ply))
+        .sort((a, b) => a.ply - b.ply).slice(0, RETRY_MAX);
+      if (!this.items.length) throw new Error("Δεν υπάρχουν κινήσεις για επανάληψη");
+      this.best = {};  // 手数 → 置き直した手の一番小さい損（何問直せたかの集計）
+      this.at = 0;
+      this.done = false;
+      this.setup();
+    }
+    item() { return this.items[this.at]; }
+    // 悪手の直前の局面に戻す（同じ山札なので、引くタイルも同じ）
+    setup() {
+      const ply = this.item().ply;
+      this.S = eng.newGame(this.deck);
+      this.history = []; this.meeples = []; this.events = []; this.end_meeples = []; this.mid = 0; this.last_ai = null;
+      for (let k = 0; k < ply - 1; k++) {
+        const [cell, g, piece] = this.src[k], who = this.S.sc[C.SC_PL];
+        this.play(cell, g, piece);
+        const [x, y] = C.xyOf(cell);
+        this.last_ai = who !== this.human_seat ? { x, y } : null;
+      }
+      this.last_coach = null;
+      this.result = null;
+    }
+    deepTarget() { return null; }
+    // ply 手目の前の局面を解析し、played の損を出す（再生の採点 ReplayGame.analyze と同じ解析）
+    async grade(played) {
+      const ply = this.history.length + 1;
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, played, seed: 7000 + ply });
+      const best = opts[0], mine = opts.find(o => o.cell === played[0] && o.g === played[1] && o.piece === played[2]);
+      return { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null, isBest: !!mine && mine === best };
+    }
+    async humanMove(x, y, v, piece) {
+      if (this.done || this.result) throw new Error("Πάτησε «Τοποθέτησε ξανά» για νέα δοκιμή");
+      const S = this.S, cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, p = piece === null ? -1 : piece;
+      if (!eng.legalMoves(S).some(m => m[0] === cell && m[1] === g && m[2] === p)) throw new Error("Μη έγκυρη κίνηση");
+      const it = this.item(), orig = this.src[it.ply - 1];
+      const same = orig[0] === cell && orig[1] === g && orig[2] === p;
+      const r = await this.grade([cell, g, p]);
+      // 元と同じ手は元の損のまま（解析のぶれで、同じ悪手が良い手と出ないように）。最善手そのものは損 0
+      const loss = same ? it.loss : r.isBest ? 0 : r.loss;
+      this.play(cell, g, p);
+      this.last_coach = { best: r.best, loss, ply: it.ply };
+      this.result = { loss, same, gave_up: false };
+      if (loss !== null && (this.best[it.ply] === undefined || loss < this.best[it.ply])) this.best[it.ply] = loss;
+    }
+    // 置かずに答えを見る（元の手の採点のおすすめを見せる）
+    async answer() {
+      if (this.done || this.result) return;
+      const it = this.item(), r = await this.grade(this.src[it.ply - 1]);
+      this.last_coach = { best: r.best, loss: it.loss, ply: it.ply };
+      this.result = { loss: null, same: false, gave_up: true };
+    }
+    again() { if (!this.done) this.setup(); }
+    next() {
+      if (this.done) return;
+      if (this.at + 1 < this.items.length) { this.at++; this.setup(); } else { this.done = true; this.result = this.result || { loss: null, same: false, gave_up: true }; }
+    }
+    view() {
+      const v = super.view(), it = this.item(), shown = !!(this.result || this.done);
+      if (shown) { v.placements = []; v.current = null; }
+      v.player = this.human_seat;  // 置いたあとも手番の札は自分のまま（AIの番にはしない）
+      v.next = null; v.record = null; v.review = null; v.can_undo = false; v.hint = null;
+      const fixed = Object.values(this.best).filter(l => l < 5).length;
+      v.retry = { ply: it.ply, n: this.at + 1, total: this.items.length, orig_loss: it.loss, result: this.result, done: this.done, fixed, tried: Object.keys(this.best).length };
+      return v;
+    }
+  }
+
   // ---- 対局の入力（BGA や盤で遊んだ対局を一手ずつ並べ、AIに聞く。docs/PLAY_DEEP.md「対局の入力」） ----
   // 両方の手をΆνθρωποςが置く。手番ごとに、そのとき引いたタイルを残りのタイルから選ぶ（選んだ順に山札の頭へ並べる）。
   // AIは山札の並びを見ず残りの枚数だけで読むので、選ばれていない残りの並びはAIの答えに影響しない。
@@ -1239,6 +1324,7 @@
 
   // ---- web/play.html からの問い合わせ（scripts/play_human.py の API と同じ形） ----
   let game = null, live = null, editBack = null;  // live: 再生を開く前の対局（再生を終えたら戻す）、editBack: 振り返りを開く前の入力
+  let retryBack = null;  // 悪手のやり直しを始める前の画面（終局した対局か再生）。やり直しを終えると戻る
   root.COACH_BY = byText;  // 再生の採点の説明（web/play.html の replayNote）も同じ言い方にする
   root.LOCAL_API = async function (path, body) {
     if (path === "/api/tiles") {
@@ -1276,7 +1362,7 @@
         level = fb.level; notes.push(fb.text);
       }
       if (net && level === body.level && !(await deepSupport())[net]) throw new Error("Η Sharakussonne δεν είναι διαθέσιμη σε αυτή τη συσκευή");
-      editBack = null;
+      editBack = null; retryBack = null;
       game = new LocalGame(Number(body.seed), Number(body.human_seat), level, String(body.name || "").slice(0, 40), !!body.coach, Array.isArray(body.deck) ? body.deck : null);
       for (const text of notes) game.events.push({ player: 1 - game.human_seat, text });
       await game.advanceAi();
@@ -1294,9 +1380,28 @@
       if (game instanceof LessonGame) game = null;
       return null;
     }
+    if (path === "/api/retry_start") {
+      const rg = new RetryGame(body.record, body.items);
+      if (!(game instanceof RetryGame)) retryBack = game;
+      game = rg;
+      return game.view();
+    }
+    if (path === "/api/retry_again" || path === "/api/retry_next" || path === "/api/retry_answer") {
+      if (!(game instanceof RetryGame)) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
+      const g = game;
+      if (path === "/api/retry_again") g.again();
+      else if (path === "/api/retry_next") g.next();
+      else await g.answer();
+      return g === game ? g.view() : null;
+    }
+    if (path === "/api/retry_close") {
+      if (game instanceof RetryGame) { game = retryBack; retryBack = null; }
+      return game ? game.view() : null;
+    }
     if (path === "/api/move") {
       if (!game) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
       const g = game;
+      if (g instanceof RetryGame) { await g.humanMove(Number(body.x), Number(body.y), Number(body.variant), body.piece === null || body.piece === undefined ? null : Number(body.piece)); return g === game ? g.view() : null; }
       try { await g.humanMove(Number(body.x), Number(body.y), Number(body.variant), body.piece === null || body.piece === undefined ? null : Number(body.piece)); }
       finally { saveLive(g); }
       return g.view();
@@ -1323,6 +1428,7 @@
     }
     if (path === "/api/replay") {
       const rg = new ReplayGame(body.record);
+      if (game instanceof RetryGame) { game = retryBack; retryBack = null; }  // やり直しの途中で再生を開いたら、やり直しの前の画面に戻してから
       // 再生リンクを開いてページを始めたときも、このブラウザに残した途中の対局を裏に取っておく（再生を終えると戻る）。
       // 入力中に「振り返る」で開いたときは、再生を終えると入力に戻る
       if (game instanceof EditGame) editBack = game;
@@ -1355,7 +1461,7 @@
       if (!game) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
       const g = game;
       try { await g.deepRead(); } catch (err) { /* やめた・失敗した: おすすめは元のまま */ }
-      if (g === game && !(g instanceof ReplayGame)) saveLive(g);
+      if (g === game && !(g instanceof ReplayGame) && !(g instanceof RetryGame)) saveLive(g);
       return g === game ? g.view() : null;
     }
     if (path === "/api/deep_stop") {
@@ -1363,13 +1469,14 @@
       return null;
     }
     if (path === "/api/resign") {
-      if (!game || game instanceof ReplayGame || game instanceof EditGame) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
+      if (!game || game instanceof ReplayGame || game instanceof EditGame || game instanceof RetryGame) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
       game.resign();
       saveLive(game);
       return game.view();
     }
     if (path === "/api/undo" || path === "/api/hint") {
       if (!game) throw new Error("Δεν υπάρχει παρτίδα σε εξέλιξη");
+      if (game instanceof RetryGame) throw new Error("Δεν είναι διαθέσιμο κατά την επανάληψη");
       if (path === "/api/undo") game.undo();
       else await game.requestHint();
       saveLive(game);  // 入力（EditGame）は自分で残す

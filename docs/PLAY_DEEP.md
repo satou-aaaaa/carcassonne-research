@@ -216,6 +216,22 @@ python scripts/build_pages.py
 - 対局中の理由は `deep_player.mjs` の `move` が返す候補手（`opts`）から作るので、計算は増えない。
 - 確かめ方: `tests/test_play_js.py` の `test_move_why_states_only_what_happened`（書いた点が実際の点と一致）。
 
+## 悪手のやり直し（悪手の局面に再挑戦）
+
+2026-12 satou が、将棋・チェス・囲碁のAIの画面の調べ（lichess の Learn from your mistakes、chess.com の Game Review の Retry、
+ぴよ将棋の「あの局面に再挑戦」、KaTrain の Teaching game）から選んだ。答えを見る前に自分で考え直すのがねらい。
+
+- 入口: 終局の振り返りと終局の窓の「✎ 悪手をやり直す（n問）」（初心者モードの採点で悪手＝約10点以上の損の手）、
+  再生の「✎ やり直す」（採点が済んだ人の悪手。AI同士・終局していない棋譜は出さない）。
+- 1問ずつ、悪手を置いた直前の局面を同じタイルで出す。置く前はおすすめ・勝率・ヒントを出さない。
+  置くと、その局面をAIが解析して損を出し（再生の採点 `ReplayGame.analyze` と同じ解析）、おすすめを紫の点線で見せる。
+  元と同じ手は元の損のまま（解析のぶれで同じ悪手が良い手と出ないように）、おすすめそのものは損 0。
+  「答えを見る」は置かずにおすすめだけ、「もう一度置く」で同じ局面に戻る。最後に「n問中k問を直せました（損が約5点未満）」。
+- 仕組み: `web/play_local.js` の `RetryGame`（`/api/retry_start`・`retry_again`・`retry_answer`・`retry_next`・`retry_close`、置く手は `/api/move`）。
+  対局を進めず、このブラウザに残さない（`saveLive` しない）。終わると、やり直す前の画面（終局した対局か再生）に戻る。
+- カンニング対策: 終局まで指した棋譜の人の手だけ。対局中の局面を入れてAIに聞く使い方はできない（「対局の入力」を公開しない方針と同じ）。
+- 確かめ方: `tests/test_play_js.py` の `test_retry_blunder_grades_new_move_then_shows_answer`、`scripts/ui_check.mjs` の `exerciseRetry`（スマホ・PC）。
+
 ## 対局の入力（BGA や盤で遊んだ対局を並べ直す）
 
 2026-12 satou「BGA の対戦履歴を AI で判定する振り返り機能」の調べで、BGA の利用規約は BGA 以外の道具での

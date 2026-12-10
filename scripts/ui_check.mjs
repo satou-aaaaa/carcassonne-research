@@ -570,6 +570,74 @@ async function exerciseResign(browser, base, file, isMobile, shotDir = null) {
   return problems;
 }
 
+// 悪手のやり直し（振り返り・再生の「悪手をやり直す」。lichess の Learn from your mistakes と同じ考え、2026-12 satou が選択）:
+// 終局した対局の自分の手2つを「悪手」としてやり直し、欄が盤と同じ画面に見えるか・置く前に答え（おすすめ）や勝率・ヒントを出さないか・
+// 置くと採点とおすすめが出るか・もう一度/答えを見る/次の問題/終わるが動くか・終わると終局の画面に戻り終局の窓が勝手に開かないか
+async function exerciseRetry(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  await page.evaluate(() => { $("fSeed").value = "3"; $("fLevel").value = "greedy"; $("fCoach").checked = false; });
+  await page.locator("#dlg button.primary").click();
+  for (let k = 0; ; k++) {
+    await page.waitForFunction(() => G && G.board && !busy && (G.over || myTurn()), null, { timeout: 60000 });
+    if (await page.evaluate(() => G.over)) break;
+    await page.evaluate((k) => { const ps = G.placements, p = ps[(k * 7) % ps.length]; sendMove(p.x, p.y, p.v, null); }, k);
+  }
+  await page.waitForTimeout(900);
+  await page.evaluate(() => { if ($("endDlg").open) $("endDlg").close(); });
+  const tag = isMobile ? "mobile" : "pc", shot = (n) => shotDir ? page.screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_retry_${n}_${tag}.png`) }) : null;
+  await page.evaluate(() => { const h = G.human_seat; retryStart(G.record, [{ ply: 10 + (h === 0 ? 1 : 2), loss: 14 }, { ply: 30 + (h === 0 ? 1 : 2), loss: 11 }]); });
+  try { await page.waitForFunction(() => G && G.retry && !busy, null, { timeout: 30000 }); }
+  catch { problems.push("「悪手をやり直す」を押してもやり直しが始まらない"); await ctx.close(); return problems; }
+  await page.waitForTimeout(300);
+  const st = await page.evaluate(() => {
+    const vis = (id) => { const e = $(id); if (!e || !e.getClientRects().length) return false; const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; };
+    return { bar: vis("retryBar"), msg: $("rtMsg").textContent, board: vis("board"), tile: !$("curBox").hidden, best: !!G.last_coach, read: !$("readSec").hidden,
+      hint: $("btnHint").disabled, resign: $("btnResign").hidden, places: G.placements.length, tag: $("turnTag").textContent,
+      low: matchMedia("(pointer: coarse), (max-width: 760px)").matches ? ["rtAnswer", "rtNext", "rtClose"].filter((id) => $(id).getBoundingClientRect().height < 44) : [] };
+  });
+  if (!st.bar) problems.push("やり直しの欄が盤と同じ画面に見えない（スクロールが要る）");
+  if (!st.msg) problems.push("やり直しの欄に問題の説明が無い");
+  if (!st.tile || !st.places) problems.push("やり直しで引いたタイルが出ない、または置けるマスが無い");
+  if (st.best) problems.push("置く前にAIのおすすめ（答え）が出ている");
+  if (st.read) problems.push("やり直し中に勝率の欄が出ている（答えの手がかりになる）");
+  if (!st.hint) problems.push("やり直し中に「ヒント」が押せる（答えが見えてしまう）");
+  if (!st.resign) problems.push("やり直し中に「投了」が出ている");
+  if (st.low.length) problems.push(`やり直しのボタンが低い（${st.low.join(", ")}、44px 未満）`);
+  await shot("start");
+  await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+  try { await page.waitForFunction(() => G && G.retry && G.retry.result && !busy, null, { timeout: 60000 }); }
+  catch { problems.push("やり直しで置いても採点が出ない"); await ctx.close(); return problems; }
+  const af = await page.evaluate(() => ({ best: !!(G.last_coach && G.last_coach.best), again: !$("rtAgain").hidden, answer: $("rtAnswer").hidden, msg: $("rtMsg").textContent }));
+  if (!af.best) problems.push("置いたあとにAIのおすすめが出ない");
+  if (!af.again || !af.answer) problems.push("置いたあとに「もう一度置く」が出ない、または「答えを見る」が残る");
+  await shot("graded");
+  await page.locator("#rtAgain").click();
+  await page.waitForFunction(() => G.retry && !G.retry.result && !busy, null, { timeout: 10000 }).catch(() => problems.push("「もう一度置く」で置く前の局面に戻らない"));
+  await page.locator("#rtAnswer").click();
+  await page.waitForFunction(() => G.retry && G.retry.result && G.retry.result.gave_up && !busy, null, { timeout: 60000 }).catch(() => problems.push("「答えを見る」でおすすめが出ない"));
+  await page.locator("#rtNext").click();
+  await page.waitForFunction(() => G.retry && G.retry.n === 2 && !busy, null, { timeout: 10000 }).catch(() => problems.push("「次の問題」で2問目に進まない"));
+  await page.locator("#rtNext").click();
+  await page.waitForFunction(() => G.retry && G.retry.done && !busy, null, { timeout: 10000 }).catch(() => problems.push("最後の問題のあと「結果を見る」で終わりにならない"));
+  await shot("done");
+  await page.locator("#rtClose").click();
+  await page.waitForFunction(() => G && !G.retry && !busy, null, { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(900);
+  const back = await page.evaluate(() => ({ over: !!(G && G.over), bar: !$("retryBar").hidden, dlg: $("endDlg").open }));
+  if (!back.over || back.bar) problems.push("やり直しを終えても終局の画面に戻らない");
+  if (back.dlg) problems.push("やり直しを終えると終局の窓が勝手に開く");
+  await ctx.close();
+  return problems;
+}
+
 // 入門レッスン（play.html#lesson、2026-12 satou が他のゲームの調査から選んだ）を最後まで遊んで確かめる。
 // 確かめること: 説明の欄が盤の置くマスを隠さない・違う向きで確定すると注意が出て置かれない・
 // 5手で 7対0 になる・終わると #lesson が消えて「このまま続ける」で普通の対局に戻る・途中は戻せない。
@@ -1488,6 +1556,12 @@ async function main() {
           console.log(`${po.length ? "✗" : "✓"} ${file} 欄の並べ替え [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of po) console.log(`    ✗ ${e}`);
           failed += po.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const rt = await crashRetry("Retry", () => exerciseRetry(browser, base, file, m, shotDir));
+          console.log(`${rt.length ? "✗" : "✓"} ${file} 悪手のやり直し [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of rt) console.log(`    ✗ ${e}`);
+          failed += rt.length ? 1 : 0;
         }
         const end = await crashRetry("EndGame", () => exerciseEndGame(browser, base, file, shotDir));
         console.log(`${end.length ? "✗" : "✓"} ${file} 終局の振り返り [スマホ 390px]`);

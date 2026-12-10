@@ -68,6 +68,9 @@
  "もう終局しています": "Partida s-a încheiat deja",
  "あなた: 投了しました": "Tu: abandon",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne nu a putut rula pe acest dispozitiv, așa că de acum joacă Sharakussonne Lite",
+ "やり直せる手がありません": "Nu există mutări de reîncercat",
+ "「もう一度置く」で置き直せます": "Folosește „Plasează din nou” pentru a reîncerca",
+ "やり直し中は使えません": "Indisponibil în timpul reîncercării",
  "レッスンの手と違います": "Nu este mutarea din lecție",
  "レッスンの途中は戻せません": "În timpul lecției nu poți anula mutări"
 }

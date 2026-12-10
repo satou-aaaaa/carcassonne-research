@@ -68,6 +68,9 @@
  "もう終局しています": "De partij is al afgelopen",
  "あなた: 投了しました": "Jij: opgegeven",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kon niet op dit apparaat draaien, dus vanaf nu speelt Sharakussonne Lite",
+ "やり直せる手がありません": "Geen zetten om opnieuw te proberen",
+ "「もう一度置く」で置き直せます": "Gebruik ‘Opnieuw leggen’ om het nog eens te proberen",
+ "やり直し中は使えません": "Niet beschikbaar tijdens het opnieuw proberen",
  "レッスンの手と違います": "Dat is niet de zet van de les",
  "レッスンの途中は戻せません": "Tijdens de les kun je niets ongedaan maken"
 }

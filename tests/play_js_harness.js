@@ -203,6 +203,52 @@ if (args.cmd === "games") {
       record: r.record, errs, reopened: { over: reopened.over, resigned: reopened.resigned, moves: reopened.record && reopened.record.moves.length },
       replay: { over: rp.over, resigned: rp.replay.resigned, ply: rp.replay.ply, total: rp.replay.total } }));
   })();
+} else if (args.cmd === "retry") {
+  // 悪手のやり直し（LOCAL_API の /api/retry_*）: 初心者モードで終局まで指し、自分の手 2 つを「悪手」としてやり直す。
+  // 元と同じ手・答え（おすすめ）の手・次の問題・終わる・やめる（終局の画面に戻る）と、やり直し中に使えない操作を返す
+  const vm = require("vm"), fs = require("fs");
+  const store = {};
+  const localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout, localStorage };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  const sum = v => ({ n: v.retry && v.retry.n, total: v.retry && v.retry.total, ply: v.retry && v.retry.ply, result: v.retry && v.retry.result, done: v.retry && v.retry.done,
+    fixed: v.retry && v.retry.fixed, board: v.board.length, placements: v.placements.length, current: v.current, player: v.player, over: v.over,
+    best: v.last_coach && v.last_coach.best, loss: v.last_coach && v.last_coach.loss });
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: args.seed, human_seat: args.seat, level: "greedy", name: "", coach: true });
+    let k = 0;
+    while (!v.over) {
+      const p = v.placements[(k * 7) % v.placements.length];
+      v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: null });
+      k++;
+    }
+    const rec = v.record, picks = v.review.filter(r => r.loss !== null).slice(3, 5).map(r => ({ ply: r.ply, loss: r.loss }));
+    const errs = {};
+    try { await LOCAL_API("/api/retry_start", { record: rec, items: [{ ply: rec.human_seat === 0 ? 2 : 1, loss: 12 }] }); } catch (e) { errs.aiPly = e.message; }
+    const out = { picks, start: sum(await LOCAL_API("/api/retry_start", { record: rec, items: picks.concat([picks[0]]) })) };
+    const orig = rec.moves[picks[0].ply - 1];
+    out.same = sum(await LOCAL_API("/api/move", { x: orig[0], y: orig[1], variant: orig[2], piece: orig[3] }));
+    try { await LOCAL_API("/api/move", { x: orig[0], y: orig[1], variant: orig[2], piece: orig[3] }); } catch (e) { errs.twice = e.message; }
+    out.again = sum(await LOCAL_API("/api/retry_again", {}));
+    out.answer = sum(await LOCAL_API("/api/retry_answer", {}));
+    const b = out.answer.best;
+    await LOCAL_API("/api/retry_again", {});
+    out.bestMove = sum(await LOCAL_API("/api/move", { x: b.x, y: b.y, variant: b.v, piece: b.piece }));
+    for (const [name, pth] of [["undo", "/api/undo"], ["hint", "/api/hint"], ["resign", "/api/resign"]]) {
+      try { await LOCAL_API(pth, {}); } catch (e) { errs[name] = e.message; }
+    }
+    out.next = sum(await LOCAL_API("/api/retry_next", {}));
+    out.done = sum(await LOCAL_API("/api/retry_next", {}));
+    const back = await LOCAL_API("/api/retry_close", {});
+    out.back = { over: back.over, retry: back.retry || null, same: JSON.stringify(back.record) === JSON.stringify(rec) };
+    out.saved = JSON.parse(store.cc_live_game || "null");
+    out.saved = out.saved && { moves: out.saved.moves.length };
+    out.errs = errs;
+    out.recMoves = rec.moves.length;
+    console.log(JSON.stringify(out));
+  })();
 } else if (args.cmd === "predraw") {
   // predraw: やさしいAIと終局まで指し、自分の手の直後（AIの番）の view.next と、AIの手のあとに配られた自分のタイルを集める
   const vm = require("vm"), fs = require("fs");

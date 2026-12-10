@@ -68,6 +68,9 @@
  "もう終局しています": "Spillet er allerede over",
  "あなた: 投了しました": "Du: ga opp",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne kunne ikke kjøre på denne enheten, så Sharakussonne Lite spiller herfra",
+ "やり直せる手がありません": "Ingen trekk å prøve på nytt",
+ "「もう一度置く」で置き直せます": "Bruk «Legg igjen» for å prøve igjen",
+ "やり直し中は使えません": "Ikke tilgjengelig under nytt forsøk",
  "レッスンの手と違います": "Det er ikke leksjonens trekk",
  "レッスンの途中は戻せません": "Du kan ikke angre under leksjonen"
 }

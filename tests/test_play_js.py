@@ -426,3 +426,29 @@ def test_resign_keeps_record_until_resignation():
     norm = hg.normalize(rec)
     assert norm["resigned"] == 0 and norm["scores"] == rec["scores"]
     assert not hg.rec_human_won(norm)
+
+
+def test_retry_blunder_grades_new_move_then_shows_answer():
+    """悪手のやり直し（docs/play.html の振り返りの「悪手をやり直す」）: 終局した自分の対局で、
+    選んだ手の直前の局面（同じタイル）から置き直せる。元と同じ手は元の損のまま、おすすめの手は損 0、
+    「答えを見る」は置かずにおすすめだけ出す。AIの手はやり直せず、やり直し中は待った・ヒント・投了ができず、
+    終わると元の終局の画面に戻る（このブラウザに残した対局は書き換えない）。"""
+    got = run_js({"cmd": "retry", "seed": 5, "seat": 1})
+    p1, p2 = got["picks"]
+    st = got["start"]
+    assert (st["n"], st["total"], st["ply"]) == (1, 2, p1["ply"])  # 同じ手を2回渡しても1問
+    assert st["board"] == p1["ply"] and st["placements"] > 0 and st["result"] is None
+    assert st["best"] is None  # 置く前は答えを見せない
+    assert got["same"]["result"] == {"loss": p1["loss"], "same": True, "gave_up": False}
+    assert got["same"]["board"] == st["board"] + 1 and got["same"]["placements"] == 0
+    assert got["same"]["best"] is not None
+    assert got["again"]["board"] == st["board"] and got["again"]["result"] is None
+    ans = got["answer"]
+    assert ans["result"]["gave_up"] and ans["board"] == st["board"] and ans["best"]
+    assert got["bestMove"]["result"]["loss"] == 0
+    assert got["next"]["ply"] == p2["ply"] and got["next"]["n"] == 2
+    assert got["done"]["done"] and got["done"]["placements"] == 0
+    assert got["back"] == {"over": True, "retry": None, "same": True}
+    assert got["saved"] == {"moves": got["recMoves"]}
+    errs = got["errs"]
+    assert errs["aiPly"] and errs["twice"] and errs["undo"] and errs["hint"] and errs["resign"]

@@ -68,6 +68,9 @@
  "もう終局しています": "La partida ya ha terminado",
  "あなた: 投了しました": "Tú: te rendiste",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "Sharakussonne no pudo ejecutarse en este dispositivo, así que a partir de ahora juega Sharakussonne Lite",
+ "やり直せる手がありません": "No hay jugadas para repetir",
+ "「もう一度置く」で置き直せます": "Usa «Colocar de nuevo» para reintentar",
+ "やり直し中は使えません": "No disponible al repetir",
  "レッスンの手と違います": "Esa no es la jugada de la lección",
  "レッスンの途中は戻せません": "No se puede deshacer durante la lección"
 }

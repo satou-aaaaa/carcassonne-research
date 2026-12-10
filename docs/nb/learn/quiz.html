@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>Slik leser du AI-ens tall</summary>
     KI-ens vurdering er den endelige poengforskjellen (du − motstander) hvis du velger dette trekket, anslått med Monte Carlo-tresøket med evalueringsfunksjon i dette prosjektet (omtrent 60 000 simuleringer per stilling).
     Den går ut fra at rekkefølgen på de gjenværende brikkene er ukjent, så ekte partier går ikke alltid slik KI-en spår. Se på en forskjell på noen få poeng som «begge er bra».
     Svarene er kontrollert på nytt med den sterkeste KI-en på spillesiden, Sharakussonne (e9-h384-060000, tatt i bruk 2026-12-01), en dyplærings-KI som tenker i vinnersjanse i stedet for poeng; dens anslag vises for hvert alternativ. Den forventede poengforskjellen kommer fra vår tidligere søke-KI. Oppgaver der Sharakussonne velger et annet svar, er fjernet til de er gjennomgått.
      Vinnersjansene (og de endelige poengforskjellene) i sluttspilloppgavene er ikke KI-anslag: vi regnet gjennom alle måter de gjenværende brikkene kan trekkes på og alle trekk fra begge spillere til partiet er slutt (trekkrekkefølgen er ukjent, så hver gjenværende brikke regnes som like sannsynlig).
+    </details>
   </footer>
   <nav class="nextread" aria-label="Forrige og neste side"><a class="prev" href="ai_tips.html"><span class="k">Forrige</span><span class="t">Lærdom fra KI-en</span><span class="d">Hvordan den sterke KI-en spiller, kontrollert med tall.</span></a><a class="next" href="../play.html"><span class="k">Neste</span><span class="t">Spill mot KI</span><span class="d">Spill mot den sterke KI-en rett i nettleseren.</span></a></nav>
 <div class="support">Har nettstedet hjulpet deg, kan du støtte forfatteren.<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>Støtt på Ko-fi</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20nb" target="_blank" rel="noopener">Send tilbakemelding eller meld fra om feil (uten navn eller e-post; skjemaet er på japansk, men du kan skrive på hvilket som helst språk)</a><a class="terms" href="../terms.html">Vilkår og personvern</a></span></div>

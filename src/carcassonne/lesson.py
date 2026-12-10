@@ -49,7 +49,10 @@ def play_lesson(lesson: dict | None = None, ts: TileSet | None = None):
         mv = Move(m["x"], m["y"], m["v"], m["piece"])
         if mv not in st.legal_moves():
             raise ValueError(f"{i}手目: 置けない手 {mv}")
-        if m.get("kind") and ts.types[st.current].variants[m["v"]].pieces[m["piece"]].kind != m["kind"]:
+        if (
+            m.get("kind")
+            and ts.types[st.current].variants[m["v"]].pieces[m["piece"]].kind != m["kind"]
+        ):
             raise ValueError(f"{i}手目: ミープルの種類が {m['kind']} でない")
         before = st.projected_scores()
         st.apply(mv)
@@ -64,7 +67,10 @@ def lesson_data(ts: TileSet | None = None) -> dict:
     play_lesson(lesson, ts)  # 置けない手順は公開しない
     return {
         "deck": lesson_deck(lesson, ts),
-        "moves": [[m["x"], m["y"], m["v"], m["piece"], 1 if m["who"] == "human" else 0] for m in lesson["moves"]],
+        "moves": [
+            [m["x"], m["y"], m["v"], m["piece"], 1 if m["who"] == "human" else 0]
+            for m in lesson["moves"]
+        ],
         "level": lesson["after_level"],
         "seed": lesson["seed"],
     }

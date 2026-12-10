@@ -68,6 +68,9 @@
  "もう終局しています": "A játszma már véget ért",
  "あなた: 投了しました": "Te: feladtad",
  "この端末ではシャラクソンヌを動かせなかったので、ここからはシャラクソンヌLite が指します": "A Sharakussonne nem tudott futni ezen az eszközön, ezért innentől Sharakussonne Lite játszik",
+ "やり直せる手がありません": "Nincs újrapróbálható lépés",
+ "「もう一度置く」で置き直せます": "Próbáld újra a „Lerakás újra” gombbal",
+ "やり直し中は使えません": "Újrapróbálás közben nem érhető el",
  "レッスンの手と違います": "Ez nem a lecke lépése",
  "レッスンの途中は戻せません": "A lecke közben nem lehet visszavonni"
 }

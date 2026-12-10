@@ -103,6 +103,10 @@ kbd { font: 600 11px var(--body); border: 1px solid var(--line); border-radius: 
 .final { text-align: center; padding: 30px 10px; }
 .final .big { font-family: var(--display); font-size: 44px; }
 footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); max-width: 70ch; }
+footer details.aiNote > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+footer details.aiNote > summary::before { content: "▸"; } footer details.aiNote[open] > summary::before { content: "▾"; } footer details.aiNote > summary::-webkit-details-marker { display: none; }
+footer details.aiNote > summary { list-style: none; }
+footer details.aiNote[open] > summary { margin-bottom: 4px; }
 @media (prefers-reduced-motion: no-preference) { .opt { transition: border-color .15s; } }
 .lvl { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; padding: 0 7px; border-radius: 3px; margin-right: 6px; background: var(--line); color: var(--ink); }
 .lvl.easy { background: var(--accent); color: var(--accent-ink); }
@@ -203,10 +207,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <section class="card" id="card"></section>
   </main>
   <footer>
+    <details class="aiNote"><summary>AI 评估数值的看法</summary>
     AI的评估是本项目带评估函数的蒙特卡洛树搜索（每个局面约6万次模拟）估算的“选择这一步时最终的分差（你−对手）”。
     计算的前提是不知道剩余板块的顺序，所以实际对局未必会如AI所料。相差几分可以理解为“两步都不错”。
     答案已用对战页“最强”级别的 Sharakussonne（e9-h384-060000，2026-12-01 采用）重新验证。Sharakussonne 是按获胜可能性而非分差来思考的AI，因此每个选项也列出了它的评估值。预测分差是之前的搜索型AI估算的数值。Sharakussonne 选择了其他着法的题目，在复查之前暂时移除。
     终局篇的获胜概率（和终局分差）不是AI的估计，而是穷举剩余板块的所有抽取顺序和双方所有着法、算到终局得出的数值（由于不知道牌堆顺序，假定每块剩余板块出现的概率相同）。
+    </details>
   </footer>
   <nav class="nextread" aria-label="上一页与下一页"><a class="prev" href="ai_tips.html"><span class="k">上一页</span><span class="t">向AI学技巧</span><span class="d">用数据验证过的强AI下法技巧。</span></a><a class="next" href="../play.html"><span class="k">下一页</span><span class="t">与AI对战</span><span class="d">直接在浏览器里与强AI对战。</span></a></nav>
 <div class="support">如果本站对你有帮助，欢迎支持作者。<a class="kofi" href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>在 Ko-fi 上支持</a><span class="links"><a class="fb" href="https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url&amp;entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C&amp;entry.1094269478=site%20zh-Hans" target="_blank" rel="noopener">发送意见或报告问题（无需姓名和邮箱；表单为日文，但可用任何语言填写）</a><a class="terms" href="../terms.html">使用条款与数据</a></span></div>

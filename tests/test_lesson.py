@@ -36,7 +36,7 @@ def test_lesson_text_numbers_follow_the_engine():
     """説明文の「◯点」は、エンジンで検算した点と同じ数でなければならない。"""
     html = (ROOT / "web" / "play.html").read_text(encoding="utf-8")
     block = html[html.index("const LESSON = [") : html.index("];", html.index("const LESSON = ["))]
-    steps = re.findall(r"\{title:.*?(?=\{title:|\Z)", block, re.S)
+    steps = re.findall(r"\{title:.*?(?=\{title:|\Z)", block, re.DOTALL)
     human = [m for m in load_lesson()["moves"] if m["who"] == "human"]
     assert len(steps) == len(human) == 5
     want = [4, 2, 3, 4, 3]  # 都市の完成・道の見込み・道の完成・修道院の見込み・草原の見込み
