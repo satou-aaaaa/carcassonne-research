@@ -132,6 +132,8 @@ function inspect(isMobile) {
   const visible = (el) => {
     const r = el.getBoundingClientRect();
     const cs = getComputedStyle(el);
+    // 閉じた <details> の中身（言語メニューなど）は Chrome では大きさを持つことがあるので checkVisibility で除く
+    if (el.checkVisibility && !el.checkVisibility()) return false;
     return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none";
   };
 

@@ -51,6 +51,8 @@ nav.site .sub a:hover, nav.site .sub a:focus-visible { color: var(--ink); border
 nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--field); border-color: var(--field); }
 @media (pointer: coarse) { nav.site a { min-height: 44px; display: inline-flex; align-items: center; } }
 @media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
+/* スマホ幅では言語メニューのボタンを 🌐▾ だけにして、上のナビを1段に収める（言語名は aria-label とメニューの中に出る） */
+@media (max-width: 480px) { nav.site details.langs .ln { display: none; } nav.site details.langs > summary { padding-inline: 10px; } }
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }

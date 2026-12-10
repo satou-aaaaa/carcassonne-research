@@ -172,6 +172,7 @@
   details { font-size:12.5px; color:var(--muted); }
   #aboutAi { font-size:12.5px; color:var(--ink); } #aboutAi summary { cursor:pointer; color:var(--coach); } #aboutAi p { margin:4px 0; }
   /* シャラクソンヌと シャラクソンヌLite を見分けるアイコン（強さの選択・AIの名前・おすすめの手・AIの紹介） */
+  .lvDesc { display:block; margin:2px 0 6px; color:var(--muted); font-size:12.5px; line-height:1.45; }
   .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:50%; margin-inline-end:4px; }
   /* プレイヤー欄のアイコン（名前・得点の横。引いたタイルは欄の反対側の端に出るので重ならない大きさ） */
   .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
@@ -863,7 +864,7 @@
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> 今の対局と同じ山札で、席を入れ替えて再戦する</label>
     <label>席</label>
     <select id="fSeat"><option value="0">先手（赤）</option><option value="1">後手（青）</option></select>
-    <label>AIの強さ<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel"></select>
+    <label>AIの強さ<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
     <label class="chk"><input type="checkbox" id="fCoach" checked> 初心者モード: 自分の手のあとに、AIならどこに置いたかと何点損したかを表示する</label>
     <label class="chk"><input type="checkbox" id="fPre" checked> 先引き: 自分の手を確定したらすぐ、次の自分のタイルを見る（AIの番の間に考えられます）</label>
     <details>
@@ -1925,6 +1926,7 @@ function setAiIcon(img, ai) {
 // 強さの選択の横: シャラクソンヌか Lite を選んでいるときだけ（ほかの強さの絵はプレイヤー欄だけ。開いたときに読み込むファイルを増やさない。docs/PERF.md）
 function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
+  $("fLevelDesc").textContent = levelDesc($("fLevel").value);
 }
 // 投了: 確認してから、この対局をAIの勝ちで終える（ここまでの棋譜は残り、終局と同じく振り返り・再生・提供に使える）
 const resignDlg = $("resignDlg");
@@ -2955,7 +2957,7 @@ $("newForm").addEventListener("submit", () => {
   start(lastForm);
 });
 // 終局の欄の「次の対局」: 選んだ席・強さ・初心者モードで、新しい山札から始める（窓の設定にも同じ値を入れる）
-function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; }
+function nextToForm() { $("fSeat").value = $("nSeat").value; $("fLevel").value = $("nLevel").value; $("fCoach").checked = $("nCoach").checked; syncLevelIcons(); }
 $("nextBox").addEventListener("submit", e => {
   e.preventDefault(); nextToForm(); endDlg.close();
   $("fSeed").value = Math.floor(Math.random()*1e6); $("fSame").checked = false; recDeck = null;  // 新しい山札で
@@ -3023,6 +3025,8 @@ function aiName(level) {
 }
 // 強さの名前の短い形（「最強（…）」の括弧の中を省く）
 function levelShort(k) { return String(LEVELS[k] || k).split(/[\uFF08(]/)[0].trim(); }
+// 強さの説明（名前のあとの括弧の中）。選択肢は名前だけにして、説明は選んだものだけ下に出す（長い説明が選択肢で切れないように）
+function levelDesc(k) { const v = String(LEVELS[k] || ""), i = v.search(/[\uFF08(]/); return i < 0 ? "" : v.slice(i + 1).replace(/[\uFF09)]\s*$/, "").trim(); }
 function showRecent() {
   const list = recentGames(), box = $("recList");
   box.innerHTML = "";
@@ -3279,7 +3283,7 @@ $("rpDeck").onclick = () => {
   $("btnNew").click();
   $("fSeat").value = String(replayRec.human_seat === 1 ? 1 : 0);
   const lv = $("fLevel").querySelector(`option[value="${replayRec.level}"]`);
-  if (lv && !lv.disabled) $("fLevel").value = replayRec.level;
+  if (lv && !lv.disabled) { $("fLevel").value = replayRec.level; syncLevelIcons(); }
 };
 $("rpClose").onclick = async () => {
   rpStop(); clearHash(); replayRec = null; liveKept = false; const st = await api("/api/replay_close");
@@ -3336,7 +3340,7 @@ async function init() {
   // AIの紹介（畳んだ欄）の絵は、開いたときに読む（初めの読み込みのファイルを増やさない。docs/PERF.md）
   for (const im of document.querySelectorAll("img[data-ai]")) { im.loading = "lazy"; setAiIcon(im, im.dataset.ai); }
   const off = lib.unavailable || {};  // この端末では選べない強さ（理由を選択肢に添える）
-  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = v + (off[k] || ""); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
+  for (const [k, v] of Object.entries(LEVELS)) { const o = document.createElement("option"); o.value = k; o.textContent = levelShort(k) + (off[k] || ""); o.title = levelDesc(k); o.disabled = !!off[k]; $("fLevel").appendChild(o); $("nLevel").appendChild(o.cloneNode(true)); }
   // 初めての人向けに「やさしい」と初心者モードを既定にする（前回の選択があればそれ）
   const lv = store.get("cc_level");
   // 前回「最強」（シャラクソンヌ）を選んでいて、この端末では動かせないとき（スマホ・WebGPU なし）は「とても強い」（Lite）にする
