@@ -55,9 +55,9 @@ canvas#board { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 100%
 .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 h2 { font-family: var(--display); font-weight: 400; font-size: 21px; margin: 0; line-height: 1.4; text-wrap: balance; }
 .prompt { margin: 0; }
-.situ { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: center; }
+.situ { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; }
 .situ canvas { width: 76px; height: 76px; border-radius: 6px; display: block; }
-.who { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+.who { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12.5px; color: var(--muted); line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
 .who b { display: block; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .who.me { border-left: 5px solid var(--me); } .who.op { border-left: 5px solid var(--op); }
 .opts { display: grid; gap: 8px; }
