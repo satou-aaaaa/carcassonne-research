@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個انسانの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a2497eb0"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"15e7f745"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="اپنی پچھلی چال اور اے آئی کا جواب واپس لیں">واپس</button>
   </span><button type="button" id="btnRematchBar" hidden title="ٹائلوں کی وہی ترتیب: اے آئی کے ساتھ پہلا اور دوسرا کھلاڑی بدلیں اور دوبارہ کھیلیں"><span aria-hidden="true">🔁</span> دوبارہ مقابلہ، وہی ٹائلیں، نشستیں بدل کر</button><button type="button" id="btnEndOpen" class="primary" hidden>نتیجہ اور اگلا کھیل</button></div>
   <div id="evalBar" hidden title="Sharakussonne کے مطابق جیتنے کا امکان (بائیں: آپ، دائیں: اے آئی)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>جامنی نقطہ دار خانہ AI کی تجویز کردہ جگہ دکھاتا ہے</small></span><button type="button" id="badClose" aria-label="بند کریں" title="بند کریں">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>جامنی نقطہ دار لکیر اے آئی کی بہترین چال ہے</small></span><button type="button" id="badClose" aria-label="بند کریں" title="بند کریں">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="ابتدائی سبق" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="چالیں خود بخود آگے بڑھائیں (Space)">⏵ خودکار</button><button type="button" id="rpBad" hidden title="اگلی بڑی غلطی پر جائیں">⚠ اگلی بڑی غلطی</button><button type="button" id="rpRetry" hidden>✎ دوبارہ</button><input id="rpRange" type="range" min="0" value="0" aria-label="کون سی چال دکھائیں"></div>
     <div id="rpGraphBox"><div class="cap">صورتِ حال: انسان کے لیے متوقع فرق (اگر کھیل ابھی ختم ہو)۔ اس چال پر جانے کے لیے دبائیں</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="صورتِ حال کا چارٹ"></svg><span class="lead up" id="rpLeadUp">▲ انسان آگے</span><span class="lead dn" id="rpLeadDn">▼ اے آئی آگے</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> ہر چال پر اے آئی کی جانچ دکھائیں (اے آئی کہاں کھیلتی اور کتنے پوائنٹس ضائع ہوئے)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> اے آئی ہر چال جانچتی ہے (بہترین چال کے مقابلے میں کتنے پوائنٹس کا نقصان)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="اے آئی ہر چال کو جانچتی ہے اور دکھاتی ہے کہ پہلے کھلاڑی کی برتری، دونوں طرف کی غلطیوں اور ٹائل کھینچنے کی قسمت نے پوائنٹس کا فرق کتنا بدلا (فون پر 1 سے 2 منٹ)">ایسا کیوں ہوا؟</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>اے آئی کی تجاویز اور وضاحت</b><button type="button" class="mvUp" aria-label="اوپر" title="اوپر">↑</button><button type="button" class="mvDn" aria-label="نیچے" title="نیچے">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>اے آئی کی جانچ</b><button type="button" class="mvUp" aria-label="اوپر" title="اوپر">↑</button><button type="button" class="mvDn" aria-label="نیچے" title="نیچے">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「مزید گہرائی سے پڑھیں」: Sharakussonne Lite が読み直しなしで出したتجویز کردہを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「مزید گہرائی سے پڑھیں」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">مزید گہرائی سے پڑھیں</button><button type="button" id="btnDeepStop" hidden>منسوخ</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="سائٹ کے صفحات"><a href="./">← کارکاسون کا تعارف</a><a href="learn/">کورس</a><a href="research/">تحقیق</a><a href="research/games.html">سب کے کھیل</a><details class="langs lang"><summary aria-label="زبان: اردو"><span aria-hidden="true">🌐</span><span class="ln">اردو</span></summary><div class="langmenu" role="group" aria-label="زبان"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="play.html" hreflang="ur" lang="ur" data-lang="ur" aria-current="true" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>اے آئی آپ کے براؤزر کے اندر سوچتی ہے۔<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi پر اس سائٹ کی مدد کریں</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;رائے بھیجیں یا خرابی کی اطلاع دیں (نام یا ای میل کی ضرورت نہیں؛ فارم جاپانی میں ہے، لیکن آپ کسی بھی زبان میں لکھ سکتے ہیں)</a></div>
+    <div id="home" class="local-only"><nav aria-label="سائٹ کے صفحات"><a href="./">← کارکاسون کا تعارف</a><a href="learn/">کورس</a><a href="research/">تحقیق</a><a href="research/games.html">سب کے کھیل</a><details class="langs lang"><summary aria-label="زبان: اردو"><span aria-hidden="true">🌐</span><span class="ln">اردو</span></summary><div class="langmenu" role="group" aria-label="زبان"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="play.html" hreflang="ur" lang="ur" data-lang="ur" aria-current="true" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi پر اس سائٹ کی مدد کریں</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;رائے بھیجیں یا خرابی کی اطلاع دیں</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うاعمالを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="ٹائلوں کی وہی ترتیب: اے آئی کے ساتھ پہلا اور دوسرا کھلاڑی بدلیں اور دوبارہ کھیلیں"><span aria-hidden="true">🔁</span> دوبارہ مقابلہ، وہی ٹائلیں، نشستیں بدل کر</button>
-      <p class="note">ٹائلوں کی وہی ترتیب، نشستیں بدل کر: قسمت کے بغیر اپنا موازنہ اے آئی سے کریں</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="چالیں دوبارہ ایک ایک کر کے دیکھیں">جائزہ</button><button type="button" id="endBoard">بورڈ دیکھیں</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">نیا کھیل</h3>
-    <p id="newWarn" role="alert" hidden>ایک کھیل جاری ہے۔ نیا شروع کرنے سے یہ ختم ہو جائے گا، اور آپ اسے بعد میں جاری نہیں رکھ سکیں گے۔</p>
-    <p class="lessonLink local-only">کارکاسون میں نئے ہیں؟ <a href="#lesson">ابتدائی سبق (5 چالیں، تقریباً 3 منٹ)</a> کھیلتے کھیلتے ٹائل رکھنا اور پوائنٹ گننا سکھاتا ہے۔</p>
+    <p id="newWarn" role="alert" hidden>موجودہ کھیل ختم ہو جائے گا۔</p>
+    <p class="lessonLink local-only">نئے ہیں؟ <a href="#lesson">ابتدائی سبق</a> آزمائیں (تقریباً 3 منٹ)</p>
     <label class="server-only">آپ کا نام (ریکارڈ کے لیے)</label><input class="server-only" id="fName" placeholder="مثلاً علی">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> دوبارہ دیکھے جانے والے کھیل کے اسی ڈھیر سے کھیلیں</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> موجودہ کھیل والا وہی ڈھیر، نشستیں بدل کر دوبارہ مقابلہ</label>
     <label>نشست</label>
     <select id="fSeat"><option value="0">پہلا (سرخ)</option><option value="1">دوسرا (نیلا)</option></select>
     <label>اے آئی کی طاقت<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> نوآموز موڈ: ہر چال کے بعد دکھائیں کہ اے آئی کہاں رکھتی اور آپ کے کتنے پوائنٹس ضائع ہوئے</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> پہلے سے کھینچنا: اپنی چال کی تصدیق کرتے ہی اپنی اگلی ٹائل دیکھیں (اے آئی کی باری میں سوچ سکتے ہیں)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> نوآموز موڈ (اے آئی ہر چال جانچتی ہے)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> پہلے سے کھینچنا (اے آئی کی باری میں اپنی اگلی ٹائل دیکھیں)</label>
     <details>
       <summary>اعلیٰ سیٹنگز</summary>
       <label>ٹائل ترتیب کا سیڈ (ایک ہی نمبر = ایک ہی ترتیب؛ جوڑی مقابلے نشستیں بدل کر دو کھیل کھیلتے ہیں)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=0adf1f5300"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=1815718e3e"></script>
+<script src="play_local.js?v=d68e2c792b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // تجویز کردہが今の手と同じマスなら、札は今の手の札（انسان）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "تجویز کردہ", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "بہترین چال", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // اسکورの浮き上がり・چالوں کا ریکارڈから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `ٹائل رکھنے کے لیے سبز خانہ دبائیں۔ کچھ اسکرین سے باہر ہیں: سبز تیر دبائیں` : `ٹائل فٹ ہونے والے خانے اسکرین سے باہر ہیں۔ وہاں جانے کے لیے سبز تیر دبائیں`) : "ٹائل رکھنے کے لیے سبز خانہ دبائیں (بعد میں گھما سکتے ہیں)";
+  const t = offMarks.length ? (vis ? `ٹائل رکھنے کے لیے سبز خانہ دبائیں۔ کچھ اسکرین سے باہر ہیں: سبز تیر دبائیں` : `ٹائل فٹ ہونے والے خانے اسکرین سے باہر ہیں۔ وہاں جانے کے لیے سبز تیر دبائیں`) : "ٹائل رکھنے کے لیے سبز خانہ دبائیں";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「پہلا (سرخ)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // انسان کی چالの良し悪し（lichess・chess.com のبڑی غلطیの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（انسانの番の読み）と、手の直後の勝率（次に引くタイルの全قسمで平均した after）を比べる
 const JUDGES = [{min: .15, name: "بڑی غلطی", color: "#c62828"}, {min: .08, name: "مشکوک", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのبڑی غلطی・مشکوک。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのبہترین چالより何点損したか）でのبڑی غلطی・مشکوک。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （متوقع فرق = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・چالیں・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のاشارہ: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のاشارہ: AIのبہترین چالを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("اے آئی سوچ رہی ہے… (اشارہ)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("اشارہ")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「اشارہ:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // اعمال欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のاشارہ（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `اشارہ: اے آئی اسے یوں رکھتی (${h.kind ? "میپل: " + h.kind + "" : "میپل نہیں"})۔ آپ اسے ایسے ہی تصدیق کر سکتے ہیں یا بدل سکتے ہیں۔`;
+      if (hinted) t = `اشارہ: اے آئی کی بہترین چال (${h.kind ? "میپل: " + h.kind + "" : "میپل نہیں"})۔ آپ اسے بدل سکتے ہیں۔`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "اس ٹائل پر میپل رکھنے کی کوئی جگہ نہیں۔" : "آپ کے ہاتھ میں کوئی میپل نہیں۔";
       else t = "ٹائل کی تصدیق کریں، پھر میپل کی جگہ چنیں۔";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("اشارہ") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("اشارہ") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // اے آئی کی چالの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "بورڈ پر دکھائیں"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("اشارہ")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `ری پلے: ${sideName(G.replay.resigned)} نے چال ${G.replay.ply} کے بعد ہار مان لی۔ واپس جانے کے لیے ◀` : `ری پلے: چال ${G.replay.ply} کے بعد۔ ایک ایک چال کے لیے ◀ ▶ استعمال کریں`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "بڑی غلطیاں دوبارہ" : "جامنی نقطہ دار خانہ AI کی تجویز کردہ جگہ دکھاتا ہے");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "بڑی غلطیاں دوبارہ" : "جامنی نقطہ دار لکیر اے آئی کی بہترین چال ہے");
     else if (pending && pending.stage === "meeple") setHint("جس دائرے پر میپل چاہیے اسے دبائیں۔ نہ رکھنا ہو تو “کوئی نہیں”");
     else if (pending) setHint(`گھمانے کے لیے ٹائل پر ٹیپ کریں۔ ٹھیک لگے تو «رکھنے کی تصدیق» پر ٹیپ کریں${keys}`);
     else setHint("اسی ٹائل سے بہتر جگہ تلاش کریں");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("اے آئی کی باری");
     else if (pending && pending.stage === "meeple") setHint("جس دائرے پر میپل چاہیے اسے دبائیں۔ نہ رکھنا ہو تو “کوئی نہیں”" + (TOUCH ? "" : " (Enter: کوئی نہیں، Esc: واپس)"));
     else if (pending) setHint(`گھمانے کے لیے ٹائل پر ٹیپ کریں۔ ٹھیک لگے تو «رکھنے کی تصدیق» پر ٹیپ کریں${keys}`);
-    else setHint("ٹائل رکھنے کے لیے سبز خانہ دبائیں (بعد میں گھما سکتے ہیں)");
+    else setHint("ٹائل رکھنے کے لیے سبز خانہ دبائیں");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `یہ تجویز صرف رہنمائی کے لیے ہے: کھیل کے آخر میں (ڈھیر میں 4–6 ٹائلیں) اسے دوبارہ نہیں پڑھا گیا۔ ”مزید گہرائی سے پڑھیں“ اسے دوبارہ پڑھتا ہے (اس ڈیوائس پر تقریباً ${sec} سیکنڈ؛ منسوخ کیا جا سکتا ہے)۔`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `اس بہترین چال میں آخر کا حساب دوبارہ نہیں کیا گیا (4–6 ٹائلیں باقی)۔ “مزید گہرائی سے پڑھیں” دوبارہ حساب کرتا ہے (تقریباً ${sec} سیکنڈ)۔`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、انسانは共通。AI同士のچالیںでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // کھیل ختمの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のکل・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのبہترین چالが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">مزید سیکھیں: <a href="learn/ai_tips.html">اے آئی سے سبق</a> · <a href="learn/quiz.html">اگلی چال کا کوئز</a> · <a href="learn/strategy.html">حکمتِ عملی گائیڈ</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>جائزہ</b><br>ہر چال اے آئی سے جانچنے کے لیے “یہ کھیل دوبارہ دیکھیں” استعمال کریں۔ نوآموز موڈ آن کر کے کھیلیں تو آپ کی سب سے مہنگی چالیں یہاں درج ہوں گی۔${more}</div>`;
+  if (!rv) return `<div class="review"><b>جائزہ</b><br>ہر چال پر اے آئی کی جانچ دیکھنے کے لیے “جائزہ” دبائیں۔ نوآموز موڈ میں کھیلیں تو آپ کی سب سے مہنگی چالیں یہاں آئیں گی۔${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>جائزہ</b><br>کوئی چال جانچی نہیں جا سکی۔${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>آپ کی مہنگی چالوں پر اے آئی نے اکثر “${tk}” چنا (${tn} چالیں)۔` : "";
-  return `<div class="review"><b>جائزہ</b> (اے آئی کا اندازہ)<br>جانچی گئی ${scored.length} چالوں میں سے ${good} تقریباً اے آئی کی بہترین جتنی اچھی تھیں۔ کل نقصان: تقریباً ${total} پوائنٹس۔${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">سب سے مہنگی چالیں (اس چال کے فوراً بعد کے بورڈ سے ری پلے کے لیے دبائیں)</div><ol>${items}</ol>` : `<br>کوئی بڑا نقصان نہیں۔`) + more + `</div>`;
+  return `<div class="review"><b>جائزہ</b><br>جانچی گئی ${scored.length} چالوں میں سے ${good} تقریباً اے آئی کی بہترین جتنی اچھی تھیں۔ کل نقصان: تقریباً ${total} پوائنٹس۔${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">سب سے مہنگی چالیں (وہاں جانے کے لیے دبائیں)</div><ol>${items}</ol>` : `<br>کوئی بڑا نقصان نہیں۔`) + more + `</div>`;
 }
 // ---- بڑی غلطیاں دوبارہ（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「بڑی غلطیاں دوبارہ」）。کھیل ختمまで指した自分の対局のبڑی غلطیを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `میپل: ${b.kind}` : "میپل نہیں") : "";
-  const ai = G.last_coach && G.last_coach.best ? `AI کی تجویز (جامنی نقطہ دار): ${put(G.last_coach.best)}۔` : "";
+  const ai = G.last_coach && G.last_coach.best ? `اے آئی کی بہترین چال (جامنی نقطہ دار): ${put(G.last_coach.best)}۔` : "";
   if (r.done) return { cls: "", text: `${r.total} میں سے ${r.fixed} درست کیں (نقصان تقریباً 5 پوائنٹ سے کم)۔` };
   const x = r.result;
   if (!x) return { cls: "", text: `چال ${r.ply} میں یہاں تقریباً ${orig} پوائنٹ کا نقصان ہوا۔ کیا بہتر جگہ ملے گی؟` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;رائے بھیجیں یا خرابی کی اطلاع دیں (نام یا ای میل کی ضرورت نہیں؛ فارم جاپانی میں ہے، لیکن آپ کسی بھی زبان میں لکھ سکتے ہیں)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;رائے بھیجیں یا خرابی کی اطلاع دیں</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でبھیجیں。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">یہ کھیل دوبارہ دیکھیں</button><button type="button" id="btnLinkThis">ری پلے لنک کاپی کریں</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">جائزہ</button><button type="button" id="btnLinkThis">ری پلے لنک کاپی کریں</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // ابتدائی سبقから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3318,7 +3319,7 @@ function replayNote(r) {
   if (!a) return now + (rpThinking ? "اے آئی اس چال کو پرکھ رہی ہے…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "پہلا، سرخ" : "دوسرا، نیلا") : a.human ? "انسان" : "AI", b = a.best;
   const put = b.kind ? `میپل: ${b.kind}` : "میپل نہیں";
-  const ai = `اے آئی جامنی نقطہ دار خانے میں رکھتی، ${put}`;
+  const ai = `بہترین چال: جامنی نقطہ دار (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `یہ چال (${who}): اے آئی نے اس پر تقریباً غور نہیں کیا؛ ${ai}۔` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個মানুষの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5a7ab2fe"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"d727ce2c"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="আপনার শেষ চাল আর AI-এর জবাব ফেরান">ফেরান</button>
   </span><button type="button" id="btnRematchBar" hidden title="টাইলের একই ক্রম: AI-এর সঙ্গে প্রথম ও দ্বিতীয় খেলোয়াড় বদলে আবার খেলুন"><span aria-hidden="true">🔁</span> আবার খেলা: একই টাইল, আসন বদল</button><button type="button" id="btnEndOpen" class="primary" hidden>ফলাফল ও পরের খেলা</button></div>
   <div id="evalBar" hidden title="Sharakussonne অনুযায়ী জেতার সম্ভাবনা (বাঁয়ে: আপনি, ডানে: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>বেগুনি ডটেড ঘরটি AI-এর সুপারিশ করা স্থাপন দেখায়</small></span><button type="button" id="badClose" aria-label="বন্ধ" title="বন্ধ">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>বেগুনি বিন্দু-দাগ হলো AI-এর সেরা চাল</small></span><button type="button" id="badClose" aria-label="বন্ধ" title="বন্ধ">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="শুরুর পাঠ" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="চালগুলো নিজে থেকে এগিয়ে চলুক (Space)">⏵ স্বয়ংক্রিয়</button><button type="button" id="rpBad" hidden title="পরের বড় ভুলে যান">⚠ পরের বড় ভুল</button><button type="button" id="rpRetry" hidden>✎ আবার</button><input id="rpRange" type="range" min="0" value="0" aria-label="কোন চাল দেখাবে"></div>
     <div id="rpGraphBox"><div class="cap">ভারসাম্য: মানুষের প্রত্যাশিত ব্যবধান (এখন খেলা শেষ হলে)। সেই চালে যেতে চাপুন</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="ভারসাম্যের চার্ট"></svg><span class="lead up" id="rpLeadUp">▲ মানুষ এগিয়ে</span><span class="lead dn" id="rpLeadDn">▼ AI এগিয়ে</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> প্রতিটি চালে AI-এর মূল্যায়ন দেখান (AI কোথায় খেলত আর কত পয়েন্ট হারানো হলো)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> AI প্রতিটি চাল মূল্যায়ন করে (সেরা চালের তুলনায় কত পয়েন্ট ক্ষতি)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="এআই প্রতিটি চাল মূল্যায়ন করে এবং দেখায় প্রথম খেলোয়াড়ের সুবিধা, দুই পক্ষের ভুল আর টাইল তোলার ভাগ্য পয়েন্টের ব্যবধান কতটা বদলেছে (ফোনে ১–২ মিনিট)">কেন এমন হলো?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI-এর পরামর্শ ও ব্যাখ্যা</b><button type="button" class="mvUp" aria-label="উপরে" title="উপরে">↑</button><button type="button" class="mvDn" aria-label="নিচে" title="নিচে">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI-এর মূল্যায়ন</b><button type="button" class="mvUp" aria-label="উপরে" title="উপরে">↑</button><button type="button" class="mvDn" aria-label="নিচে" title="নিচে">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「আরও গভীরভাবে পড়ুন」: Sharakussonne Lite が読み直しなしで出したপ্রস্তাবিতを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「আরও গভীরভাবে পড়ুন」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">আরও গভীরভাবে পড়ুন</button><button type="button" id="btnDeepStop" hidden>বাতিল</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="সাইটের পাতা"><a href="./">← কারকাসোন পরিচিতি</a><a href="learn/">কোর্স</a><a href="research/">গবেষণা</a><a href="research/games.html">সবার খেলা</a><details class="langs lang"><summary aria-label="ভাষা: বাংলা"><span aria-hidden="true">🌐</span><span class="ln">বাংলা</span></summary><div class="langmenu" role="group" aria-label="ভাষা"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="play.html" hreflang="bn" lang="bn" data-lang="bn" aria-current="true">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>AI আপনার ব্রাউজারের ভেতরেই ভাবে।<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi-তে এই সাইটকে সমর্থন করুন</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;মতামত পাঠান বা ত্রুটি জানান (নাম বা ইমেল লাগবে না; ফর্মটি জাপানি ভাষায়, তবে যেকোনো ভাষায় লিখতে পারেন)</a></div>
+    <div id="home" class="local-only"><nav aria-label="সাইটের পাতা"><a href="./">← কারকাসোন পরিচিতি</a><a href="learn/">কোর্স</a><a href="research/">গবেষণা</a><a href="research/games.html">সবার খেলা</a><details class="langs lang"><summary aria-label="ভাষা: বাংলা"><span aria-hidden="true">🌐</span><span class="ln">বাংলা</span></summary><div class="langmenu" role="group" aria-label="ভাষা"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="play.html" hreflang="bn" lang="bn" data-lang="bn" aria-current="true">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi-তে এই সাইটকে সমর্থন করুন</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;মতামত পাঠান বা বাগ রিপোর্ট করুন</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うকাজを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="টাইলের একই ক্রম: AI-এর সঙ্গে প্রথম ও দ্বিতীয় খেলোয়াড় বদলে আবার খেলুন"><span aria-hidden="true">🔁</span> আবার খেলা: একই টাইল, আসন বদল</button>
-      <p class="note">টাইলের একই ক্রম, আসন বদল: ভাগ্য ছাড়াই AI-এর সঙ্গে নিজেকে তুলনা করুন</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="চালগুলো আবার এক এক করে দেখুন">পর্যালোচনা</button><button type="button" id="endBoard">বোর্ড দেখুন</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">নতুন খেলা</h3>
-    <p id="newWarn" role="alert" hidden>একটি খেলা চলছে। নতুন খেলা শুরু করলে এটি শেষ হবে, পরে আর চালিয়ে যাওয়া যাবে না।</p>
-    <p class="lessonLink local-only">কারকাসোনে নতুন? <a href="#lesson">শুরুর পাঠ (5 চাল, প্রায় 3 মিনিট)</a> খেলতে খেলতে টাইল বসানো আর পয়েন্ট গোনা শেখায়।</p>
+    <p id="newWarn" role="alert" hidden>বর্তমান খেলাটি মুছে যাবে।</p>
+    <p class="lessonLink local-only">নতুন? <a href="#lesson">শুরুর পাঠ</a> চেষ্টা করুন (প্রায় ৩ মিনিট)</p>
     <label class="server-only">আপনার নাম (রেকর্ডের জন্য)</label><input class="server-only" id="fName" placeholder="যেমন রাহুল">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> যে খেলা আবার দেখা হচ্ছে তার একই স্তূপ দিয়ে খেলুন</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> চলতি খেলার একই স্তূপ, আসন বদলে আবার খেলা</label>
     <label>আসন</label>
     <select id="fSeat"><option value="0">প্রথম (লাল)</option><option value="1">দ্বিতীয় (নীল)</option></select>
     <label>AI-এর শক্তি<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> নতুনদের মোড: প্রতিটি চালের পরে দেখায় AI কোথায় বসাত আর আপনি কত পয়েন্ট হারালেন</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> আগে টানা: চাল নিশ্চিত করার সঙ্গে সঙ্গে নিজের পরের টাইল দেখুন (AI-এর পালার সময় ভাবতে পারবেন)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> নতুনদের মোড (AI প্রতিটি চাল মূল্যায়ন করে)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> আগে টানা (AI-এর পালার সময় নিজের পরের টাইল দেখুন)</label>
     <details>
       <summary>উন্নত সেটিংস</summary>
       <label>টাইলের ক্রমের সিড (একই সংখ্যা = একই টাইলের ক্রম; জোড়া খেলায় আসন বদলে দুটি খেলা হয়)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=83ae2afd81"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=857340c2de"></script>
+<script src="play_local.js?v=e1c8f00227"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // প্রস্তাবিতが今の手と同じマスなら、札は今の手の札（মানুষ）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "প্রস্তাবিত", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "সেরা চাল", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // পয়েন্টの浮き上がり・চালের তালিকাから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `টাইল বসাতে সবুজ ঘরে চাপুন। আরও ঘর পর্দার বাইরে আছে: সবুজ তীরে চাপুন` : `টাইল যেখানে বসে সেই ঘরগুলো পর্দার বাইরে। সেখানে যেতে সবুজ তীরে চাপুন`) : "টাইল বসাতে একটি সবুজ ঘরে চাপুন (পরে ঘোরাতে পারবেন)";
+  const t = offMarks.length ? (vis ? `টাইল বসাতে সবুজ ঘরে চাপুন। আরও ঘর পর্দার বাইরে আছে: সবুজ তীরে চাপুন` : `টাইল যেখানে বসে সেই ঘরগুলো পর্দার বাইরে। সেখানে যেতে সবুজ তীরে চাপুন`) : "টাইল বসাতে সবুজ ঘরে চাপুন";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「প্রথম (লাল)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // মানুষের চালの良し悪し（lichess・chess.com のবড় ভুলの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（মানুষの番の読み）と、手の直後の勝率（次に引くタイルの全ধরনで平均した after）を比べる
 const JUDGES = [{min: .15, name: "বড় ভুল", color: "#c62828"}, {min: .08, name: "সন্দেহজনক", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのবড় ভুল・সন্দেহজনক。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのসেরা চালより何点損したか）でのবড় ভুল・সন্দেহজনক。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （প্রত্যাশিত ব্যবধান = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・চাল・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のইঙ্গিত: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のইঙ্গিত: AIのসেরা চালを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("AI ভাবছে… (ইঙ্গিত)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("ইঙ্গিত")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「ইঙ্গিত:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // কাজ欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のইঙ্গিত（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `ইঙ্গিত: AI এভাবে বসাত (${h.kind ? "মিপল: " + h.kind + "" : "মিপল নেই"})। চাইলে এভাবেই নিশ্চিত করুন বা বদলান।`;
+      if (hinted) t = `ইঙ্গিত: AI-এর সেরা চাল (${h.kind ? "মিপল: " + h.kind + "" : "মিপল নেই"})। আপনি বদলাতে পারেন।`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "এই টাইলে মিপল বসানোর জায়গা নেই।" : "আপনার হাতে কোনো মিপল নেই।";
       else t = "টাইল নিশ্চিত করুন, তারপর মিপলের জায়গা বাছুন।";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("ইঙ্গিত") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("ইঙ্গিত") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // AI-এর চালの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "বোর্ডে দেখান"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("ইঙ্গিত")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `রিপ্লে: ${sideName(G.replay.resigned)} চাল ${G.replay.ply}-এর পর হার মেনেছে। ফিরে যেতে ◀` : `রিপ্লে: চাল ${G.replay.ply}-এর পরে। এক এক চাল যেতে ◀ ▶ ব্যবহার করুন`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "বড় ভুল আবার" : "বেগুনি ডটেড ঘরটি AI-এর সুপারিশ করা স্থাপন দেখায়");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "বড় ভুল আবার" : "বেগুনি বিন্দু-দাগ হলো AI-এর সেরা চাল");
     else if (pending && pending.stage === "meeple") setHint("যে বৃত্তে মিপল চান সেটিতে চাপুন। না বসাতে চাইলে “কিছু না”");
     else if (pending) setHint(`ঘোরাতে টাইলে ট্যাপ করুন। ঠিক হলে “বসানো নিশ্চিত করুন” ট্যাপ করুন${keys}`);
     else setHint("একই টাইল দিয়ে আরও ভালো জায়গা খুঁজুন");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("AI-এর পালা");
     else if (pending && pending.stage === "meeple") setHint("যে বৃত্তে মিপল চান সেটিতে চাপুন। না বসাতে চাইলে “কিছু না”" + (TOUCH ? "" : " (Enter: কিছু না, Esc: ফিরুন)"));
     else if (pending) setHint(`ঘোরাতে টাইলে ট্যাপ করুন। ঠিক হলে “বসানো নিশ্চিত করুন” ট্যাপ করুন${keys}`);
-    else setHint("টাইল বসাতে একটি সবুজ ঘরে চাপুন (পরে ঘোরাতে পারবেন)");
+    else setHint("টাইল বসাতে সবুজ ঘরে চাপুন");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `এই পরামর্শটি কেবল নির্দেশনা হিসেবে: খেলার শেষে (স্তূপে ৪–৬টি টাইল) এটি আবার পড়া হয়নি। “আরও গভীরভাবে পড়ুন” এটি আবার পড়ে (এই ডিভাইসে প্রায় ${sec} সেকেন্ড; বাতিল করা যায়)।`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `এই সেরা চালে শেষ অংশ আবার হিসাব করা হয়নি (৪–৬টি টাইল বাকি)। “আরও গভীরভাবে পড়ুন” আবার হিসাব করে (প্রায় ${sec} সেকেন্ড)।`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、মানুষは共通。AI同士のচালでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // খেলা শেষの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のমোট・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのসেরা চালが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">আরও শিখুন: <a href="learn/ai_tips.html">শক্তিশালী AI-এর টিপস</a> · <a href="learn/quiz.html">পরের চালের কুইজ</a> · <a href="learn/strategy.html">কৌশল নির্দেশিকা</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>পর্যালোচনা</b><br>“এই খেলা আবার দেখুন” দিয়ে AI-কে প্রতিটি চাল মূল্যায়ন করতে দিন। নতুনদের মোড চালু রেখে খেললে সবচেয়ে ব্যয়বহুল চালগুলো এখানে তালিকায় আসবে।${more}</div>`;
+  if (!rv) return `<div class="review"><b>পর্যালোচনা</b><br>প্রতিটি চালে AI-এর মূল্যায়ন দেখতে “পর্যালোচনা” চাপুন। নতুনদের মোডে খেললে সবচেয়ে ক্ষতির চালগুলো এখানে দেখা যাবে।${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>পর্যালোচনা</b><br>কোনো চাল মূল্যায়ন করা যায়নি।${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>আপনার ব্যয়বহুল চালগুলোতে AI সবচেয়ে বেশি বেছেছে “${tk}” (${tn}টি চাল)।` : "";
-  return `<div class="review"><b>পর্যালোচনা</b> (AI-এর অনুমান)<br>মূল্যায়িত ${scored.length}টি চালের মধ্যে ${good}টি AI-এর সেরা চালের প্রায় সমান ছিল। মোট ক্ষতি: প্রায় ${total} পয়েন্ট।${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">সবচেয়ে ব্যয়বহুল চাল (সেই চালের ঠিক পরের বোর্ড থেকে রিপ্লে দেখতে চাপুন)</div><ol>${items}</ol>` : `<br>বড় কোনো ক্ষতি নেই।`) + more + `</div>`;
+  return `<div class="review"><b>পর্যালোচনা</b><br>মূল্যায়িত ${scored.length}টি চালের মধ্যে ${good}টি AI-এর সেরা চালের প্রায় সমান ছিল। মোট ক্ষতি: প্রায় ${total} পয়েন্ট।${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">সবচেয়ে ক্ষতির চাল (চাপলে সেখানে যাবে)</div><ol>${items}</ol>` : `<br>বড় কোনো ক্ষতি নেই।`) + more + `</div>`;
 }
 // ---- বড় ভুল আবার（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「বড় ভুল আবার」）。খেলা শেষまで指した自分の対局のবড় ভুলを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `${b.kind}-এ মিপল` : "মিপল নেই") : "";
-  const ai = G.last_coach && G.last_coach.best ? `AI-এর সুপারিশ (বেগুনি ডটেড): ${put(G.last_coach.best)}।` : "";
+  const ai = G.last_coach && G.last_coach.best ? `AI-এর সেরা চাল (বেগুনি ডটেড): ${put(G.last_coach.best)}।` : "";
   if (r.done) return { cls: "", text: `${r.total}টির মধ্যে ${r.fixed}টি ঠিক করেছেন (ক্ষতি প্রায় 5 পয়েন্টের কম)।` };
   const x = r.result;
   if (!x) return { cls: "", text: `চাল ${r.ply}-এ এখানে প্রায় ${orig} পয়েন্ট ক্ষতি হয়েছিল। আরও ভালো জায়গা পাবেন?` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;মতামত পাঠান বা ত্রুটি জানান (নাম বা ইমেল লাগবে না; ফর্মটি জাপানি ভাষায়, তবে যেকোনো ভাষায় লিখতে পারেন)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;মতামত পাঠান বা বাগ রিপোর্ট করুন</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でপাঠান。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">এই খেলা আবার দেখুন</button><button type="button" id="btnLinkThis">রিপ্লে লিংক কপি</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">পর্যালোচনা</button><button type="button" id="btnLinkThis">রিপ্লে লিংক কপি</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // শুরুর পাঠから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3318,7 +3319,7 @@ function replayNote(r) {
   if (!a) return now + (rpThinking ? "AI এই চাল পরীক্ষা করছে…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "প্রথম, লাল" : "দ্বিতীয়, নীল") : a.human ? "মানুষ" : "AI", b = a.best;
   const put = b.kind ? `${b.kind}-এ মিপল` : "মিপল নেই";
-  const ai = `AI হলে বেগুনি বিন্দু-দাগের ঘরে খেলত, ${put}`;
+  const ai = `সেরা চাল: বেগুনি বিন্দু-দাগ (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `এই চাল (${who}): AI এটি প্রায় বিবেচনাই করেনি; ${ai}।` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

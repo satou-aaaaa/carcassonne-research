@@ -539,10 +539,10 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (πρόταση του Sharakussonne)";
+    if (b.by === "deep") return " (βαθμολογία: Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
-    if (b.by === "lite") return " (πρόταση του Sharakussonne Lite)" + (b.late ? " (το τέλος δεν ξαναδιαβάστηκε: ενδεικτικά)" : b.reread ? " (το τέλος ξαναδιαβάστηκε)" : "");
-    if (b.by === "js") return " (πρόταση του Κοέντο-κουν)";
+    if (b.by === "lite") return " (βαθμολογία: Sharakussonne Lite)" + (b.late ? " (το τέλος δεν ξαναδιαβάστηκε: ενδεικτικά)" : b.reread ? " (το τέλος ξαναδιαβάστηκε)" : "");
+    if (b.by === "js") return " (βαθμολογία: Κοέντο-κουν)";
     return "";
   }
   function coachText(c) {
@@ -550,10 +550,10 @@
   }
   function coachBody(c) {
     const b = c.best;
-    const ai = `η ΤΝ θα έπαιζε στο μωβ διάστικτο τετράγωνο, ${b.kind ? "ακόλουθος: " + b.kind + "" : "χωρίς ακόλουθο"}`;
-    if (c.loss === null) return `Υπόδειξη: η ΤΝ σχεδόν δεν εξέτασε αυτή την κίνηση· ${ai}.`;
-    if (c.loss < 1) return "Υπόδειξη: σχεδόν τόσο καλή όσο η καλύτερη κίνηση της ΤΝ. Μπράβο.";
-    return `Υπόδειξη: κατά την εκτίμηση της ΤΝ χάνει περίπου ${c.loss.toFixed(0)} πόντους σε σχέση με την καλύτερη κίνηση· ${ai}.`;
+    const ai = `καλύτερη κίνηση: μωβ διάστικτο (${b.kind ? "ακόλουθος: " + b.kind + "" : "χωρίς ακόλουθο"})`;
+    if (c.loss === null) return `Βαθμολογία: η ΤΝ σχεδόν δεν εξέτασε αυτή την κίνηση· ${ai}.`;
+    if (c.loss < 1) return "Βαθμολογία: σχεδόν τόσο καλή όσο η καλύτερη κίνηση της ΤΝ. Μπράβο.";
+    return `Βαθμολογία: κατά την εκτίμηση της ΤΝ χάνει περίπου ${c.loss.toFixed(0)} πόντους σε σχέση με την καλύτερη κίνηση· ${ai}.`;
   }
 
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
@@ -661,7 +661,7 @@
       if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
       this.reviews.push({ ply, loss: this.last_coach.loss, best: this.last_coach.best });
-      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss, coach: true });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
     // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null

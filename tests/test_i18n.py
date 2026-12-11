@@ -168,3 +168,16 @@ def test_lang_tables_folders():
     """web/i18n/ の言語のフォルダは、公開している言語（と作りかけ）だけ。"""
     for d in I18N.iterdir():
         assert d.name in {"en", "gen", *LANG_INFO}, d
+
+
+def test_screen_code_does_not_branch_on_japanese_text():
+    """画面の動きを、表示する日本語の文の頭（startsWith("ヒント") など）で決めない。
+    文は41言語に訳され、言い方も変わる（2026-12 採点の行の頭を「ヒント:」→「採点:」にしたら、
+    採点の欄が空になり棋譜の色分けも外れた）。見分けは ev.coach のような印で行う。"""
+    for f in ("web/play.html", "web/play_local.js"):
+        text = (ROOT / f).read_text(encoding="utf-8")
+        bad = re.findall(
+            r"\.(?:startsWith|endsWith|includes)\(\s*[\"'`][^\"'`]*[ぁ-んァ-ヶ一-龠][^\"'`]*[\"'`]",
+            text,
+        )
+        assert not bad, f"{f}: 表示の文で分岐しています: {bad[:5]}"
