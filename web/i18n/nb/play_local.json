@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Bruk «Legg igjen» for å prøve igjen",
  "やり直し中は使えません": "Ikke tilgjengelig under nytt forsøk",
  "レッスンの手と違います": "Det er ikke leksjonens trekk",
- "レッスンの途中は戻せません": "Du kan ikke angre under leksjonen"
+ "レッスンの途中は戻せません": "Du kan ikke angre under leksjonen",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tips: nesten like bra som KI-ens beste trekk. Fint. (Under 1 poengs forskjell: ${ai})"
 }

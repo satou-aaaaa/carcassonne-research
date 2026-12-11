@@ -493,5 +493,7 @@
  "AIの番です…": "Giliran AI…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Bukan arah ini. Ketuk ubin pratinjau untuk memutarnya.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Dalam pelajaran ini Anda meletakkan meeple di sini. Ketuk lingkaran di ubin.",
- "レッスンを準備中…": "Menyiapkan pelajaran…"
+ "レッスンを準備中…": "Menyiapkan pelajaran…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Langkah ini (${who}): hampir sebagus langkah terbaik AI. Bagus. (Selisih kurang dari 1 poin: ${ai})",
+ "AIと同じ": "Sama dengan AI"
 }

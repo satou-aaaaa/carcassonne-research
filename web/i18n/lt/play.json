@@ -493,5 +493,7 @@
  "AIの番です…": "DI ėjimas…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Ne taip. Bakstelėkite peržiūros plytelę, kad ją pasuktumėte.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Šioje pamokoje čia statote žmogeliuką. Bakstelėkite apskritimą ant plytelės.",
- "レッスンを準備中…": "Ruošiama pamoka…"
+ "レッスンを準備中…": "Ruošiama pamoka…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku. (Skirtumas mažesnis nei 1 taškas: ${ai})",
+ "AIと同じ": "Kaip DI"
 }

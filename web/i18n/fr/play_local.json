@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Utilisez « Reposer » pour réessayer",
  "やり直し中は使えません": "Indisponible pendant la reprise",
  "レッスンの手と違います": "Ce n’est pas le coup de la leçon",
- "レッスンの途中は戻せません": "Impossible d’annuler pendant la leçon"
+ "レッスンの途中は戻せません": "Impossible d’annuler pendant la leçon",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Indice : presque aussi bon que le meilleur coup de l’IA. Bravo. (Moins d’1 point d’écart : ${ai})"
 }

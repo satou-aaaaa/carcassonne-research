@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Z »Postavi znova« poskusi še enkrat",
  "やり直し中は使えません": "Med ponavljanjem ni na voljo",
  "レッスンの手と違います": "To ni poteza iz lekcije",
- "レッスンの途中は戻せません": "Med lekcijo potez ni mogoče razveljaviti"
+ "レッスンの途中は戻せません": "Med lekcijo potez ni mogoče razveljaviti",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Namig: skoraj tako dobro kot najboljša poteza UI. Lepo. (Razlika manj kot 1 točka: ${ai})"
 }

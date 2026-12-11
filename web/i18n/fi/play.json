@@ -493,5 +493,7 @@
  "AIの番です…": "Tekoälyn vuoro…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Ei noin päin. Käännä esikatselun laattaa napauttamalla sitä.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Tällä oppitunnilla asetat tähän seuraajan. Napauta laatan ympyrää.",
- "レッスンを準備中…": "Valmistellaan oppituntia…"
+ "レッスンを準備中…": "Valmistellaan oppituntia…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tämä siirto (${who}): suunnilleen yhtä hyvä kuin tekoälyn paras. Hienoa. (Ero alle 1 piste: ${ai})",
+ "AIと同じ": "Sama kuin tekoäly"
 }

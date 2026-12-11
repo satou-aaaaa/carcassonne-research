@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Pokušaj ponovno s „Postavi ponovno”",
  "やり直し中は使えません": "Nije dostupno tijekom ponavljanja",
  "レッスンの手と違います": "To nije potez iz lekcije",
- "レッスンの途中は戻せません": "Tijekom lekcije poteze nije moguće vratiti"
+ "レッスンの途中は戻せません": "Tijekom lekcije poteze nije moguće vratiti",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Savjet: gotovo jednako dobro kao najbolji potez AI-ja. Bravo. (Razlika manja od 1 boda: ${ai})"
 }

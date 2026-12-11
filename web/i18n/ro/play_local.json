@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Folosește „Plasează din nou” pentru a reîncerca",
  "やり直し中は使えません": "Indisponibil în timpul reîncercării",
  "レッスンの手と違います": "Nu este mutarea din lecție",
- "レッスンの途中は戻せません": "În timpul lecției nu poți anula mutări"
+ "レッスンの途中は戻せません": "În timpul lecției nu poți anula mutări",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Indiciu: aproape la fel de bună ca cea mai bună mutare a AI-ului. Bravo. (Diferență sub 1 punct: ${ai})"
 }

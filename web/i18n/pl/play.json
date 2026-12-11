@@ -493,5 +493,7 @@
  "AIの番です…": "Ruch SI…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Nie w tę stronę. Dotknij podglądu kafelka, aby go obrócić.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "W tej lekcji stawiasz tu podwładnego. Dotknij kółka na kafelku.",
- "レッスンを準備中…": "Przygotowywanie lekcji…"
+ "レッスンを準備中…": "Przygotowywanie lekcji…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Ten ruch (${who}): prawie tak dobry jak najlepszy ruch SI. Świetnie. (Różnica poniżej 1 punktu: ${ai})",
+ "AIと同じ": "Jak SI"
 }

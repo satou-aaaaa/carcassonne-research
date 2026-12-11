@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Bấm “Đặt lại” để thử lại",
  "やり直し中は使えません": "Không dùng được khi đang đi lại",
  "レッスンの手と違います": "Đó không phải nước đi của bài học",
- "レッスンの途中は戻せません": "Không thể đi lại trong lúc học"
+ "レッスンの途中は戻せません": "Không thể đi lại trong lúc học",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Gợi ý: gần tốt bằng nước đi tốt nhất của AI. Hay lắm. (Chênh lệch dưới 1 điểm: ${ai})"
 }

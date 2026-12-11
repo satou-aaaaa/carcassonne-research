@@ -493,5 +493,7 @@
  "AIの番です…": "AI’ens tur…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Ikke den vej. Tryk på den viste brik for at dreje den.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "I denne lektion sætter du en følger her. Tryk på cirklen på brikken.",
- "レッスンを準備中…": "Forbereder lektionen…"
+ "レッスンを準備中…": "Forbereder lektionen…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot. (Under 1 points forskel: ${ai})",
+ "AIと同じ": "Som AI’en"
 }

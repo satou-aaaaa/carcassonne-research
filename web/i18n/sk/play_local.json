@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Skús to znova tlačidlom „Položiť znova“",
  "やり直し中は使えません": "Počas opakovania nedostupné",
  "レッスンの手と違います": "To nie je ťah z lekcie",
- "レッスンの途中は戻せません": "Počas lekcie nemožno vracať ťahy"
+ "レッスンの途中は戻せません": "Počas lekcie nemožno vracať ťahy",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})"
 }

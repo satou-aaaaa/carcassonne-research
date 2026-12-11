@@ -493,5 +493,7 @@
  "AIの番です…": "TI käik…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Mitte nii. Pööramiseks puuduta eelvaate plaati.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Selles õppetunnis paned siia nupu. Puuduta plaadil olevat ringi.",
- "レッスンを準備中…": "Õppetundi valmistatakse ette…"
+ "レッスンを準備中…": "Õppetundi valmistatakse ette…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "See käik (${who}): umbes sama hea kui TI parim. Tubli. (Vahe alla 1 punkti: ${ai})",
+ "AIと同じ": "Sama mis TI"
 }

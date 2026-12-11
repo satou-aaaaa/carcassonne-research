@@ -452,3 +452,36 @@ def test_retry_blunder_grades_new_move_then_shows_answer():
     assert got["saved"] == {"moves": got["recMoves"]}
     errs = got["errs"]
     assert errs["aiPly"] and errs["twice"] and errs["undo"] and errs["hint"] and errs["resign"]
+
+
+def test_replay_shows_ai_pick_on_every_move():
+    """振り返りの再生では、どの手にもAIのおすすめ（last_coach）を出す。前は損1点以上の手だけで、多くの手で何も出ず
+    「一度最後まで進めて戻らないと出ない」ように見えた（2026-12-11 satou）。指した手と同じなら same=True（盤は「AIと同じ」）、
+    違えば same=False（差が1点未満でもおすすめを描く）。先に採点した手（前もっての採点）も、進めたときにそのまま出る。"""
+    rec = run_js({"cmd": "record", "seeds": [21]})[0]
+    out = run_js({"cmd": "replaycoach", "record": rec, "n": 8})
+    assert len(out) == 8
+    for o in out:
+        c = o["coach"]
+        assert c is not None, f"{o['ply']}手目におすすめが無い"
+        assert o["done"] == 8
+        b = c["best"]
+        same = (b["x"], b["y"], b["v"], b["piece"]) == tuple(o["played"][k] for k in ("x", "y", "v", "piece"))
+        assert c["same"] == same
+        if c["same"]:
+            assert o["loss"] is not None and o["loss"] < 1
+
+
+def test_coach_last_grades_only_the_latest_own_move():
+    """初心者モードでない対局でも、読みが疑問手・悪手と判定した直前の自分の手は /api/coach_last で後から採点し、
+    AIならどこに置いたかを出す（2026-12-11 satou「疑問手でAIの置き方が出ないことがある」）。
+    AIの手・採点済みの手・次の自分の手を指したあとの古い手は採点しない。"""
+    got = run_js({"cmd": "coachlast"})
+    assert got["before"] is None and got["none"] is None
+    assert got["wrong"] is None
+    c = got["coach"]
+    assert c is not None and c["ply"] == got["ply"]
+    assert {"x", "y", "v", "piece"} <= c["best"].keys() and isinstance(c["same"], bool)
+    assert got["log"] == 1  # 棋譜ログにも1行（初心者モードと同じ書き方）
+    assert got["again"] is None
+    assert got["staleCoach"] is None and got["stale"] is None

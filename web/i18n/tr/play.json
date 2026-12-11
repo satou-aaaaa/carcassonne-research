@@ -493,5 +493,7 @@
  "AIの番です…": "YZ’nin sırası…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Bu yönde değil. Döndürmek için önizlemedeki karoya dokunun.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Bu derste buraya piyon koyuyorsunuz. Karodaki daireye dokunun.",
- "レッスンを準備中…": "Ders hazırlanıyor…"
+ "レッスンを準備中…": "Ders hazırlanıyor…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Bu hamle (${who}): YZ’nin en iyisi kadar iyi. Güzel. (Fark 1 puandan az: ${ai})",
+ "AIと同じ": "YZ ile aynı"
 }

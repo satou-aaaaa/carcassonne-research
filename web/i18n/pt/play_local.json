@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Use “Colocar de novo” para tentar outra vez",
  "やり直し中は使えません": "Indisponível ao refazer",
  "レッスンの手と違います": "Essa não é a jogada da lição",
- "レッスンの途中は戻せません": "Não é possível desfazer durante a lição"
+ "レッスンの途中は戻せません": "Não é possível desfazer durante a lição",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Dica: quase tão boa quanto a melhor jogada da IA. Muito bem. (Menos de 1 ponto de diferença: ${ai})"
 }

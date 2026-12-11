@@ -493,5 +493,7 @@
  "AIの番です…": "MI gājiens…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Ne tā. Pieskarieties priekšskatījuma lauciņam, lai to pagrieztu.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Šajā nodarbībā šeit novietojat sekotāju. Pieskarieties aplim uz lauciņa.",
- "レッスンを準備中…": "Gatavo nodarbību…"
+ "レッスンを準備中…": "Gatavo nodarbību…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Šis gājiens (${who}): gandrīz tikpat labs kā MI labākais. Lieliski. (Starpība mazāka par 1 punktu: ${ai})",
+ "AIと同じ": "Tāpat kā MI"
 }

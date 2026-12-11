@@ -493,5 +493,7 @@
  "AIの番です…": "Lượt của AI…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Không phải hướng này. Chạm vào mảnh đang xem trước để xoay.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Trong bài học này bạn đặt meeple ở đây. Chạm vào vòng tròn trên mảnh.",
- "レッスンを準備中…": "Đang chuẩn bị bài học…"
+ "レッスンを準備中…": "Đang chuẩn bị bài học…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nước này (${who}): gần tốt bằng nước tốt nhất của AI. Hay lắm. (Chênh lệch dưới 1 điểm: ${ai})",
+ "AIと同じ": "Giống AI"
 }

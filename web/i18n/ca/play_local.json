@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Fes servir «Col·loca de nou» per tornar-ho a provar",
  "やり直し中は使えません": "No disponible mentre repeteixes",
  "レッスンの手と違います": "Aquesta no és la jugada de la lliçó",
- "レッスンの途中は戻せません": "No es pot desfer durant la lliçó"
+ "レッスンの途中は戻せません": "No es pot desfer durant la lliçó",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Pista: gairebé tan bona com la millor jugada de la IA. Molt bé. (Menys d’1 punt de diferència: ${ai})"
 }

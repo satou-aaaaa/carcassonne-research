@@ -216,6 +216,21 @@ python scripts/build_pages.py
 - 対局中の理由は `deep_player.mjs` の `move` が返す候補手（`opts`）から作るので、計算は増えない。
 - 確かめ方: `tests/test_play_js.py` の `test_move_why_states_only_what_happened`（書いた点が実際の点と一致）。
 
+## AIのおすすめをいつも出す（振り返り・疑問手）
+
+2026-12-11 satou「振り返りでAIのおすすめを普通に表示してほしい（一度最後まで行って戻らないと見られない？）」「疑問手でAIならどこに置くかが出ないことがある」。
+
+- 原因1: おすすめ（`last_coach`）は損1点以上の手だけに出していた。多くの手は損1点未満なので、盤にも説明にもAIの置き方が出なかった。
+  → 再生では採点した手すべてに出す。AIの一番の手が指した手と同じなら（`same`）盤には「AIと同じ」とだけ出し、違えば差が1点未満でも紫で描く。
+  対局中の初心者モードの採点も同じ。
+- 原因2: 再生の採点は今の手だけを、進めてから調べていた（シャラクソンヌで1手数秒）。進めるたびに待つので、一度先まで進めて
+  （採点が溜まってから）戻ると出るように見えた。→ 今の手の次に、2手先まで前もって採点する（`play.html` の `replayAnalyze`、`RP_AHEAD`）。
+  おすすめのマスが盤の外なら、届いたときに見える所に寄せる。
+- 原因3: 読み（勝率）の「疑問手・悪手」の判定と、おすすめ（初心者モードの採点）が別の仕組みで、初心者モードでないと判定だけ出ていた。
+  → 判定が付いた直前の自分の手は `/api/coach_last`（`LocalGame.coachLast`）で後から採点し、おすすめを出す（その後に次の手を指したら出さない）。
+- 確かめ方: `tests/test_play_js.py` の `test_replay_shows_ai_pick_on_every_move`・`test_coach_last_grades_only_the_latest_own_move`、
+  `scripts/ui_check.mjs` の「みんなの対局」の再生（途中の手で採点が済めばおすすめが出る・▶ で前もって採点した手がすぐ出る）。
+
 ## 悪手のやり直し（悪手の局面に再挑戦）
 
 2026-12 satou が、将棋・チェス・囲碁のAIの画面の調べ（lichess の Learn from your mistakes、chess.com の Game Review の Retry、

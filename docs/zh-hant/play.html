@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"95c4ed6c"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"8506b277"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -934,7 +934,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=772fd2baac"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=853cc873a5"></script>
+<script src="play_local.js?v=e273db32d9"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1199,7 +1199,12 @@ function draw() {
     const c = G.hint;
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) { tag(c.x, c.y, "提示", COACH); coachByTag(c); }
-  } else if (G.last_coach && (G.last_coach.loss === null || G.last_coach.loss >= 1) && (!G.over || G.replay) && !pending) {
+  } else if (G.last_coach && G.last_coach.loss !== null && G.last_coach.loss < 1 && G.last_coach.same !== false && (!G.over || G.replay) && !pending) {
+    // AIの一番の手と同じ手（same が無い古いデータは前と同じく何も出さない）: 重ねて描かず「與AI相同」とだけ出す
+    const pl = G.last_coach.same && coachPlayed();
+    if (pl && s >= 40) tag(pl.x, pl.y, "與AI相同", COACH, G.replay ? 1 : 0);
+  } else if (G.last_coach && (!G.over || G.replay) && !pending) {
+    // 推薦は損の大小によらず出す（前は損1点以上だけで、振り返りの多くの手で出なかった。2026-12-11 satou）
     const c = G.last_coach.best, cj = coachJudge();
     // 惡手・疑問手だった自分の手は、その色の枠と札で示す（推薦との違いを盤で見比べられるように）
     const pl = cj && coachPlayed();
@@ -1508,6 +1513,18 @@ function renderRead() {
   $("readUp").textContent = `▲ ${me}領先`; $("readDn").textContent = isAva() ? `▼ ${op}領先` : "▼ AI領先";
   drawReadGraph(judges);
   markLog(judges);
+  coachForJudge(last);
+}
+// 読みが疑問手・惡手と判定した自分の直前の手には、初心者モードでなくてもAIならどこに置いたかを出す（web/play_local.js の coachLast）。
+// 前は判定だけ出て、推薦は初心者モードで損1点以上のときしか出なかった（2026-12-11 satou「疑問手でAIの置き方が出ないことがある」）
+const coachAsked = new Set();
+function coachForJudge(j) {
+  if (!window.LOCAL_API || !j || !j.judge || !G || G.replay || G.retry || G.edit || G.lesson || G.over || busy || !myTurn()) return;
+  if (G.last_coach && G.last_coach.ply === j.ply) return;
+  const key = JSON.stringify(G.board.slice(0, 4)) + ":" + j.ply;  // 対局（最初の数枚）と手数ごとに1回だけ頼む
+  if (coachAsked.has(key)) return;
+  coachAsked.add(key);
+  api("/api/coach_last", {ply: j.ply}).then(v => { if (v && G && !busy && !pending && !G.replay && myTurn()) setState(v); }).catch(() => {});
 }
 // 棋譜の行に惡手・疑問手の印を付ける（行の data-ply は、その手を指したあとの手数）
 function markLog(judges) {
@@ -3323,7 +3340,8 @@ function replayNote(r) {
   if (a.loss === null) return now + `這一手（${who}）：AI幾乎沒考慮的一手。${ai}。` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
   // スマホでは欄の高さが決まっているので、理由を「どのAIの推薦か」より先に出す（後ろは欄の中でスクロール）
-  if (a.loss < 1) return now + `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。` + (a.why ? "\n" + `理由：${a.why}` + "\n" : "") + by;
+  // AIの一番の手と違えば、差が1点未満でもAIならどこに置いたかを書く（盤の紫の点線と合わせる。2026-12-11 satou）
+  if (a.loss < 1) return now + (G.last_coach && G.last_coach.same === false ? `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。（差距不到1分：${ai}）` : `這一手（${who}）：和AI的最佳手幾乎一樣，好棋。`) + (a.why ? "\n" + `理由：${a.why}` + "\n" : "") + by;
   // AI的手の小さな差は、採点が対局とは別に調べ直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? "幾分的差距也可能只是因為 AI 每次重新檢查時答案略有不同。" : "";
   return now + `這一手（${who}）：依AI估計，比最佳手少約 ${a.loss.toFixed(0)} 分。${ai}。` + wobble + by;
@@ -3369,16 +3387,30 @@ $("rpBreak").onclick = async () => {
   }
   syncBreak(); refresh();
 };
+// 採点は今の手を先に、空いたら2手先まで前もって調べる（進めたときにすぐ推薦が出る。前は進めるたびに数秒待ち、
+// 一度最後まで進めて戻らないと出ないように見えた。2026-12-11 satou）。rpJob: 調べている手数
+let rpJob = null;
+const RP_AHEAD = 2;
+function rpSync() { rpThinking = !!(G && G.replay && rpJob !== null && !G.replay.analysis); }
 async function replayAnalyze() {
-  if (!G || !G.replay || !G.replay.ply || G.replay.analysis || !$("rpEval").checked) return;
-  const ply = G.replay.ply;
-  rpThinking = true; refresh();
+  if (rpJob !== null || !G || !G.replay || !$("rpEval").checked) return;
+  const r = G.replay, done = new Set(r.done || []), rec = replayRec;
+  let ply = null;
+  for (let k = Math.max(1, r.ply); k <= Math.min(r.total, r.ply + RP_AHEAD); k++) if (!done.has(k) && !(k === r.ply && r.analysis)) { ply = k; break; }
+  if (ply === null) return;
+  rpJob = ply; rpSync(); if (rpThinking) refresh();
   try {
     const v = await api("/api/replay_analyze", {ply});
-    if (v && G && G.replay && G.replay.ply === ply) setState(v);
+    if (v && G && G.replay && replayRec === rec && v.replay && v.replay.ply === G.replay.ply) {
+      const had = !!G.replay.analysis;
+      setState(v);
+      // 今の手の推薦が届いたら、そのマスも盤の見える所に入れる（盤の端の外に出ると、出ていないように見える）
+      const c = G.last_coach, l = G.replay.last;
+      if (!had && c && c.same === false && l) ensureVisible([l, {x: c.best.x, y: c.best.y}], [l]);
+    }
   } catch (err) { /* 調べられなくても再生は繼續對局 */ }
-  rpThinking = false;
-  if (G && G.replay) { refresh(); if (G.replay.ply !== ply) replayAnalyze(); }
+  rpJob = null; rpSync();
+  if (G && G.replay) { refresh(); replayAnalyze(); }
 }
 $("rpEval").onchange = () => { store.set("cc_rp_eval", $("rpEval").checked ? "1" : "0"); refresh(); replayAnalyze(); };
 async function replayGoto(ply) {
@@ -3387,7 +3419,7 @@ async function replayGoto(ply) {
   if (ply === G.replay.ply) return;
   setState(await api("/api/replay_goto", {ply}));
   if (G.replay.last) { ensureVisible([G.replay.last], [G.replay.last]); addAnim({type: "ping", x: G.replay.last.x, y: G.replay.last.y, dur: 1200}); }
-  if (!rpThinking) replayAnalyze();
+  rpSync(); refresh(); replayAnalyze();
 }
 // 自動再生: 1手ずつ進め、盤で今の手を見る間を取る（評価を出すときは採点が結束のを待ってから次へ）
 const RP_STEP_MS = 1600;

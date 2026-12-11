@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Brug »Læg igen« for at prøve igen",
  "やり直し中は使えません": "Ikke muligt under genforsøg",
  "レッスンの手と違います": "Det er ikke lektionens træk",
- "レッスンの途中は戻せません": "Du kan ikke fortryde under lektionen"
+ "レッスンの途中は戻せません": "Du kan ikke fortryde under lektionen",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tip: næsten lige så godt som AI’ens bedste træk. Flot. (Under 1 points forskel: ${ai})"
 }

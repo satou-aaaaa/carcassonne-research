@@ -493,5 +493,7 @@
  "AIの番です…": "Na ťahu je AI…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Takto nie. Ťuknutím na kartičku v náhľade ju otočte.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "V tejto lekcii sem umiestnite figúrku. Ťuknite na krúžok na kartičke.",
- "レッスンを準備中…": "Pripravujem lekciu…"
+ "レッスンを準備中…": "Pripravujem lekciu…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tento ťah (${who}): skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})",
+ "AIと同じ": "Rovnako ako AI"
 }

@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Gebruik ‘Opnieuw leggen’ om het nog eens te proberen",
  "やり直し中は使えません": "Niet beschikbaar tijdens het opnieuw proberen",
  "レッスンの手と違います": "Dat is niet de zet van de les",
- "レッスンの途中は戻せません": "Tijdens de les kun je niets ongedaan maken"
+ "レッスンの途中は戻せません": "Tijdens de les kun je niets ongedaan maken",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Hint: bijna net zo goed als de beste zet van de AI. Mooi. (Minder dan 1 punt verschil: ${ai})"
 }

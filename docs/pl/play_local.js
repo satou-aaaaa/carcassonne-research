@@ -552,7 +552,8 @@
     const b = c.best;
     const ai = `SI zagrałaby na fioletowym kropkowanym miejscu, ${b.kind ? "podwładny: " + b.kind + "" : "bez podwładnego"}`;
     if (c.loss === null) return `Podpowiedź: SI prawie nie brała tego ruchu pod uwagę; ${ai}.`;
-    if (c.loss < 1) return "Podpowiedź: prawie tak dobry jak najlepszy ruch SI. Świetnie.";
+    // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    if (c.loss < 1) return c.same === false ? `Podpowiedź: prawie tak dobry jak najlepszy ruch SI. Świetnie. (Różnica poniżej 1 punktu: ${ai})` : "Podpowiedź: prawie tak dobry jak najlepszy ruch SI. Świetnie.";
     return `Podpowiedź: według SI to ok. ${c.loss.toFixed(0)} pkt straty względem najlepszego ruchu; ${ai}.`;
   }
 
@@ -560,6 +561,12 @@
   function bestDict(pieceKind, o) {
     const [x, y] = C.xyOf(o.cell);
     return { x, y, t: eng.gTi[o.g], v: eng.gVi[o.g], piece: o.piece < 0 ? null : o.piece, kind: o.piece < 0 ? null : KIND_JA[pieceKind(o.g, o.piece)], by: o.by || null, late: !!o.late, reread: !!o.reread };
+  }
+
+  // AIの一番の手（bestDict）が、指した手 [マス, 向きID, 断片] と同じか（盤に「AIと同じ」と出し、おすすめを重ねて描かない）
+  function sameMove(b, [cell, g, p]) {
+    const [x, y] = C.xyOf(cell);
+    return b.x === x && b.y === y && b.t === eng.gTi[g] && b.v === eng.gVi[g] && b.piece === (p < 0 ? null : p);
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
@@ -657,6 +664,7 @@
       const best = opts && opts[0];
       if (!best) return;
       this.last_coach = { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: null, ply };
+      this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
       if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
@@ -676,6 +684,21 @@
       if (target === "hint") return this.requestHint(true);
       const ply = this.last_coach.ply, played = this.history[ply - 1];
       this.setCoach(await compute({ kind: "analyze", deck: this.deck, history: this.history.slice(0, ply - 1), played, seed: this.seed * 1000 + ply - 1, reread: true }), played, ply);
+    }
+
+    // 直前の自分の手を、初心者モードでなくても採点する（読みが疑問手・悪手と判定した手に、AIならどこに置いたかを出す。
+    // 2026-12-11 satou「疑問手を打ったとき、AIならどこに置くかが出ないことがある」）。その後に自分の手を指していたら何もしない
+    async coachLast(ply) {
+      ply = ply | 0;
+      const sn = this.snaps[this.snaps.length - 1];
+      if (this.isOver() || !sn || sn.n + 1 !== ply || (this.last_coach && this.last_coach.ply === ply)) return false;
+      const played = this.history[ply - 1];
+      const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history.slice(0, ply - 1), played, seed: this.seed * 1000 + ply - 1, net: DATA.levels[this.level].net }).catch(() => null);
+      const now = this.snaps[this.snaps.length - 1];
+      if (!opts || now !== sn || this.history[ply - 1] !== played || (this.last_coach && this.last_coach.ply === ply)) return false;
+      this.setCoach(opts, played, ply);
+      saveLive(this);
+      return true;
     }
 
     // AIの手番なら、その手の計算を始めて { ply, promise } を返す
@@ -950,7 +973,11 @@
       // bad: 採点が済んだ手のうち損の大きい手（手数・損・Człowiekの手か）。形勢グラフの印と「次の悪手へ」に使う
       const bad = Object.entries(this.analysis).filter(([, x]) => x.loss !== null && x.loss >= 5).map(([k, x]) => ({ ply: +k, loss: x.loss, human: x.human })).sort((p, q) => p.ply - q.ply);
       v.replay = { ply: this.ply, total: this.plays.length, resigned: this.rec.resigned === 0 || this.rec.resigned === 1 ? this.rec.resigned : null, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad, complete: this.complete };
-      v.last_coach = a && (a.loss === null || a.loss >= 1) ? { best: a.best, loss: a.loss, human: a.human } : null;
+      // AIのおすすめは損の大小によらずいつも出す（前は損1点以上だけで、多くの手で何も出なかった。2026-12-11 satou）。
+      // same: AIの一番の手が指した手と同じ（盤には「AIと同じ」とだけ出す）
+      v.last_coach = a ? { best: a.best, loss: a.loss, human: a.human, same: sameMove(a.best, this.plays[this.ply - 1]) } : null;
+      // done: 採点が済んだ手数（ページは今の手の先を前もって採点し、進めたときにすぐ出す）
+      v.replay.done = Object.keys(this.analysis).map(Number);
       return v;
     }
   }
@@ -1442,6 +1469,13 @@
       if (!(game instanceof ReplayGame)) throw new Error("Nie otwarto zapisu partii");
       game.goto(Number(body.ply));
       return game.view();
+    }
+    if (path === "/api/coach_last") {
+      // 読みが疑問手・悪手と判定した直前の自分の手を採点する（LocalGame.coachLast）。対局中の普通の対局だけ
+      const g = game;
+      if (!g || g.constructor !== LocalGame) return null;
+      const ok = await g.coachLast(Number(body.ply));
+      return ok && g === game ? g.view() : null;
     }
     if (path === "/api/replay_analyze") {
       if (!(game instanceof ReplayGame)) throw new Error("Nie otwarto zapisu partii");
