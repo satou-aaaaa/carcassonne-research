@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Próbáld újra a „Lerakás újra” gombbal",
  "やり直し中は使えません": "Újrapróbálás közben nem érhető el",
  "レッスンの手と違います": "Ez nem a lecke lépése",
- "レッスンの途中は戻せません": "A lecke közben nem lehet visszavonni"
+ "レッスンの途中は戻せません": "A lecke közben nem lehet visszavonni",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tipp: majdnem olyan jó, mint az MI legjobb lépése. Szép! (1 pontnál kisebb különbség: ${ai})"
 }

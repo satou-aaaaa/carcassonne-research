@@ -1239,6 +1239,20 @@ async function exerciseManyGames(ctx, base, file, isMobile) {
       if (!m.who) problems.push(`再生の${m.ply}手目で、誰の手か（#rpWho）が出ない`);
       if (isMobile && m.under) problems.push(`再生の${m.ply}手目で、今の手のマスが盤の右下のボタンの下に隠れる`);
     }
+    // AIのおすすめ: 途中の手でも、採点が済めば必ず出る（損の小さい手も。前は損1点以上の手だけで、多くの手で何も出ず
+    // 「一度最後まで進めて戻らないと見られない」ように見えた、2026-12-11 satou）。次の手は前もって採点しておき、▶ ですぐ出る
+    if (await page.evaluate(() => document.getElementById("rpEval").checked)) {
+      const ok = await page.waitForFunction(() => G.replay.analysis && (G.replay.done || []).includes(G.replay.ply + 1) && !rpThinking, null, { timeout: 30000 }).then(() => true, () => false);
+      const c0 = await page.evaluate(() => ({ ply: G.replay.ply, coach: !!G.last_coach }));
+      if (!ok) problems.push(`再生の${c0.ply}手目で、AIの採点か次の手の前もっての採点が30秒で終わらない`);
+      else if (!c0.coach) problems.push(`再生の${c0.ply}手目で、採点が済んでもAIのおすすめ（G.last_coach）が出ない`);
+      if (ok) {
+        await page.click("#rpNext");
+        await page.waitForTimeout(400);
+        const c1 = await page.evaluate(() => ({ ply: G.replay.ply, coach: !!G.last_coach }));
+        if (!c1.coach) problems.push(`再生で ▶ を押した${c1.ply}手目に、前もって採点したAIのおすすめがすぐ出ない`);
+      }
+    }
     // 自動再生で手が進み、ほかのボタンを押すと止まること
     const p0 = await page.evaluate(() => G.replay.ply);
     await page.click("#rpPlay");

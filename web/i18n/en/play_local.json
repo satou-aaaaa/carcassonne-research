@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Use “Place again” to try again",
  "やり直し中は使えません": "Not available during a retry",
  "レッスンの手と違います": "That is not the lesson move",
- "レッスンの途中は戻せません": "You can’t undo during the lesson"
+ "レッスンの途中は戻せません": "You can’t undo during the lesson",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Hint: almost as good as the AI's best move. Nice. (Less than 1 point apart: ${ai})"
 }

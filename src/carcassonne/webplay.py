@@ -151,7 +151,8 @@ def make_coach(agent):
     def coach(st: State, move: Move, seed: int) -> dict:
         opts = analyze(agent, st, seed)
         best = opts[0]  # 訪問数最大の手（AIが実際に指す手）
-        out = {"best": _best_dict(st, best), "loss": None}
+        # same: AIの一番の手が指した手と同じか（画面は「AIと同じ」と出し、違えば差が小さくてもおすすめを描く）
+        out = {"best": _best_dict(st, best), "loss": None, "same": best.move == move}
         mine = next((o for o in opts if o.move == move), None)
         if mine is not None:
             out["loss"] = round(max(0.0, best.diff - mine.diff), 1)
@@ -177,6 +178,8 @@ def coach_text(c: dict) -> str:
     if c["loss"] is None:
         return f"ヒント: AIがほとんど考えなかった手です。{ai}。"
     if c["loss"] < 1:
+        if c.get("same") is False:
+            return f"ヒント: AIの最善手とほぼ同じ、いい手です。{ai}（差は1点未満）。"
         return "ヒント: AIの最善手とほぼ同じ、いい手です。"
     return f"ヒント: AIの見積もりでは最善より約{c['loss']:.0f}点の損。{ai}。"
 

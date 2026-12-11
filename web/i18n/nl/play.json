@@ -493,5 +493,7 @@
  "AIの番です…": "De AI is aan de beurt…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Niet zo om. Tik op de voorbeeldtegel om hem te draaien.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "In deze les zet je hier een meeple. Tik op de cirkel op de tegel.",
- "レッスンを準備中…": "Les wordt voorbereid…"
+ "レッスンを準備中…": "Les wordt voorbereid…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi. (Minder dan 1 punt verschil: ${ai})",
+ "AIと同じ": "Zelfde als AI"
 }

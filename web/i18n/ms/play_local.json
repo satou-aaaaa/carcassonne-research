@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Guna “Letak semula” untuk mencuba lagi",
  "やり直し中は使えません": "Tidak tersedia semasa mengulang",
  "レッスンの手と違います": "Itu bukan langkah pelajaran",
- "レッスンの途中は戻せません": "Tidak boleh buat asal semasa pelajaran"
+ "レッスンの途中は戻せません": "Tidak boleh buat asal semasa pelajaran",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Petunjuk: hampir sebaik langkah terbaik AI. Bagus. (Beza kurang daripada 1 mata: ${ai})"
 }

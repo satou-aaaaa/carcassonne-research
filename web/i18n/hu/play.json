@@ -493,5 +493,7 @@
  "AIの番です…": "Az MI következik…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Nem így. Koppints az előnézeti lapkára, hogy elforgasd.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "Ebben a leckében ide teszel követőt. Koppints a lapkán lévő körre.",
- "レッスンを準備中…": "A lecke előkészítése…"
+ "レッスンを準備中…": "A lecke előkészítése…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Ez a lépés (${who}): nagyjából olyan jó, mint az MI legjobbja. Szép! (1 pontnál kisebb különbség: ${ai})",
+ "AIと同じ": "Mint az MI"
 }

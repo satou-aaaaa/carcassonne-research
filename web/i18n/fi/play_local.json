@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Yritä uudelleen painamalla ”Aseta uudelleen”",
  "やり直し中は使えません": "Ei käytettävissä uusinnan aikana",
  "レッスンの手と違います": "Tämä ei ole oppitunnin siirto",
- "レッスンの途中は戻せません": "Oppitunnin aikana ei voi perua siirtoja"
+ "レッスンの途中は戻せません": "Oppitunnin aikana ei voi perua siirtoja",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Vihje: lähes yhtä hyvä kuin tekoälyn paras siirto. Hienoa. (Ero alle 1 piste: ${ai})"
 }

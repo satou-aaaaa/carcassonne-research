@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Mit „Nochmal legen“ neu versuchen",
  "やり直し中は使えません": "Während der Wiederholung nicht möglich",
  "レッスンの手と違います": "Das ist nicht der Zug der Lektion",
- "レッスンの途中は戻せません": "Während der Lektion kann nichts rückgängig gemacht werden"
+ "レッスンの途中は戻せません": "Während der Lektion kann nichts rückgängig gemacht werden",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tipp: fast so gut wie der beste Zug der KI. Gut gemacht. (Weniger als 1 Punkt Unterschied: ${ai})"
 }

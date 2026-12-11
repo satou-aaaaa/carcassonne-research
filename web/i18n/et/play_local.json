@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Proovi uuesti nupuga „Aseta uuesti“",
  "やり直し中は使えません": "Kordamise ajal pole saadaval",
  "レッスンの手と違います": "See pole õppetunni käik",
- "レッスンの途中は戻せません": "Õppetunni ajal ei saa käike tagasi võtta"
+ "レッスンの途中は戻せません": "Õppetunni ajal ei saa käike tagasi võtta",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Vihje: peaaegu sama hea kui TI parim käik. Tubli. (Vahe alla 1 punkti: ${ai})"
 }

@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Bandyk dar kartą mygtuku „Padėti iš naujo“",
  "やり直し中は使えません": "Nepasiekiama kartojant",
  "レッスンの手と違います": "Tai ne pamokos ėjimas",
- "レッスンの途中は戻せません": "Pamokos metu ėjimų atšaukti negalima"
+ "レッスンの途中は戻せません": "Pamokos metu ėjimų atšaukti negalima",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Užuomina: beveik toks pat geras kaip geriausias DI ėjimas. Puiku. (Skirtumas mažesnis nei 1 taškas: ${ai})"
 }

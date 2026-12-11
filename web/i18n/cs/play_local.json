@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Znovu to zkus tlačítkem „Položit znovu“",
  "やり直し中は使えません": "Během opakování nelze použít",
  "レッスンの手と違います": "To není tah z lekce",
- "レッスンの途中は戻せません": "Během lekce nelze vracet tahy"
+ "レッスンの途中は戻せません": "Během lekce nelze vracet tahy",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nápověda: téměř stejně dobré jako nejlepší tah AI. Pěkné. (Rozdíl menší než 1 bod: ${ai})"
 }

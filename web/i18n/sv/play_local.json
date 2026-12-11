@@ -72,5 +72,6 @@
  "「もう一度置く」で置き直せます": "Använd ”Lägg igen” för att försöka igen",
  "やり直し中は使えません": "Inte tillgängligt under omförsök",
  "レッスンの手と違います": "Det är inte lektionens drag",
- "レッスンの途中は戻せません": "Du kan inte ångra under lektionen"
+ "レッスンの途中は戻せません": "Du kan inte ångra under lektionen",
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tips: nästan lika bra som AI:ns bästa drag. Snyggt. (Mindre än 1 poängs skillnad: ${ai})"
 }

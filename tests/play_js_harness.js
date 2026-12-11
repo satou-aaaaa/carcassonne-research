@@ -101,6 +101,50 @@ if (args.cmd === "games") {
     const closed = await LOCAL_API("/api/replay_close", {});
     console.log(JSON.stringify({ out, closed }));
   })();
+} else if (args.cmd === "replaycoach") {
+  // 再生で1手ずつ採点したとき、どの手にもAIのおすすめ（last_coach）が付くか。指した手と同じかどうか（same）も
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    await LOCAL_API("/api/replay", { record: args.record, ply: 0 });
+    const out = [];
+    for (let k = 1; k <= args.n; k++) {
+      await LOCAL_API("/api/replay_analyze", { ply: k });  // 今の手（0手目）の先を前もって採点しても、進めたときに出る
+    }
+    for (let k = 1; k <= args.n; k++) {
+      const v = await LOCAL_API("/api/replay_goto", { ply: k });
+      const [x, y, vv, p] = args.record.moves[k - 1];
+      out.push({ ply: k, loss: v.replay.analysis && v.replay.analysis.loss, coach: v.last_coach,
+        played: { x, y, v: vv, piece: p === null || p < 0 ? null : p }, done: v.replay.done.length });
+    }
+    console.log(JSON.stringify(out));
+  })();
+} else if (args.cmd === "coachlast") {
+  // 初心者モードでない対局で、直前の自分の手だけを後から採点する（/api/coach_last。読みが疑問手と判定したとき）
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: 3, human_seat: 0, level: "greedy", name: "", coach: false });
+    const before = v.last_coach;
+    const p = v.placements[0];
+    v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: null });
+    const ply = v.board.length - 2;  // 自分の手のあとにAIが1手指した
+    const none = v.last_coach;
+    const wrong = await LOCAL_API("/api/coach_last", { ply: ply + 1 });  // AIの手は採点しない
+    const got = await LOCAL_API("/api/coach_last", { ply });
+    const again = await LOCAL_API("/api/coach_last", { ply });  // 同じ手は二度採点しない
+    const q = got.placements[0];
+    const next = await LOCAL_API("/api/move", { x: q.x, y: q.y, variant: q.v, piece: null });
+    const stale = await LOCAL_API("/api/coach_last", { ply });  // 次の手を指したあとは前の手を採点しない
+    console.log(JSON.stringify({ before, none, wrong, coach: got && got.last_coach, ply, again, staleCoach: next.last_coach, stale,
+      log: got && got.events.filter(e => e.text.startsWith("ヒント")).length }));
+  })();
 } else if (args.cmd === "breakdown") {
   // 勝敗の内訳（/api/replay_breakdown）を全部の手の採点が済むまで呼び、進み具合の回数と結果
   const vm = require("vm"), fs = require("fs");

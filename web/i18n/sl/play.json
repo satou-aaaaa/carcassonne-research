@@ -493,5 +493,7 @@
  "AIの番です…": "Na potezi je UI…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Ne tako. Tapnite ploščico v predogledu, da jo obrnete.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "V tej lekciji sem postavite možica. Tapnite krog na ploščici.",
- "レッスンを準備中…": "Pripravljamo lekcijo…"
+ "レッスンを準備中…": "Pripravljamo lekcijo…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo. (Razlika manj kot 1 točka: ${ai})",
+ "AIと同じ": "Kot UI"
 }

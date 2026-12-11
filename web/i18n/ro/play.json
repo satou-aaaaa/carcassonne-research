@@ -493,5 +493,7 @@
  "AIの番です…": "Tura AI-ului…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Nu în sensul ăsta. Atinge plăcuța din previzualizare ca s-o rotești.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "În lecția aceasta pui aici un omuleț. Atinge cercul de pe plăcuță.",
- "レッスンを準備中…": "Se pregătește lecția…"
+ "レッスンを準備中…": "Se pregătește lecția…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo. (Diferență sub 1 punct: ${ai})",
+ "AIと同じ": "Ca AI-ul"
 }

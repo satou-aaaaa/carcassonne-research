@@ -493,5 +493,7 @@
  "AIの番です…": "Turno dell’IA…",
  "この向きではありません。仮置きしたタイルを押して回してみましょう。": "Non in questo verso. Tocca la tessera in anteprima per ruotarla.",
  "このレッスンではミープルを置きます。タイルの上の円を押しましょう。": "In questa lezione metti qui un meeple. Tocca il cerchio sulla tessera.",
- "レッスンを準備中…": "Preparazione della lezione…"
+ "レッスンを準備中…": "Preparazione della lezione…",
+ "この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Questa mossa (${who}): buona quasi quanto la migliore dell’IA. Ottimo. (Meno di 1 punto di differenza: ${ai})",
+ "AIと同じ": "Come l’IA"
 }
