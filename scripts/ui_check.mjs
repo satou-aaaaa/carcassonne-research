@@ -638,6 +638,49 @@ async function exerciseRetry(browser, base, file, isMobile, shotDir = null) {
   return problems;
 }
 
+// 自分の駒の色（見た目の設定）と振り返りの色: 色を選んで指した対局を終局後に再生（振り返る・最近の対局）しても、人とAIの色が対局中と同じか。
+// 再生だけ席の色に戻していたため、選んだ色によっては赤と青が入れ替わって見えた（2026-12-11 satou）。席・色の組をいくつか確かめる
+async function exerciseReviewColors(browser, base, file, isMobile) {
+  const problems = [];
+  const cases = [{ seat: 0, col: "blue" }, { seat: 1, col: "red" }, { seat: 1, col: "yellow" }, { seat: 0, col: "" }];
+  for (const cs of cases) {
+    const ctx = await browser.newContext({
+      viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+      locale: localeOf(file),
+    });
+    await ctx.addInitScript((c) => { if (c) localStorage.setItem("cc_my_color", c); }, cs.col);
+    const page = await ctx.newPage();
+    page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+    await page.goto(base + file, { waitUntil: "load" });
+    await page.waitForSelector("#dlg[open]");
+    await page.evaluate((seat) => { $("fSeed").value = "4"; $("fLevel").value = "greedy"; $("fSeat").value = String(seat); }, cs.seat);
+    await page.locator("#dlg button.primary").click();
+    const myTurnNow = () => page.waitForFunction(() => G && G.board && !busy && (G.over || myTurn()), null, { timeout: 30000 });
+    for (let t = 0; t < 2; t++) { await myTurnNow(); await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); }); }
+    await myTurnNow();
+    await page.evaluate(() => { $("btnResign").click(); }); await page.locator("#resignYes").click();
+    await page.waitForSelector("#endDlg[open]", { timeout: 5000 }).catch(() => {});
+    const snap = () => page.evaluate(() => {
+      const h = G.human_seat, fill = (id) => { const m = $(id).innerHTML.match(/fill="(#[0-9a-f]{6})"/i); return m ? m[1].toLowerCase() : null; };
+      return { me: PCOL[h], ai: PCOL[1 - h], boxMe: $("boxMe").style.borderLeftColor, boxAi: $("boxAi").style.borderLeftColor, spMe: fill("spMe"), spAi: fill("spAi") };
+    });
+    const tag = `${cs.seat === 0 ? "先手" : "後手"}・${cs.col || "席の色"}`;
+    const live = await snap();
+    const cmp = async (where) => {
+      const r = await snap();
+      for (const k of Object.keys(live)) if (r[k] !== live[k]) problems.push(`${tag}: ${where}で ${k} の色が対局中と違う（${live[k]} → ${r[k]}）`);
+    };
+    await page.locator("#endReplay").click();
+    await page.waitForFunction(() => G && G.replay && !busy, null, { timeout: 30000 });
+    await cmp("「振り返る」の再生");
+    await page.evaluate(() => replayOpen(recentGames()[0].rec, 2));
+    await page.waitForFunction(() => G && G.replay && !busy, null, { timeout: 30000 });
+    await cmp("最近の対局の再生");
+    await ctx.close();
+  }
+  return problems;
+}
+
 // 入門レッスン（play.html#lesson、2026-12 satou が他のゲームの調査から選んだ）を最後まで遊んで確かめる。
 // 確かめること: 説明の欄が盤の置くマスを隠さない・違う向きで確定すると注意が出て置かれない・
 // 5手で 7対0 になる・終わると #lesson が消えて「このまま続ける」で普通の対局に戻る・途中は戻せない。
@@ -1556,6 +1599,12 @@ async function main() {
           console.log(`${po.length ? "✗" : "✓"} ${file} 欄の並べ替え [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of po) console.log(`    ✗ ${e}`);
           failed += po.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const rc = await crashRetry("ReviewColors", () => exerciseReviewColors(browser, base, file, m));
+          console.log(`${rc.length ? "✗" : "✓"} ${file} 振り返りの駒の色 [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of rc) console.log(`    ✗ ${e}`);
+          failed += rc.length ? 1 : 0;
         }
         for (const m of [true, false]) {
           const rt = await crashRetry("Retry", () => exerciseRetry(browser, base, file, m, shotDir));
