@@ -240,8 +240,9 @@ def test_hints_come_from_a_net_only_when_that_net_is_already_in_use():
         "vs_lite_deep_loaded": ["deep", "lite"], "reread": ["lite"],
     }  # fmt: skip
     js = (ROOT / "web" / "play_local.js").read_text(encoding="utf-8")
-    # 対局中の強さの網を、採点とヒントの計算に渡す（再生の採点は渡さない ＝ 読み込んだ網だけ）
-    assert js.count("net: DATA.levels[this.level].net") == 2
+    # 対局中の強さの網を、採点（初心者モードの採点・読みが疑問手とした手の後からの採点 coachLast）とヒントの計算に渡す
+    # （再生の採点は渡さない ＝ 読み込んだ網だけ）
+    assert js.count("net: DATA.levels[this.level].net") == 3
     assert "for (const net of analyzeNets(job, NETS)) {" in js
 
 

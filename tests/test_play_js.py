@@ -466,7 +466,9 @@ def test_replay_shows_ai_pick_on_every_move():
         assert c is not None, f"{o['ply']}手目におすすめが無い"
         assert o["done"] == 8
         b = c["best"]
-        same = (b["x"], b["y"], b["v"], b["piece"]) == tuple(o["played"][k] for k in ("x", "y", "v", "piece"))
+        same = (b["x"], b["y"], b["v"], b["piece"]) == tuple(
+            o["played"][k] for k in ("x", "y", "v", "piece")
+        )
         assert c["same"] == same
         if c["same"]:
             assert o["loss"] is not None and o["loss"] < 1
