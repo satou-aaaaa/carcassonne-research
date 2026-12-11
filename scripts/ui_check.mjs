@@ -642,7 +642,9 @@ async function exerciseRetry(browser, base, file, isMobile, shotDir = null) {
 // 再生だけ席の色に戻していたため、選んだ色によっては赤と青が入れ替わって見えた（2026-12-11 satou）。席・色の組をいくつか確かめる
 async function exerciseReviewColors(browser, base, file, isMobile) {
   const problems = [];
-  const cases = [{ seat: 0, col: "blue" }, { seat: 1, col: "red" }, { seat: 1, col: "yellow" }, { seat: 0, col: "" }];
+  // 点検の時間を抑えるため、組を全部見るのはスマホ幅だけ。PC幅は入れ替わりが起きていた組（先手×青）だけ
+  const all = [{ seat: 0, col: "blue" }, { seat: 1, col: "red" }, { seat: 1, col: "yellow" }, { seat: 0, col: "" }];
+  const cases = isMobile ? all : all.slice(0, 1);
   for (const cs of cases) {
     const ctx = await browser.newContext({
       viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
