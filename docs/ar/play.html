@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個إنسانの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"c14c4fd5"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"af254710"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="التراجع عن نقلتك الأخيرة ورد الذكاء الاصطناعي">تراجع</button>
   </span><button type="button" id="btnRematchBar" hidden title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button><button type="button" id="btnEndOpen" class="primary" hidden>النتيجة والمباراة التالية</button></div>
   <div id="evalBar" hidden title="فرصة الفوز بحسب Sharakussonne (اليسار: أنت، اليمين: الذكاء الاصطناعي)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>المربع المنقّط البنفسجي يُظهر الوضع الذي يوصي به الذكاء الاصطناعي</small></span><button type="button" id="badClose" aria-label="إغلاق" title="إغلاق">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>الإطار المنقّط البنفسجي هو أفضل نقلة للذكاء الاصطناعي</small></span><button type="button" id="badClose" aria-label="إغلاق" title="إغلاق">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="درس المبتدئين" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="تقدّم في النقلات تلقائيًا (مسافة)">⏵ تلقائي</button><button type="button" id="rpBad" hidden title="إلى الخطأ الفادح التالي">⚠ الخطأ الفادح التالي</button><button type="button" id="rpRetry" hidden>✎ أعد المحاولة</button><input id="rpRange" type="range" min="0" value="0" aria-label="أي نقلة تُعرض"></div>
     <div id="rpGraphBox"><div class="cap">الميزان: الفارق المتوقع للإنسان (لو انتهت المباراة الآن). اضغط للانتقال إلى تلك النقلة</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="مخطط الميزان"></svg><span class="lead up" id="rpLeadUp">▲ الإنسان متقدم</span><span class="lead dn" id="rpLeadDn">▼ الذكاء الاصطناعي متقدم</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> أظهر تقييم الذكاء الاصطناعي لكل نقلة (أين كان سيلعب وكم نقطة خُسرت)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> يقيّم الذكاء الاصطناعي كل نقلة (كم نقطة خسرت مقارنة بأفضل نقلة)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="يقيّم الذكاء الاصطناعي كل نقلة ويبيّن كم غيّرت ميزة اللاعب الأول وأخطاء كل طرف وحظ السحب فارق النقاط (دقيقة إلى دقيقتين على الهاتف)">لماذا انتهت هكذا؟</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>اقتراحات الذكاء الاصطناعي وملاحظاته</b><button type="button" class="mvUp" aria-label="للأعلى" title="للأعلى">↑</button><button type="button" class="mvDn" aria-label="للأسفل" title="للأسفل">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>تقييم الذكاء الاصطناعي</b><button type="button" class="mvUp" aria-label="للأعلى" title="للأعلى">↑</button><button type="button" class="mvDn" aria-label="للأسفل" title="للأسفل">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「قراءة أعمق」: Sharakussonne Lite が読み直しなしで出したمُوصى بهを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「قراءة أعمق」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">قراءة أعمق</button><button type="button" id="btnDeepStop" hidden>إلغاء</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="صفحات الموقع"><a href="./">→ مدخل إلى كاركاسون</a><a href="learn/">الدورة</a><a href="research/">البحث</a><a href="research/games.html">مباريات الجميع</a><details class="langs lang"><summary aria-label="اللغة: العربية"><span aria-hidden="true">🌐</span><span class="ln">العربية</span></summary><div class="langmenu" role="group" aria-label="اللغة"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="play.html" hreflang="ar" lang="ar" data-lang="ar" aria-current="true" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>يفكر الذكاء الاصطناعي داخل متصفحك.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;ادعم هذا الموقع على Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;أرسل رأيك أو أبلغ عن خلل (دون اسم أو بريد إلكتروني؛ النموذج باللغة اليابانية، لكن يمكنك الكتابة بأي لغة)</a></div>
+    <div id="home" class="local-only"><nav aria-label="صفحات الموقع"><a href="./">→ مدخل إلى كاركاسون</a><a href="learn/">الدورة</a><a href="research/">البحث</a><a href="research/games.html">مباريات الجميع</a><details class="langs lang"><summary aria-label="اللغة: العربية"><span aria-hidden="true">🌐</span><span class="ln">العربية</span></summary><div class="langmenu" role="group" aria-label="اللغة"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="play.html" hreflang="ar" lang="ar" data-lang="ar" aria-current="true" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;ادعم هذا الموقع على Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;إرسال رأي أو الإبلاغ عن خطأ</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うالإجراءاتを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="ترتيب البلاطات نفسه: بدّل مع الذكاء الاصطناعي اللاعب الأول والثاني والعب مرة أخرى"><span aria-hidden="true">🔁</span> مباراة ثأرية، البلاطات نفسها، بتبديل المقاعد</button>
-      <p class="note">ترتيب البلاطات نفسه مع تبديل المقاعد: قارن نفسك بالذكاء الاصطناعي دون حظ السحب</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="تصفّح النقلات مجددًا">المراجعة</button><button type="button" id="endBoard">اعرض اللوح</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">مباراة جديدة</h3>
-    <p id="newWarn" role="alert" hidden>هناك مباراة جارية. بدء مباراة جديدة ينهيها، ولن تتمكن من متابعتها لاحقًا.</p>
-    <p class="lessonLink local-only">جديد على كاركاسون؟ <a href="#lesson">درس المبتدئين (5 حركات، نحو 3 دقائق)</a> يعلّمك وضع البلاطات وحساب النقاط أثناء اللعب.</p>
+    <p id="newWarn" role="alert" hidden>ستضيع المباراة الحالية.</p>
+    <p class="lessonLink local-only">جديد هنا؟ جرّب <a href="#lesson">درس المبتدئين</a> (نحو 3 دقائق)</p>
     <label class="server-only">اسمك (للسجل)</label><input class="server-only" id="fName" placeholder="مثلًا: سامي">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> العب بالكومة نفسها التي في المباراة المعروضة</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> الكومة نفسها كما في المباراة الحالية، مباراة ثأرية بتبديل المقاعد</label>
     <label>المقعد</label>
     <select id="fSeat"><option value="0">الأول (الأحمر)</option><option value="1">الثاني (الأزرق)</option></select>
     <label>قوة الذكاء الاصطناعي<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> وضع المبتدئين: بعد كل نقلة، أظهر أين كان الذكاء الاصطناعي سيضعها وكم نقطة خسرت</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> السحب المسبق: شاهد بلاطتك التالية فور تأكيد نقلتك (لتفكر أثناء دور الذكاء الاصطناعي)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> وضع المبتدئين (يقيّم الذكاء الاصطناعي كل نقلة)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> السحب المسبق (شاهد بلاطتك التالية أثناء دور الذكاء الاصطناعي)</label>
     <details>
       <summary>إعدادات متقدمة</summary>
       <label>بذرة ترتيب البلاطات (الرقم نفسه = الترتيب نفسه؛ مباريات الأزواج تلعب مباراتين بتبديل المقاعد)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=d4a26c73ce"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=085df161fb"></script>
+<script src="play_local.js?v=8683541ccb"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // مُوصى بهが今の手と同じマスなら、札は今の手の札（إنسان）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "مُوصى به", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "أفضل نقلة", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // النقاطの浮き上がり・سجل النقلاتから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `اضغط على مربع أخضر لوضع البلاطة. توجد مربعات أخرى خارج الشاشة: اضغط على سهم أخضر` : `المربعات التي تناسبها البلاطة خارج الشاشة. اضغط على سهم أخضر للانتقال إليها`) : "اضغط على مربع أخضر لوضع البلاطة (يمكنك تدويرها بعد ذلك)";
+  const t = offMarks.length ? (vis ? `اضغط على مربع أخضر لوضع البلاطة. توجد مربعات أخرى خارج الشاشة: اضغط على سهم أخضر` : `المربعات التي تناسبها البلاطة خارج الشاشة. اضغط على سهم أخضر للانتقال إليها`) : "اضغط مربعًا أخضر لوضع البلاطة";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「الأول (الأحمر)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // نقلة الإنسانの良し悪し（lichess・chess.com のخطأ فادحの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（إنسانの番の読み）と、手の直後の勝率（次に引くタイルの全النوعで平均した after）を比べる
 const JUDGES = [{min: .15, name: "خطأ فادح", color: "#c62828"}, {min: .08, name: "مشكوك فيها", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのخطأ فادح・مشكوك فيها。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのأفضل نقلةより何点損したか）でのخطأ فادح・مشكوك فيها。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （الفارق المتوقع = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・النقلات・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のتلميح: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のتلميح: AIのأفضل نقلةを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("الذكاء الاصطناعي يفكر… (تلميح)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("تلميح")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「تلميح:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // الإجراءات欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のتلميح（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `تلميح: سيضعها الذكاء الاصطناعي هكذا (${h.kind ? "تابع على: " + h.kind + "" : "بلا تابع"}). يمكنك تأكيدها كما هي أو تغييرها.`;
+      if (hinted) t = `تلميح: أفضل نقلة للذكاء الاصطناعي (${h.kind ? "تابع على: " + h.kind + "" : "بلا تابع"}). يمكنك تغييرها.`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "لا يوجد مكان لوضع تابع على هذه البلاطة." : "لا يوجد لديك أتباع في المخزون.";
       else t = "أكّد البلاطة، ثم اختر موضع التابع.";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("تلميح") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("تلميح") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // نقلة الذكاء الاصطناعيの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "أظهر على اللوح"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("تلميح")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `إعادة التشغيل: استسلم ${sideName(G.replay.resigned)} بعد النقلة ${G.replay.ply}. اضغط ◀ للرجوع` : `الإعادة: بعد النقلة ${G.replay.ply}. استخدم ◀ ▶ للتنقل نقلةً نقلةً`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "إعادة الأخطاء الفادحة" : "المربع المنقّط البنفسجي يُظهر الوضع الذي يوصي به الذكاء الاصطناعي");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "إعادة الأخطاء الفادحة" : "الإطار المنقّط البنفسجي هو أفضل نقلة للذكاء الاصطناعي");
     else if (pending && pending.stage === "meeple") setHint("اضغط على الدائرة التي تريد وضع التابع فيها. لعدم الوضع: «لا شيء»");
     else if (pending) setHint(`اضغط على البلاطة لتدويرها. وعندما تناسبك اضغط «تأكيد الوضع»${keys}`);
     else setHint("ابحث عن وضع أفضل بالبلاطة نفسها");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("دور الذكاء الاصطناعي");
     else if (pending && pending.stage === "meeple") setHint("اضغط على الدائرة التي تريد وضع التابع فيها. لعدم الوضع: «لا شيء»" + (TOUCH ? "" : " (Enter: لا شيء، Esc: رجوع)"));
     else if (pending) setHint(`اضغط على البلاطة لتدويرها. وعندما تناسبك اضغط «تأكيد الوضع»${keys}`);
-    else setHint("اضغط على مربع أخضر لوضع البلاطة (يمكنك تدويرها بعد ذلك)");
+    else setHint("اضغط مربعًا أخضر لوضع البلاطة");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `هذا الاقتراح استرشادي فقط: في نهاية اللعبة (4–6 بلاطات في الكومة) لم تُعَد قراءته. «قراءة أعمق» تعيد قراءته (نحو ${sec} ث على هذا الجهاز؛ يمكن الإلغاء).`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `أفضل نقلة هذه لم تُعِد قراءة النهاية (بقي 4–6 بلاطات). «قراءة أعمق» يعيد قراءتها (نحو ${sec} ث).`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、إنسانは共通。AI同士のالنقلاتでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // انتهت المباراةの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のالمجموع・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのأفضل نقلةが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">تعلّم المزيد: <a href="learn/ai_tips.html">نصائح الذكاء الاصطناعي القوي</a> · <a href="learn/quiz.html">اختبار النقلة التالية</a> · <a href="learn/strategy.html">دليل الاستراتيجية</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>المراجعة</b><br>استخدم «أعد مشاهدة هذه المباراة» ليقيّم الذكاء الاصطناعي كل نقلة. والعب مع تفعيل وضع المبتدئين لتظهر هنا أكثر نقلاتك كلفة.${more}</div>`;
+  if (!rv) return `<div class="review"><b>المراجعة</b><br>اضغط «المراجعة» لترى تقييم الذكاء الاصطناعي لكل نقلة. العب في وضع المبتدئين لتظهر هنا أكثر نقلاتك خسارة.${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>المراجعة</b><br>تعذّر تقييم أي نقلة.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>في نقلاتك المكلفة، اختار الذكاء الاصطناعي في الغالب «${tk}» (${tn} نقلة).` : "";
-  return `<div class="review"><b>المراجعة</b> (تقدير الذكاء الاصطناعي)<br>من بين ${scored.length} نقلة مُقيَّمة، كانت ${good} تكاد تكون بجودة أفضل نقلة للذكاء الاصطناعي. مجموع الخسارة: نحو ${total} نقطة.${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">أكثر النقلات كلفة (اضغط لإعادة المشاهدة من اللوح بعد تلك النقلة مباشرة)</div><ol>${items}</ol>` : `<br>لا خسائر كبيرة.`) + more + `</div>`;
+  return `<div class="review"><b>المراجعة</b><br>من بين ${scored.length} نقلة مُقيَّمة، كانت ${good} تكاد تكون بجودة أفضل نقلة للذكاء الاصطناعي. مجموع الخسارة: نحو ${total} نقطة.${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">أكثر النقلات خسارة (اضغط للانتقال إليها)</div><ol>${items}</ol>` : `<br>لا خسائر كبيرة.`) + more + `</div>`;
 }
 // ---- إعادة الأخطاء الفادحة（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「إعادة الأخطاء الفادحة」）。انتهت المباراةまで指した自分の対局のخطأ فادحを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `تابع على: ${b.kind}` : "بلا تابع") : "";
-  const ai = G.last_coach && G.last_coach.best ? `اقتراح الذكاء الاصطناعي (منقّط بنفسجي): ${put(G.last_coach.best)}.` : "";
+  const ai = G.last_coach && G.last_coach.best ? `أفضل نقلة للذكاء الاصطناعي (منقّط بنفسجي): ${put(G.last_coach.best)}.` : "";
   if (r.done) return { cls: "", text: `صحّحت ${r.fixed} من ${r.total} (خسارة أقل من نحو 5 نقاط).` };
   const x = r.result;
   if (!x) return { cls: "", text: `النقلة ${r.ply} خسرت هنا نحو ${orig} نقاط. هل تجد وضعًا أفضل؟` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;أرسل رأيك أو أبلغ عن خلل (دون اسم أو بريد إلكتروني؛ النموذج باللغة اليابانية، لكن يمكنك الكتابة بأي لغة)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;إرسال رأي أو الإبلاغ عن خطأ</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でإرسال。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">أعد مشاهدة هذه المباراة</button><button type="button" id="btnLinkThis">نسخ رابط الإعادة</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">المراجعة</button><button type="button" id="btnLinkThis">نسخ رابط الإعادة</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // درس المبتدئينから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3318,7 +3319,7 @@ function replayNote(r) {
   if (!a) return now + (rpThinking ? "الذكاء الاصطناعي يفحص هذه النقلة…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "الأول، الأحمر" : "الثاني، الأزرق") : a.human ? "إنسان" : "AI", b = a.best;
   const put = b.kind ? `تابع على: ${b.kind}` : "بلا تابع";
-  const ai = `كان الذكاء الاصطناعي سيلعب في المربع المنقّط البنفسجي، ${put}`;
+  const ai = `أفضل نقلة: الإطار المنقّط البنفسجي (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `هذه النقلة (${who}): نقلة بالكاد فكّر فيها الذكاء الاصطناعي؛ ${ai}.` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

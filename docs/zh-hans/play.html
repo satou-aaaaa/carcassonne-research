@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"431f3131"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"e233a409"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="撤回自己上一步和AI的应对">悔棋</button>
   </span><button type="button" id="btnRematchBar" hidden title="牌堆顺序不变，与AI交换先后手再下一局"><span aria-hidden="true">🔁</span> 同一牌堆交换座位再战</button><button type="button" id="btnEndOpen" class="primary" hidden>结果与下一局</button></div>
   <div id="evalBar" hidden title="Sharakussonne 判断的胜率（左：你，右：AI）"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>紫色虚线格是 AI 推荐的放法</small></span><button type="button" id="badClose" aria-label="关闭" title="关闭">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>紫色虚线是AI的最佳着法</small></span><button type="button" id="badClose" aria-label="关闭" title="关闭">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="入门课" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="自动逐步播放（空格键）">⏵ 自动</button><button type="button" id="rpBad" hidden title="跳到下一个恶手">⚠ 下一个恶手</button><button type="button" id="rpRetry" hidden>✎ 重下</button><input id="rpRange" type="range" min="0" value="0" aria-label="显示第几步"></div>
     <div id="rpGraphBox"><div class="cap">形势：玩家的预期分差（若现在结束）。点击跳到该步</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="形势图"></svg><span class="lead up" id="rpLeadUp">▲ 玩家领先</span><span class="lead dn" id="rpLeadDn">▼ AI领先</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> 显示AI对每一步的评估（AI会放在哪里、损失了多少分）</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> AI为每一步打分（比最佳着法少多少分）</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="由AI为每一步打分，显示先手优势、双方的失误和抽牌运气各让分差变动了多少（手机上需要1～2分钟）">查看胜负的构成</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI 的推荐与说明</b><button type="button" class="mvUp" aria-label="上移" title="上移">↑</button><button type="button" class="mvDn" aria-label="下移" title="下移">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI评分</b><button type="button" class="mvUp" aria-label="上移" title="上移">↑</button><button type="button" class="mvDn" aria-label="下移" title="下移">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「深入计算」: Sharakussonne Lite が読み直しなしで出した推荐を、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「深入计算」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">深入计算</button><button type="button" id="btnDeepStop" hidden>取消</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="站内页面"><a href="./">← 卡卡颂入门</a><a href="learn/">课程</a><a href="research/">研究</a><a href="research/games.html">大家的对局</a><details class="langs lang"><summary aria-label="语言: 简体中文"><span aria-hidden="true">🌐</span><span class="ln">简体中文</span></summary><div class="langmenu" role="group" aria-label="语言"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>AI在你的浏览器中思考。<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;在 Ko-fi 上支持本站</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;发送意见或报告问题（无需姓名和邮箱；表单为日文，但可用任何语言填写）</a></div>
+    <div id="home" class="local-only"><nav aria-label="站内页面"><a href="./">← 卡卡颂入门</a><a href="learn/">课程</a><a href="research/">研究</a><a href="research/games.html">大家的对局</a><details class="langs lang"><summary aria-label="语言: 简体中文"><span aria-hidden="true">🌐</span><span class="ln">简体中文</span></summary><div class="langmenu" role="group" aria-label="语言"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans" aria-current="true">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;在 Ko-fi 上支持本站</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;发送意见或报告问题</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使う操作を親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="牌堆顺序不变，与AI交换先后手再下一局"><span aria-hidden="true">🔁</span> 同一牌堆交换座位再战</button>
-      <p class="note">牌堆顺序不变，交换先后手。排除运气，与AI比较</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="逐步回放并复盘">复盘</button><button type="button" id="endBoard">查看棋盘</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">新对局</h3>
-    <p id="newWarn" role="alert" hidden>对局正在进行中。开始新对局会结束当前对局，之后无法继续。</p>
-    <p class="lessonLink local-only">第一次玩卡卡颂？<a href="#lesson">入门课（5步，约3分钟）</a>让你边玩边学放置板块和计分。</p>
+    <p id="newWarn" role="alert" hidden>当前对局将会消失。</p>
+    <p class="lessonLink local-only">第一次玩？试试<a href="#lesson">入门课</a>（约3分钟）</p>
     <label class="server-only">你的名字（用于记录）</label><input class="server-only" id="fName" placeholder="例：小明">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> 用与正在回放的棋谱相同的牌堆对局</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> 使用与当前对局相同的牌堆，交换座位再战</label>
     <label>座位</label>
     <select id="fSeat"><option value="0">先手（红）</option><option value="1">后手（蓝）</option></select>
     <label>AI强度<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> 新手模式：每走一步，显示AI会放在哪里以及你损失了多少分</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> 先抽：确定自己的一手后，立刻看到自己的下一块板块（可以在AI回合中思考）</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> 新手模式（AI为每一步打分）</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> 先抽（在AI回合中看到下一块板块）</label>
     <details>
       <summary>高级设置</summary>
       <label>牌堆种子（数字相同则牌堆相同；配对赛交换先后手下两局）</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=db29ceeaea"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=022ff257d6"></script>
+<script src="play_local.js?v=629ac4c893"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // 推荐が今の手と同じマスなら、札は今の手の札（玩家）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "推荐", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "最佳着法", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // 得分の浮き上がり・着法记录から示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `点绿色格子放置板块。画面外还有（点绿色箭头前往）` : `能放的绿色格子在画面外。点绿色箭头前往`) : "点绿色格子放置板块（放下后可以再改朝向）";
+  const t = offMarks.length ? (vis ? `点绿色格子放置板块。画面外还有（点绿色箭头前往）` : `能放的绿色格子在画面外。点绿色箭头前往`) : "点击绿色格子放置板块";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「先手（红）の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // 玩家的着法の良し悪し（lichess・chess.com の恶手の判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（玩家の番の読み）と、手の直後の勝率（次に引くタイルの全类型で平均した after）を比べる
 const JUDGES = [{min: .15, name: "恶手", color: "#c62828"}, {min: .08, name: "疑问手", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）での恶手・疑问手。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIの最佳着法より何点損したか）での恶手・疑问手。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （预测分差 = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・着法・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前の提示: AIの最善手を受け取り、その手を仮置きにする
+// 置く前の提示: AIの最佳着法を受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("AI正在思考…（提示）");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("提示")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「提示:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // 操作欄の説明: 選んだミープル候補 → 調べている特徴 → 直前の提示（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `提示：AI会这样放（${h.kind ? "米宝放在" + h.kind + "" : "不放米宝"}）。可以直接确定，也可以修改。`;
+      if (hinted) t = `提示：AI的最佳着法（${h.kind ? "米宝放在" + h.kind + "" : "不放米宝"}）。也可以改。`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "这块板块上没有可以放米宝的地方。" : "你手中没有米宝了。";
       else t = "确定板块后，可以选择米宝的位置。";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("提示") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("提示") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // AI的着法の理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "在棋盘上显示位置"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("提示")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `棋谱回放：第${G.replay.ply}手之后，${sideName(G.replay.resigned)}认输了。按 ◀ 可后退` : `棋谱回放：第${G.replay.ply}步之后。可用 ◀ ▶ 逐步查看`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "恶手重下" : "紫色虚线格是 AI 推荐的放法");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "恶手重下" : "紫色虚线是AI的最佳着法");
     else if (pending && pending.stage === "meeple") setHint("点要放米宝的圆圈。不放的话点「不放」");
     else if (pending) setHint(`点板块可改变朝向，合适后点「确定放置」${keys}`);
     else setHint("用同一块板块，找一个更好的放法");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("AI的回合");
     else if (pending && pending.stage === "meeple") setHint("点要放米宝的圆圈。不放的话点「不放」" + (TOUCH ? "" : "（Enter：不放，Esc：返回）"));
     else if (pending) setHint(`点板块可改变朝向，合适后点「确定放置」${keys}`);
-    else setHint("点绿色格子放置板块（放下后可以再改朝向）");
+    else setHint("点击绿色格子放置板块");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `这条推荐仅供参考：在终盘（牌堆剩 4～6 张）没有重新计算。“深入计算”会重新计算（此设备约 ${sec} 秒，可中途取消）。`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `这个最佳着法没有重算终盘（剩4～6块）。“深入计算”可以重算（约 ${sec} 秒）。`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、玩家は共通。AI同士の着法では出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // 终局の振り返り: 初心者モードの採点（G.review）から、いい手の数・損の合计・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最佳着法が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">继续学习：<a href="learn/ai_tips.html">强AI技巧</a> · <a href="learn/quiz.html">下一步测验</a> · <a href="learn/strategy.html">策略指南</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>复盘</b><br>点“回放此对局”，可让AI为每一步评分。开启新手模式对战，损失最大的着法会列在这里。${more}</div>`;
+  if (!rv) return `<div class="review"><b>复盘</b><br>按“复盘”可逐步查看AI的评分。用新手模式对局，这里会列出损失最大的着法。${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>复盘</b><br>没有可评分的着法。${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>在你损失较大的着法中，AI最常选择“${tk}”（${tn}步）。` : "";
-  return `<div class="review"><b>复盘</b>（AI估算）<br>评分的 ${scored.length} 步中，有 ${good} 步几乎和AI的最佳着法一样好。合计损失约 ${total} 分。${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">损失最大的着法（点击从该步放下后的棋盘开始回放）</div><ol>${items}</ol>` : `<br>没有大的损失。`) + more + `</div>`;
+  return `<div class="review"><b>复盘</b><br>评分的 ${scored.length} 步中，有 ${good} 步几乎和AI的最佳着法一样好。合计损失约 ${total} 分。${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">损失最大的着法（点击跳到该处）</div><ol>${items}</ol>` : `<br>没有大的损失。`) + more + `</div>`;
 }
 // ---- 恶手重下（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「恶手重下」）。终局まで指した自分の対局の恶手を、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `米宝放在${b.kind}` : "不放米宝") : "";
-  const ai = G.last_coach && G.last_coach.best ? `AI 推荐（紫色虚线）：${put(G.last_coach.best)}。` : "";
+  const ai = G.last_coach && G.last_coach.best ? `AI的最佳着法（紫色虚线）：${put(G.last_coach.best)}。` : "";
   if (r.done) return { cls: "", text: `${r.total} 题中改正了 ${r.fixed} 题（损失约 5 分以内）。` };
   const x = r.result;
   if (!x) return { cls: "", text: `第 ${r.ply} 手在这里损失了约 ${orig} 分。有更好的放法吗？` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;发送意见或报告问题（无需姓名和邮箱；表单为日文，但可用任何语言填写）</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;发送意见或报告问题</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）で发送。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">回放此对局</button><button type="button" id="btnLinkThis">复制回放链接</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">复盘</button><button type="button" id="btnLinkThis">复制回放链接</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // 入门课から続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3312,13 +3313,13 @@ let rpThinking = false;
 function replayNote(r) {
   const d = r.curve ? r.curve[r.ply] : 0;
   const ds = (d > 0 ? "+" : "") + d;
-  const now = !r.curve ? "" : isAva() ? `预期分差 ${ds}（先手视角）。` : `预期分差 ${ds}（玩家视角）。`;
+  const now = !r.curve ? "" : isAva() ? `预测分差 ${ds}（先手视角）。` : `预测分差 ${ds}（玩家视角）。`;
   if (!r.ply || !$("rpEval").checked) return now;
   const a = r.analysis;
   if (!a) return now + (rpThinking ? "AI正在分析这一步…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "先手，红" : "后手，蓝") : a.human ? "玩家" : "AI", b = a.best;
   const put = b.kind ? `米宝放在${b.kind}` : "不放米宝";
-  const ai = `AI会放在紫色虚线格，${put}`;
+  const ai = `最佳着法是紫色虚线（${put}）`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `这一步（${who}）：AI几乎没考虑的着法；${ai}。` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

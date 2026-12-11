@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個Человекの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5756a191"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"d2b3d5d1"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Отменить свой последний ход и ответ ИИ">Отмена хода</button>
   </span><button type="button" id="btnRematchBar" hidden title="Тот же порядок квадратов: поменяйтесь с ИИ местами первого и второго игрока и сыграйте снова"><span aria-hidden="true">🔁</span> Реванш: те же квадраты, игроки меняются местами</button><button type="button" id="btnEndOpen" class="primary" hidden>Итог и следующая партия</button></div>
   <div id="evalBar" hidden title="Шанс на победу по Sharakussonne (слева: вы, справа: ИИ)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>Фиолетовая пунктирная клетка — ход, который советует ИИ</small></span><button type="button" id="badClose" aria-label="Закрыть" title="Закрыть">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>Фиолетовый пунктир — лучший ход ИИ</small></span><button type="button" id="badClose" aria-label="Закрыть" title="Закрыть">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="Вводный урок" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Автоматически листать ходы (пробел)">⏵ Авто</button><button type="button" id="rpBad" hidden title="К следующей грубой ошибке">⚠ Следующая грубая ошибка</button><button type="button" id="rpRetry" hidden>✎ Переиграть</button><input id="rpRange" type="range" min="0" value="0" aria-label="Какой ход показать"></div>
     <div id="rpGraphBox"><div class="cap">Баланс: прогноз разницы для человека (если игра закончится сейчас). Нажмите, чтобы перейти к ходу</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="График баланса"></svg><span class="lead up" id="rpLeadUp">▲ Впереди человек</span><span class="lead dn" id="rpLeadDn">▼ Впереди ИИ</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Показать оценку ИИ для каждого хода (куда сходил бы ИИ и сколько очков потеряно)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> ИИ оценивает каждый ход (сколько очков потеряно по сравнению с лучшим)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="ИИ оценивает каждый ход и показывает, насколько преимущество первого хода, ошибки обеих сторон и удача при вытягивании изменили разницу очков (на телефоне 1–2 минуты)">Почему так получилось?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Подсказки и пояснения ИИ</b><button type="button" class="mvUp" aria-label="Выше" title="Выше">↑</button><button type="button" class="mvDn" aria-label="Ниже" title="Ниже">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Оценка ИИ</b><button type="button" class="mvUp" aria-label="Выше" title="Выше">↑</button><button type="button" class="mvDn" aria-label="Ниже" title="Ниже">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「Читать глубже」: Sharakussonne Lite が読み直しなしで出したрекомендуетсяを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Читать глубже」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Читать глубже</button><button type="button" id="btnDeepStop" hidden>Отмена</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="Страницы сайта"><a href="./">← Каркассон для начинающих</a><a href="learn/">Курс</a><a href="research/">Исследования</a><a href="research/games.html">Партии игроков</a><details class="langs lang"><summary aria-label="Язык: Русский"><span aria-hidden="true">🌐</span><span class="ln">Русский</span></summary><div class="langmenu" role="group" aria-label="Язык"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="play.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>ИИ думает прямо в вашем браузере.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Поддержать сайт на Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Отзыв или сообщение об ошибке (без имени и почты; форма на японском, но писать можно на любом языке)</a></div>
+    <div id="home" class="local-only"><nav aria-label="Страницы сайта"><a href="./">← Каркассон для начинающих</a><a href="learn/">Курс</a><a href="research/">Исследования</a><a href="research/games.html">Партии игроков</a><details class="langs lang"><summary aria-label="Язык: Русский"><span aria-hidden="true">🌐</span><span class="ln">Русский</span></summary><div class="langmenu" role="group" aria-label="Язык"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="play.html" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Поддержать сайт на Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Отправить отзыв или сообщить об ошибке</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うДействияを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="Тот же порядок квадратов: поменяйтесь с ИИ местами первого и второго игрока и сыграйте снова"><span aria-hidden="true">🔁</span> Реванш: те же квадраты, игроки меняются местами</button>
-      <p class="note">Тот же порядок квадратов, места поменяны: сравните себя с ИИ без везения при взятии</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Пересмотреть партию ход за ходом">Разобрать</button><button type="button" id="endBoard">Посмотреть поле</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Новая партия</h3>
-    <p id="newWarn" role="alert" hidden>Идёт партия. Если начать новую, текущая закончится, и продолжить её будет нельзя.</p>
-    <p class="lessonLink local-only">Впервые играете в Каркассон? <a href="#lesson">Вводный урок (5 ходов, около 3 мин)</a> прямо в игре научит выкладывать квадраты и считать очки.</p>
+    <p id="newWarn" role="alert" hidden>Текущая партия будет потеряна.</p>
+    <p class="lessonLink local-only">Впервые? Попробуйте <a href="#lesson">вводный урок</a> (около 3 мин)</p>
     <label class="server-only">Ваше имя (для записи)</label><input class="server-only" id="fName" placeholder="например, Саша">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Играть той же стопкой, что в просматриваемой партии</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Та же стопка, что в текущей партии, реванш со сменой мест</label>
     <label>Очерёдность</label>
     <select id="fSeat"><option value="0">Первый (красный)</option><option value="1">Второй (синий)</option></select>
     <label>Сила ИИ<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> Режим новичка: после каждого хода показывать, куда выложил бы ИИ и сколько очков вы потеряли</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> Взять заранее: видеть следующий квадрат сразу после подтверждения хода (можно думать во время хода ИИ)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> Режим новичка (ИИ оценивает каждый ход)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> Взять заранее (видеть следующий квадрат во время хода ИИ)</label>
     <details>
       <summary>Дополнительные настройки</summary>
       <label>Зерно порядка квадратов (одно число — один порядок; в парных матчах играются две партии со сменой мест)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=7e40deb7a4"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=0350598727"></script>
+<script src="play_local.js?v=99335f11d6"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // рекомендуетсяが今の手と同じマスなら、札は今の手の札（Человек）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "рекомендуется", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "лучший ход", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // Счётの浮き上がり・Журнал ходовから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `Нажмите на зелёную клетку, чтобы выложить квадрат. Есть ещё за краем экрана — нажмите зелёную стрелку` : `Клетки, куда подходит квадрат, за краем экрана. Нажмите зелёную стрелку, чтобы перейти к ним`) : "Нажмите на зелёную клетку, чтобы выложить квадрат (повернуть можно потом)";
+  const t = offMarks.length ? (vis ? `Нажмите на зелёную клетку, чтобы выложить квадрат. Есть ещё за краем экрана — нажмите зелёную стрелку` : `Клетки, куда подходит квадрат, за краем экрана. Нажмите зелёную стрелку, чтобы перейти к ним`) : "Нажмите на зелёную клетку, чтобы положить квадрат";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「Первый (красный)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // Ход человекаの良し悪し（lichess・chess.com のГрубая ошибкаの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（Человекの番の読み）と、手の直後の勝率（次に引くタイルの全Типで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Грубая ошибка", color: "#c62828"}, {min: .08, name: "Сомнительный", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのГрубая ошибка・Сомнительный。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのлучший ходより何点損したか）でのГрубая ошибка・Сомнительный。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （Прогноз разницы = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Ходы・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のПодсказка: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のПодсказка: AIのлучший ходを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("ИИ думает… (подсказка)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Подсказка")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「Подсказка:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // Действия欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のПодсказка（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `Подсказка: ИИ выложил бы так (${h.kind ? "подданный: " + h.kind + "" : "без подданного"}). Можно подтвердить как есть или изменить.`;
+      if (hinted) t = `Подсказка: лучший ход ИИ (${h.kind ? "подданный: " + h.kind + "" : "без подданного"}). Его можно изменить.`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "На этом квадрате некуда поставить подданного." : "У вас нет подданных в запасе.";
       else t = "Подтвердите квадрат, затем выберите место для подданного.";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("Подсказка") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("Подсказка") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // Ход ИИの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Показать на поле"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("Подсказка")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `Повтор: ${sideName(G.replay.resigned)} сдался после хода ${G.replay.ply}. ◀ — назад` : `Просмотр: после хода ${G.replay.ply}. ◀ ▶ — по одному ходу`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Работа над ошибками" : "Фиолетовая пунктирная клетка — ход, который советует ИИ");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Работа над ошибками" : "Фиолетовый пунктир — лучший ход ИИ");
     else if (pending && pending.stage === "meeple") setHint("Нажмите на кружок, куда хотите поставить подданного. Без подданного: «Нет»");
     else if (pending) setHint(`Нажмите на квадрат, чтобы повернуть его. Если всё верно, нажмите «Подтвердить выкладку»${keys}`);
     else setHint("Найдите лучшее место для того же квадрата");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("Ход ИИ");
     else if (pending && pending.stage === "meeple") setHint("Нажмите на кружок, куда хотите поставить подданного. Без подданного: «Нет»" + (TOUCH ? "" : " (Enter: Нет, Esc: назад)"));
     else if (pending) setHint(`Нажмите на квадрат, чтобы повернуть его. Если всё верно, нажмите «Подтвердить выкладку»${keys}`);
-    else setHint("Нажмите на зелёную клетку, чтобы выложить квадрат (повернуть можно потом)");
+    else setHint("Нажмите на зелёную клетку, чтобы положить квадрат");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `Это предложение лишь ориентир: в конце партии (4–6 тайлов в стопке) оно не перепроверялось. «Читать глубже» перепроверяет его (около ${sec} с на этом устройстве; можно отменить).`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `Этот лучший ход не пересчитывал конец партии (осталось 4–6 квадратов). «Читать глубже» пересчитает (около ${sec} с).`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、Человекは共通。AI同士のХодыでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // Конец партииの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のВсего・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのлучший ходが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">Узнать больше: <a href="learn/ai_tips.html">Уроки сильного ИИ</a> · <a href="learn/quiz.html">Задачи «Следующий ход»</a> · <a href="learn/strategy.html">Стратегия</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>Разбор</b><br>Нажмите «Посмотреть эту партию», и ИИ оценит каждый ход. Играйте с режимом новичка — и здесь появится список ваших самых дорогих ходов.${more}</div>`;
+  if (!rv) return `<div class="review"><b>Разбор</b><br>Нажмите «Разобрать», чтобы увидеть оценку ИИ для каждого хода. Играйте в режиме новичка, и здесь появятся самые дорогие ходы.${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>Разбор</b><br>Не удалось оценить ни одного хода.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>На ваших дорогих ходах ИИ чаще всего выбирал «${tk}» (ходов: ${tn}).` : "";
-  return `<div class="review"><b>Разбор</b> (оценка ИИ)<br>Из ${scored.length} оценённых ходов ${good} были почти так же хороши, как лучший ход ИИ. Всего потеряно около ${total} очк.${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">Самые дорогие ходы (нажмите, чтобы посмотреть позицию сразу после хода)</div><ol>${items}</ol>` : `<br>Крупных потерь нет.`) + more + `</div>`;
+  return `<div class="review"><b>Разбор</b><br>Из ${scored.length} оценённых ходов ${good} были почти так же хороши, как лучший ход ИИ. Всего потеряно около ${total} очк.${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">Самые дорогие ходы (нажмите, чтобы перейти)</div><ol>${items}</ol>` : `<br>Крупных потерь нет.`) + more + `</div>`;
 }
 // ---- Работа над ошибками（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「Работа над ошибками」）。Конец партииまで指した自分の対局のГрубая ошибкаを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `подданный: ${b.kind}` : "без подданного") : "";
-  const ai = G.last_coach && G.last_coach.best ? `Совет ИИ (фиолетовый пунктир): ${put(G.last_coach.best)}.` : "";
+  const ai = G.last_coach && G.last_coach.best ? `Лучший ход ИИ (фиолетовый пунктир): ${put(G.last_coach.best)}.` : "";
   if (r.done) return { cls: "", text: `Исправлено ${r.fixed} из ${r.total} (потеря меньше примерно 5 очков).` };
   const x = r.result;
   if (!x) return { cls: "", text: `Ход ${r.ply} потерял здесь около ${orig} очков. Найдёте ход лучше?` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Отзыв или сообщение об ошибке (без имени и почты; форма на японском, но писать можно на любом языке)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Отправить отзыв или сообщить об ошибке</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でОтправить。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">Посмотреть эту партию</button><button type="button" id="btnLinkThis">Скопировать ссылку на повтор</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">Разобрать</button><button type="button" id="btnLinkThis">Скопировать ссылку на повтор</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // Вводный урокから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3318,7 +3319,7 @@ function replayNote(r) {
   if (!a) return now + (rpThinking ? "ИИ разбирает этот ход…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "первый, красный" : "второй, синий") : a.human ? "Человек" : "AI", b = a.best;
   const put = b.kind ? `подданный: ${b.kind}` : "без подданного";
-  const ai = `ИИ выложил бы на фиолетовую пунктирную клетку, ${put}`;
+  const ai = `лучший ход: фиолетовый пунктир (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Этот ход (${who}): ИИ его почти не рассматривал; ${ai}.` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

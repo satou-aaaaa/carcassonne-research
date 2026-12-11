@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個Humàの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"bce13ae2"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5dd55bb6"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Desfés la vostra última jugada i la resposta de la IA">Desfés</button>
   </span><button type="button" id="btnRematchBar" hidden title="Mateix ordre de peces: intercanvia primer i segon jugador amb la IA i torna a jugar"><span aria-hidden="true">🔁</span> Revenja, mateixes peces, posicions intercanviades</button><button type="button" id="btnEndOpen" class="primary" hidden>Resultat i partida següent</button></div>
   <div id="evalBar" hidden title="Possibilitat de guanyar segons Sharakussonne (esquerra: vós, dreta: IA)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>La casella puntejada lila mostra la col·locació que recomana la IA</small></span><button type="button" id="badClose" aria-label="Tanca" title="Tanca">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>El puntejat lila és la millor jugada de la IA</small></span><button type="button" id="badClose" aria-label="Tanca" title="Tanca">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="Lliçó d’iniciació" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Avança per les jugades automàticament (Espai)">⏵ Auto</button><button type="button" id="rpBad" hidden title="Ves al següent error greu">⚠ Següent error greu</button><button type="button" id="rpRetry" hidden>✎ Torna-ho a provar</button><input id="rpRange" type="range" min="0" value="0" aria-label="Quina jugada es mostra"></div>
     <div id="rpGraphBox"><div class="cap">Equilibri: diferència prevista per a l’humà (si la partida acabés ara). Toqueu per anar a aquella jugada</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Gràfic d’equilibri"></svg><span class="lead up" id="rpLeadUp">▲ Davant l’humà</span><span class="lead dn" id="rpLeadDn">▼ Davant la IA</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Mostra l’avaluació de la IA de cada jugada (on jugaria la IA i quants punts s’han perdut)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> La IA avalua cada jugada (punts perduts respecte de la millor)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="La IA puntua cada jugada i mostra quant han mogut la diferència l’avantatge del primer jugador, els errors de cadascú i la sort en robar (1–2 minuts al mòbil)">Per què ha acabat així?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Suggeriments i notes de la IA</b><button type="button" class="mvUp" aria-label="Amunt" title="Amunt">↑</button><button type="button" class="mvDn" aria-label="Avall" title="Avall">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Avaluació de la IA</b><button type="button" class="mvUp" aria-label="Amunt" title="Amunt">↑</button><button type="button" class="mvDn" aria-label="Avall" title="Avall">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「Llegeix més a fons」: Sharakussonne Lite が読み直しなしで出したrecomanatを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Llegeix més a fons」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Llegeix més a fons</button><button type="button" id="btnDeepStop" hidden>Cancel·la</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="Pàgines del lloc"><a href="./">← Introducció a Carcassonne</a><a href="learn/">Curs</a><a href="research/">Recerca</a><a href="research/games.html">Partides de la comunitat</a><details class="langs lang"><summary aria-label="Idioma: Català"><span aria-hidden="true">🌐</span><span class="ln">Català</span></summary><div class="langmenu" role="group" aria-label="Idioma"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="play.html" hreflang="ca" lang="ca" data-lang="ca" aria-current="true">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>La IA pensa dins el vostre navegador.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Doneu suport a aquest lloc a Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Envieu comentaris o informeu d’un error (sense nom ni correu; el formulari és en japonès, però podeu escriure en qualsevol llengua)</a></div>
+    <div id="home" class="local-only"><nav aria-label="Pàgines del lloc"><a href="./">← Introducció a Carcassonne</a><a href="learn/">Curs</a><a href="research/">Recerca</a><a href="research/games.html">Partides de la comunitat</a><details class="langs lang"><summary aria-label="Idioma: Català"><span aria-hidden="true">🌐</span><span class="ln">Català</span></summary><div class="langmenu" role="group" aria-label="Idioma"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="play.html" hreflang="ca" lang="ca" data-lang="ca" aria-current="true">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Doneu suport a aquest lloc a Ko-fi</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Envia una opinió o informa d’un error</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うAccionsを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="Mateix ordre de peces: intercanvia primer i segon jugador amb la IA i torna a jugar"><span aria-hidden="true">🔁</span> Revenja, mateixes peces, posicions intercanviades</button>
-      <p class="note">Mateix ordre de peces, posicions intercanviades: compara’t amb la IA sense l’atzar</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Torna a passar les jugades">Revisió</button><button type="button" id="endBoard">Mostra el tauler</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Partida nova</h3>
-    <p id="newWarn" role="alert" hidden>Hi ha una partida en curs. Començar-ne una de nova l’acaba, i no la podreu continuar després.</p>
-    <p class="lessonLink local-only">Nou a Carcassonne? La <a href="#lesson">lliçó d’iniciació (5 jugades, uns 3 min)</a> t’ensenya a col·locar losetes i a puntuar mentre jugues.</p>
+    <p id="newWarn" role="alert" hidden>Es perdrà la partida actual.</p>
+    <p class="lessonLink local-only">Primer cop? Prova la <a href="#lesson">lliçó d’iniciació</a> (uns 3 min)</p>
     <label class="server-only">El vostre nom (per a la partida)</label><input class="server-only" id="fName" placeholder="p. ex. Laia">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Juga amb la mateixa pila que la partida que es reprodueix</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Mateixa pila que la partida actual, revenja amb posicions intercanviades</label>
     <label>Posició</label>
     <select id="fSeat"><option value="0">Primer (vermell)</option><option value="1">Segon (blau)</option></select>
     <label>Força de la IA<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> Mode principiant: després de cada jugada, mostra on hauria col·locat la IA i quants punts heu perdut</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> Robatori anticipat: veure la propera peça tan bon punt confirmeu la jugada (per pensar durant el torn de la IA)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> Mode principiant (la IA avalua cada jugada)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> Robatori anticipat (veure la propera peça durant el torn de la IA)</label>
     <details>
       <summary>Configuració avançada</summary>
       <label>Llavor de l’ordre de peces (mateix número = mateix ordre; les partides per parelles juguen dues partides amb les posicions intercanviades)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=0d4a33f41a"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=80016445d7"></script>
+<script src="play_local.js?v=711dc9179b"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // recomanatが今の手と同じマスなら、札は今の手の札（Humà）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "recomanat", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "millor jugada", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // Puntuacióの浮き上がり・Registre de jugadesから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `Toqueu una casella verda per col·locar la peça. N’hi ha més fora de la pantalla: toqueu una fletxa verda` : `Les caselles on encaixa la peça són fora de la pantalla. Toqueu una fletxa verda per anar-hi`) : "Toqueu una casella verda per col·locar la peça (després la podeu girar)";
+  const t = offMarks.length ? (vis ? `Toqueu una casella verda per col·locar la peça. N’hi ha més fora de la pantalla: toqueu una fletxa verda` : `Les caselles on encaixa la peça són fora de la pantalla. Toqueu una fletxa verda per anar-hi`) : "Toca una casella verda per col·locar la peça";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「Primer (vermell)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // Jugada de l’humàの良し悪し（lichess・chess.com のError greuの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（Humàの番の読み）と、手の直後の勝率（次に引くタイルの全Tipusで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Error greu", color: "#c62828"}, {min: .08, name: "Dubtosa", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのError greu・Dubtosa。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのmillor jugadaより何点損したか）でのError greu・Dubtosa。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （Diferència prevista = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Jugades・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のPista: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のPista: AIのmillor jugadaを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("La IA està pensant… (pista)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Pista")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「Pista:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // Accions欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のPista（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `Pista: la IA la col·locaria així (${h.kind ? "seguidor: " + h.kind + "" : "sense seguidor"}). Podeu confirmar-la tal com és o canviar-la.`;
+      if (hinted) t = `Pista: la millor jugada de la IA (${h.kind ? "seguidor: " + h.kind + "" : "sense seguidor"}). La pots canviar.`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "En aquesta peça no hi ha cap lloc per a un seguidor." : "No teniu seguidors a la mà.";
       else t = "Confirmeu la peça i després trieu on col·locar un seguidor.";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("Pista") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("Pista") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // Jugada de la IAの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Mostra al tauler"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("Pista")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `Reproducció: ${sideName(G.replay.resigned)} es va rendir després de la jugada ${G.replay.ply}. Amb ◀ tornes enrere` : `Repetició: després de la jugada ${G.replay.ply}. Feu servir ◀ ▶ per avançar d’una en una`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Repetir errors greus" : "La casella puntejada lila mostra la col·locació que recomana la IA");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Repetir errors greus" : "El puntejat lila és la millor jugada de la IA");
     else if (pending && pending.stage === "meeple") setHint("Toqueu el cercle on voleu un seguidor. Per no col·locar-ne, toqueu «Cap»");
     else if (pending) setHint(`Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}`);
     else setHint("Busca una col·locació millor amb la mateixa peça");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("Torn de la IA");
     else if (pending && pending.stage === "meeple") setHint("Toqueu el cercle on voleu un seguidor. Per no col·locar-ne, toqueu «Cap»" + (TOUCH ? "" : " (Enter: Cap, Esc: torna)"));
     else if (pending) setHint(`Toca la peça per girar-la. Quan estigui bé, toca «Confirma la col·locació»${keys}`);
-    else setHint("Toqueu una casella verda per col·locar la peça (després la podeu girar)");
+    else setHint("Toca una casella verda per col·locar la peça");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `Aquest suggeriment és només orientatiu: al final de la partida (4–6 fitxes a la pila) no s’ha tornat a llegir. «Llegeix més a fons» el torna a llegir (uns ${sec} s en aquest dispositiu; es pot cancel·lar).`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `Aquesta millor jugada no ha rellegit el final (queden 4–6 peces). «Llegeix més a fons» la rellegeix (uns ${sec} s).`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、Humàは共通。AI同士のJugadesでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // Partida acabadaの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のTotal・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのmillor jugadaが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">Més informació: <a href="learn/ai_tips.html">Consells de la IA forta</a> · <a href="learn/quiz.html">Quiz de jugades</a> · <a href="learn/strategy.html">Guia d’estratègia</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>Revisió</b><br>Feu servir «Reprodueix aquesta partida» perquè la IA avaluï cada jugada. Jugueu amb el mode principiant activat i les jugades més cares apareixeran aquí.${more}</div>`;
+  if (!rv) return `<div class="review"><b>Revisió</b><br>Prem «Revisió» per veure l’avaluació de la IA de cada jugada. Juga en mode principiant per veure aquí les jugades que més t’han costat.${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>Revisió</b><br>No s’ha pogut avaluar cap jugada.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>En les jugades cares, la IA va triar sovint «${tk}» (${tn} jugades).` : "";
-  return `<div class="review"><b>Revisió</b> (estimació de la IA)<br>De les ${scored.length} jugades avaluades, ${good} eren gairebé tan bones com la millor de la IA. Pèrdua total: uns ${total} punts.${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">Jugades més cares (toqueu per reproduir des del tauler just després d’aquella jugada)</div><ol>${items}</ol>` : `<br>Cap pèrdua gran.`) + more + `</div>`;
+  return `<div class="review"><b>Revisió</b><br>De les ${scored.length} jugades avaluades, ${good} eren gairebé tan bones com la millor de la IA. Pèrdua total: uns ${total} punts.${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">Jugades més costoses (toca per anar-hi)</div><ol>${items}</ol>` : `<br>Cap pèrdua gran.`) + more + `</div>`;
 }
 // ---- Repetir errors greus（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「Repetir errors greus」）。Partida acabadaまで指した自分の対局のError greuを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `seguidor: ${b.kind}` : "sense seguidor") : "";
-  const ai = G.last_coach && G.last_coach.best ? `Recomanació de la IA (puntejat lila): ${put(G.last_coach.best)}.` : "";
+  const ai = G.last_coach && G.last_coach.best ? `Millor jugada de la IA (puntejat lila): ${put(G.last_coach.best)}.` : "";
   if (r.done) return { cls: "", text: `Has corregit ${r.fixed} de ${r.total} (pèrdua inferior a uns 5 punts).` };
   const x = r.result;
   if (!x) return { cls: "", text: `La jugada ${r.ply} va perdre uns ${orig} punts aquí. Trobes una col·locació millor?` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Envieu comentaris o informeu d’un error (sense nom ni correu; el formulari és en japonès, però podeu escriure en qualsevol llengua)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Envia una opinió o informa d’un error</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でEnvia。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">Reprodueix aquesta partida</button><button type="button" id="btnLinkThis">Copia l’enllaç de repetició</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">Revisió</button><button type="button" id="btnLinkThis">Copia l’enllaç de repetició</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // Lliçó d’iniciacióから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3318,7 +3319,7 @@ function replayNote(r) {
   if (!a) return now + (rpThinking ? "La IA està examinant aquesta jugada…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "primer, vermell" : "segon, blau") : a.human ? "Humà" : "AI", b = a.best;
   const put = b.kind ? `seguidor: ${b.kind}` : "sense seguidor";
-  const ai = `la IA jugaria a la casella de punts liles, ${put}`;
+  const ai = `millor jugada: puntejat lila (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `Aquesta jugada (${who}): una que la IA gairebé no va considerar; ${ai}.` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

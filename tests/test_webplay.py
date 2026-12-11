@@ -79,8 +79,8 @@ def test_coach_reports_loss_and_marks_record(tmp_path):
         c = g.view()["last_coach"]
         assert c["loss"] is None or c["loss"] >= 0
         assert {"x", "y", "v", "piece", "kind"} <= c["best"].keys()
-        assert coach_text(c).startswith("ヒント")
-    assert any(e["text"].startswith("ヒント") for e in g.events)
+        assert coach_text(c).startswith("採点")
+    assert any(e.get("coach") and e["text"].startswith("採点") for e in g.events)
     assert g.view()["review"] is None  # 振り返りは終局後だけ
     # 待ったで取り消した手の採点は振り返りから消える
     assert len(g.reviews) == 3

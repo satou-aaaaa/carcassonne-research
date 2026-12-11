@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個사람の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"22e99070"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"46d44b71"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="직전의 내 수와 AI의 응수를 취소">무르기</button>
   </span><button type="button" id="btnRematchBar" hidden title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button><button type="button" id="btnEndOpen" class="primary" hidden>결과와 다음 대국</button></div>
   <div id="evalBar" hidden title="Sharakussonne가 본 승률 (왼쪽: 나, 오른쪽: AI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>보라색 점선 칸이 AI가 추천하는 배치입니다</small></span><button type="button" id="badClose" aria-label="닫기" title="닫기">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>보라색 점선이 AI의 최선수입니다</small></span><button type="button" id="badClose" aria-label="닫기" title="닫기">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="입문 레슨" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="자동으로 한 수씩 진행(스페이스)">⏵ 자동</button><button type="button" id="rpBad" hidden title="다음 악수로">⚠ 다음 악수</button><button type="button" id="rpRetry" hidden>✎ 다시 두기</button><input id="rpRange" type="range" min="0" value="0" aria-label="몇 수째를 표시할지"></div>
     <div id="rpGraphBox"><div class="cap">형세: 사람 기준 예상 점수 차(지금 끝난다면). 누르면 그 수로 이동</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="형세 그래프"></svg><span class="lead up" id="rpLeadUp">▲ 사람 앞섬</span><span class="lead dn" id="rpLeadDn">▼ AI 앞섬</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> 한 수마다 AI의 평가 표시(AI라면 어디에 놓았을지·몇 점 손해였는지)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> AI가 한 수마다 채점(최선수보다 몇 점 손해인지)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="AI가 모든 수를 채점해, 선 플레이어의 유리함·각자의 실수·타일 뽑기 운이 점수 차를 얼마나 움직였는지 보여 줍니다(스마트폰에서는 1~2분 걸립니다)">승패의 내역 보기</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI의 추천과 설명</b><button type="button" class="mvUp" aria-label="위로" title="위로">↑</button><button type="button" class="mvDn" aria-label="아래로" title="아래로">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>AI 채점</b><button type="button" class="mvUp" aria-label="위로" title="위로">↑</button><button type="button" class="mvDn" aria-label="아래로" title="아래로">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「깊이 읽기」: Sharakussonne Lite が読み直しなしで出した추천を、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「깊이 읽기」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">깊이 읽기</button><button type="button" id="btnDeepStop" hidden>취소</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="사이트의 페이지"><a href="./">← 카르카손 입문</a><a href="learn/">강좌</a><a href="research/">연구</a><a href="research/games.html">모두의 대국</a><details class="langs lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span><span class="ln">한국어</span></summary><div class="langmenu" role="group" aria-label="언어"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="play.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>AI는 이 브라우저 안에서 생각합니다.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi로 이 사이트 응원하기</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a></div>
+    <div id="home" class="local-only"><nav aria-label="사이트의 페이지"><a href="./">← 카르카손 입문</a><a href="learn/">강좌</a><a href="research/">연구</a><a href="research/games.html">모두의 대국</a><details class="langs lang"><summary aria-label="언어: 한국어"><span aria-hidden="true">🌐</span><span class="ln">한국어</span></summary><div class="langmenu" role="group" aria-label="언어"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="../et/play.html" hreflang="et" lang="et" data-lang="et">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="play.html" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Ko-fi로 이 사이트 응원하기</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;의견 보내기/버그 신고</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使う조작を親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="타일 순서는 그대로, AI와 선·후를 바꿔 한 번 더"><span aria-hidden="true">🔁</span> 같은 타일 더미로 자리 바꿔 재대전</button>
-      <p class="note">타일 순서는 그대로, 선·후 교체. 운의 차이 없이 AI와 비교할 수 있습니다</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="한 수씩 재생하며 복기">복기</button><button type="button" id="endBoard">판 보기</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">새 대국</h3>
-    <p id="newWarn" role="alert" hidden>대국이 진행 중입니다. 새로 시작하면 지금 대국은 사라지고 이어서 할 수 없습니다.</p>
-    <p class="lessonLink local-only">카르카손이 처음이라면 <a href="#lesson">입문 레슨(5수, 약 3분)</a>에서 타일 놓기와 점수 계산을 직접 해 보며 익힐 수 있습니다.</p>
+    <p id="newWarn" role="alert" hidden>지금 대국은 사라집니다.</p>
+    <p class="lessonLink local-only">처음이라면 <a href="#lesson">입문 레슨</a>(약 3분)부터</p>
     <label class="server-only">이름(기록용)</label><input class="server-only" id="fName" placeholder="예: 민준">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> 재생 중인 기보와 같은 타일 더미로 대국</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> 지금 대국과 같은 타일 더미로, 자리를 바꿔 재대전</label>
     <label>자리</label>
     <select id="fSeat"><option value="0">선(빨강)</option><option value="1">후(파랑)</option></select>
     <label>AI의 강도<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> 초보자 모드: 내 수 다음에 AI라면 어디에 놓았을지와 몇 점 손해였는지를 표시</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> 미리 뽑기: 내 수를 확정하면 바로 다음 내 타일을 보기 (AI 차례 동안 생각할 수 있음)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> 초보자 모드(AI가 한 수마다 채점)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> 미리 뽑기(AI 차례 동안 다음 타일 보기)</label>
     <details>
       <summary>상세 설정</summary>
       <label>타일 더미 시드(같은 숫자면 같은 타일 순서. 페어 대전은 선후를 바꿔 2판)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=026bf6e4ba"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=e823cdd9a6"></script>
+<script src="play_local.js?v=683e73fc74"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // 추천が今の手と同じマスなら、札は今の手の札（사람）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "추천", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "최선수", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // 점수の浮き上がり・기보 로그から示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `초록 칸을 눌러 임시로 놓기. 화면 밖에도 있습니다(초록 화살표를 누르면 이동)` : `놓을 수 있는 초록 칸이 화면 밖에 있습니다. 초록 화살표를 누르면 이동합니다`) : "초록 칸을 눌러 타일을 임시로 놓기(방향은 놓은 뒤에 바꿀 수 있습니다)";
+  const t = offMarks.length ? (vis ? `초록 칸을 눌러 임시로 놓기. 화면 밖에도 있습니다(초록 화살표를 누르면 이동)` : `놓을 수 있는 초록 칸이 화면 밖에 있습니다. 초록 화살표를 누르면 이동합니다`) : "초록 칸을 눌러 타일을 놓기";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「선(빨강)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // 사람의 수の良し悪し（lichess・chess.com の악수の判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（사람の番の読み）と、手の直後の勝率（次に引くタイルの全종류で平均した after）を比べる
 const JUDGES = [{min: .15, name: "악수", color: "#c62828"}, {min: .08, name: "의문수", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）での악수・의문수。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIの최선수より何点損したか）での악수・의문수。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （예상 점수 차 = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・기보・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前の힌트: AIの最善手を受け取り、その手を仮置きにする
+// 置く前の힌트: AIの최선수を受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("AI가 생각하는 중…(힌트)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("힌트")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「힌트:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // 조작欄の説明: 選んだミープル候補 → 調べている特徴 → 直前の힌트（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `힌트: AI라면 이렇게 놓습니다(${h.kind ? "미플: " + h.kind + "" : "미플 없음"}). 그대로 확정해도, 바꿔도 됩니다.`;
+      if (hinted) t = `힌트: AI의 최선수입니다 (${h.kind ? "미플: " + h.kind + "" : "미플 없음"}). 바꿔도 됩니다.`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "이 타일에는 미플을 놓을 곳이 없습니다." : "보유 미플이 없습니다.";
       else t = "타일을 확정하면 미플을 놓을 곳을 고를 수 있습니다.";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("힌트") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("힌트") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // AI의 수の理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "보드 위 위치 표시"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("힌트")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `기보 재생: ${G.replay.ply}수 뒤 ${sideName(G.replay.resigned)}이(가) 기권했습니다. ◀ 로 되돌릴 수 있습니다` : `기보 재생: ${G.replay.ply}수째까지. ◀ ▶로 한 수씩 볼 수 있습니다`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "악수 다시 두기" : "보라색 점선 칸이 AI가 추천하는 배치입니다");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "악수 다시 두기" : "보라색 점선이 AI의 최선수입니다");
     else if (pending && pending.stage === "meeple") setHint("미플을 놓을 원을 누릅니다. 놓지 않으려면 “놓지 않음”");
     else if (pending) setHint(`타일을 누르면 방향이 바뀝니다. 괜찮으면 “배치 확정”${keys}`);
     else setHint("같은 타일로 더 좋은 배치를 찾아보세요");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("AI의 차례입니다");
     else if (pending && pending.stage === "meeple") setHint("미플을 놓을 원을 누릅니다. 놓지 않으려면 “놓지 않음”" + (TOUCH ? "" : "(Enter: 놓지 않음, Esc: 돌아가기)"));
     else if (pending) setHint(`타일을 누르면 방향이 바뀝니다. 괜찮으면 “배치 확정”${keys}`);
-    else setHint("초록 칸을 눌러 타일을 임시로 놓기(방향은 놓은 뒤에 바꿀 수 있습니다)");
+    else setHint("초록 칸을 눌러 타일을 놓기");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `이 추천은 종반(더미에 4~6장 남음)을 다시 읽지 않은 참고용 수입니다. ‘깊이 읽기’를 누르면 다시 읽습니다(이 기기에서 약 ${sec}초, 도중에 취소 가능).`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `이 최선수는 종반(남은 4~6장)을 다시 읽지 않은 참고용 수입니다. “깊이 읽기”로 다시 읽을 수 있습니다(약 ${sec}초).`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、사람は共通。AI同士の기보では出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // 종국の振り返り: 初心者モードの採点（G.review）から、いい手の数・損の합계・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの최선수が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">더 배우기: <a href="learn/ai_tips.html">강한 AI의 요령</a> · <a href="learn/quiz.html">다음 한 수 퀴즈</a> · <a href="learn/strategy.html">전략 가이드</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>되돌아보기</b><br>이 대국은 “이 대국 재생”에서 한 수씩 AI에게 채점받을 수 있습니다. 초보자 모드로 대국하면 여기에 손해가 컸던 수가 나열됩니다.${more}</div>`;
+  if (!rv) return `<div class="review"><b>복기</b><br>“복기”를 누르면 한 수씩 AI의 채점을 볼 수 있습니다. 초보자 모드로 대국하면 손해가 컸던 수가 여기에 나옵니다.${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>되돌아보기</b><br>채점할 수 있었던 수가 없습니다.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>손해가 컸던 수에서 AI의 답은 “${tk}”가 많은 편(${tn}수).` : "";
-  return `<div class="review"><b>되돌아보기</b>(AI의 추정)<br>채점한 ${scored.length}수 중 AI의 최선수와 거의 같은 좋은 수는 ${good}수. 손해는 합계 약 ${total}점.${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">손해가 컸던 수(누르면 그 수를 놓은 보드부터 재생)</div><ol>${items}</ol>` : `<br>큰 손해는 없었습니다.`) + more + `</div>`;
+  return `<div class="review"><b>되돌아보기</b><br>채점한 ${scored.length}수 중 AI의 최선수와 거의 같은 좋은 수는 ${good}수. 손해는 합계 약 ${total}점.${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">손해가 컸던 수(누르면 그 장면으로)</div><ol>${items}</ol>` : `<br>큰 손해는 없었습니다.`) + more + `</div>`;
 }
 // ---- 악수 다시 두기（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「악수 다시 두기」）。종국まで指した自分の対局の악수を、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `${b.kind}에 미플` : "미플은 놓지 않음") : "";
-  const ai = G.last_coach && G.last_coach.best ? `AI 추천(보라색 점선): ${put(G.last_coach.best)}.` : "";
+  const ai = G.last_coach && G.last_coach.best ? `AI의 최선수(보라색 점선): ${put(G.last_coach.best)}.` : "";
   if (r.done) return { cls: "", text: `${r.total}문제 중 ${r.fixed}문제를 고쳤습니다(손해 약 5점 미만).` };
   const x = r.result;
   if (!x) return { cls: "", text: `${r.ply}수째에 여기서 약 ${orig}점을 손해 봤습니다. 더 좋은 배치는?` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;의견·버그 보내기 (이름·이메일 불필요, 양식은 일본어지만 어떤 언어로 써도 됩니다)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;의견 보내기/버그 신고</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）で보내기。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">이 대국 재생</button><button type="button" id="btnLinkThis">재생 링크 복사</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">복기</button><button type="button" id="btnLinkThis">재생 링크 복사</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // 입문 레슨から続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3317,8 +3318,8 @@ function replayNote(r) {
   const a = r.analysis;
   if (!a) return now + (rpThinking ? "AI가 이 수를 조사하는 중…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "선·빨강" : "후·파랑") : a.human ? "사람" : "AI", b = a.best;
-  const put = b.kind ? `${b.kind}에 미플` : "미플은 놓지 않음";
-  const ai = `AI라면 보라색 점선 칸에 놓고, ${put}`;
+  const put = b.kind ? `${b.kind}에 미플` : "미플 없음";
+  const ai = `최선수는 보라색 점선 (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `이 수(${who}): AI가 거의 고려하지 않은 수입니다. ${ai}.` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）

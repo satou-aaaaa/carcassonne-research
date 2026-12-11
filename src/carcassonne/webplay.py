@@ -171,14 +171,14 @@ def make_advisor(agent):
 
 
 def coach_text(c: dict) -> str:
-    """ヒントの1行説明。"""
+    """採点（初心者モード）の1行説明。web/play_local.js の coachBody と同じ言い方。"""
     b = c["best"]
-    ai = f"AIなら紫の点線のマスに置き、{b['kind'] + 'にミープル' if b['kind'] else 'ミープルは置かない'}"
+    ai = f"最善手は紫の点線（{b['kind'] + 'にミープル' if b['kind'] else 'ミープルなし'}）"
     if c["loss"] is None:
-        return f"ヒント: AIがほとんど考えなかった手です。{ai}。"
+        return f"採点: AIがほとんど考えなかった手です。{ai}。"
     if c["loss"] < 1:
-        return "ヒント: AIの最善手とほぼ同じ、いい手です。"
-    return f"ヒント: AIの見積もりでは最善より約{c['loss']:.0f}点の損。{ai}。"
+        return "採点: 最善手とほぼ同じ、いい手です。"
+    return f"採点: 最善手より約{c['loss']:.0f}点の損。{ai}。"
 
 
 def tile_library() -> list[dict]:
@@ -292,6 +292,7 @@ class HumanGame:
                     "x": b["x"],
                     "y": b["y"],
                     "loss": self.last_coach["loss"],  # 棋譜の行に悪手・疑問手の印を付ける
+                    "coach": True,  # 採点の行（画面は文の頭ではなくこの印で見分ける。訳すと頭の語が変わる）
                 }
             )
         self._advance_ai()

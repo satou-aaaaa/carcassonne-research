@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個Inimeneの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"d198c9ab"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5c21adbd"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -645,7 +645,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button id="btnBack" disabled title="Võta tagasi oma viimane käik ja TI vastus">Tagasi</button>
   </span><button type="button" id="btnRematchBar" hidden title="Sama plaatide järjekord: vaheta TI-ga alustaja ja teine mängija ning mängi uuesti"><span aria-hidden="true">🔁</span> Kordusmäng samade plaatidega, kohad vahetatud</button><button type="button" id="btnEndOpen" class="primary" hidden>Tulemus ja järgmine mäng</button></div>
   <div id="evalBar" hidden title="Sharakussonne hinnatud võiduvõimalus (vasakul: sina, paremal: TI)"><span id="ebMe"></span><span id="ebTag"></span><div class="tr" role="img" id="ebTrack"><div id="ebFill"></div><i></i></div><span id="ebAi"></span></div>
-  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>Lilla punktiirruut näitab tehisintellekti soovitatud asetust</small></span><button type="button" id="badClose" aria-label="Sulge" title="Sulge">✕</button></div>
+  <div id="badPop" hidden role="status"><span><b id="badMsg"></b> <small>Lilla punktiir on TI parim käik</small></span><button type="button" id="badClose" aria-label="Sulge" title="Sulge">✕</button></div>
   <div id="lessonBox" hidden role="region" aria-label="Algõpetus" aria-live="polite"></div>
   <canvas id="board" dir="ltr"></canvas>
   <div id="viewBtns">
@@ -679,7 +679,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Liigu käikudes automaatselt (tühik)">⏵ Automaatne</button><button type="button" id="rpBad" hidden title="Järgmise vea juurde">⚠ Järgmine viga</button><button type="button" id="rpRetry" hidden>✎ Proovi uuesti</button><input id="rpRange" type="range" min="0" value="0" aria-label="Millist käiku näidata"></div>
     <div id="rpGraphBox"><div class="cap">Seis: inimese prognoositud punktivahe (kui mäng lõpeks praegu). Puuduta, et selle käigu juurde minna</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Seisu graafik"></svg><span class="lead up" id="rpLeadUp">▲ Inimene ees</span><span class="lead dn" id="rpLeadDn">▼ TI ees</span></div></div>
-    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Näita TI hinnangut igale käigule (kuhu TI oleks mänginud ja mitu punkti kaotati)</label>
+    <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> TI hindab iga käiku (kui palju punkte kaotad parima käiguga võrreldes)</label>
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="Tehisintellekt hindab iga käiku ja näitab, kui palju alustaja eelis, kummagi poole vead ja tõmbeõnn punktivahet muutsid (telefonis 1–2 minutit)">Miks mäng nii läks?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
@@ -746,7 +746,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </div>
     <div id="featInfo"></div>
   </div>
-  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>Tehisaru soovitused ja märkused</b><button type="button" class="mvUp" aria-label="Üles" title="Üles">↑</button><button type="button" class="mvDn" aria-label="Alla" title="Alla">↓</button></div>
+  <div class="mvBar" data-blk="ai"><span class="grip" aria-hidden="true">⠿</span><b>TI hinnang</b><button type="button" class="mvUp" aria-label="Üles" title="Üles">↑</button><button type="button" class="mvDn" aria-label="Alla" title="Alla">↓</button></div>
   <div id="coachBox" hidden></div>
   <!-- 「Loe sügavamalt」: Sharakussonne Lite が読み直しなしで出したsoovitatudを、終盤の読み直しつきで出し直す（docs/PLAY_DEEP.md「Loe sügavamalt」） -->
   <div id="deepBox" hidden><img id="deepIcon" class="aiIcon" alt=""><span id="deepMsg"></span> <button type="button" id="btnDeep">Loe sügavamalt</button><button type="button" id="btnDeepStop" hidden>Tühista</button></div>
@@ -794,7 +794,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     </ul>
   </div>
   <div id="foot">
-    <div id="home" class="local-only"><nav aria-label="Saidi lehed"><a href="./">← Carcassonne algkursus</a><a href="learn/">Kursus</a><a href="research/">Uurimus</a><a href="research/games.html">Kogukonna mängud</a><details class="langs lang"><summary aria-label="Keel: Eesti"><span aria-hidden="true">🌐</span><span class="ln">Eesti</span></summary><div class="langmenu" role="group" aria-label="Keel"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="play.html" hreflang="et" lang="et" data-lang="et" aria-current="true">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav>TI mõtleb sinu brauseris.<br><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Toeta seda saiti Ko-fis</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Saada tagasisidet või teata veast (nime ega e-posti pole vaja; vorm on jaapani keeles, kuid kirjutada võid mis tahes keeles)</a></div>
+    <div id="home" class="local-only"><nav aria-label="Saidi lehed"><a href="./">← Carcassonne algkursus</a><a href="learn/">Kursus</a><a href="research/">Uurimus</a><a href="research/games.html">Kogukonna mängud</a><details class="langs lang"><summary aria-label="Keel: Eesti"><span aria-hidden="true">🌐</span><span class="ln">Eesti</span></summary><div class="langmenu" role="group" aria-label="Keel"><a href="../play.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../en/play.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ar/play.html" hreflang="ar" lang="ar" data-lang="ar" dir="rtl">العربية</a><a href="../bg/play.html" hreflang="bg" lang="bg" data-lang="bg">Български</a><a href="../bn/play.html" hreflang="bn" lang="bn" data-lang="bn">বাংলা</a><a href="../ca/play.html" hreflang="ca" lang="ca" data-lang="ca">Català</a><a href="../cs/play.html" hreflang="cs" lang="cs" data-lang="cs">Čeština</a><a href="../da/play.html" hreflang="da" lang="da" data-lang="da">Dansk</a><a href="../de/play.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../el/play.html" hreflang="el" lang="el" data-lang="el">Ελληνικά</a><a href="../es/play.html" hreflang="es" lang="es" data-lang="es">Español</a><a href="play.html" hreflang="et" lang="et" data-lang="et" aria-current="true">Eesti</a><a href="../fa/play.html" hreflang="fa" lang="fa" data-lang="fa" dir="rtl">فارسی</a><a href="../fi/play.html" hreflang="fi" lang="fi" data-lang="fi">Suomi</a><a href="../fr/play.html" hreflang="fr" lang="fr" data-lang="fr">Français</a><a href="../hi/play.html" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a><a href="../hr/play.html" hreflang="hr" lang="hr" data-lang="hr">Hrvatski</a><a href="../hu/play.html" hreflang="hu" lang="hu" data-lang="hu">Magyar</a><a href="../id/play.html" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a><a href="../it/play.html" hreflang="it" lang="it" data-lang="it">Italiano</a><a href="../ko/play.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../lt/play.html" hreflang="lt" lang="lt" data-lang="lt">Lietuvių</a><a href="../lv/play.html" hreflang="lv" lang="lv" data-lang="lv">Latviešu</a><a href="../ms/play.html" hreflang="ms" lang="ms" data-lang="ms">Bahasa Melayu</a><a href="../nb/play.html" hreflang="nb" lang="nb" data-lang="nb">Norsk bokmål</a><a href="../nl/play.html" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a><a href="../pl/play.html" hreflang="pl" lang="pl" data-lang="pl">Polski</a><a href="../pt/play.html" hreflang="pt" lang="pt" data-lang="pt">Português</a><a href="../ro/play.html" hreflang="ro" lang="ro" data-lang="ro">Română</a><a href="../ru/play.html" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="../sk/play.html" hreflang="sk" lang="sk" data-lang="sk">Slovenčina</a><a href="../sl/play.html" hreflang="sl" lang="sl" data-lang="sl">Slovenščina</a><a href="../sr/play.html" hreflang="sr" lang="sr" data-lang="sr">Српски</a><a href="../sv/play.html" hreflang="sv" lang="sv" data-lang="sv">Svenska</a><a href="../th/play.html" hreflang="th" lang="th" data-lang="th">ไทย</a><a href="../tr/play.html" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a><a href="../uk/play.html" hreflang="uk" lang="uk" data-lang="uk">Українська</a><a href="../ur/play.html" hreflang="ur" lang="ur" data-lang="ur" dir="rtl">اردو</a><a href="../vi/play.html" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a><a href="../zh-hans/play.html" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh-Hans">简体中文</a><a href="../zh-hant/play.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></div></details></nav><a href="https://ko-fi.com/satouaaaaa" target="_blank" rel="noopener"><span aria-hidden="true">☕</span>&nbsp;Toeta seda saiti Ko-fis</a><br><a id="homeFb" href="#" target="_blank" rel="noopener" hidden><span aria-hidden="true">💬</span>&nbsp;Saada tagasisidet või teata veast</a></div>
   </div>
 </aside>
 <!-- スマホの下のボタン列（よく使うTegevusedを親指の届く所に。lichess・chess.com のアプリと同じ置き方） -->
@@ -823,7 +823,6 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rematchBox" hidden>
       <div id="pairSum"></div>
       <button type="button" id="endRematch" title="Sama plaatide järjekord: vaheta TI-ga alustaja ja teine mängija ning mängi uuesti"><span aria-hidden="true">🔁</span> Kordusmäng samade plaatidega, kohad vahetatud</button>
-      <p class="note">Sama plaatide järjekord, kohad vahetatud: võrdle end TI-ga ilma tõmbeõnneta</p>
     </div>
     <div id="endBad" hidden></div>
     <div class="row" id="endActs"><button type="button" id="endReplay" title="Liigu käikudes uuesti">Ülevaade</button><button type="button" id="endBoard">Vaata lauda</button></div>
@@ -907,16 +906,16 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <dialog id="dlg">
   <form method="dialog" id="newForm">
     <h3 style="margin-top:0">Uus mäng</h3>
-    <p id="newWarn" role="alert" hidden>Mäng on pooleli. Uue alustamine lõpetab selle ja hiljem seda jätkata ei saa.</p>
-    <p class="lessonLink local-only">Carcassonne on uus? <a href="#lesson">Algõpetus (5 käiku, umbes 3 min)</a> õpetab mängu käigus plaate panema ja punkte lugema.</p>
+    <p id="newWarn" role="alert" hidden>Pooleli mäng läheb kaotsi.</p>
+    <p class="lessonLink local-only">Esimest korda? Proovi <a href="#lesson">algõpetust</a> (umbes 3 min)</p>
     <label class="server-only">Sinu nimi (salvestise jaoks)</label><input class="server-only" id="fName" placeholder="nt Mari">
     <label class="chk" id="fRecLbl" hidden><input type="checkbox" id="fRec" checked> Mängi sama pakiga nagu taasesitatav mäng</label>
     <label class="chk" id="fSameLbl" hidden><input type="checkbox" id="fSame"> Sama pakk mis praeguses mängus, kordusmäng vahetatud kohtadega</label>
     <label>Koht</label>
     <select id="fSeat"><option value="0">Alustaja (punane)</option><option value="1">Teine (sinine)</option></select>
     <label>TI tugevus<img id="fLevelIcon" class="aiIcon" alt="" hidden></label><select id="fLevel" aria-describedby="fLevelDesc"></select><small id="fLevelDesc" class="lvDesc"></small>
-    <label class="chk"><input type="checkbox" id="fCoach" checked> Algaja režiim: näita pärast iga käiku, kuhu TI oleks pannud ja mitu punkti sa kaotasid</label>
-    <label class="chk"><input type="checkbox" id="fPre" checked> Ette tõmbamine: näe oma järgmist plaati kohe pärast käigu kinnitamist (saad TI käigu ajal mõelda)</label>
+    <label class="chk"><input type="checkbox" id="fCoach" checked> Algaja režiim (TI hindab iga käiku)</label>
+    <label class="chk"><input type="checkbox" id="fPre" checked> Ette tõmbamine (näe järgmist plaati TI käigu ajal)</label>
     <details>
       <summary>Täpsemad seaded</summary>
       <label>Plaatide järjekorra seeme (sama number = sama plaatide järjekord; paarismängudes mängitakse kaks mängu vahetatud kohtadega)</label>
@@ -934,7 +933,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=877b7e4c6e"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=a7b43a99b6"></script>
+<script src="play_local.js?v=e6bed019ed"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1229,7 +1228,7 @@ function draw() {
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     // soovitatudが今の手と同じマスなら、札は今の手の札（Inimene）の下に出し、AIの名前は省く（札が重なって読めなかった）
     const same = pl && pl.x === c.x && pl.y === c.y;
-    if (s >= 40) { tag(c.x, c.y, "soovitatud", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
+    if (s >= 40) { tag(c.x, c.y, "parim käik", COACH, same && G.replay ? 1 : 0); if (!same) coachByTag(c); }
   }
   // Skoorの浮き上がり・Käikude logiから示したマス
   for (const a of anims) {
@@ -1271,7 +1270,7 @@ function drawOffMarks(W, H) {
     ctx.fillStyle = "#2e7d32"; ctx.fill(); ctx.restore();
   }
   const n = placeCells().length, vis = n - placeCells().filter(p => { const L = cellLeft(p.x), T = cellTop(p.y); return !(L + s > 0 && L < W && T + s > top && T < bottom); }).length;
-  const t = offMarks.length ? (vis ? `Puuduta rohelist ruutu, et plaat panna. Neid on ka ekraanist väljas: puuduta rohelist noolt` : `Ruudud, kuhu plaat sobib, on ekraanist väljas. Puuduta rohelist noolt, et sinna minna`) : "Puuduta rohelist ruutu, et plaat panna (pöörata saad pärast)";
+  const t = offMarks.length ? (vis ? `Puuduta rohelist ruutu, et plaat panna. Neid on ka ekraanist väljas: puuduta rohelist noolt` : `Ruudud, kuhu plaat sobib, on ekraanist väljas. Puuduta rohelist noolt, et sinna minna`) : "Plaadi panemiseks puuduta rohelist ruutu";
   if ((G.edit || G.retry) && !offMarks.length) return;  // 入力中は「Alustaja (punane)の番: …」、やり直し中はその案内（refresh）を残す
   if ($("hint").textContent !== t) setHint(t);
 }
@@ -1412,7 +1411,7 @@ function setBar(on) {
 // Inimese käikの良し悪し（lichess・chess.com のVigaの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（Inimeneの番の読み）と、手の直後の勝率（次に引くタイルの全Liikで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Viga", color: "#c62828"}, {min: .08, name: "Kahtlane", color: "#ef6c00"}];
-// 初心者モードの採点（AIの最善手より何点損したか）でのViga・Kahtlane。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのparim käikより何点損したか）でのViga・Kahtlane。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
 // （Ennustatud punktivahe = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Käigud・振り返り・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1953,7 +1952,7 @@ $("btnUndo").onclick = backOrCancel;
 $("btnOk").onclick = confirmMove;
 $("tbCancel").onclick = backOrCancel;
 $("tbOk").onclick = confirmMove;
-// 置く前のVihje: AIの最善手を受け取り、その手を仮置きにする
+// 置く前のVihje: AIのparim käikを受け取り、その手を仮置きにする
 $("btnHint").onclick = async () => {
   if (!myTurn()) return;
   busy = true; pending = null; refresh(); setHint("TI mõtleb… (vihje)");
@@ -2162,14 +2161,16 @@ function pieceLabel(pi, all) {
   const same = all.filter(q => LIB[G.current].variants[pending.v].pieces[q].kind === k);
   return KIND_JA[k] + (same.length > 1 ? "①②③④"[same.indexOf(pi)] : "");
 }
-function lastCoachText() { return G && G.last_coach ? (G.events.filter(e => e.text.startsWith("Vihje")).slice(-1)[0]?.text ?? "") : ""; }
+// 採点の行は ev.coach で見分ける（文の頭の語で見分けると、言い方や訳を変えたときに壊れる。2026-12 「Vihje:」→「採点:」で欄が空になった）
+const isCoachEv = ev => !!ev.coach;
+function lastCoachText() { return G && G.last_coach ? (G.events.filter(isCoachEv).slice(-1)[0]?.text ?? "") : ""; }
 // Tegevused欄の説明: 選んだミープル候補 → 調べている特徴 → 直前のVihje（スマホ）の順
 function refreshInfo() {
   let t = "";
   if (pending && myTurn()) {
     const h = G.hint, hinted = h && h.x === pending.x && h.y === pending.y && h.v === pending.v;
     if (pending.stage === "tile") {
-      if (hinted) t = `Vihje: TI paneks nii (${h.kind ? "nupp: " + h.kind + "" : "nuppu ei pane"}). Võid nii kinnitada või muuta.`;
+      if (hinted) t = `Vihje: TI parim käik (${h.kind ? "nupp: " + h.kind + "" : "nuppu ei pane"}). Võid seda muuta.`;
       else if (!pending.pieces.length) t = G.supply[G.human_seat] ? "Sellele plaadile ei saa nuppu panna." : "Sul pole nuppe varus.";
       else t = "Kinnita plaat ja vali siis nupu koht.";
     } else {
@@ -2205,13 +2206,13 @@ function refresh() {
   const log = $("log"); log.innerHTML = "";
   for (const ev of G.events) {
     const d = document.createElement("div");
-    d.className = ev.text.startsWith("Vihje") ? "coach" : ev.player === h ? "p" + h : "p" + a;
+    d.className = isCoachEv(ev) ? "coach" : ev.player === h ? "p" + h : "p" + a;
     d.textContent = ev.text;
-    const lj = ev.text.startsWith("Vihje") ? lossJudge(ev.loss) : null;
+    const lj = isCoachEv(ev) ? lossJudge(ev.loss) : null;
     if (lj) d.insertAdjacentHTML("beforeend", badTag(lj));
     if (ev.why) d.classList.add("why");  // TI käikの理由（play_local.js の moveWhy）
     if (ev.x !== undefined) { d.dataset.x = ev.x; d.dataset.y = ev.y; d.title = "Näita laual"; }
-    if (ev.ply !== undefined && !ev.text.startsWith("Vihje")) d.dataset.ply = ev.ply;
+    if (ev.ply !== undefined && !isCoachEv(ev)) d.dataset.ply = ev.ply;
     log.appendChild(d);
   }
   log.scrollTop = log.scrollHeight;
@@ -2316,7 +2317,7 @@ function refresh() {
     setHint(rsg ? `Taasesitus: ${sideName(G.replay.resigned)} alistus pärast käiku ${G.replay.ply}. ◀ tagasi` : `Kordusvaade: pärast käiku ${G.replay.ply}. Kasuta ◀ ▶, et liikuda käik korraga`);
   } else if (G.retry) { res.hidden = true;
     if (busy) setHint(thinkingText());
-    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Vigade kordamine" : "Lilla punktiirruut näitab tehisintellekti soovitatud asetust");
+    else if (G.retry.done || G.retry.result) setHint(G.retry.done ? "Vigade kordamine" : "Lilla punktiir on TI parim käik");
     else if (pending && pending.stage === "meeple") setHint("Puuduta ringi, kuhu tahad nuppu. Ilma nuputa: „Puudub“");
     else if (pending) setHint(`Puuduta plaati, et seda pöörata. Kui sobib, puuduta „Kinnita paigutus“${keys}`);
     else setHint("Leia sama plaadiga parem asetus");
@@ -2331,7 +2332,7 @@ function refresh() {
     else if (G.player !== h) setHint("TI käik");
     else if (pending && pending.stage === "meeple") setHint("Puuduta ringi, kuhu tahad nuppu. Ilma nuputa: „Puudub“" + (TOUCH ? "" : " (Enter: Puudub, Esc: tagasi)"));
     else if (pending) setHint(`Puuduta plaati, et seda pöörata. Kui sobib, puuduta „Kinnita paigutus“${keys}`);
-    else setHint("Puuduta rohelist ruutu, et plaat panna (pöörata saad pärast)");
+    else setHint("Plaadi panemiseks puuduta rohelist ruutu");
   }
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
@@ -2348,7 +2349,7 @@ function refresh() {
   if (G.deep_read) {
     const sec = G.deep_read.seconds || "?";
     setAiIcon($("deepIcon"), "lite");
-    $("deepMsg").textContent = deepReading ? (localStatus || "") : `See soovitus on ainult ligikaudne: lõppmängus (4–6 klotsi virnas) pole seda uuesti läbi loetud. „Loe sügavamalt” loeb selle uuesti läbi (umbes ${sec} s selles seadmes; saab katkestada).`;
+    $("deepMsg").textContent = deepReading ? (localStatus || "") : `See parim käik ei arvutanud lõppu uuesti (alles 4–6 plaati). „Loe sügavamalt“ arvutab uuesti (umbes ${sec} s).`;
     $("btnDeep").hidden = deepReading; $("btnDeepStop").hidden = !deepReading;
   }
   // プレイヤー欄のアイコン: AIは強さごと、Inimeneは共通。AI同士のKäigudでは出さない
@@ -2497,12 +2498,12 @@ function bragSave() {
   document.body.appendChild(link); link.click(); link.remove();
 }
 // Mäng läbiの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のKokku・損の大きかった手を出す。
-// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
+// 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIのparim käikが紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">Loe edasi: <a href="learn/ai_tips.html">Tugeva TI nõuanded</a> · <a href="learn/quiz.html">Järgmise käigu viktoriin</a> · <a href="learn/strategy.html">Strateegiajuhend</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>Ülevaade</b><br>Kasuta „Vaata seda mängu uuesti“, et TI hindaks iga käiku. Mängi algaja režiimiga ja sinu kõige kulukamad käigud ilmuvad siia.${more}</div>`;
+  if (!rv) return `<div class="review"><b>Ülevaade</b><br>Vajuta „Ülevaade“, et näha TI hinnangut igale käigule. Mängi algaja režiimis, siis on siin su kõige kulukamad käigud.${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>Ülevaade</b><br>Ühtegi käiku ei õnnestunud hinnata.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2520,8 +2521,8 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>Sinu kulukatel käikudel valis TI kõige sagedamini „${tk}“ (${tn} käiku).` : "";
-  return `<div class="review"><b>Ülevaade</b> (TI hinnang)<br>${scored.length} hinnatud käigust ${good} olid umbes sama head kui TI parim. Kogukaotus: umbes ${total} punkti.${trend}` + counts + retryButton(nBad) +
-    (items ? `<div class="sub">Kõige kulukamad käigud (puuduta, et vaadata lauda vahetult pärast seda käiku)</div><ol>${items}</ol>` : `<br>Suuri kaotusi polnud.`) + more + `</div>`;
+  return `<div class="review"><b>Ülevaade</b><br>${scored.length} hinnatud käigust ${good} olid umbes sama head kui TI parim. Kogukaotus: umbes ${total} punkti.${trend}` + counts + retryButton(nBad) +
+    (items ? `<div class="sub">Kõige kulukamad käigud (puuduta, et sinna minna)</div><ol>${items}</ol>` : `<br>Suuri kaotusi polnud.`) + more + `</div>`;
 }
 // ---- Vigade kordamine（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「Vigade kordamine」）。Mäng läbiまで指した自分の対局のVigaを、直前の局面・同じタイルで置き直し、
@@ -2563,7 +2564,7 @@ $("rtClose").onclick = async () => {
 $("rpRetry").onclick = () => retryStart(replayRec, rpRetryItems());
 function retryMessage(r) {
   const orig = Math.round(r.orig_loss), put = b => b ? (b.kind ? `nupp: ${b.kind}` : "nuppu ei pane") : "";
-  const ai = G.last_coach && G.last_coach.best ? `Tehisintellekti soovitus (lilla punktiir): ${put(G.last_coach.best)}.` : "";
+  const ai = G.last_coach && G.last_coach.best ? `TI parim käik (lilla punktiir): ${put(G.last_coach.best)}.` : "";
   if (r.done) return { cls: "", text: `Parandasid ${r.fixed}/${r.total} (kaotus alla umbes 5 punkti).` };
   const x = r.result;
   if (!x) return { cls: "", text: `Käik ${r.ply} kaotas siin umbes ${orig} punkti. Kas leiad parema asetuse?` };
@@ -2685,7 +2686,7 @@ function feedbackUrl() {
 function feedbackHtml() {
   const home = $("home");
   if (!FEEDBACK || !home || getComputedStyle(home).display === "none") return "";
-  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Saada tagasisidet või teata veast (nime ega e-posti pole vaja; vorm on jaapani keeles, kuid kirjutada võid mis tahes keeles)</a></p>`;
+  return `<p class="fbline"><a id="btnFeedback" href="${feedbackUrl()}" target="_blank" rel="noopener"><span aria-hidden="true">💬</span>&nbsp;Saada tagasisidet või teata veast</a></p>`;
 }
 // 押したらページの中の窓（上の bugReport）でSaada。窓が使えないときだけフォームを別タブで開く
 function feedbackClick(ev, a = ev.currentTarget) {
@@ -2699,7 +2700,7 @@ if (FEEDBACK && $("homeFb")) {
   a.href = feedbackUrl();
 }
 function againHtml() {
-  return `<div class="row again"><button type="button" id="btnReplayThis">Vaata seda mängu uuesti</button><button type="button" id="btnLinkThis">Kopeeri kordusvaate link</button></div>`;
+  return `<div class="row again"><button type="button" id="btnReplayThis">Ülevaade</button><button type="button" id="btnLinkThis">Kopeeri kordusvaate link</button></div>`;
 }
 function shareHtml(sent = sentVia(G && G.record)) {
   if (G && G.record && G.record.lesson) return "";  // Algõpetusから続けた対局は研究に送らない（序盤が決めておいた手のため）
@@ -3312,13 +3313,13 @@ let rpThinking = false;
 function replayNote(r) {
   const d = r.curve ? r.curve[r.ply] : 0;
   const ds = (d > 0 ? "+" : "") + d;
-  const now = !r.curve ? "" : isAva() ? `Prognoositud punktivahe ${ds} (alustaja jaoks). ` : `Prognoositud punktivahe ${ds} (inimese jaoks). `;
+  const now = !r.curve ? "" : isAva() ? `Ennustatud punktivahe ${ds} (alustaja jaoks). ` : `Ennustatud punktivahe ${ds} (inimese jaoks). `;
   if (!r.ply || !$("rpEval").checked) return now;
   const a = r.analysis;
   if (!a) return now + (rpThinking ? "TI uurib seda käiku…" : "");
   const who = isAva() ? ((a.human ? G.human_seat : 1 - G.human_seat) === 0 ? "alustaja, punane" : "teine, sinine") : a.human ? "Inimene" : "AI", b = a.best;
   const put = b.kind ? `nupp: ${b.kind}` : "nuppu ei pane";
-  const ai = `TI mängiks lillale punktiirruudule, ${put}`;
+  const ai = `parim käik: lilla punktiir (${put})`;
   const by = window.COACH_BY ? window.COACH_BY(b) : "";
   if (a.loss === null) return now + `See käik (${who}): TI peaaegu ei kaalunud seda; ${ai}.` + by;
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
