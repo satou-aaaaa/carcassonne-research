@@ -515,7 +515,7 @@
 // 名前・メールは聞かず、盤の外の個Emberの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"029793af"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0f6341fb"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2184,6 +2184,7 @@ function refreshInfo() {
 }
 function refresh() {
   if (!G) { $("readSec").hidden = true; $("btnResign").hidden = true; syncRecPop(); draw(); return; }
+  applyColors();  // 色（PCOL）を先にそろえる。後で呼ぶと再生に切り替えた直後の手持ちミープル・勝率の帯が前の色のまま描かれた
   refreshRead();
   const h = G.human_seat, a = 1 - h;
   $("scMe").textContent = G.scores[h]; $("scAi").textContent = G.scores[a];
@@ -2191,7 +2192,6 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `követők ${G.supply[h]}`; $("spAi").title = `követők ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  applyColors();
   $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Ember" : G.name || "Te") : `${G.replay ? G.name || "Ember" : G.name || "Te"} (${seatLabel(h)}）`;
   // スマホ幅は札が狭いので、AIの名前だけにする（Emberの名前から「kezdő, piros」を省くのと同じ）
   $("nameAi").textContent = isAva() ? sideName(a) : mob ? aiName(G.level) : `${NAME_AI} (${aiName(G.level)})`;
@@ -2896,7 +2896,8 @@ const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、EmberがAIと指している対局だけ（AI同士の対局・Visszajátszásは「Kezdő (piros)」などの名前と合うようA hely színeのまま）
-function ownGame() { return !!G && !isAva() && !G.replay; }
+// 自分の対局の再生（Vége後の振り返り・最近の対局）も対局中と同じ色にする。A hely színeにVisszaとEmberとAIのPirosKékが入れ替わって見えた（2026-12-11 satou）
+function ownGame() { return !!G && !isAva() && (!G.replay || replayOwn); }
 function applyColors() {
   PCOL[0] = SEAT_COL[0]; PCOL[1] = SEAT_COL[1];
   const c = ownGame() ? myColor() : null;
@@ -3228,11 +3229,20 @@ const PUBLIC_GAMES = document.documentElement.lang !== "ja" ? "../human_games/" 
 const PUBLIC_CHUNK = 100;  // src/carcassonne/human_games.py の CHUNK と同じ
 let liveKept = false;  // Visszajátszás中、裏に途中の対局が残っているか（Visszajátszás végeとVissza）
 let replayRec = null;  // 再生中のLépések（再生リンク用）。play_local.js は検査済みのLépésekしか開かない
+let replayOwn = false;  // 再生中のLépésekが自分の対局か（今終わった対局・このブラウザの最近の対局）。自分の駒の色を使う（ownGame）
+const recId = r => JSON.stringify([r.deck, r.moves]);
+function isOwnRecord(record, keep) {
+  if (!record || record.ai_vs_ai || record.entered) return false;
+  if (keep && keep.record && (keep.record === record || recId(keep.record) === recId(record))) return true;
+  const id = recId(record);
+  return recentGames().some(g => g.rec && recId(g.rec) === id);
+}
 async function replayOpen(record, ply) {
   const keep = G;
+  const own = isOwnRecord(record, keep);
   busy = true; G = null; anims = []; pending = null; draw();
   rpStop();
-  try { const v = await api("/api/replay", {record, ply}); liveKept = !!v.live_kept; setState(v); replayRec = record; fitAll(false, G.replay.last && [G.replay.last]); setTimeout(replayAnalyze, 0); }
+  try { replayOwn = own; const v = await api("/api/replay", {record, ply}); liveKept = !!v.live_kept; setState(v); replayRec = record; fitAll(false, G.replay.last && [G.replay.last]); setTimeout(replayAnalyze, 0); }
   catch (err) { alert("Nem sikerült megnyitni a lejegyzést: " + err.message); if (keep) setState(keep); }
   busy = false; refresh();
 }
