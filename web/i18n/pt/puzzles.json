@@ -312,5 +312,22 @@
    "Mesmo espaço, sem meeple. Termina com 14 pontos de diferença.",
    "Meeple na estrada no espaço vazio de baixo à esquerda. Termina com 15 pontos de diferença."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Feche a cidade e ponha um camponês",
+  "prompt": "Você é o Azul. Fim de jogo (restam 13 peças), 1 meeple na mão. À direita há uma cidade de uma peça do Azul. A peça comprada tem borda de cidade nas duas pontas e pode fechá-la.",
+  "explain": [
+   "A resposta: fechar a cidade do Azul e pôr um camponês no campo do meio da mesma peça. A cidade de 2 peças vale 4 pontos e o meeple dela volta na hora.",
+   "O campo do camponês toca a cidade que acabou de ser fechada. No fim, o camponês ganha 3 pontos por cidade completa que toca seu campo, então 3 pontos já estão garantidos. Um meeple volta, então você continua com 1 na mão.",
+   "Um meeple na borda oposta (uma nova cidade de uma peça) é difícil de completar com tão poucas peças: 1 ponto como está. Um camponês no campo de cima à direita projeta 6 pontos por 2 cidades completas, mas a cidade do Azul fica aberta e o meeple não volta."
+  ],
+  "lesson": "Ao fechar uma cidade, veja se dá para pôr também um camponês na mesma peça. Um campo que toca a cidade fechada garante 3 pontos e, como o meeple da cidade volta, sua mão não diminui.",
+  "notes": [
+   "Cidade completa por 4 pontos, o meeple volta. O campo do camponês toca 1 cidade completa: 3 pontos.",
+   "Cidade completa por 4 pontos. Meeple na nova cidade de uma peça (1 ponto como está).",
+   "Aumenta para 2 peças a cidade do Azul no canto superior esquerdo e põe um meeple em outra cidade de uma peça. Nenhuma está completa.",
+   "Camponês num campo que toca 2 cidades completas (6 pontos). A cidade do Azul fica aberta e o meeple não volta."
+  ]
  }
 }

@@ -312,5 +312,22 @@
    "Ugyanaz a mező, követő nélkül. 14 pont különbséggel ér véget.",
    "Követő úton a bal alsó üres mezőnél. 15 pont különbséggel ér véget."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Zárd le a várost, és jöjjön egy földműves",
+  "prompt": "Kék vagy. A játék vége felé (13 lapka maradt), 1 követő a kezedben. Jobbra van Kék egylapkás városa. A húzott lapka mindkét végén városszél van, és le tudja zárni.",
+  "explain": [
+   "A válasz: lezárni Kék városát, és földművest tenni ugyanannak a lapkának a közepén lévő mezőre. A 2 lapkás város 4 pontot ér, a követője pedig rögtön visszajön.",
+   "A földműves mezője érintkezik az épp lezárt várossal. A játék végén a földműves 3 pontot kap minden kész városért, amely a mezőjével érintkezik, így 3 pont már biztos. Egy követő visszajön, így továbbra is 1 marad a kezedben.",
+   "Egy követő a túlsó szélen (új, egylapkás város) ennyi lapkával nehezen fejezhető be: most 1 pont. Egy földműves a jobb felső mezőn 6 pontot ígér 2 kész város miatt, de Kék városa nyitva marad, és a követője nem jön vissza."
+  ],
+  "lesson": "Ha várost zársz le, nézd meg, tehetsz-e ugyanarra a lapkára földművest is. A lezárt várossal érintkező mező 3 pontot biztosít, és mivel a város követője visszajön, nem fogy a kezed.",
+  "notes": [
+   "A város kész, 4 pont, a követő visszajön. A földműves mezője 1 kész várossal érintkezik: 3 pont.",
+   "A város kész, 4 pont. Követő az új, egylapkás városon (most 1 pont).",
+   "Kék bal felső városát 2 lapkásra hosszabbítja, és követőt tesz egy másik egylapkás városra. Egyik sem kész.",
+   "Földműves egy 2 kész várossal érintkező mezőn (6 pont). Kék városa nyitva marad, a követő nem jön vissza."
+  ]
  }
 }

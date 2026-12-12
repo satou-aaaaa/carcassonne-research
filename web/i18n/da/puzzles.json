@@ -312,5 +312,22 @@
    "Samme felt, ingen følger. Ender med en forskel på 14 point.",
    "Følger på vejen på det tomme felt nederst til venstre. Ender med en forskel på 15 point."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Luk byen, og sæt en bonde",
+  "prompt": "Du er Blå. Slutspil (13 brikker tilbage), 1 følger på hånden. Til højre ligger Blås by på én brik. Den trukne brik har bykant i begge ender og kan lukke den.",
+  "explain": [
+   "Svaret: luk Blås by og sæt en bonde på marken midt på den samme brik. Byen på 2 brikker giver 4 point, og dens følger kommer straks tilbage.",
+   "Bondens mark rører den by, du lige lukkede. Ved slutningen giver en bonde 3 point for hver færdig by, marken rører, så 3 point er allerede sikret. En følger kommer tilbage, så du har stadig 1 på hånden.",
+   "En følger i den anden kant (en ny by på én brik) er svær at gøre færdig med så få brikker tilbage: 1 point, som det står. En bonde på marken øverst til højre giver 6 point fra 2 færdige byer, men Blås by forbliver åben, og dens følger kommer ikke tilbage."
+  ],
+  "lesson": "Når du lukker en by, så se, om du også kan sætte en bonde på den samme brik. En mark, der rører den lukkede by, sikrer 3 point, og da byens følger kommer tilbage, bliver din hånd ikke mindre.",
+  "notes": [
+   "By færdig for 4 point, følgeren kommer tilbage. Bondens mark rører 1 færdig by: 3 point.",
+   "By færdig for 4 point. Følger på den nye by på én brik (1 point, som det står).",
+   "Forlænger Blås by øverst til venstre til 2 brikker og sætter en følger på en anden by på én brik. Ingen af dem er færdige.",
+   "Bonde på en mark, der rører 2 færdige byer (6 point). Blås by forbliver åben, og følgeren kommer ikke tilbage."
+  ]
  }
 }

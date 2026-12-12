@@ -312,5 +312,22 @@
    "Isto polje, brez možica. Konec z razliko 14 točk.",
    "Cestni možic na praznem polju spodaj levo. Konec z razliko 15 točk."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Zapri mesto in dodaj kmeta",
+  "prompt": "Si Modri. Konec igre (ostalo je 13 ploščic), 1 možic v zalogi. Desno je Modrega mesto iz ene ploščice. Izvlečena ploščica ima rob mesta na obeh koncih in ga lahko zapre.",
+  "explain": [
+   "Odgovor: zapreti Modrega mesto in postaviti kmeta na travnik na sredini iste ploščice. Mesto iz 2 ploščic prinese 4 točke, njegov možic pa se takoj vrne.",
+   "Kmetov travnik se dotika pravkar zaprtega mesta. Ob koncu kmet dobi 3 točke za vsako dokončano mesto ob svojem travniku, zato so 3 točke že zagotovljene. En možic se vrne, zato imaš v zalogi še vedno 1.",
+   "Možica na nasprotnem robu (novo mesto iz ene ploščice) je s tako malo ploščicami težko dokončati: zdaj 1 točka. Kmet na travniku desno zgoraj obeta 6 točk iz 2 dokončanih mest, a Modrega mesto ostane odprto in njegov možic se ne vrne."
+  ],
+  "lesson": "Ko zapiraš mesto, poglej, ali lahko na isto ploščico postaviš tudi kmeta. Travnik ob zaprtem mestu zagotovi 3 točke, in ker se možic iz mesta vrne, se zaloga ne zmanjša.",
+  "notes": [
+   "Mesto dokončano za 4 točke, možic se vrne. Kmetov travnik se dotika 1 dokončanega mesta: 3 točke.",
+   "Mesto dokončano za 4 točke. Možic na novem mestu iz ene ploščice (zdaj 1 točka).",
+   "Podaljša Modrega mesto levo zgoraj na 2 ploščici in postavi možica na drugo mesto iz ene ploščice. Nobeno ni dokončano.",
+   "Kmet na travniku ob 2 dokončanih mestih (6 točk). Modrega mesto ostane odprto in možic se ne vrne."
+  ]
  }
 }

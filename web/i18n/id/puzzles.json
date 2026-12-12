@@ -312,5 +312,22 @@
    "Petak sama, tanpa meeple. Berakhir dengan selisih 14 poin.",
    "Meeple di jalan pada petak kosong di kiri bawah. Berakhir dengan selisih 15 poin."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Tutup kota, lalu taruh petani",
+  "prompt": "Kamu Biru. Akhir permainan (sisa 13 ubin), 1 meeple di tangan. Di kanan ada kota satu ubin milik Biru. Ubin yang ditarik punya tepi kota di kedua ujungnya dan bisa menutup kota itu.",
+  "explain": [
+   "Jawabannya: tutup kota Biru dan taruh petani di padang rumput di tengah ubin yang sama. Kota 2 ubin memberi 4 poin, dan meeple-nya langsung kembali.",
+   "Padang rumput petani menyentuh kota yang baru ditutup. Di akhir, petani mendapat 3 poin untuk setiap kota selesai yang menyentuh padangnya, jadi 3 poin sudah pasti. Satu meeple kembali, jadi kamu tetap punya 1 di tangan.",
+   "Meeple di tepi seberang (kota baru satu ubin) sulit diselesaikan dengan ubin sesedikit ini: 1 poin untuk saat ini. Petani di padang kanan atas memberi 6 poin dari 2 kota selesai, tetapi kota Biru tetap terbuka dan meeple-nya tidak kembali."
+  ],
+  "lesson": "Saat menutup kota, lihat apakah kamu juga bisa menaruh petani di ubin yang sama. Padang yang menyentuh kota yang ditutup memastikan 3 poin, dan karena meeple kota kembali, tanganmu tidak berkurang.",
+  "notes": [
+   "Kota selesai, 4 poin, meeple kembali. Padang petani menyentuh 1 kota selesai: 3 poin.",
+   "Kota selesai, 4 poin. Meeple di kota baru satu ubin (1 poin untuk saat ini).",
+   "Memperpanjang kota Biru di kiri atas menjadi 2 ubin dan menaruh meeple di kota satu ubin lain. Tidak ada yang selesai.",
+   "Petani di padang yang menyentuh 2 kota selesai (6 poin). Kota Biru tetap terbuka dan meeple tidak kembali."
+  ]
  }
 }

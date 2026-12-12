@@ -312,5 +312,22 @@
    "Sama ruutu, ei seuraajaa. Päättyy 14 pisteen erolla.",
    "Seuraaja tielle vasemman alakulman tyhjään ruutuun. Päättyy 15 pisteen erolla."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Sulje kaupunki ja lisää talonpoika",
+  "prompt": "Olet Sininen. Loppupeli (13 laattaa jäljellä), 1 seuraaja kädessä. Oikealla on Sinisen yhden laatan kaupunki. Nostetun laatan molemmissa päissä on kaupungin reuna, ja se voi sulkea kaupungin.",
+  "explain": [
+   "Vastaus: sulje Sinisen kaupunki ja aseta talonpoika saman laatan keskellä olevalle pellolle. Kahden laatan kaupunki tuo 4 pistettä, ja sen seuraaja palaa heti.",
+   "Talonpojan pelto koskettaa juuri suljettua kaupunkia. Lopussa talonpoika saa 3 pistettä jokaisesta peltoa koskettavasta valmiista kaupungista, joten 3 pistettä on jo varmoja. Yksi seuraaja palaa, joten kädessä on yhä 1.",
+   "Seuraaja vastakkaiselle reunalle (uusi yhden laatan kaupunki) on vaikea saada valmiiksi näin vähillä laatoilla: nykyisellään 1 piste. Talonpoika oikean yläkulman pellolla tuo 6 pistettä kahdesta valmiista kaupungista, mutta Sinisen kaupunki jää auki eikä sen seuraaja palaa."
+  ],
+  "lesson": "Kun suljet kaupungin, katso, voitko asettaa samalle laatalle myös talonpojan. Suljettua kaupunkia koskettava pelto varmistaa 3 pistettä, ja koska kaupungin seuraaja palaa, kätesi ei pienene.",
+  "notes": [
+   "Kaupunki valmis, 4 pistettä, seuraaja palaa. Talonpojan pelto koskettaa yhtä valmista kaupunkia: 3 pistettä.",
+   "Kaupunki valmis, 4 pistettä. Seuraaja uuteen yhden laatan kaupunkiin (nykyisellään 1 piste).",
+   "Jatkaa Sinisen vasemman yläkulman kaupungin kahden laatan kokoiseksi ja asettaa seuraajan toiseen yhden laatan kaupunkiin. Kumpikaan ei ole valmis.",
+   "Talonpoika pellolle, joka koskettaa kahta valmista kaupunkia (6 pistettä). Sinisen kaupunki jää auki eikä seuraaja palaa."
+  ]
  }
 }

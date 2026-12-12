@@ -312,5 +312,22 @@
    "Gleiches Feld, kein Gefolgsmann. Endet mit 14 Punkten Abstand.",
    "Wegelagerer auf dem leeren Feld unten links. Endet mit 15 Punkten Abstand."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Stadt schließen, dazu ein Bauer",
+  "prompt": "Du bist Blau. Spielende naht (noch 13 Plättchen), 1 Gefolgsmann im Vorrat. Rechts liegt Blaus Stadt aus einem Plättchen. Das gezogene Plättchen hat an beiden Enden einen Stadtrand und kann sie schließen.",
+  "explain": [
+   "Die Antwort: Blaus Stadt schließen und einen Bauern auf die Wiese in der Mitte desselben Plättchens stellen. Die Stadt aus 2 Plättchen bringt 4 Punkte, und ihr Gefolgsmann kommt sofort zurück.",
+   "Die Wiese des Bauern grenzt an die gerade geschlossene Stadt. Bei Spielende bringt ein Bauer 3 Punkte je angrenzender fertiger Stadt, also sind 3 Punkte schon sicher. Da ein Gefolgsmann zurückkommt, bleibt 1 im Vorrat.",
+   "Ein Gefolgsmann am anderen Rand (eine neue Stadt aus einem Plättchen) ist mit so wenigen Plättchen schwer fertigzustellen und bringt so nur 1 Punkt. Ein Bauer auf der Wiese oben rechts verspricht 6 Punkte durch 2 fertige Städte, aber Blaus Stadt bleibt offen und ihr Gefolgsmann kommt nicht zurück."
+  ],
+  "lesson": "Wenn du eine Stadt schließt, prüfe, ob du auf demselben Plättchen auch einen Bauern einsetzen kannst. Eine Wiese an der geschlossenen Stadt sichert 3 Punkte, und weil der Gefolgsmann der Stadt zurückkommt, wird dein Vorrat nicht kleiner.",
+  "notes": [
+   "Stadt fertig für 4 Punkte, Gefolgsmann kommt zurück. Die Wiese des Bauern grenzt an 1 fertige Stadt: 3 Punkte.",
+   "Stadt fertig für 4 Punkte. Gefolgsmann auf der neuen Stadt aus einem Plättchen (so nur 1 Punkt).",
+   "Verlängert Blaus Stadt oben links auf 2 Plättchen, Gefolgsmann auf einer anderen Stadt aus einem Plättchen. Beide unfertig.",
+   "Bauer auf einer Wiese an 2 fertigen Städten (6 Punkte). Blaus Stadt bleibt offen, der Gefolgsmann kommt nicht zurück."
+  ]
  }
 }

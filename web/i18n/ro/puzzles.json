@@ -312,5 +312,22 @@
    "Același pătrat, fără omuleț. Se termină cu o diferență de 14 puncte.",
    "Omuleț pe drum, pe pătratul gol din stânga jos. Se termină cu o diferență de 15 puncte."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Închide orașul și pune un fermier",
+  "prompt": "Ești Albastru. Final de joc (13 piese rămase), 1 omuleț în mână. În dreapta e un oraș de o piesă al lui Albastru. Piesa trasă are margine de oraș la ambele capete și îl poate închide.",
+  "explain": [
+   "Răspunsul: închide orașul lui Albastru și pune un fermier pe câmpia din mijlocul aceleiași piese. Orașul de 2 piese aduce 4 puncte, iar omulețul lui se întoarce imediat.",
+   "Câmpia fermierului atinge orașul tocmai închis. La final, un fermier primește 3 puncte pentru fiecare oraș terminat care îi atinge câmpia, deci 3 puncte sunt deja sigure. Se întoarce un omuleț, așa că ai tot 1 în mână.",
+   "Un omuleț pe marginea opusă (un oraș nou de o piesă) e greu de terminat cu atât de puține piese: 1 punct așa cum e. Un fermier pe câmpia din dreapta sus aduce 6 puncte din 2 orașe terminate, dar orașul lui Albastru rămâne deschis și omulețul lui nu se întoarce."
+  ],
+  "lesson": "Când închizi un oraș, vezi dacă poți pune și un fermier pe aceeași piesă. O câmpie care atinge orașul închis asigură 3 puncte și, fiindcă omulețul din oraș se întoarce, mâna ta nu scade.",
+  "notes": [
+   "Oraș terminat pentru 4 puncte, omulețul se întoarce. Câmpia fermierului atinge 1 oraș terminat: 3 puncte.",
+   "Oraș terminat pentru 4 puncte. Omuleț pe noul oraș de o piesă (1 punct așa cum e).",
+   "Lungește orașul lui Albastru din stânga sus la 2 piese și pune un omuleț pe alt oraș de o piesă. Niciunul nu e terminat.",
+   "Fermier pe o câmpie care atinge 2 orașe terminate (6 puncte). Orașul lui Albastru rămâne deschis și omulețul nu se întoarce."
+  ]
  }
 }

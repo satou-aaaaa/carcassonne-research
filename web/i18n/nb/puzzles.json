@@ -312,5 +312,22 @@
    "Samme rute, ingen følgesvenn. Ender med en margin på 14 poeng.",
    "Følgesvenn på veien på den tomme ruten nede til venstre. Ender med en margin på 15 poeng."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Lukk byen, og sett en bonde",
+  "prompt": "Du er Blå. Sluttspill (13 brikker igjen), 1 følgesvenn på hånden. Til høyre ligger Blås by på én brikke. Brikken du trakk har bykant i begge ender og kan lukke den.",
+  "explain": [
+   "Svaret: lukk Blås by og sett en bonde på enga midt på den samme brikken. Byen på 2 brikker gir 4 poeng, og følgesvennen kommer straks tilbake.",
+   "Bondens eng grenser til byen du nettopp lukket. Ved slutten gir en bonde 3 poeng for hver ferdig by enga grenser til, så 3 poeng er allerede sikret. En følgesvenn kommer tilbake, så du har fortsatt 1 på hånden.",
+   "En følgesvenn i den andre kanten (en ny by på én brikke) er vanskelig å fullføre med så få brikker igjen: 1 poeng slik det står. En bonde på enga øverst til høyre gir 6 poeng fra 2 ferdige byer, men Blås by blir stående åpen og følgesvennen kommer ikke tilbake."
+  ],
+  "lesson": "Når du lukker en by, se om du også kan sette en bonde på den samme brikken. En eng som grenser til den lukkede byen sikrer 3 poeng, og siden byens følgesvenn kommer tilbake, blir ikke hånden din mindre.",
+  "notes": [
+   "Byen ferdig for 4 poeng, følgesvennen kommer tilbake. Bondens eng grenser til 1 ferdig by: 3 poeng.",
+   "Byen ferdig for 4 poeng. Følgesvenn på den nye byen på én brikke (1 poeng slik det står).",
+   "Forlenger Blås by øverst til venstre til 2 brikker og setter en følgesvenn på en annen by på én brikke. Ingen er ferdige.",
+   "Bonde på en eng som grenser til 2 ferdige byer (6 poeng). Blås by blir stående åpen, og følgesvennen kommer ikke tilbake."
+  ]
  }
 }

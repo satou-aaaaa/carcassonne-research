@@ -312,5 +312,22 @@
    "Samma ruta, ingen meeple. Slutar med 14 poängs marginal.",
    "Vägmeeple på den tomma rutan nere till vänster. Slutar med 15 poängs marginal."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Avsluta staden och lägg till en bonde",
+  "prompt": "Du är Blå. Slutskede (13 brickor kvar), 1 meeple i handen. Till höger ligger Blås stad på en bricka. Den dragna brickan har stadskant i båda ändar och kan avsluta den.",
+  "explain": [
+   "Svaret: avsluta Blås stad och ställ en bonde på fältet mitt på samma bricka. Staden på 2 brickor ger 4 poäng och dess meeple kommer genast tillbaka.",
+   "Bondens fält gränsar till staden du just avslutade. Vid slutet ger en bonde 3 poäng för varje färdig stad som fältet gränsar till, så 3 poäng är redan säkrade. En meeple kommer tillbaka, så du har fortfarande 1 i handen.",
+   "En meeple vid den andra kanten (en ny stad på en bricka) är svår att avsluta med så få brickor kvar: 1 poäng som det ser ut nu. En bonde på fältet uppe till höger ger 6 poäng från 2 färdiga städer, men Blås stad förblir öppen och dess meeple kommer inte tillbaka."
+  ],
+  "lesson": "När du avslutar en stad, se om du också kan ställa en bonde på samma bricka. Ett fält som gränsar till den avslutade staden säkrar 3 poäng, och eftersom stadens meeple kommer tillbaka minskar inte din hand.",
+  "notes": [
+   "Staden färdig för 4 poäng, meeplen kommer tillbaka. Bondens fält gränsar till 1 färdig stad: 3 poäng.",
+   "Staden färdig för 4 poäng. Meeple på den nya staden på en bricka (1 poäng som det ser ut nu).",
+   "Förlänger Blås stad uppe till vänster till 2 brickor och ställer en meeple på en annan stad på en bricka. Ingen är färdig.",
+   "Bonde på ett fält som gränsar till 2 färdiga städer (6 poäng). Blås stad förblir öppen och meeplen kommer inte tillbaka."
+  ]
  }
 }

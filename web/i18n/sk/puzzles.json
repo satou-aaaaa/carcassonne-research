@@ -312,5 +312,22 @@
    "To isté pole, bez figúrky. Koniec s rozdielom 14 bodov.",
    "Figúrka na ceste na prázdnom poli vľavo dole. Koniec s rozdielom 15 bodov."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Uzavri mesto a pridaj sedliaka",
+  "prompt": "Si Modrý. Koniec hry (zostáva 13 kartičiek), 1 figúrka v zásobe. Vpravo je Modrého mesto z jednej kartičky. Ťahaná kartička má okraj mesta na oboch koncoch a môže ho uzavrieť.",
+  "explain": [
+   "Odpoveď: uzavrieť Modrého mesto a postaviť sedliaka na lúku v strede tej istej kartičky. Mesto z 2 kartičiek dá 4 body a jeho figúrka sa hneď vráti.",
+   "Sedliakova lúka susedí s práve uzavretým mestom. Na konci dostane sedliak 3 body za každé dokončené mesto pri svojej lúke, takže 3 body sú už isté. Jedna figúrka sa vráti, takže v zásobe máš stále 1.",
+   "Figúrku na protiľahlom okraji (nové mesto z jednej kartičky) je s tak málo kartičkami ťažké dokončiť: zatiaľ 1 bod. Sedliak na lúke vpravo hore sľubuje 6 bodov z 2 dokončených miest, ale Modrého mesto zostane otvorené a jeho figúrka sa nevráti."
+  ],
+  "lesson": "Keď uzatváraš mesto, pozri sa, či na tú istú kartičku nemôžeš postaviť aj sedliaka. Lúka pri uzavretom meste zaistí 3 body, a keďže sa figúrka z mesta vráti, zásoba sa ti nezmenší.",
+  "notes": [
+   "Mesto dokončené za 4 body, figúrka sa vráti. Sedliakova lúka susedí s 1 dokončeným mestom: 3 body.",
+   "Mesto dokončené za 4 body. Figúrka na novom meste z jednej kartičky (zatiaľ 1 bod).",
+   "Predĺži Modrého mesto vľavo hore na 2 kartičky a postaví figúrku na iné mesto z jednej kartičky. Ani jedno nie je dokončené.",
+   "Sedliak na lúke pri 2 dokončených mestách (6 bodov). Modrého mesto zostane otvorené a figúrka sa nevráti."
+  ]
  }
 }
