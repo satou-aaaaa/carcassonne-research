@@ -190,7 +190,7 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* بڑی غلطیاں دوبارہ（振り返りの「بڑی غلطیをやり直す」）: 問題の番号・採点の結果・اعمال */
+  /* بڑی غلطیاں دوبارہ（جائزہの「بڑی غلطیをやり直す」）: 問題の番号・採点の結果・اعمال */
   #retryBar { border:2px solid #7b1fa2; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:6px; }
   #retryBar[hidden] { display:none; }
   #retryBar .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; }
@@ -242,6 +242,20 @@
   #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
   #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
+  /* رپورٹ کارڈ（cardHtml）: جائزہ欄と再生欄の #rpCardBox で同じظاہری شکل */
+  .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
+  .card .cdTop { margin-top:2px; }
+  .card .cdPct { font-size:22px; font-weight:700; margin-inline-end:6px; font-variant-numeric:tabular-nums; }
+  .card .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
+  .card ul { list-style:none; margin:2px 0 0; padding:0; }
+  .card li { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .card .cdL { flex:0 0 9.5em; }
+  .card .cdB { flex:1; height:10px; background:var(--bg); border-radius:5px; overflow:hidden; }
+  .card .cdB i { display:block; height:100%; background:#c62828; opacity:.75; border-radius:5px; }
+  .card .cdV { flex:0 0 2.5em; text-align:end; font-variant-numeric:tabular-nums; font-weight:600; }
+  .card .cdTip { margin-top:6px; padding:4px 6px; background:rgba(103,58,183,.08); border-radius:6px; }
+  .card small { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+  #rpCardBox:empty { display:none; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -524,7 +538,7 @@
 // 名前・メールは聞かず、盤の外の個انسانの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"af9ad8a3"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"97553180"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -690,6 +704,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">صورتِ حال: انسان کے لیے متوقع فرق (اگر کھیل ابھی ختم ہو)۔ اس چال پر جانے کے لیے دبائیں</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="صورتِ حال کا چارٹ"></svg><span class="lead up" id="rpLeadUp">▲ انسان آگے</span><span class="lead dn" id="rpLeadDn">▼ اے آئی آگے</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> ہر چال پر اے آئی کی جانچ دکھائیں (اے آئی کہاں کھیلتی اور کتنے پوائنٹس ضائع ہوئے)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpCard" hidden title="اے آئی آپ کی ساری چالیں جانچتا ہے اور دکھاتا ہے کہ آپ نے کتنی بار بہترین چال چلی، ہر مرحلے میں نقصان، اور مشق کے لنکس کے ساتھ آپ کی کمزوریاں (فون پر 1–3 منٹ)">رپورٹ کارڈ بنائیں</button>
+    <div id="rpCardBox" hidden aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="اے آئی ہر چال کو جانچتی ہے اور دکھاتی ہے کہ پہلے کھلاڑی کی برتری، دونوں طرف کی غلطیوں اور ٹائل کھینچنے کی قسمت نے پوائنٹس کا فرق کتنا بدلا (فون پر تقریباً 1 منٹ)">ایسا کیوں ہوا؟</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="اس کھیل والی ٹائلوں کی ترتیب خود کھیلیں (نشست آپ چنیں)"><span aria-hidden="true">🔁</span> اس ڈھیر سے کھیلیں</button>
@@ -815,7 +831,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <button type="button" id="navMenu" title="نیا کھیل، ری پلے اور سائٹ کے صفحات"><b aria-hidden="true">☰</b>مینو</button>
 </nav>
 
-<!-- کھیل ختمの窓（chess.com・BGA のکھیل ختم画面と同じ役割）: 結果・次の対局・振り返り・چالیںの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「نتیجہ اور اگلا کھیل」で開き直せる -->
+<!-- کھیل ختمの窓（chess.com・BGA のکھیل ختم画面と同じ役割）: 結果・次の対局・جائزہ・چالیںの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「نتیجہ اور اگلا کھیل」で開き直せる -->
 <dialog id="endDlg" aria-labelledby="endHead">
   <button type="button" id="endClose" aria-label="بند کر کے بورڈ دیکھیں" title="بند کر کے بورڈ دیکھیں">✕</button>
   <div id="endHead"></div>
@@ -945,7 +961,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=0adf1f5300"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=a7166acd91"></script>
+<script src="play_local.js?v=5ed6946a69"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1215,7 +1231,7 @@ function draw() {
     const pl = G.last_coach.same && coachPlayed();
     if (pl && s >= 40) tag(pl.x, pl.y, "اے آئی جیسا", COACH, G.replay ? 1 : 0);
   } else if (G.last_coach && (!G.over || G.replay) && !pending) {
-    // تجویز کردہは損の大小によらず出す（前は損1点以上だけで、振り返りの多くの手で出なかった。2026-12-11 satou）
+    // تجویز کردہは損の大小によらず出す（前は損1点以上だけで、جائزہの多くの手で出なかった。2026-12-11 satou）
     const c = G.last_coach.best, cj = coachJudge();
     // بڑی غلطی・مشکوکだった自分の手は、その色の枠と札で示す（تجویز کردہとの違いを盤で見比べられるように）
     const pl = cj && coachPlayed();
@@ -1429,7 +1445,7 @@ function setBar(on) {
 // 手の前の勝率（انسانの番の読み）と、手の直後の勝率（次に引くタイルの全قسمで平均した after）を比べる
 const JUDGES = [{min: .15, name: "بڑی غلطی", color: "#c62828"}, {min: .08, name: "مشکوک", color: "#ef6c00"}];
 // 初心者モードの採点（AIの最善手より何点損したか）でのبڑی غلطی・مشکوک。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
-// （متوقع فرق = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・چالیں・振り返り・再生で使う
+// （متوقع فرق = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・چالیں・جائزہ・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
 const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
@@ -1446,7 +1462,7 @@ function coachPlayed() {
   for (let i = G.events.length - 1; i >= 0; i--) { const e = G.events[i]; if (e.player === G.human_seat && e.ply !== undefined && e.x !== undefined) return e; }
   return null;
 }
-// 大きなبڑی غلطی（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいبڑی غلطیがあったら表示、振り返りでは見やすく」）。
+// 大きなبڑی غلطی（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいبڑی غلطیがあったら表示、جائزہでは見やすく」）。
 // ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
 let badClosed = null, badShown = null;
 function badKey() {
@@ -2013,7 +2029,7 @@ function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
   $("fLevelDesc").textContent = levelDesc($("fLevel").value);
 }
-// 投了: 確認してから、この対局をاے آئی جیت گئیで終える（ここまでのچالیںは残り、کھیل ختمと同じく振り返り・再生・提供に使える）
+// 投了: 確認してから、この対局をاے آئی جیت گئیで終える（ここまでのچالیںは残り、کھیل ختمと同じくجائزہ・再生・提供に使える）
 const resignDlg = $("resignDlg");
 $("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
 $("resignNo").onclick = () => resignDlg.close();
@@ -2386,7 +2402,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
-  syncBreak();
+  syncBreak(); syncCard();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2430,7 +2446,7 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("کل", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">ریکارڈ محفوظ ہو گیا۔</div>`) +
-    // 学び（振り返り・再生）を先に、シェアとچالیںの提供はその下に
+    // 学び（جائزہ・再生）を先に、シェアとچالیںの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
     (G.record && G.replay ? shareHtml() : "");
@@ -2525,13 +2541,14 @@ function bragSave() {
   link.href = bragImage().url; link.download = BRAG_FILE;
   document.body.appendChild(link); link.click(); link.remove();
 }
-// کھیل ختمの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のکل・損の大きかった手を出す。
+// کھیل ختمのجائزہ: 初心者モードの採点（G.review）から、いい手の数・損のکل・損の大きかった手を出す。
 // 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">مزید سیکھیں: <a href="learn/ai_tips.html">اے آئی سے سبق</a> · <a href="learn/quiz.html">اگلی چال کا کوئز</a> · <a href="learn/strategy.html">حکمتِ عملی گائیڈ</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>جائزہ</b><br>ہر چال اے آئی سے جانچنے کے لیے “یہ کھیل دوبارہ دیکھیں” استعمال کریں۔ نوآموز موڈ آن کر کے کھیلیں تو آپ کی سب سے مہنگی چالیں یہاں درج ہوں گی۔${more}</div>`;
+  if (!rv) return `<div class="review"><b>جائزہ</b><br>“رپورٹ کارڈ بنائیں” سے اے آئی آپ کی ساری چالیں جانچ کر کمزوریاں اور مشق کی چیزیں بتاتا ہے (1–3 منٹ)۔ نوآموز موڈ میں کھیلیں تو یہ یہیں فوراً آ جاتا ہے۔` +
+    (canCard() ? `<br><button type="button" class="cardGo primary">رپورٹ کارڈ بنائیں</button>` : "") + `${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>جائزہ</b><br>کوئی چال جانچی نہیں جا سکی۔${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2549,14 +2566,43 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>آپ کی مہنگی چالوں پر اے آئی نے اکثر “${tk}” چنا (${tn} چالیں)۔` : "";
-  return `<div class="review"><b>جائزہ</b> (اے آئی کا اندازہ)<br>جانچی گئی ${scored.length} چالوں میں سے ${good} تقریباً اے آئی کی بہترین جتنی اچھی تھیں۔ کل نقصان: تقریباً ${total} پوائنٹس۔${trend}` + counts + retryButton(nBad) +
+  return `<div class="review"><b>جائزہ</b> (اے آئی کا اندازہ)<br>جانچی گئی ${scored.length} چالوں میں سے ${good} تقریباً اے آئی کی بہترین جتنی اچھی تھیں۔ کل نقصان: تقریباً ${total} پوائنٹس۔${trend}` + counts + retryButton(nBad) + cardHtml(G.card) +
     (items ? `<div class="sub">سب سے مہنگی چالیں (اس چال کے فوراً بعد کے بورڈ سے ری پلے کے لیے دبائیں)</div><ol>${items}</ol>` : `<br>کوئی بڑا نقصان نہیں۔`) + more + `</div>`;
 }
+// ---- رپورٹ کارڈ（جائزہを勉強に使う。chess.com の Game Review の場面ごとの正確さ・lichess の Insights と同じ考え。2026-12 satou が選択）
+// 自分の手の採点（web/play_local.js の reportCard）から、最善手とほぼ同じ手の割合・場面ごとの損・どこで損したかを出し、
+// 一番損した分野に合うコツ集のページとクイズの問題へ案内する。問題の id とページは tests/test_webplay.py が存在を確かめる
+const CARD_WEAK = 3;  // これ未満の損なら「大きな弱点なし」
+const CARD_AREAS = {
+  C: {tip: "learn/ai_tips/city.html", say: "اپنے نئے شہر شروع کریں اور انہیں بڑھائیں", quiz: "s29t30"},
+  R: {tip: "learn/ai_tips/road.html", say: "صرف جلد ختم ہونے والی سڑکوں پر قبضہ کریں", quiz: "s0t48"},
+  M: {tip: "learn/ai_tips/monastery.html", say: "اپنی خانقاہ کے گرد خود بھریں اور 9 کا ہدف رکھیں", quiz: "s0t58"},
+  F: {tip: "learn/ai_tips/farm.html", say: "کم کسان، ایسے کھیتوں میں جہاں کئی مکمل شہر ہوں", quiz: "s130t58"},
+  extra: {name: "بہت زیادہ میپل رکھے", tip: "learn/ai_tips/keep.html", say: "شروع میں سب ختم نہ کریں", quiz: "s9t30"},
+  last: {name: "آخری میپل استعمال نہ ہوئے", tip: "learn/ai_tips/last.html", say: "اپنی آخری چھ باریوں میں میپل استعمال کر لیں", quiz: "hg_0165c01d_p70"},
+  place: {name: "ٹائل رکھنے کی جگہ", tip: "learn/strategy/holes.html", say: "خلا کتنی آسانی سے بھرتے ہیں", quiz: "s93t44"},
+};
+const CARD_PHASES = ["آغاز (پہلی 12 باریاں)", "درمیانی کھیل", "اختتام (آخری 6 باریاں)"];
+function cardHtml(c) {
+  if (!c || !c.n) return "";
+  const name = k => CARD_AREAS[k].name || KIND_JA[k], pct = Math.round(100 * c.good / c.n);
+  const top = Math.max(1, ...c.phases.map(p => p.loss), ...c.areas.map(a => a.loss));
+  const bar = (label, v) => `<li><span class="cdL">${label}</span><span class="cdB"><i style="width:${Math.round(100 * v / top)}%"></i></span><span class="cdV">${Math.round(v)}</span></li>`;
+  const w = c.areas[0] && c.areas[0].loss >= CARD_WEAK ? c.areas[0] : null, a = w && CARD_AREAS[w.key];
+  const tip = w ? `<div class="cdTip">سب سے بڑی کمزوری: “${name(w.key)}” (تقریباً ${Math.round(w.loss)} پوائنٹس کا نقصان)۔<br><a href="${a.tip}">📖 ${a.say}</a><br><a href="learn/quiz.html#q=${a.quiz}">🧩 کوئز میں مشق کریں</a></div>` :
+    `<div class="cdTip">کوئی بڑی کمزوری نہیں ملی۔</div>`;
+  return `<div class="card"><b>رپورٹ کارڈ</b><div class="cdTop"><span class="cdPct">${pct}%</span>تقریباً بہترین چال جتنی (${c.good}/${c.n} چالیں) · فی چال نقصان تقریباً ${(c.loss / c.n).toFixed(1)} پوائنٹس</div>` +
+    `<div class="sub">مرحلے کے حساب سے نقصان (پوائنٹس)</div><ul>${c.phases.map((p, i) => p.n ? bar(CARD_PHASES[i], p.loss) : "").join("")}</ul>` +
+    (c.areas.length ? `<div class="sub">پوائنٹس کہاں گئے (پوائنٹس)</div><ul>${c.areas.map(x => bar(name(x.key), x.loss)).join("")}</ul>` : "") +
+    tip + `<small>شہر، سڑک، خانقاہ اور میدان وہ چالیں ہیں جہاں اے آئی وہاں میپل رکھتا۔ اعداد اے آئی کا اندازہ ہیں اور ہر کھیل میں بدلتے ہیں، اس لیے کئی کھیلوں کا موازنہ کریں۔</small></div>`;
+}
+// رپورٹ کارڈを作れる対局: 自分の対局（AI同士・入力したچالیںの途中は除く）
+const canCard = () => !!(window.LOCAL_API && G && G.record && !G.replay);
 // ---- بڑی غلطیاں دوبارہ（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「بڑی غلطیاں دوبارہ」）。کھیل ختمまで指した自分の対局のبڑی غلطیを、直前の局面・同じタイルで置き直し、
 // AIが採点してからتجویز کردہを見せる。答えを先に見せないのがねらい。局面は web/play_local.js の RetryGame（このブラウザに残さない）
 const canRetry = () => !!(window.LOCAL_API && G && G.record && !isResigned(G) && !G.replay);
-// 振り返り（初心者モードの採点）のبڑی غلطی
+// جائزہ（初心者モードの採点）のبڑی غلطی
 function reviewRetryItems() { return (G && G.review || []).filter(r => isBlunder(r.loss)).map(r => ({ply: r.ply, loss: r.loss})); }
 function retryButton(n) { return n && canRetry() ? `<button type="button" class="rtStart primary">✎ اپنی بڑی غلطیاں دوبارہ کھیلیں (${n})</button>` : ""; }
 // 再生中: 採点が済んだانسانのبڑی غلطی（AI同士のچالیں・کھیل ختمしていないچالیںは出さない）
@@ -2792,6 +2838,10 @@ function onResultClick(e) {
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
   if (e.target.classList.contains("rtStart")) retryStart(G.record, reviewRetryItems());
+  if (e.target.classList.contains("cardGo")) {
+    if (endDlg.open) endDlg.close();
+    replayOpen(G.record, 0).then(() => { if (G && G.replay) { cardRun(); $("rpCardBox").scrollIntoView({block: "nearest", behavior: "smooth"}); } });
+  }
   if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
@@ -2925,7 +2975,7 @@ const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、انسانがAIと指している対局だけ（AI同士の対局・ری پلےは「پہلا (سرخ)」などの名前と合うようنشست کا رنگのまま）
-// 自分の対局の再生（کھیل ختم後の振り返り・最近の対局）も対局中と同じ色にする。نشست کا رنگにواپسとانسانとAIのسرخنیلاが入れ替わって見えた（2026-12-11 satou）
+// 自分の対局の再生（کھیل ختم後のجائزہ・最近の対局）も対局中と同じ色にする。نشست کا رنگにواپسとانسانとAIのسرخنیلاが入れ替わって見えた（2026-12-11 satou）
 function ownGame() { return !!G && !isAva() && (!G.replay || replayOwn); }
 function applyColors() {
   PCOL[0] = SEAT_COL[0]; PCOL[1] = SEAT_COL[1];
@@ -3448,6 +3498,35 @@ $("rpBreak").onclick = async () => {
   }
   syncBreak(); refresh();
 };
+// ---------- رپورٹ کارڈ（再生中。web/play_local.js の cardStep）: 自分の手を全部採点してرپورٹ کارڈを出す ----------
+let cdFor = null, cdHtml = "", cdRun = null;
+function syncCard() {
+  const on = !!(window.LOCAL_API && G && G.replay && !isAva());
+  if (cdFor !== replayRec) { cdFor = replayRec; cdHtml = ""; cdRun = null; }
+  $("rpCard").hidden = !on || !!cdHtml || !!cdRun;
+  $("rpCardBox").hidden = !on || !(cdHtml || cdRun);
+  if (on && cdHtml) $("rpCardBox").innerHTML = cdHtml;
+  else if (on && cdRun && !$("rpCardBox").textContent) $("rpCardBox").textContent = "…";
+}
+async function cardRun() {
+  if (cdRun || !G || !G.replay) return;
+  const run = cdRun = {}, rec = replayRec;
+  syncCard();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_card");
+      if (cdRun !== run || replayRec !== rec || !G || !G.replay || !st) return;
+      if (st.unavailable) { cdRun = null; break; }
+      if (st.card) { cdHtml = cardHtml(st.card) || "<div class=\"card\">کوئی چال جانچی نہیں جا سکی۔</div>"; cdRun = null; break; }
+      $("rpCardBox").textContent = `اے آئی ${sideName(G.human_seat)} کی چالیں جانچ رہا ہے… ${st.done}/${st.total}`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("card", err.message);
+    if (cdRun === run) cdRun = null;
+  }
+  syncCard(); refresh();
+}
+$("rpCard").onclick = cardRun;
 // 採点は今の手を先に、空いたら2手先まで前もって調べる（進めたときにすぐتجویز کردہが出る。前は進めるたびに数秒待ち、
 // 一度最後まで進めて戻らないと出ないように見えた。2026-12-11 satou）。rpJob: 調べている手数
 let rpJob = null;

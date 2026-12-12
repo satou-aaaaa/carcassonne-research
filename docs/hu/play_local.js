@@ -836,6 +836,8 @@
         coach: this.coach,
         last_coach: this.last_coach,
         review: over && this.coach ? this.reviews : null,
+        // 成績表（初心者モードで終局まで指した対局。投了した対局は最後の場面が無いので、終盤は山札の枚数で数える）
+        card: over && this.coach ? reportCard(this.reviews, this.history, this.resigned === null ? this.history.length : C.NT - 1) : null,
         hint: this.hint,
         // deep_read: 「深く読む」を出せるとき、その見込みの秒数（まだ測れていなければ null）。無ければ null
         deep_read: this.deepTarget() ? { seconds: deepReadSeconds(this.deepTarget() === "hint" ? 3 : 4) } : null,
@@ -870,6 +872,36 @@
     return { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), luckMe: r1(luckMe), luckOp: r1(luck - luckMe), fin, scores: [W.sc[C.SC_S0], W.sc[C.SC_S0 + 1]] };
   }
 
+  // ---- 成績表（振り返りを勉強に使う。chess.com の Game Review・lichess の正確さ・Insights と同じ考えで、2026-12 satou が選択）----
+  // 自分の手の採点（entries: [{ ply, loss, best }]）を、最善手と同じ手の割合・1手あたりの損・場面ごとの損・どこで損したかにまとめる。
+  // 場面は手数で分ける: 序盤＝24手目まで（各自12手番）、終盤＝最後の12手（各自の最後の6手番。コツ集「最後の6手番」と同じ）。
+  // どこで損したか（損1点以上の手）: AIの最善手と自分の手のミープルの置き方を比べる。
+  //   同じ置き方（どちらも置かない・同じ種類）＝ place（タイルの置き場所）、AIは置かない＝ extra（ミープルの置きすぎ）、
+  //   終盤にAIは置くのに置かなかった＝ last（使い残し）、ほか＝AIが置いた先の種類（C város・R út・M kolostor・F mező）
+  const CARD_EARLY = 24, CARD_LATE = 12;
+  function reportCard(entries, plays, nTotal) {
+    const xs = (entries || []).filter(r => r && r.best && typeof r.loss === "number" && r.ply >= 1 && r.ply <= plays.length);
+    if (!xs.length) return null;
+    const kindOf = (t, v, p) => p === null || p < 0 ? null : LIB[t].variants[v].pieces[p].kind;
+    const phases = [0, 1, 2].map(() => ({ n: 0, loss: 0 })), areas = {};
+    let good = 0, sum = 0;
+    for (const r of xs) {
+      const g = plays[r.ply - 1][1], p = plays[r.ply - 1][2];
+      const mine = kindOf(eng.gTi[g], eng.gVi[g], p), best = kindOf(r.best.t, r.best.v, r.best.piece);
+      const ph = r.ply <= CARD_EARLY ? 0 : r.ply > nTotal - CARD_LATE ? 2 : 1;
+      phases[ph].n++; phases[ph].loss += r.loss; sum += r.loss;
+      if (r.loss < 1) { good++; continue; }
+      const a = best === mine ? "place" : best === null ? "extra" : mine === null && ph === 2 ? "last" : best;
+      areas[a] = (areas[a] || 0) + r.loss;
+    }
+    const r1 = v => Math.round(v * 10) / 10;
+    return {
+      n: xs.length, good, loss: r1(sum),
+      phases: phases.map(x => ({ n: x.n, loss: r1(x.loss) })),
+      areas: Object.entries(areas).map(([key, loss]) => ({ key, loss: r1(loss) })).sort((a, b) => b.loss - a.loss),
+    };
+  }
+
   // ---- 棋譜の再生（送ってもらった棋譜を一手ずつ見る。手は指せない） ----------------
   class ReplayGame extends LocalGame {
     constructor(rec) {
@@ -881,10 +913,12 @@
       this.deck = checkDeck(rec.deck);
       // 山札と指し手を内部の手（マス・向きID・断片）にし、ルールどおりか確かめる
       const S = eng.newGame(this.deck);
+      this.movers = [];  // 各手の手番（成績表で自分の手を選ぶ）
       this.plays = rec.moves.map(([x, y, v, p], k) => {
         if (S.sc[C.SC_OVER]) throw new Error(`${k + 1}. lépés: a játszma már véget ért`);
         const cell = C.cellOf(x, y), g = eng.vbase[S.sc[C.SC_CUR]] + v, piece = p === null || p < 0 ? -1 : p;
         if (!recordedMoveOk(S, cell, g, piece)) throw new Error(`A(z) ${k + 1}. lépés szabálytalan`);
+        this.movers.push(S.sc[C.SC_PL]);
         eng.applyMove(S, cell, g, piece);
         return [cell, g, piece];
       });
@@ -945,6 +979,18 @@
         return { done: this.bd.filter(Boolean).length, total: n, result: null };
       }
       return { done: n, total: n, result: splitMargin(this.bd, this.plays, this.deck, this.human_seat) };
+    }
+    // 成績表: 自分の手を1手ずつ採点して進み具合を返し、全部済むと card（reportCard）。AI同士の棋譜は出さない（unavailable）
+    async cardStep() {
+      const mine = this.plays.map((_, k) => k + 1).filter(k => this.movers[k - 1] === this.human_seat);
+      if (this.rec.ai_vs_ai || !mine.length) return { done: 0, total: 0, card: null, unavailable: true };
+      const k = mine.find(j => !this.analysis[j]);
+      if (k !== undefined) {
+        await this.analyze(k);
+        return { done: mine.filter(j => this.analysis[j]).length, total: mine.length, card: null };
+      }
+      const es = mine.map(j => ({ ply: j, loss: this.analysis[j].loss, best: this.analysis[j].best }));
+      return { done: mine.length, total: mine.length, card: reportCard(es, this.plays, this.complete ? this.plays.length : C.NT - 1) };
     }
     deepTarget() {
       const a = this.analysis[this.ply];
@@ -1493,6 +1539,11 @@
       const g = game;
       await g.analyze(Number(body.ply));
       return g === game ? g.view() : null;
+    }
+    if (path === "/api/replay_card") {
+      if (!(game instanceof ReplayGame)) throw new Error("Nincs megnyitott játszmalejegyzés");
+      const g = game, st = await g.cardStep();
+      return g === game ? st : null;
     }
     if (path === "/api/replay_breakdown") {
       if (!(game instanceof ReplayGame)) throw new Error("Nincs megnyitott játszmalejegyzés");
