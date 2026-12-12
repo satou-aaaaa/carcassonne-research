@@ -157,3 +157,25 @@ def test_resign_ends_game_and_saves_record(tmp_path):
         g.human_move(0, 1, 0, None)
     rec = json.loads((tmp_path / "g.jsonl").read_text(encoding="utf-8"))
     assert rec["resigned"] == 0 and len(rec["moves"]) == 6
+
+
+def test_report_card_links_exist():
+    """対戦ページの成績表が案内するコツ集のページとクイズの問題（web/play.html の CARD_AREAS）が公開ページにある。
+    クイズは公開する問題が変わることがあるので、無くなったら別の問題に差し替える。"""
+    import re
+    from pathlib import Path
+
+    ROOT = Path(__file__).resolve().parents[1]
+    html = (ROOT / "web" / "play.html").read_text(encoding="utf-8")
+    block = html[
+        html.index("const CARD_AREAS = {") : html.index("};", html.index("const CARD_AREAS = {"))
+    ]
+    tips = re.findall(r'tip: "([^"]+)"', block)
+    quizzes = re.findall(r'quiz: "([^"]+)"', block)
+    assert len(tips) == len(quizzes) == 7
+    quiz = (ROOT / "docs" / "learn" / "quiz.html").read_text(encoding="utf-8")
+    for t in tips:
+        assert (ROOT / "docs" / t).exists(), t
+        assert (ROOT / "docs" / "en" / t).exists(), t
+    for q in quizzes:
+        assert f'"id":"{q}"' in quiz, q

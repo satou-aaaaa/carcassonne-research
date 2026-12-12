@@ -16,6 +16,8 @@
 // nnue:   NNUE 風の評価（args.nn のJSONファイル）で、ランダムに進めた局面の評価値（両視点）と選び直しの値
 // egcap:  時間の上限つきの終盤読み切り（endgameBest の budgetMs）が、時間切れでも合法な手を返すか
 // edit:   対局の入力（LOCAL_API の /api/edit_*）で棋譜（record）を一手ずつ並べ直し、途中の待った・入力の続き・振り返りの再生を確かめる
+// card:   初心者モードで終局まで指した対局の成績表（view.card）と、同じ棋譜を再生で開いて作った成績表（/api/replay_card）。
+//         nocoach なら棋譜の採点を消して開き、自分の手を1手ずつ採点させる
 // why:    最強設定の解析で選んだ手を指しながら、各手の理由（moveWhy）と、その手で実際に入った点（自分・相手）
 "use strict";
 const path = require("path");
@@ -216,6 +218,29 @@ if (args.cmd === "games") {
       eng.applyMove(S, cell, g, p === null ? -1 : p);
     }
     console.log(JSON.stringify({ review: v.review, who, human_seat: v.human_seat }));
+  })();
+} else if (args.cmd === "card") {
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: args.seed, human_seat: args.seat, level: "greedy", name: "", coach: true });
+    let k = 0;
+    while (!v.over) {
+      const p = v.placements[(k * 7) % v.placements.length];
+      const pc = k % 3 === 0 && p.pieces.length ? p.pieces[0] : null;  // ときどきミープルを置く
+      v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: pc });
+      k++;
+    }
+    const rec = JSON.parse(JSON.stringify(v.record));
+    if (args.nocoach) delete rec.reviews;
+    await LOCAL_API("/api/replay", { record: rec, ply: 0 });
+    const steps = [];
+    let st;
+    for (;;) { st = await LOCAL_API("/api/replay_card", {}); steps.push(st.done); if (st.card || st.unavailable) break; }
+    console.log(JSON.stringify({ card: v.card, review: v.review, replay: st.card, steps, moves: v.record.moves, human_seat: v.human_seat }));
   })();
 } else if (args.cmd === "resign") {
   // 投了: 自分の手を args.moves 手指してから投了し、そのあとの画面・棋譜・再生・開き直し（localStorage）を返す

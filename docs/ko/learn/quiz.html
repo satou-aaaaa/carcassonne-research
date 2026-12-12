@@ -824,7 +824,9 @@ function renderDaily() {
   if (nx) t += `  마지막 ${nx}문제는 종반편으로, 남은 타일이 얼마 없는 상황을 끝까지 완전 탐색해 이길 확률이 가장 높은 수를 정답으로 했습니다.`;
   if (PUZ.some(p => p.obj === "diff")) t += `  승패가 더 이상 바뀌지 않는 상황은 최종 점수 차가 가장 큰 수를 정답으로 했습니다.`;
   $("levels").textContent = t; }
-go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+// #q=<問題の id>: その問題を開く（対戦ページの成績表の「クイズで練習」から。無い id なら普段どおり）
+{ const qi = location.hash.startsWith("#q=") ? PUZ.findIndex(p => p.id === decodeURIComponent(location.hash.slice(3))) : -1;
+  go(qi >= 0 ? qi : location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined))); }
 </script>
 </body>
 </html>

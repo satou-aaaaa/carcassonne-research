@@ -823,7 +823,9 @@ function renderDaily() {
   if (nx) t += `  Els ${nx} últims són problemes de final: amb poques peces restants, hem resolt cada posició fins al final i la resposta és la jugada amb més possibilitats de guanyar.`;
   if (PUZ.some(p => p.obj === "diff")) t += `  Quan el resultat ja no pot canviar, la resposta és la jugada amb més diferència final de punts.`;
   $("levels").textContent = t; }
-go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+// #q=<問題の id>: その問題を開く（対戦ページの成績表の「クイズで練習」から。無い id なら普段どおり）
+{ const qi = location.hash.startsWith("#q=") ? PUZ.findIndex(p => p.id === decodeURIComponent(location.hash.slice(3))) : -1;
+  go(qi >= 0 ? qi : location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined))); }
 </script>
 </body>
 </html>

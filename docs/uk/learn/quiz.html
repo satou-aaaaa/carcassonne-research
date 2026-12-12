@@ -823,7 +823,9 @@ function renderDaily() {
   if (nx) t += `  Останні задачі (${nx}) — ендшпільні: плиток лишилося мало, кожну позицію прораховано до кінця, і відповідь — хід із найбільшим шансом на перемогу.`;
   if (PUZ.some(p => p.obj === "diff")) t += `  Якщо результат уже не може змінитися, відповідь — хід із найбільшою підсумковою різницею в очках.`;
   $("levels").textContent = t; }
-go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+// #q=<問題の id>: その問題を開く（対戦ページの成績表の「クイズで練習」から。無い id なら普段どおり）
+{ const qi = location.hash.startsWith("#q=") ? PUZ.findIndex(p => p.id === decodeURIComponent(location.hash.slice(3))) : -1;
+  go(qi >= 0 ? qi : location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined))); }
 </script>
 </body>
 </html>

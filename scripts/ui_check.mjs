@@ -1055,6 +1055,22 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
       if (box.width > (page.viewportSize().width - 16)) problems.push("「Xでシェア」が画面幅からはみ出す");
     } else problems.push("「Xでシェア」が見えない");
   }
+  // 成績表（2026-12 satou「振り返りを勉強用に」）: 振り返りの中に、最善手とほぼ同じ手の割合・場面ごとの損・弱点の案内が出て、
+  // スマホ幅で横にはみ出さず、弱点があればコツ集のページとクイズの問題（#q=）へのリンクがある
+  const card = await page.evaluate(() => {
+    const c = document.querySelector("#result .review .card");
+    if (!c || !c.offsetParent) return "none";
+    const r = c.getBoundingClientRect();
+    if (r.right > innerWidth + 1 || c.scrollWidth > c.clientWidth + 1) return `wide ${Math.round(r.right)}/${innerWidth} ${c.scrollWidth}/${c.clientWidth}`;
+    if (c.querySelectorAll("li").length < 2) return "bars";
+    const tip = c.querySelector(".cdTip");
+    if (!tip) return "tip";
+    const links = [...tip.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    if (links.length && !(links.some((h) => /ai_tips\/|strategy\//.test(h)) && links.some((h) => /quiz\.html#q=/.test(h)))) return "links " + links.join(" ");
+    return "ok";
+  });
+  if (card !== "ok") problems.push(`振り返りの成績表が出ないか崩れる（${card}）`);
+  else if (shotDir) await page.locator("#result .review .card").screenshot({ path: path.join(shotDir, `${file.replace(/\W+/g, "_")}_card_mobile.png`) });
   const go = page.locator("#result .review .rvGo");
   if (!(await page.locator("#result .review").count())) problems.push("終局の欄に振り返りが無い");
   else if (!(await go.count())) problems.push("振り返りに損の大きかった手のボタンが無い");
@@ -1068,6 +1084,7 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
     const r = await page.evaluate(() => ({ ply: G.replay.ply, y: Math.round(scrollY), top: Math.round(cv.getBoundingClientRect().top) }));
     if (r.ply !== ply) problems.push(`振り返りの手を押しても、その手から再生しない（${ply}手目 → ${r.ply}手目）`);
     if (r.y > 5 || r.top < 0) problems.push(`振り返りから再生しても盤が画面の上に見えない（scrollY ${r.y}px、盤の上端 ${r.top}px）`);
+    if (!(await page.locator("#rpCard").isVisible())) problems.push("自分の対局の再生に「成績表を作る」が出ない");
     // 残りタイルはタブの1つ（2026-12 の作り直し）。再生中はタブが出て、押すと見える
     if (!(await page.locator("#tabRemain").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」のタブが出ない");
     else { await page.locator("#tabRemain").click(); if (!(await page.locator("#remainSec").isVisible())) problems.push("棋譜の再生中に「山札に残るタイル」が出ない"); await page.locator("#tabLog").click(); }

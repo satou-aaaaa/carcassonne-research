@@ -823,7 +823,9 @@ function renderDaily() {
   if (nx) t += `  ${nx} bài cuối là bài tàn cuộc: chỉ còn vài mảnh, chúng tôi tính trọn từng thế cờ đến hết ván và đáp án là nước có khả năng thắng cao nhất.`;
   if (PUZ.some(p => p.obj === "diff")) t += `  Khi kết quả không còn thay đổi được, đáp án là nước có chênh lệch điểm cuối ván lớn nhất.`;
   $("levels").textContent = t; }
-go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+// #q=<問題の id>: その問題を開く（対戦ページの成績表の「クイズで練習」から。無い id なら普段どおり）
+{ const qi = location.hash.startsWith("#q=") ? PUZ.findIndex(p => p.id === decodeURIComponent(location.hash.slice(3))) : -1;
+  go(qi >= 0 ? qi : location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined))); }
 </script>
 </body>
 </html>

@@ -823,7 +823,9 @@ function renderDaily() {
   if (nx) t += `  ${nx} ข้อสุดท้ายเป็นโจทย์ท้ายเกม: เหลือไทล์เพียงไม่กี่แผ่น เราจึงคำนวณแต่ละสถานการณ์จนจบเกม และคำตอบคือตาที่ให้โอกาสชนะสูงที่สุด`;
   if (PUZ.some(p => p.obj === "diff")) t += `  ในกรณีที่ผลแพ้ชนะเปลี่ยนไม่ได้แล้ว คำตอบคือตาที่ให้ส่วนต่างคะแนนตอนจบมากที่สุด`;
   $("levels").textContent = t; }
-go(location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined)));
+// #q=<問題の id>: その問題を開く（対戦ページの成績表の「クイズで練習」から。無い id なら普段どおり）
+{ const qi = location.hash.startsWith("#q=") ? PUZ.findIndex(p => p.id === decodeURIComponent(location.hash.slice(3))) : -1;
+  go(qi >= 0 ? qi : location.hash === "#today" ? TI : Math.max(0, PUZ.findIndex(p => answers[p.id] === undefined))); }
 </script>
 </body>
 </html>
