@@ -18,13 +18,12 @@
   :root[data-theme=light] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   /* デザインごとの飾り（色は web/look/look.css）。欄は紙・帯に影・ボタンは丸く。タイルの絵は変えない */
-  :root[data-look=wood] body { background:#efe6d6 url(look/linen.webp) 0 0 / 512px; }
+  /* 紙の背景は look.css（画像の場所が CSS からの相対になるので、どの言語のページでも読める） */
   :root[data-look=wood] aside { background:transparent; border-inline-start:0; box-shadow:-6px 0 18px rgba(60,35,10,.22); }
   :root[data-look=wood] #turnBar { background:linear-gradient(#fffaf0, #f3e9d6); box-shadow:0 3px 10px rgba(60,35,10,.25); border-bottom-color:transparent; }
   :root[data-look=cafe] aside { background:#241d18; }
   :root[data-look=cafe] #turnBar { background:linear-gradient(#3a2e25, #2a221c); }
   :root[data-look=cafe] button.primary { background:linear-gradient(#e0b54a, #b8892a); color:#2a1d10; border-color:#b8892a; }
-  :root[data-look=map] body { background:#e9dcbc url(look/parch.webp) 0 0 / 512px; }
   :root[data-look=map] aside { background:transparent; border-inline-start:3px double #8a6a3c; }
   :root[data-look=map] #turnBar { background:transparent; border-bottom:3px double #8a6a3c; }
   :root[data-look=map] button { border-radius:3px; }
@@ -546,7 +545,7 @@
 // 名前・メールは聞かず、盤の外の個Člověkの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"ba9bbeae"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"88a3600f"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -667,7 +666,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--li
 @media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
 html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </style>
-<script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('cc_theme')||''}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var v=t||(m&&m.matches?'cafe':'wood');r.setAttribute('data-look',v);r.setAttribute('data-theme',v==='cafe'||v==='dark'?'dark':'light')}ap();if(m&&m.addEventListener)m.addEventListener('change',function(){if(!t){ap();if(window.onLookChange)window.onLookChange()}});window.ccLook=function(n){t=n||'';ap()}})();</script><link rel="stylesheet" href="../look/look.css?v=b1b654961a"></head>
+<script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('cc_theme')||''}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var v=t||(m&&m.matches?'cafe':'wood');r.setAttribute('data-look',v);r.setAttribute('data-theme',v==='cafe'||v==='dark'?'dark':'light')}ap();if(m&&m.addEventListener)m.addEventListener('change',function(){if(!t){ap();if(window.onLookChange)window.onLookChange()}});window.ccLook=function(n){t=n||'';ap()}})();</script><link rel="stylesheet" href="../look/look.css?v=651c057fd4"></head>
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・NápovědaとZpět（Board Game Arena の上の帯と同じ役割） -->

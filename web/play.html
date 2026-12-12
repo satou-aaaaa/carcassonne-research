@@ -18,13 +18,12 @@
   :root[data-theme=light] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   /* デザインごとの飾り（色は web/look/look.css）。欄は紙・帯に影・ボタンは丸く。タイルの絵は変えない */
-  :root[data-look=wood] body { background:#efe6d6 url(look/linen.webp) 0 0 / 512px; }
+  /* 紙の背景は look.css（画像の場所が CSS からの相対になるので、どの言語のページでも読める） */
   :root[data-look=wood] aside { background:transparent; border-inline-start:0; box-shadow:-6px 0 18px rgba(60,35,10,.22); }
   :root[data-look=wood] #turnBar { background:linear-gradient(#fffaf0, #f3e9d6); box-shadow:0 3px 10px rgba(60,35,10,.25); border-bottom-color:transparent; }
   :root[data-look=cafe] aside { background:#241d18; }
   :root[data-look=cafe] #turnBar { background:linear-gradient(#3a2e25, #2a221c); }
   :root[data-look=cafe] button.primary { background:linear-gradient(#e0b54a, #b8892a); color:#2a1d10; border-color:#b8892a; }
-  :root[data-look=map] body { background:#e9dcbc url(look/parch.webp) 0 0 / 512px; }
   :root[data-look=map] aside { background:transparent; border-inline-start:3px double #8a6a3c; }
   :root[data-look=map] #turnBar { background:transparent; border-bottom:3px double #8a6a3c; }
   :root[data-look=map] button { border-radius:3px; }
