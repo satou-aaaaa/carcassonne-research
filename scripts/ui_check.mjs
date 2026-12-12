@@ -958,11 +958,25 @@ async function exerciseEndGame(browser, base, file, shotDir = null) {
   });
   // 終局の窓のタイル運（syncLuck）: 裏で全部の手を採点し、終わると一言（どちらに何点有利か）と折りたたんだ勝敗の内訳が出る
   // （2026-12-12 satou「対戦の後にタイル運を表示したい」）。出たあとの窓の大きさで、下の位置の点検をする
+  // 本物の採点（スマホで約1分）は待たず、欄が出て採点が進むことを見てから、結果の形の値を入れて表示を点検する（点検の時間を延ばさない。
+  // 計算そのものは tests/test_play_js.py の内訳のテストで確かめている）
   if (await page.evaluate(() => $("endDlg").open)) {
-    const luck = await page.waitForFunction(() => { const b = $("endLuck"); return !b.hidden && b.querySelector("details") ? b.querySelector(".lk").textContent : null; }, null, { timeout: 120000 })
+    const prog = await page.waitForFunction(() => { const b = $("endLuck"); const m = !b.hidden && /(\d+)\/\d+/.exec(b.textContent); return m && +m[1] > 0 ? m[1] : null; }, null, { timeout: 30000 })
       .then((h) => h.jsonValue()).catch(() => null);
-    if (!luck) problems.push("終局の窓にタイル運が出ない（または採点が2分で終わらない）");
-    else if (!/\d|ほぼ五分/.test(luck) && localeOf(file).startsWith("ja")) problems.push(`タイル運の一言に点が無い（${luck}）`);
+    if (!prog) problems.push("終局の窓にタイル運の欄が出ない、または採点が進まない");
+    const luck = await page.evaluate(() => {
+      const r = { start: 1.5, lossMe: 20.3, lossOp: 8.1, luck: 12.4, luckMe: 9.0, luckOp: 3.4, fin: G.scores[G.human_seat] - G.scores[1 - G.human_seat], scores: G.scores.slice() };
+      bdDone.set(recordId(G.record), r); luckRun = null; syncLuck();
+      const b = $("endLuck"), d = b.querySelector("details");
+      if (b.hidden || !d) return null;
+      d.open = true;
+      return { line: b.querySelector(".lk").textContent, rows: d.querySelectorAll("tr").length };
+    });
+    if (!luck) problems.push("タイル運の結果が終局の窓に出ない");
+    else {
+      if (luck.rows !== 6) problems.push(`タイル運の内訳の表の行が ${luck.rows}（6行のはず: 先手・両者のミス・両者のタイル運・結果）`);
+      if (!/12/.test(luck.line)) problems.push(`タイル運の一言に点が無い（${luck.line}）`);
+    }
   }
   let endPos = await endAt();
   for (const [w, hh] of endPos === "ok" ? [[320, 568], [1280, 720], [390, 844]] : []) {
