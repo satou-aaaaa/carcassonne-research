@@ -44,9 +44,20 @@ html[data-look="wood"] body > .wrap :is(ul.parts, ol.cards, ul.cards) a { box-sh
 html[data-look="cafe"] body > .wrap :is(ul.parts, ol.cards, ul.cards) a { box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
 html[data-look="cafe"] body > .wrap h1 span { color: var(--field); }
 
-/* 対戦ページ（body > #stage）の紙の背景。盤の木目は play.html の boardFill が canvas に描く */
-html[data-look="wood"] body:has(> #stage) { background: #efe6d6 url(linen.webp) 0 0 / 512px; }
-html[data-look="map"] body:has(> #stage) { background: #e9dcbc url(parch.webp) 0 0 / 512px; }
+/* 対戦ページの盤の下地（canvas#board の背景。canvas はタイルの外を透明にする＝play.html の paintBoardBg）。
+   上から当たる光と、まわりの暗がりは CSS のグラデーション（毎回描き直さないので軽い） */
+html[data-look="wood"] canvas#board {
+  background: radial-gradient(ellipse at 50% 35%, rgba(255, 240, 210, .18), transparent 55%),
+    radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(60, 30, 10, .30)), #b5834f url(oak.webp) 0 0 / 512px;
+}
+html[data-look="cafe"] canvas#board {
+  background: radial-gradient(ellipse at 50% 35%, rgba(255, 200, 120, .20), transparent 55%),
+    radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, .55)), #3a2618 url(walnut.webp) 0 0 / 512px;
+}
+html[data-look="map"] canvas#board {
+  background: radial-gradient(ellipse at 50% 45%, transparent 50%, rgba(110, 70, 20, .38)), #e9dcbc url(parch.webp) 0 0 / 512px;
+}
+html[data-look="light"] canvas#board { background: #f6f3ec url(linen.webp) 0 0 / 512px; }
 
 /* 対戦ページの「見た目」の窓の見本（画像はこのファイルの隣） */
 .sw.sw-auto { background: #b5834f url(oak.webp) 0 0 / 256px; position: relative; overflow: hidden; }

@@ -18,7 +18,7 @@
   :root[data-theme=light] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   /* デザインごとの飾り（色は web/look/look.css）。欄は紙・帯に影・ボタンは丸く。タイルの絵は変えない */
-  /* 紙の背景は look.css（画像の場所が CSS からの相対になるので、どの言語のページでも読める） */
+  /* 対戦ページの背景は色だけ（紙の画像は読み込み量を増やすので使わない。画像を使うときは look.css に書く＝言語のページからも読める） */
   :root[data-look=wood] aside { background:transparent; border-inline-start:0; box-shadow:-6px 0 18px rgba(60,35,10,.22); }
   :root[data-look=wood] #turnBar { background:linear-gradient(#fffaf0, #f3e9d6); box-shadow:0 3px 10px rgba(60,35,10,.25); border-bottom-color:transparent; }
   :root[data-look=cafe] aside { background:#241d18; }
@@ -3011,7 +3011,13 @@ function loadBg() {
   bgImg = null;
   if (bgSrc) { const im = new Image(); im.onload = requestDraw; im.src = bgSrc; bgImg = im; }
 }
+// 木目などのデザイン（look.css の data-look）では、盤の下地（木目・光・暗がり）は canvas の CSS の背景（web/look/look.css）に描き、
+// canvas は透明に消すだけ（下地を毎回 canvas に塗るとスマホで1回100ms 以上かかった。PR #461 の perf）
 function paintBoardBg(W, H) {
+  if (LOOK_CSS.has(lookName())) { ctx.clearRect(0, 0, W, H); return; }
+  paintBoardBgNow(W, H);
+}
+function paintBoardBgNow(W, H) {
   if (lookName() === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
     // 盤全体を覆うように（はみ出した分は切る）。タイルや置ける場所の印が見えるよう少しだけ白を重ねる
     const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, k = Math.max(W / iw, H / ih);
@@ -3020,53 +3026,25 @@ function paintBoardBg(W, H) {
     return;
   }
   ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
-  const L = LOOK_LIGHT[lookName()];
-  if (L) {  // 上から当たる光と、まわりの暗がり（机の上に置いてある感じ）。毎回描くのはグラデーション1枚だけ
-    const g = ctx.createRadialGradient(W * .5, H * .35, 0, W * .5, H * .45, Math.max(W, H) * .75);
-    g.addColorStop(0, L[0]); g.addColorStop(.55, "rgba(0,0,0,0)"); g.addColorStop(1, L[1]);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  }
 }
-// デザイン（look.css の data-look）。写真の模様は web/look/*.webp（scripts/make_look_textures.py）を読み終えたら使う。
-// 読み込み中や読めないときは色だけで塗る（盤はすぐ出す）
-const LOOK_IMG = { wood: "oak", cafe: "walnut", map: "parch", light: "linen" };
-const LOOK_LIGHT = { wood: ["rgba(255,240,210,.16)", "rgba(60,30,10,.28)"], cafe: ["rgba(255,200,120,.20)", "rgba(0,0,0,.55)"], map: ["rgba(255,255,255,0)", "rgba(110,70,20,.38)"] };
+// 盤の下地を look.css が描くデザイン
+const LOOK_CSS = new Set(["wood", "cafe", "map", "light"]);
 const lookName = () => document.documentElement.dataset.look || "";
-const lookImgs = {};
-function lookImage(n) {
-  if (!lookImgs[n]) {
-    const im = new Image(), css = document.querySelector('link[href*="look/look.css"]');
-    im.onload = () => { boardPat = null; requestDraw(); };
-    im.src = new URL(n + ".webp", css ? css.href : location.href).href;
-    lookImgs[n] = im;
-  }
-  const im = lookImgs[n];
-  return im.complete && im.naturalWidth ? im : null;
-}
 function boardFill() {
   const t = lookName();
-  if (LOOK_IMG[t]) {
-    const im = lookImage(LOOK_IMG[t]);
-    if (!im) return getComputedStyle(document.body).backgroundColor;
-    if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(im, "repeat")];
-    return boardPat[1];
-  }
   if (t !== "stone") return getComputedStyle(document.body).backgroundColor;
   if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(boardTexture(t), "repeat")];
   return boardPat[1];
 }
-// タイルの影（置いてある感じ）。ぼかした四角を1回だけ描いておき、タイルごとに貼る（shadowBlur を毎回使うと重い）
-let tileShadowCv = null;
+// タイルの影（置いてある感じ）。ぼかしは使わず、ずらした半透明の四角を2段、全部のタイルをまとめて1回ずつ塗る
+// （shadowBlur や影の画像をタイルごとに貼るとスマホで重かった。PR #461 の perf）
 function tileShadows(s) {
-  if (!LOOK_IMG[lookName()] || !G) return;
-  const R = 64, P = 20;
-  if (!tileShadowCv) {
-    const c = document.createElement("canvas"); c.width = c.height = R + 2 * P;
-    const g = c.getContext("2d"); g.shadowColor = "rgba(30,15,0,.5)"; g.shadowBlur = 9; g.shadowOffsetX = 1000;
-    g.fillStyle = "#000"; g.fillRect(P - 1000, P, R, R); tileShadowCv = c;
+  if (!LOOK_CSS.has(lookName()) || !G) return;
+  for (const [a, dx, dy] of [[.16, .02, .04], [.12, .05, .09]]) {
+    ctx.beginPath();
+    for (const b of G.board) ctx.rect(cellLeft(b.x) + s * dx, cellTop(b.y) + s * dy, s, s);
+    ctx.fillStyle = `rgba(30,15,0,${a})`; ctx.fill();
   }
-  const k = s / R, d = P * k;
-  for (const b of G.board) ctx.drawImage(tileShadowCv, cellLeft(b.x) - d + s * .03, cellTop(b.y) - d + s * .06, s + 2 * d, s + 2 * d);
 }
 // 石の卓（ずらして並べた石板。木のテーブルは web/look/oak.webp）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
 function boardTexture(t) {
