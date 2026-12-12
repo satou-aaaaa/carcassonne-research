@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Végeの窓のHúzási szerencse（syncLuck）: 一言と、折りたたんだA játszma bontása */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +524,7 @@
 // 名前・メールは聞かず、盤の外の個Emberの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a1201f50"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"cd799dee"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,7 +690,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Állás: várható különbség az ember szemszögéből (ha most érne véget). Koppints az adott lépésre ugráshoz</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Állásgrafikon"></svg><span class="lead up" id="rpLeadUp">▲ Ember vezet</span><span class="lead dn" id="rpLeadDn">▼ MI vezet</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Az MI értékelése minden lépésről (hová tette volna az MI, és hány pont veszett el)</label>
     <div id="rpNote" aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="Az MI minden lépést értékel, és megmutatja, mennyit mozdított a pontkülönbségen a kezdő előnye, mindkét fél hibái és a húzási szerencse (telefonon 1–2 perc)">Miért alakult így?</button>
+    <button type="button" id="rpBreak" hidden title="Az MI minden lépést értékel, és megmutatja, mennyit mozdított a pontkülönbségen a kezdő előnye, mindkét fél hibái és a húzási szerencse (telefonon kb. 1 perc)">Miért alakult így?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Játszd le te magad ugyanazt a lapkasorrendet, mint ebben a játszmában (a helyed te választod)"><span aria-hidden="true">🔁</span> Játék ezzel a paklival</button>
     <div class="row"><button type="button" id="rpLink" title="Link másolása, amellyel bárki visszajátszhatja ezt a játszmát">Visszajátszási link másolása</button><button type="button" id="rpClose">Visszajátszás vége</button></div>
@@ -831,6 +840,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- Húzási szerencse（syncLuck）。スマホではLépésekをKüldésボタンの下（Küldésボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -934,7 +945,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=f1eca83336"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=001146de17"></script>
+<script src="play_local.js?v=c98dae023e"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2106,6 +2117,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>Eredmény megosztása</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局のDurva hiba（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3349,25 +3361,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- A játszma bontása（web/play_local.js の breakdownStep）: Kezdő játékos és első lapka・それぞれのミス・Húzási szerencseに点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（Lépésekごと。Végeの窓のHúzási szerencseと再生の「A játszma bontása」で共用。同じLépésekをÁttekintésとき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+はEmberに有利。緑・Piros）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// Húzási szerencseの一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "A húzási szerencse nagyjából kiegyenlített volt.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `A húzási szerencse ennek kedvezett: ${who}, kb. ${pts} ponttal.`;
+}
+// 採点の進み具合（再生の「Miért alakult így?」と同じ文）
+function bdProg(st) { return `Az MI értékeli az összes lépést… ${st.done}/${st.total} lépés`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // Húzási szerencseは引いたEmberごとに分ける（前の版の結果はÖsszesenだけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>Húzási szerencse</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>Húzási szerencse (húzta: ${me})</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>Húzási szerencse (húzta: ${op})</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>A játszma bontása</b> (hatás a különbségre; + kedvező: ${me})` +
     `<table><tr><td>Kezdő játékos és első lapka</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>Hibák: ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>Hibák: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>Húzási szerencse</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>Hibák: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>Eredmény (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "Ebben a játszmában a húzási szerencse sokat számított." : "Ebben a játszmában a lépések minősége többet számított, mint a húzási szerencse.") +
-    "<p>A hibák az egyes lépések becsült elmaradásának összege a legjobb lépéshez képest. A becslés az a pontkülönbség, amelyet Koedo-kun két lépéssel előre számol; nem használ véletlent, így minden eszköz minden alkalommal ugyanazokat a számokat adja. Másképp számol, mint az MI lépésenkénti értékelése, ezért az ottani veszteségek eltérhetnek.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "Ebben a játszmában a húzási szerencse sokat számított." : "Ebben a játszmában a lépések minősége többet számított, mint a húzási szerencse.") +
+    "<p>" + "A húzási szerencse annak összege, hogy az egyes húzások mennyit mozdítottak a becslésen az összes még lehetséges húzás átlagához képest." +
+    "A hibák az egyes lépések becsült elmaradásának összege a legjobb lépéshez képest. A becslés az a pontkülönbség, amelyet Koedo-kun két lépéssel előre számol; nem használ véletlent, így minden eszköz minden alkalommal ugyanazokat a számokat adja. Másképp számol, mint az MI lépésenkénti értékelése, ezért az ottani veszteségek eltérhetnek." + "</p>";
+}
+// Végeの窓のHúzási szerencse（AlphaMeeple Zero などのVégeの解析にある「タイルの運」を、A játszma bontásaと同じ計算で自動で出す。2026-12-12 satou）。
+// Végeしたら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じLépésekをÁttekintésと続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>Húzási szerencse</b><div class="lk">${luckLine(got)}</div><details><summary>A játszma bontásának megtekintése</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>Húzási szerencse</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3378,8 +3439,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `Az MI értékeli az összes lépést… ${st.done}/${st.total} lépés`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);

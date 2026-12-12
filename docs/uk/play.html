@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Кінець партіїの窓のВезіння при витягуванні（syncLuck）: 一言と、折りたたんだРозбір партії */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +524,7 @@
 // 名前・メールは聞かず、盤の外の個Людинаの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"d15b3099"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"cb6e219b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,7 +690,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Баланс: прогноз різниці для людини (якщо гра закінчиться зараз). Натисніть, щоб перейти до ходу</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Графік балансу"></svg><span class="lead up" id="rpLeadUp">▲ Попереду людина</span><span class="lead dn" id="rpLeadDn">▼ Попереду ШІ</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Показати оцінку ШІ для кожного ходу (куди пішов би ШІ і скільки очок утрачено)</label>
     <div id="rpNote" aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="ШІ оцінює кожен хід і показує, наскільки перевага першого ходу, помилки обох сторін і везіння при витягуванні змінили різницю очок (на телефоні 1–2 хвилини)">Чому так вийшло?</button>
+    <button type="button" id="rpBreak" hidden title="ШІ оцінює кожен хід і показує, наскільки перевага першого ходу, помилки обох сторін і везіння при витягуванні змінили різницю очок (на телефоні близько хвилини)">Чому так вийшло?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Зіграйте самі той самий порядок плиток, що в цій партії (місце обираєте самі)"><span aria-hidden="true">🔁</span> Грати цією стопкою</button>
     <div class="row"><button type="button" id="rpLink" title="Скопіювати посилання, за яким будь-хто зможе переглянути цю партію">Скопіювати посилання на перегляд</button><button type="button" id="rpClose">Завершити перегляд</button></div>
@@ -831,6 +840,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- Везіння при витягуванні（syncLuck）。スマホではХодиをНадіслатиボタンの下（Надіслатиボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -934,7 +945,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=c35d0446a9"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=47b5a61ce1"></script>
+<script src="play_local.js?v=b9da3b0873"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2106,6 +2117,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>Поділитися результатом</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局のГруба помилка（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3349,25 +3361,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- Розбір партії（web/play_local.js の breakdownStep）: Перший гравець і перша плитка・それぞれのミス・Везіння при витягуванніに点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（Ходиごと。Кінець партіїの窓のВезіння при витягуванніと再生の「Розбір партії」で共用。同じХодиをРозібратиとき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+はЛюдинаに有利。緑・Червоний）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// Везіння при витягуванніの一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "Везіння при витягуванні було приблизно рівним.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `Везіння при витягуванні було на боці: ${who}, приблизно на ${pts} оч.`;
+}
+// 採点の進み具合（再生の「Чому так вийшло?」と同じ文）
+function bdProg(st) { return `ШІ оцінює всі ходи… ${st.done}/${st.total} ходів`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // Везіння при витягуванніは引いたЛюдинаごとに分ける（前の版の結果はУсьогоだけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>Везіння при витягуванні</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>Везіння при витягуванні (тягнув(ла): ${me})</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>Везіння при витягуванні (тягнув(ла): ${op})</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>Розбір партії</b> (вплив на різницю; + на користь: ${me})` +
     `<table><tr><td>Перший гравець і перша плитка</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>Помилки: ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>Помилки: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>Везіння при витягуванні</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>Помилки: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>Результат (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "У цій партії везіння при витягуванні відіграло велику роль." : "У цій партії якість ходів важила більше, ніж везіння при витягуванні.") +
-    "<p>Помилки — це сума оціненого відставання кожного ходу від найкращого ходу. Оцінка — це різниця в очках, яку Коедо-кун рахує на два ходи вперед; вона не використовує випадковість, тому будь-який пристрій щоразу дає ті самі числа. Вона рахується інакше, ніж оцінка ШІ для кожного ходу, тож втрати там можуть не збігатися.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "У цій партії везіння при витягуванні відіграло велику роль." : "У цій партії якість ходів важила більше, ніж везіння при витягуванні.") +
+    "<p>" + "Везіння при витягуванні — це сума того, наскільки кожне витягування зсунуло оцінку порівняно із середнім за всіма ще можливими витягуваннями." +
+    "Помилки — це сума оціненого відставання кожного ходу від найкращого ходу. Оцінка — це різниця в очках, яку Коедо-кун рахує на два ходи вперед; вона не використовує випадковість, тому будь-який пристрій щоразу дає ті самі числа. Вона рахується інакше, ніж оцінка ШІ для кожного ходу, тож втрати там можуть не збігатися." + "</p>";
+}
+// Кінець партіїの窓のВезіння при витягуванні（AlphaMeeple Zero などのКінець партіїの解析にある「タイルの運」を、Розбір партіїと同じ計算で自動で出す。2026-12-12 satou）。
+// Кінець партіїしたら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じХодиをРозібратиと続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>Везіння при витягуванні</b><div class="lk">${luckLine(got)}</div><details><summary>Показати розбір партії</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>Везіння при витягуванні</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3378,8 +3439,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `ШІ оцінює всі ходи… ${st.done}/${st.total} ходів`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);

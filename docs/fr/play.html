@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Fin de partieの窓のChance du tirage（syncLuck）: 一言と、折りたたんだBilan de la partie */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +524,7 @@
 // 名前・メールは聞かず、盤の外の個Humainの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"415b56e0"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9f86f14b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,7 +690,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Rapport de force : écart prévu pour l’humain (si la partie s’arrêtait maintenant). Touchez pour aller à ce coup</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Graphique du rapport de force"></svg><span class="lead up" id="rpLeadUp">▲ Humain devant</span><span class="lead dn" id="rpLeadDn">▼ IA devant</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Afficher l’évaluation de chaque coup par l’IA (où elle aurait joué et combien de points ont été perdus)</label>
     <div id="rpNote" aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="L’IA note chaque coup et montre combien l’avantage du premier joueur, les erreurs de chaque camp et la chance du tirage ont pesé sur l’écart (1 à 2 minutes sur téléphone)">Pourquoi ce résultat ?</button>
+    <button type="button" id="rpBreak" hidden title="L’IA note chaque coup et montre combien l’avantage du premier joueur, les erreurs de chaque camp et la chance du tirage ont pesé sur l’écart (environ 1 minute sur téléphone)">Pourquoi ce résultat ?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Jouez vous-même le même ordre de tuiles que cette partie (vous choisissez votre place)"><span aria-hidden="true">🔁</span> Jouer avec cette pioche</button>
     <div class="row"><button type="button" id="rpLink" title="Copier un lien permettant à chacun de revoir cette partie">Copier le lien de rediffusion</button><button type="button" id="rpClose">Arrêter la rediffusion</button></div>
@@ -831,6 +840,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- Chance du tirage（syncLuck）。スマホではCoupsをEnvoyerボタンの下（Envoyerボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -934,7 +945,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=69c89d31c7"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=0f70ab49a3"></script>
+<script src="play_local.js?v=075b26e3b6"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2106,6 +2117,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>Partager votre résultat</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局のGaffe（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3349,25 +3361,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- Bilan de la partie（web/play_local.js の breakdownStep）: Premier joueur et première tuile・それぞれのミス・Chance du tirageに点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（Coupsごと。Fin de partieの窓のChance du tirageと再生の「Bilan de la partie」で共用。同じCoupsをRevoirとき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+はHumainに有利。緑・Rouge）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// Chance du tirageの一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "La chance du tirage a été à peu près égale.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `La chance du tirage a avantagé ${who} d’environ ${pts} points.`;
+}
+// 採点の進み具合（再生の「Pourquoi ce résultat ?」と同じ文）
+function bdProg(st) { return `L’IA note tous les coups… ${st.done}/${st.total} coups`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // Chance du tirageは引いたHumainごとに分ける（前の版の結果はTotalだけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>Chance du tirage</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>Chance du tirage (tirages de ${me})</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>Chance du tirage (tirages de ${op})</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>Bilan de la partie</b> (effet sur l’écart ; + en faveur de ${me})` +
     `<table><tr><td>Premier joueur et première tuile</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>Erreurs de ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>Erreurs de ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>Chance du tirage</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>Erreurs de ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>Résultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "Dans cette partie, la chance du tirage a beaucoup compté." : "Dans cette partie, la qualité des coups a compté davantage que la chance du tirage.") +
-    "<p>Les erreurs sont la somme des écarts estimés entre chaque coup et le meilleur coup. L’estimation est l’écart de points que Koedo-kun calcule deux coups à l’avance ; elle n’utilise pas de hasard, donc chaque appareil donne toujours les mêmes chiffres. Elle se calcule autrement que l’évaluation de l’IA coup par coup, donc les pertes peuvent ne pas correspondre.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "Dans cette partie, la chance du tirage a beaucoup compté." : "Dans cette partie, la qualité des coups a compté davantage que la chance du tirage.") +
+    "<p>" + "La chance du tirage est la somme de ce que chaque tirage a fait bouger l’estimation, par rapport à la moyenne de tous les tirages encore possibles." +
+    "Les erreurs sont la somme des écarts estimés entre chaque coup et le meilleur coup. L’estimation est l’écart de points que Koedo-kun calcule deux coups à l’avance ; elle n’utilise pas de hasard, donc chaque appareil donne toujours les mêmes chiffres. Elle se calcule autrement que l’évaluation de l’IA coup par coup, donc les pertes peuvent ne pas correspondre." + "</p>";
+}
+// Fin de partieの窓のChance du tirage（AlphaMeeple Zero などのFin de partieの解析にある「タイルの運」を、Bilan de la partieと同じ計算で自動で出す。2026-12-12 satou）。
+// Fin de partieしたら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じCoupsをRevoirと続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>Chance du tirage</b><div class="lk">${luckLine(got)}</div><details><summary>Voir le bilan de la partie</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>Chance du tirage</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3378,8 +3439,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `L’IA note tous les coups… ${st.done}/${st.total} coups`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);

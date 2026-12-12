@@ -352,13 +352,27 @@ def test_replay_breakdown_adds_up_to_the_margin():
     assert full["complete"] and not part["complete"]
     assert part["st"].get("unavailable") and part["st"]["result"] is None
     r, n = full["st"]["result"], len(rec["moves"])
-    assert full["steps"] == n + 1  # 1手ずつ採点して進み具合を返し、最後に結果
+    assert full["steps"] <= n + 1  # Worker の数ずつ採点して進み具合を返し、最後に結果
     h = rec.get("human_seat", 0)
     assert r["fin"] == r["scores"][h] - r["scores"][1 - h]
     assert r["lossMe"] >= 0 and r["lossOp"] >= 0
     assert (
         abs(r["start"] - r["lossMe"] + r["lossOp"] + r["luck"] - r["fin"]) <= 0.25
     )  # 4つを0.1点に丸めた分だけずれる
+    assert (
+        abs(r["luckMe"] + r["luckOp"] - r["luck"]) <= 0.15
+    )  # タイル運は引いた人ごとに分けても合計は同じ
+
+
+def test_end_luck_runs_in_background_and_is_reused_by_replay():
+    """終局の窓のタイル運（/api/record_breakdown）: 今の対局を変えずに裏で勝敗の内訳を出し（進み具合は増えていく）、
+    同じ棋譜を「振り返る」で開くと、再生の「勝敗の内訳」は採点し直さずに同じ結果をすぐ返す。"""
+    rec = run_js({"cmd": "record", "seeds": [11]})[0]
+    out = run_js({"cmd": "recbd", "record": rec})
+    r = out["result"]
+    assert r is not None and out["again"] == r
+    assert out["done"] == sorted(out["done"]) and out["done"][-1] == len(rec["moves"])
+    assert out["steps"] < len(rec["moves"])  # 2手ずつ同時に採点する
 
 
 @pytest.mark.slow

@@ -856,14 +856,18 @@
     // 値が出なかった局面は次の局面の見積もりで埋める（その手のミス・その間の運は 0 とみなす）
     const V = k => k > n ? fin : bd[k].v !== null ? sg(k) * bd[k].v : V(k + 1);
     const A = k => bd[k].v !== null && bd[k].a !== null ? sg(k) * bd[k].a : V(k + 1);
-    let lossMe = 0, lossOp = 0, luck = 0;
+    // タイル運は、誰が引いたタイルかで分ける（luckMe＋luckOp＝luck）。k手目のあとの V_{k+1} − A_k は次の手番（k+1手目）のЛюдинаが
+    // 引いたタイルの良し悪し。最後の手のあとは引かない（終局の点差との差で、ふつうは 0）ので最後に置いたЛюдинаの分にする
+    let lossMe = 0, lossOp = 0, luck = 0, luckMe = 0;
     for (let k = 1; k <= n; k++) {
       const d = Math.max(0, sg(k) * (V(k) - A(k)));  // 手番側が失った点（0 以上。値の最大なので負にはならない）
       if (movers[k - 1] === h) lossMe += d; else lossOp += d;
-      luck += V(k + 1) - V(k) + sg(k) * d;  // = V_{k+1} − A_k
+      const l = V(k + 1) - V(k) + sg(k) * d;  // = V_{k+1} − A_k
+      luck += l;
+      if (movers[k < n ? k : k - 1] === h) luckMe += l;
     }
     const r1 = v => Math.round(v * 10) / 10;
-    return { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), fin, scores: [W.sc[C.SC_S0], W.sc[C.SC_S0 + 1]] };
+    return { start: r1(V(1)), lossMe: r1(lossMe), lossOp: r1(lossOp), luck: r1(luck), luckMe: r1(luckMe), luckOp: r1(luck - luckMe), fin, scores: [W.sc[C.SC_S0], W.sc[C.SC_S0 + 1]] };
   }
 
   // ---- 棋譜の再生（送ってもらった棋譜を一手ずつ見る。手は指せない） ----------------
@@ -932,11 +936,13 @@
       for (const m of this.plays) eng.applyMove(S, m[0], m[1], m[2]);
       if (!S.sc[C.SC_OVER] || !n) return { done: 0, total: n, result: null, unavailable: true };
       if (!this.bd) this.bd = [];
-      for (let k = 1; k <= n; k++) {
-        if (this.bd[k]) continue;
-        const r = await compute({ kind: "value", deck: this.deck, history: this.plays.slice(0, k - 1), played: this.plays[k - 1] });
-        this.bd[k] = { v: r.v, a: r.a };
-        return { done: k, total: n, result: null };
+      // Worker の数（NWORKERS）だけ同時に採点する（1手ずつだとスマホで1〜2分。終局の窓のタイル運は自動で出すので短くしたい）
+      const todo = [];
+      for (let k = 1; k <= n && todo.length < NWORKERS; k++) if (!this.bd[k]) todo.push(k);
+      if (todo.length) {
+        const rs = await Promise.all(todo.map(k => compute({ kind: "value", deck: this.deck, history: this.plays.slice(0, k - 1), played: this.plays[k - 1] })));
+        todo.forEach((k, i) => { this.bd[k] = { v: rs[i].v, a: rs[i].a }; });
+        return { done: this.bd.filter(Boolean).length, total: n, result: null };
       }
       return { done: n, total: n, result: splitMargin(this.bd, this.plays, this.deck, this.human_seat) };
     }
@@ -981,6 +987,10 @@
       return v;
     }
   }
+
+  // 終局の窓のタイル運（/api/record_breakdown）の採点の置き場。棋譜（山札・指し手・席）ごとに1つ
+  let bgBreak = null;
+  const bdKey = rec => JSON.stringify([rec.deck, rec.moves, rec.human_seat]);
 
   // ---- 悪手の局面に再挑戦（docs/PLAY_DEEP.md「悪手のやり直し」） ----
   // 終わった自分の対局で、悪手を置いた直前の局面を同じタイルで出し、置き直した手をAIが採点してから、おすすめを見せる。
@@ -1461,6 +1471,7 @@
       if (game instanceof EditGame) editBack = game;
       else if (!(game instanceof ReplayGame)) { live = game || await loadLive(); editBack = null; }
       game = rg;
+      if (bgBreak && bgBreak.key === bdKey(body.record)) rg.bd = bgBreak.rg.bd;  // 終局の窓で採点済みの手は採点し直さない
       if (body.ply !== undefined) game.goto(Number(body.ply));
       // live_kept: 裏に途中の対局がある（ページ側は「新しい対局」で消える注意を出す）
       return Object.assign(game.view(), { live_kept: !!(live && !live.isOver()) });
@@ -1486,6 +1497,13 @@
     if (path === "/api/replay_breakdown") {
       if (!(game instanceof ReplayGame)) throw new Error("Запис партії не відкрито");
       return game.breakdownStep();
+    }
+    if (path === "/api/record_breakdown") {
+      // 終局の窓の「タイル運」: 終わった対局の棋譜の勝敗の内訳を、今の対局（game）を変えずに裏で1歩ずつ出す。
+      // 採点の途中・結果は bgBreak に残り、同じ棋譜を「振り返る」で開くと再生の内訳にもそのまま使う（/api/replay）
+      const key = bdKey(body.record);
+      if (!bgBreak || bgBreak.key !== key) bgBreak = { key, rg: new ReplayGame(body.record) };
+      return bgBreak.rg.breakdownStep();
     }
     if (path === "/api/replay_close") {
       if (game instanceof ReplayGame) { game = editBack || live; editBack = null; }

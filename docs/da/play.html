@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Partiet er slutの窓のHeld i trækket（syncLuck）: 一言と、折りたたんだOpgørelse af spillet */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +524,7 @@
 // 名前・メールは聞かず、盤の外の個Menneskeの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"2c1b1995"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"790ee51b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,7 +690,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Balance: forventet pointforskel for mennesket (hvis spillet sluttede nu). Tryk for at springe til trækket</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Balancegraf"></svg><span class="lead up" id="rpLeadUp">▲ Mennesket fører</span><span class="lead dn" id="rpLeadDn">▼ AI’en fører</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Vis AI’ens vurdering af hvert træk (hvor AI’en ville spille, og hvor mange point der blev tabt)</label>
     <div id="rpNote" aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="AI’en vurderer hvert træk og viser, hvor meget fordelen ved at starte, hver sides fejl og held i trækket flyttede pointforskellen (1–2 minutter på en telefon)">Hvorfor gik det sådan?</button>
+    <button type="button" id="rpBreak" hidden title="AI’en vurderer hvert træk og viser, hvor meget fordelen ved at starte, hver sides fejl og held i trækket flyttede pointforskellen (omkring 1 minut på en telefon)">Hvorfor gik det sådan?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Spil selv samme brikrækkefølge som dette parti (du vælger plads)"><span aria-hidden="true">🔁</span> Spil med denne bunke</button>
     <div class="row"><button type="button" id="rpLink" title="Kopiér et link, som alle kan bruge til at genafspille partiet">Kopiér link til genafspilning</button><button type="button" id="rpClose">Stop genafspilning</button></div>
@@ -831,6 +840,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- Held i trækket（syncLuck）。スマホではTrækをSendボタンの下（Sendボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -934,7 +945,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=8df4b0bf19"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=f5f0cdbe69"></script>
+<script src="play_local.js?v=217ce6814f"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2106,6 +2117,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>Del dit resultat</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局のBukk（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3349,25 +3361,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- Opgørelse af spillet（web/play_local.js の breakdownStep）: Startspiller og første brik・それぞれのミス・Held i trækketに点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（Trækごと。Partiet er slutの窓のHeld i trækketと再生の「Opgørelse af spillet」で共用。同じTrækをGennemgangとき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+はMenneskeに有利。緑・Rød）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// Held i trækketの一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "Held i trækket var nogenlunde lige.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `Held i trækket gav ${who} en fordel på omkring ${pts} point.`;
+}
+// 採点の進み具合（再生の「Hvorfor gik det sådan?」と同じ文）
+function bdProg(st) { return `AI’en vurderer alle træk … ${st.done}/${st.total} træk`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // Held i trækketは引いたMenneskeごとに分ける（前の版の結果はI altだけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>Held i trækket</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>Held i trækket (træk af ${me})</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>Held i trækket (træk af ${op})</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>Opgørelse af spillet</b> (virkning på forskellen; + er godt for ${me})` +
     `<table><tr><td>Startspiller og første brik</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>Fejl af ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>Fejl af ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>Held i trækket</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>Fejl af ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>Resultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "I dette spil betød held i trækket meget." : "I dette spil betød trækkenes kvalitet mere end held i trækket.") +
-    "<p>Fejl er summen af hvert træks anslåede afstand til det bedste træk. Skønnet er den pointforskel, Koedo-kun regner to træk frem; det bruger ingen tilfældighed, så alle enheder giver de samme tal hver gang. Det regnes anderledes end AI’ens vurdering træk for træk, så tabene dér passer måske ikke.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "I dette spil betød held i trækket meget." : "I dette spil betød trækkenes kvalitet mere end held i trækket.") +
+    "<p>" + "Held i trækket er summen af, hvor meget hvert træk fra posen flyttede skønnet, sammenlignet med gennemsnittet af alle de træk, der stadig var mulige." +
+    "Fejl er summen af hvert træks anslåede afstand til det bedste træk. Skønnet er den pointforskel, Koedo-kun regner to træk frem; det bruger ingen tilfældighed, så alle enheder giver de samme tal hver gang. Det regnes anderledes end AI’ens vurdering træk for træk, så tabene dér passer måske ikke." + "</p>";
+}
+// Partiet er slutの窓のHeld i trækket（AlphaMeeple Zero などのPartiet er slutの解析にある「タイルの運」を、Opgørelse af spilletと同じ計算で自動で出す。2026-12-12 satou）。
+// Partiet er slutしたら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じTrækをGennemgangと続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>Held i trækket</b><div class="lk">${luckLine(got)}</div><details><summary>Se opgørelsen af spillet</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>Held i trækket</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3378,8 +3439,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `AI’en vurderer alle træk … ${st.done}/${st.total} træk`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);
