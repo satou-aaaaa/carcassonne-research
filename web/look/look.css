@@ -1,0 +1,52 @@
+/* サイト全体と対戦ページの「見た目」のデザイン（2026-12-12 案A 木のテーブル＋案B 夜のカフェ、ほか古地図・すっきり）。
+   選ぶのは対戦ページの「🎨 見た目」→「盤のデザイン」（localStorage の cc_theme）。何も選んでいなければ端末の明るさで
+   木のテーブル（明るい）か夜のカフェ（暗い）。どのページも <head> の小さなスクリプト（scripts/i18n.py look_head）が
+   <html data-look="…" data-theme="light|dark"> を入れる。data-theme は今までどおり明暗だけ（各ページの色はそのまま効く）。
+   画像（*.webp）は scripts/make_look_textures.py が描いたもの（写真素材は使わない）。
+   ここはページの <style> より後に読むので、同じ強さの決まりならこちらが勝つ。さらに html:root で強くしてある。
+   タイルの絵（tile_art.js）は変えない（見やすさ優先）。 */
+
+html:root[data-look="wood"] {
+  --bg: #efe6d6; --paper: #fffaf0; --panel: #fbf7ef; --ink: #2a2118; --muted: #6f604c; --line: #d9c8a9;
+  --field: #2e6b34; --accent: #2e6b34; --coach: #7b3fa0;
+  --look-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+}
+html:root[data-look="cafe"] {
+  --bg: #1e1814; --paper: #2a221c; --panel: #2a221c; --ink: #f1e6d2; --muted: #c2ae90; --line: #4a3b2e;
+  --field: #e0b54a; --accent: #d9ae45; --coach: #d3a6f0; color-scheme: dark;
+  --look-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+}
+html:root[data-look="map"] {
+  --bg: #e9dcbc; --paper: #f6edd6; --panel: #f3e8cc; --ink: #3b2a17; --muted: #6f5636; --line: #bfa478;
+  --field: #7a3b1d; --accent: #7a3b1d; --coach: #6d2f8f;
+  --look-serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+}
+html:root[data-look="light"] { --bg: #f6f3ec; --line: #e4ddd0; }
+
+/* ---------- サイトのページ（.wrap が本文の紙） ---------- */
+html[data-look="wood"] body:has(> .wrap) { background: #9b6b3f url(oak.webp) 0 0 / 512px; }
+html[data-look="wood"] body > .wrap {
+  background: #fbf6ec url(linen.webp) 0 0 / 512px; margin-block: 16px; padding: 4px clamp(14px, 4vw, 32px) 28px;
+  border-radius: 14px; box-shadow: 0 10px 30px rgba(50, 25, 5, .45), inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+html[data-look="cafe"] body:has(> .wrap) { background: #2a1c12 url(walnut.webp) 0 0 / 512px; }
+html[data-look="cafe"] body > .wrap {
+  background: rgba(30, 24, 20, .9); margin-block: 16px; padding: 4px clamp(14px, 4vw, 32px) 28px;
+  border-radius: 14px; box-shadow: 0 10px 34px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 220, 160, .08);
+}
+html[data-look="map"] body:has(> .wrap) { background: #e9dcbc url(parch.webp) 0 0 / 512px; }
+html[data-look="map"] body > .wrap { border-inline: 3px double #8a6a3c; padding-inline: clamp(12px, 3vw, 24px); }
+html[data-look="light"] body > .wrap :is(ul.parts, ol.cards, ul.cards) a { box-shadow: 0 1px 2px rgba(0, 0, 0, .05), 0 4px 14px rgba(0, 0, 0, .06); }
+/* 見出しは明朝（端末にある字体だけ。ウェブフォントは読み込まない＝重くしない） */
+html:is([data-look="wood"], [data-look="cafe"], [data-look="map"]) body > .wrap :is(h1, h2) { font-family: var(--look-serif); font-weight: 800; letter-spacing: .02em; }
+html[data-look="map"] body:has(> .wrap) { font-family: var(--look-serif); }
+html[data-look="wood"] body > .wrap :is(ul.parts, ol.cards, ul.cards) a { box-shadow: 0 2px 6px rgba(60, 35, 10, .16); }
+html[data-look="cafe"] body > .wrap :is(ul.parts, ol.cards, ul.cards) a { box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+html[data-look="cafe"] body > .wrap h1 span { color: var(--field); }
+
+/* 対戦ページの「見た目」の窓の見本（画像はこのファイルの隣） */
+.sw.sw-auto { background: #b5834f url(oak.webp) 0 0 / 256px; position: relative; overflow: hidden; }
+.sw.sw-auto::after { content: ""; position: absolute; inset: 0; background: url(walnut.webp) 0 0 / 256px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.sw.sw-wood { background: #b5834f url(oak.webp) 0 0 / 256px; }
+.sw.sw-cafe { background: #3a2618 url(walnut.webp) 0 0 / 256px; }
+.sw.sw-map { background: #e9dcbc url(parch.webp) 0 0 / 256px; }
