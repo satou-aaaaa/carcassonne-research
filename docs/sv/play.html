@@ -190,7 +190,7 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* Blundrar på nytt（振り返りの「Blunderをやり直す」）: 問題の番号・採点の結果・Åtgärder */
+  /* Blundrar på nytt（Genomgångの「Blunderをやり直す」）: 問題の番号・採点の結果・Åtgärder */
   #retryBar { border:2px solid #7b1fa2; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:6px; }
   #retryBar[hidden] { display:none; }
   #retryBar .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; }
@@ -233,6 +233,20 @@
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
   #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Betyg（cardHtml）: Genomgång欄と再生欄の #rpCardBox で同じUtseende */
+  .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
+  .card .cdTop { margin-top:2px; }
+  .card .cdPct { font-size:22px; font-weight:700; margin-inline-end:6px; font-variant-numeric:tabular-nums; }
+  .card .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
+  .card ul { list-style:none; margin:2px 0 0; padding:0; }
+  .card li { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .card .cdL { flex:0 0 9.5em; }
+  .card .cdB { flex:1; height:10px; background:var(--bg); border-radius:5px; overflow:hidden; }
+  .card .cdB i { display:block; height:100%; background:#c62828; opacity:.75; border-radius:5px; }
+  .card .cdV { flex:0 0 2.5em; text-align:end; font-variant-numeric:tabular-nums; font-weight:600; }
+  .card .cdTip { margin-top:6px; padding:4px 6px; background:rgba(103,58,183,.08); border-radius:6px; }
+  .card small { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+  #rpCardBox:empty { display:none; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個Människaの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6cdec371"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5ae21e87"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,6 +695,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Läge: förväntad marginal för människan (om spelet slutade nu). Tryck för att hoppa till draget</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Lägesdiagram"></svg><span class="lead up" id="rpLeadUp">▲ Människan leder</span><span class="lead dn" id="rpLeadDn">▼ AI:n leder</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Visa AI:ns värdering av varje drag (var AI:n skulle spela och hur många poäng som förlorades)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpCard" hidden title="AI:n betygsätter alla dina drag och visar hur ofta du hittade det bästa draget, förlusten per fas och dina svaga punkter med övningslänkar (1–3 minuter på mobil)">Gör betyg</button>
+    <div id="rpCardBox" hidden aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="AI:n bedömer varje drag och visar hur mycket fördelen att börja, båda sidornas misstag och turen i dragningen flyttade poängskillnaden (1–2 minuter på mobilen)">Varför gick det så?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Spela själv samma brickordning som i detta parti (du väljer plats)"><span aria-hidden="true">🔁</span> Spela med denna hög</button>
@@ -806,7 +822,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <button type="button" id="navMenu" title="Nytt parti, uppspelningar och webbplatsens sidor"><b aria-hidden="true">☰</b>Meny</button>
 </nav>
 
-<!-- Partiet är slutの窓（chess.com・BGA のPartiet är slut画面と同じ役割）: 結果・次の対局・振り返り・Dragの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Resultat och nästa parti」で開き直せる -->
+<!-- Partiet är slutの窓（chess.com・BGA のPartiet är slut画面と同じ役割）: 結果・次の対局・Genomgång・Dragの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Resultat och nästa parti」で開き直せる -->
 <dialog id="endDlg" aria-labelledby="endHead">
   <button type="button" id="endClose" aria-label="Stäng och visa brädet" title="Stäng och visa brädet">✕</button>
   <div id="endHead"></div>
@@ -934,7 +950,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=2fd1ed0b07"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=95729f66d6"></script>
+<script src="play_local.js?v=3007811cf0"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1204,7 +1220,7 @@ function draw() {
     const pl = G.last_coach.same && coachPlayed();
     if (pl && s >= 40) tag(pl.x, pl.y, "Samma som AI:n", COACH, G.replay ? 1 : 0);
   } else if (G.last_coach && (!G.over || G.replay) && !pending) {
-    // rekommenderasは損の大小によらず出す（前は損1点以上だけで、振り返りの多くの手で出なかった。2026-12-11 satou）
+    // rekommenderasは損の大小によらず出す（前は損1点以上だけで、Genomgångの多くの手で出なかった。2026-12-11 satou）
     const c = G.last_coach.best, cj = coachJudge();
     // Blunder・Tveksamtだった自分の手は、その色の枠と札で示す（rekommenderasとの違いを盤で見比べられるように）
     const pl = cj && coachPlayed();
@@ -1418,7 +1434,7 @@ function setBar(on) {
 // 手の前の勝率（Människaの番の読み）と、手の直後の勝率（次に引くタイルの全Typで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Blunder", color: "#c62828"}, {min: .08, name: "Tveksamt", color: "#ef6c00"}];
 // 初心者モードの採点（AIの最善手より何点損したか）でのBlunder・Tveksamt。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
-// （Förväntad marginal = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Drag・振り返り・再生で使う
+// （Förväntad marginal = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Drag・Genomgång・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
 const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
@@ -1435,7 +1451,7 @@ function coachPlayed() {
   for (let i = G.events.length - 1; i >= 0; i--) { const e = G.events[i]; if (e.player === G.human_seat && e.ply !== undefined && e.x !== undefined) return e; }
   return null;
 }
-// 大きなBlunder（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいBlunderがあったら表示、振り返りでは見やすく」）。
+// 大きなBlunder（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいBlunderがあったら表示、Genomgångでは見やすく」）。
 // ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
 let badClosed = null, badShown = null;
 function badKey() {
@@ -2002,7 +2018,7 @@ function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
   $("fLevelDesc").textContent = levelDesc($("fLevel").value);
 }
-// 投了: 確認してから、この対局をAI:n vannで終える（ここまでのDragは残り、Partiet är slutと同じく振り返り・再生・提供に使える）
+// 投了: 確認してから、この対局をAI:n vannで終える（ここまでのDragは残り、Partiet är slutと同じくGenomgång・再生・提供に使える）
 const resignDlg = $("resignDlg");
 $("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
 $("resignNo").onclick = () => resignDlg.close();
@@ -2374,7 +2390,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
-  syncBreak();
+  syncBreak(); syncCard();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2418,7 +2434,7 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Summa", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Protokollet sparat.</div>`) +
-    // 学び（振り返り・再生）を先に、シェアとDragの提供はその下に
+    // 学び（Genomgång・再生）を先に、シェアとDragの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
     (G.record && G.replay ? shareHtml() : "");
@@ -2513,13 +2529,14 @@ function bragSave() {
   link.href = bragImage().url; link.download = BRAG_FILE;
   document.body.appendChild(link); link.click(); link.remove();
 }
-// Partiet är slutの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のSumma・損の大きかった手を出す。
+// Partiet är slutのGenomgång: 初心者モードの採点（G.review）から、いい手の数・損のSumma・損の大きかった手を出す。
 // 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">Läs mer: <a href="learn/ai_tips.html">Tips från den starka AI:n</a> · <a href="learn/quiz.html">Quiz om nästa drag</a> · <a href="learn/strategy.html">Strategiguide</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>Genomgång</b><br>Använd ”Spela upp det här partiet” så betygsätter AI:n varje drag. Spela med nybörjarläget på så listas dina dyraste drag här.${more}</div>`;
+  if (!rv) return `<div class="review"><b>Genomgång</b><br>”Gör betyg” låter AI:n betygsätta alla dina drag och visar svaga punkter och vad du kan öva på (1–3 minuter). I nybörjarläge visas det här direkt.` +
+    (canCard() ? `<br><button type="button" class="cardGo primary">Gör betyg</button>` : "") + `${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>Genomgång</b><br>Inga drag kunde betygsättas.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2537,14 +2554,43 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>Vid dina dyra drag valde AI:n oftast ”${tk}” (${tn} drag).` : "";
-  return `<div class="review"><b>Genomgång</b> (AI:ns bedömning)<br>Av ${scored.length} betygsatta drag var ${good} ungefär lika bra som AI:ns bästa. Total förlust: cirka ${total} poäng.${trend}` + counts + retryButton(nBad) +
+  return `<div class="review"><b>Genomgång</b> (AI:ns bedömning)<br>Av ${scored.length} betygsatta drag var ${good} ungefär lika bra som AI:ns bästa. Total förlust: cirka ${total} poäng.${trend}` + counts + retryButton(nBad) + cardHtml(G.card) +
     (items ? `<div class="sub">Dyraste dragen (tryck för att spela upp från brädet direkt efter draget)</div><ol>${items}</ol>` : `<br>Inga stora förluster.`) + more + `</div>`;
 }
+// ---- Betyg（Genomgångを勉強に使う。chess.com の Game Review の場面ごとの正確さ・lichess の Insights と同じ考え。2026-12 satou が選択）
+// 自分の手の採点（web/play_local.js の reportCard）から、最善手とほぼ同じ手の割合・場面ごとの損・どこで損したかを出し、
+// 一番損した分野に合うコツ集のページとクイズの問題へ案内する。問題の id とページは tests/test_webplay.py が存在を確かめる
+const CARD_WEAK = 3;  // これ未満の損なら「大きな弱点なし」
+const CARD_AREAS = {
+  C: {tip: "learn/ai_tips/city.html", say: "Starta egna nya städer och låt dem växa", quiz: "s29t30"},
+  R: {tip: "learn/ai_tips/road.html", say: "Ta bara vägar som snart slutar", quiz: "s0t48"},
+  M: {tip: "learn/ai_tips/monastery.html", say: "Fyll runt ditt kloster själv och sikta på 9", quiz: "s0t58"},
+  F: {tip: "learn/ai_tips/farm.html", say: "Få bönder, på fält med många avslutade städer", quiz: "s130t58"},
+  extra: {name: "För många meeples utsatta", tip: "learn/ai_tips/keep.html", say: "Gör inte slut på dem tidigt", quiz: "s9t30"},
+  last: {name: "Sista meeples oanvända", tip: "learn/ai_tips/last.html", say: "Gör slut på dina meeples under de sista sex turerna", quiz: "hg_0165c01d_p70"},
+  place: {name: "Var brickan ska ligga", tip: "learn/strategy/holes.html", say: "Hur lätt hål fylls", quiz: "s93t44"},
+};
+const CARD_PHASES = ["Öppning (första 12 dragen)", "Mittspel", "Slutspel (sista 6 dragen)"];
+function cardHtml(c) {
+  if (!c || !c.n) return "";
+  const name = k => CARD_AREAS[k].name || KIND_JA[k], pct = Math.round(100 * c.good / c.n);
+  const top = Math.max(1, ...c.phases.map(p => p.loss), ...c.areas.map(a => a.loss));
+  const bar = (label, v) => `<li><span class="cdL">${label}</span><span class="cdB"><i style="width:${Math.round(100 * v / top)}%"></i></span><span class="cdV">${Math.round(v)}</span></li>`;
+  const w = c.areas[0] && c.areas[0].loss >= CARD_WEAK ? c.areas[0] : null, a = w && CARD_AREAS[w.key];
+  const tip = w ? `<div class="cdTip">Största svaga punkt: ”${name(w.key)}” (cirka ${Math.round(w.loss)} poäng förlorade).<br><a href="${a.tip}">📖 ${a.say}</a><br><a href="learn/quiz.html#q=${a.quiz}">🧩 Öva i quizen</a></div>` :
+    `<div class="cdTip">Ingen stor svag punkt hittades.</div>`;
+  return `<div class="card"><b>Betyg</b><div class="cdTop"><span class="cdPct">${pct}%</span>ungefär lika bra som det bästa draget (${c.good}/${c.n} drag) · förlust per drag cirka ${(c.loss / c.n).toFixed(1)} poäng</div>` +
+    `<div class="sub">Förlust per fas (poäng)</div><ul>${c.phases.map((p, i) => p.n ? bar(CARD_PHASES[i], p.loss) : "").join("")}</ul>` +
+    (c.areas.length ? `<div class="sub">Var poäng förlorades (poäng)</div><ul>${c.areas.map(x => bar(name(x.key), x.loss)).join("")}</ul>` : "") +
+    tip + `<small>Stad, väg, kloster och äng är drag där AI:n skulle ha satt en meeple där. Siffrorna är AI:ns bedömningar och varierar mellan partier, så jämför flera partier.</small></div>`;
+}
+// Betygを作れる対局: 自分の対局（AI同士・入力したDragの途中は除く）
+const canCard = () => !!(window.LOCAL_API && G && G.record && !G.replay);
 // ---- Blundrar på nytt（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「Blundrar på nytt」）。Partiet är slutまで指した自分の対局のBlunderを、直前の局面・同じタイルで置き直し、
 // AIが採点してからrekommenderasを見せる。答えを先に見せないのがねらい。局面は web/play_local.js の RetryGame（このブラウザに残さない）
 const canRetry = () => !!(window.LOCAL_API && G && G.record && !isResigned(G) && !G.replay);
-// 振り返り（初心者モードの採点）のBlunder
+// Genomgång（初心者モードの採点）のBlunder
 function reviewRetryItems() { return (G && G.review || []).filter(r => isBlunder(r.loss)).map(r => ({ply: r.ply, loss: r.loss})); }
 function retryButton(n) { return n && canRetry() ? `<button type="button" class="rtStart primary">✎ Försök igen med dina blundrar (${n})</button>` : ""; }
 // 再生中: 採点が済んだMänniskaのBlunder（AI同士のDrag・Partiet är slutしていないDragは出さない）
@@ -2780,6 +2826,10 @@ function onResultClick(e) {
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
   if (e.target.classList.contains("rtStart")) retryStart(G.record, reviewRetryItems());
+  if (e.target.classList.contains("cardGo")) {
+    if (endDlg.open) endDlg.close();
+    replayOpen(G.record, 0).then(() => { if (G && G.replay) { cardRun(); $("rpCardBox").scrollIntoView({block: "nearest", behavior: "smooth"}); } });
+  }
   if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
@@ -2913,7 +2963,7 @@ const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、MänniskaがAIと指している対局だけ（AI同士の対局・Uppspelningは「Först (röd)」などの名前と合うようPlatsens färgのまま）
-// 自分の対局の再生（Partiet är slut後の振り返り・最近の対局）も対局中と同じ色にする。Platsens färgにTillbakaとMänniskaとAIのRödBlåが入れ替わって見えた（2026-12-11 satou）
+// 自分の対局の再生（Partiet är slut後のGenomgång・最近の対局）も対局中と同じ色にする。Platsens färgにTillbakaとMänniskaとAIのRödBlåが入れ替わって見えた（2026-12-11 satou）
 function ownGame() { return !!G && !isAva() && (!G.replay || replayOwn); }
 function applyColors() {
   PCOL[0] = SEAT_COL[0]; PCOL[1] = SEAT_COL[1];
@@ -3387,6 +3437,35 @@ $("rpBreak").onclick = async () => {
   }
   syncBreak(); refresh();
 };
+// ---------- Betyg（再生中。web/play_local.js の cardStep）: 自分の手を全部採点してBetygを出す ----------
+let cdFor = null, cdHtml = "", cdRun = null;
+function syncCard() {
+  const on = !!(window.LOCAL_API && G && G.replay && !isAva());
+  if (cdFor !== replayRec) { cdFor = replayRec; cdHtml = ""; cdRun = null; }
+  $("rpCard").hidden = !on || !!cdHtml || !!cdRun;
+  $("rpCardBox").hidden = !on || !(cdHtml || cdRun);
+  if (on && cdHtml) $("rpCardBox").innerHTML = cdHtml;
+  else if (on && cdRun && !$("rpCardBox").textContent) $("rpCardBox").textContent = "…";
+}
+async function cardRun() {
+  if (cdRun || !G || !G.replay) return;
+  const run = cdRun = {}, rec = replayRec;
+  syncCard();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_card");
+      if (cdRun !== run || replayRec !== rec || !G || !G.replay || !st) return;
+      if (st.unavailable) { cdRun = null; break; }
+      if (st.card) { cdHtml = cardHtml(st.card) || "<div class=\"card\">Inga drag kunde betygsättas.</div>"; cdRun = null; break; }
+      $("rpCardBox").textContent = `AI:n betygsätter dragen (${sideName(G.human_seat)})… ${st.done}/${st.total}`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("card", err.message);
+    if (cdRun === run) cdRun = null;
+  }
+  syncCard(); refresh();
+}
+$("rpCard").onclick = cardRun;
 // 採点は今の手を先に、空いたら2手先まで前もって調べる（進めたときにすぐrekommenderasが出る。前は進めるたびに数秒待ち、
 // 一度最後まで進めて戻らないと出ないように見えた。2026-12-11 satou）。rpJob: 調べている手数
 let rpJob = null;

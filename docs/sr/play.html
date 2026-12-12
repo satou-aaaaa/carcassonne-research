@@ -190,7 +190,7 @@
   #result tr.sum td { font-weight:700; color:var(--ink); border-bottom:0; }
   #replayBar { border:2px solid var(--accent); border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:4px; }
   #replayBar[hidden] { display:none; }
-  /* Исправљање грубих грешака（振り返りの「Груба грешкаをやり直す」）: 問題の番号・採点の結果・Радње */
+  /* Исправљање грубих грешака（Прегледの「Груба грешкаをやり直す」）: 問題の番号・採点の結果・Радње */
   #retryBar { border:2px solid #7b1fa2; border-radius:8px; padding:6px 8px; display:flex; flex-direction:column; gap:6px; }
   #retryBar[hidden] { display:none; }
   #retryBar .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; }
@@ -233,6 +233,20 @@
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
   #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Сведочанство（cardHtml）: Преглед欄と再生欄の #rpCardBox で同じИзглед */
+  .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
+  .card .cdTop { margin-top:2px; }
+  .card .cdPct { font-size:22px; font-weight:700; margin-inline-end:6px; font-variant-numeric:tabular-nums; }
+  .card .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
+  .card ul { list-style:none; margin:2px 0 0; padding:0; }
+  .card li { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .card .cdL { flex:0 0 9.5em; }
+  .card .cdB { flex:1; height:10px; background:var(--bg); border-radius:5px; overflow:hidden; }
+  .card .cdB i { display:block; height:100%; background:#c62828; opacity:.75; border-radius:5px; }
+  .card .cdV { flex:0 0 2.5em; text-align:end; font-variant-numeric:tabular-nums; font-weight:600; }
+  .card .cdTip { margin-top:6px; padding:4px 6px; background:rgba(103,58,183,.08); border-radius:6px; }
+  .card small { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+  #rpCardBox:empty { display:none; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個Човекの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"36b46e8f"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"2b6d2c2f"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,6 +695,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">Стање: очекивана разлика за човека (да се игра сада заврши). Додирните да скочите на тај потез</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Графикон стања"></svg><span class="lead up" id="rpLeadUp">▲ Човек води</span><span class="lead dn" id="rpLeadDn">▼ ВИ води</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Прикажи процену ВИ за сваки потез (где би ВИ играла и колико је поена изгубљено)</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpCard" hidden title="ВИ оцењује све твоје потезе и показује колико често си погодио најбољи потез, губитак по фазама игре и слабости са везама за вежбу (1–3 минута на телефону)">Направи сведочанство</button>
+    <div id="rpCardBox" hidden aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="ВИ оцењује сваки потез и показује колико су предност првог играча, грешке обе стране и срећа при извлачењу померили разлику у поенима (на телефону 1–2 минута)">Зашто се овако завршило?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Одиграјте сами исти редослед плочица као у овој партији (место бирате сами)"><span aria-hidden="true">🔁</span> Играј са овом гомилом</button>
@@ -806,7 +822,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <button type="button" id="navMenu" title="Нова партија, понављања и стране сајта"><b aria-hidden="true">☰</b>Мени</button>
 </nav>
 
-<!-- Крај партијеの窓（chess.com・BGA のКрај партије画面と同じ役割）: 結果・次の対局・振り返り・Потезиの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Резултат и следећа партија」で開き直せる -->
+<!-- Крај партијеの窓（chess.com・BGA のКрај партије画面と同じ役割）: 結果・次の対局・Преглед・Потезиの提供を盤の正面に出す。✕ で閉じて盤を見られ、上の帯の「Резултат и следећа партија」で開き直せる -->
 <dialog id="endDlg" aria-labelledby="endHead">
   <button type="button" id="endClose" aria-label="Затвори и погледај таблу" title="Затвори и погледај таблу">✕</button>
   <div id="endHead"></div>
@@ -934,7 +950,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=788d070827"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=9fa1843765"></script>
+<script src="play_local.js?v=ebb0dd9acf"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1204,7 +1220,7 @@ function draw() {
     const pl = G.last_coach.same && coachPlayed();
     if (pl && s >= 40) tag(pl.x, pl.y, "Као ВИ", COACH, G.replay ? 1 : 0);
   } else if (G.last_coach && (!G.over || G.replay) && !pending) {
-    // препорученоは損の大小によらず出す（前は損1点以上だけで、振り返りの多くの手で出なかった。2026-12-11 satou）
+    // препорученоは損の大小によらず出す（前は損1点以上だけで、Прегледの多くの手で出なかった。2026-12-11 satou）
     const c = G.last_coach.best, cj = coachJudge();
     // Груба грешка・Сумњивだった自分の手は、その色の枠と札で示す（препорученоとの違いを盤で見比べられるように）
     const pl = cj && coachPlayed();
@@ -1418,7 +1434,7 @@ function setBar(on) {
 // 手の前の勝率（Човекの番の読み）と、手の直後の勝率（次に引くタイルの全Врстаで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Груба грешка", color: "#c62828"}, {min: .08, name: "Сумњив", color: "#ef6c00"}];
 // 初心者モードの採点（AIの最善手より何点損したか）でのГруба грешка・Сумњив。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
-// （Предвиђена разлика = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Потези・振り返り・再生で使う
+// （Предвиђена разлика = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Потези・Преглед・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
 const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
@@ -1435,7 +1451,7 @@ function coachPlayed() {
   for (let i = G.events.length - 1; i >= 0; i--) { const e = G.events[i]; if (e.player === G.human_seat && e.ply !== undefined && e.x !== undefined) return e; }
   return null;
 }
-// 大きなГруба грешка（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいГруба грешкаがあったら表示、振り返りでは見やすく」）。
+// 大きなГруба грешка（約10点以上の損）は盤の上に知らせを出す（2026-12 satou「すごいГруба грешкаがあったら表示、Прегледでは見やすく」）。
 // ✕ で閉じた手には出さない。次のタイルを仮置きし始めたら隠す
 let badClosed = null, badShown = null;
 function badKey() {
@@ -2002,7 +2018,7 @@ function syncLevelIcons() {
   for (const sel of ["fLevel", "nLevel"]) { const lv = $(sel).value; setAiIcon($(sel + "Icon"), lv === "deep" || lv === "lite" ? lv : null); }
   $("fLevelDesc").textContent = levelDesc($("fLevel").value);
 }
-// 投了: 確認してから、この対局をПобеда ВИで終える（ここまでのПотезиは残り、Крај партијеと同じく振り返り・再生・提供に使える）
+// 投了: 確認してから、この対局をПобеда ВИで終える（ここまでのПотезиは残り、Крај партијеと同じくПреглед・再生・提供に使える）
 const resignDlg = $("resignDlg");
 $("btnResign").onclick = () => { if (canResign()) { resignDlg.showModal(); $("resignNo").focus(); } };
 $("resignNo").onclick = () => resignDlg.close();
@@ -2374,7 +2390,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
-  syncBreak();
+  syncBreak(); syncCard();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2418,7 +2434,7 @@ function resultHtml() {
     `<table><tr><th></th><th style="color:${PCOL[h]}">${sideName(h)}</th><th style="color:${PCOL[a]}">${sideName(a)}</th></tr>` +
     rows.map(([l, f]) => tr(l, f)).join("") + tr("Укупно", p => G.scores[p], "sum") + "</table>" +
     (G.saved === false ? "" : `<div style="font-size:12px;color:var(--muted);margin-top:4px">Запис сачуван.</div>`) +
-    // 学び（振り返り・再生）を先に、シェアとПотезиの提供はその下に
+    // 学び（Преглед・再生）を先に、シェアとПотезиの提供はその下に
     (G.record ? reviewHtml() + againHtml() : "") +
     (G.record && !G.replay ? bragHtml() : "") +
     (G.record && G.replay ? shareHtml() : "");
@@ -2513,13 +2529,14 @@ function bragSave() {
   link.href = bragImage().url; link.download = BRAG_FILE;
   document.body.appendChild(link); link.click(); link.remove();
 }
-// Крај партијеの振り返り: 初心者モードの採点（G.review）から、いい手の数・損のУкупно・損の大きかった手を出す。
+// Крај партијеのПреглед: 初心者モードの採点（G.review）から、いい手の数・損のУкупно・損の大きかった手を出す。
 // 手を押すと、その手を置いた直後の盤から再生する（再生欄にAIの最善手が紫の点線で出る）
 const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">Сазнајте више: <a href="learn/ai_tips.html">Савети јаке ВИ</a> · <a href="learn/quiz.html">Квиз „следећи потез“</a> · <a href="learn/strategy.html">Водич за стратегију</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>Преглед</b><br>Помоћу „Понови ову партију“ ВИ може да оцени сваки потез. Играјте са укљученим режимом за почетнике и ваши најскупљи потези биће наведени овде.${more}</div>`;
+  if (!rv) return `<div class="review"><b>Преглед</b><br>„Направи сведочанство” даје ВИ да оцени све твоје потезе и показује слабости и шта да вежбаш (1–3 минута). У режиму за почетнике појави се овде одмах.` +
+    (canCard() ? `<br><button type="button" class="cardGo primary">Направи сведочанство</button>` : "") + `${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>Преглед</b><br>Ниједан потез није могао да се оцени.${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2537,14 +2554,43 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>У вашим скупим потезима ВИ је најчешће бирала „${tk}“ (${tn} потеза).` : "";
-  return `<div class="review"><b>Преглед</b> (процена ВИ)<br>Од ${scored.length} оцењених потеза, ${good} је било скоро једнако добро као најбољи потез ВИ. Укупан губитак: око ${total} поена.${trend}` + counts + retryButton(nBad) +
+  return `<div class="review"><b>Преглед</b> (процена ВИ)<br>Од ${scored.length} оцењених потеза, ${good} је било скоро једнако добро као најбољи потез ВИ. Укупан губитак: око ${total} поена.${trend}` + counts + retryButton(nBad) + cardHtml(G.card) +
     (items ? `<div class="sub">Најскупљи потези (додирните за понављање од табле непосредно после тог потеза)</div><ol>${items}</ol>` : `<br>Нема великих губитака.`) + more + `</div>`;
 }
+// ---- Сведочанство（Прегледを勉強に使う。chess.com の Game Review の場面ごとの正確さ・lichess の Insights と同じ考え。2026-12 satou が選択）
+// 自分の手の採点（web/play_local.js の reportCard）から、最善手とほぼ同じ手の割合・場面ごとの損・どこで損したかを出し、
+// 一番損した分野に合うコツ集のページとクイズの問題へ案内する。問題の id とページは tests/test_webplay.py が存在を確かめる
+const CARD_WEAK = 3;  // これ未満の損なら「大きな弱点なし」
+const CARD_AREAS = {
+  C: {tip: "learn/ai_tips/city.html", say: "Сами почињите нове градове и развијајте их", quiz: "s29t30"},
+  R: {tip: "learn/ai_tips/road.html", say: "Заузимајте само путеве који ће се брзо завршити", quiz: "s0t48"},
+  M: {tip: "learn/ai_tips/monastery.html", say: "Сами попуњавајте око свог манастира и циљајте 9 поена", quiz: "s0t58"},
+  F: {tip: "learn/ai_tips/farm.html", say: "Мало сељака, на пољима са много завршених градова", quiz: "s130t58"},
+  extra: {name: "Превише мипла", tip: "learn/ai_tips/keep.html", say: "Не трошите их све рано", quiz: "s9t30"},
+  last: {name: "Последњи миплови неискоришћени", tip: "learn/ai_tips/last.html", say: "У последњих шест потеза потрошите мипле", quiz: "hg_0165c01d_p70"},
+  place: {name: "Где ставити плочицу", tip: "learn/strategy/holes.html", say: "Колико се лако попуњавају рупе", quiz: "s93t44"},
+};
+const CARD_PHASES = ["Отварање (првих 12 потеза)", "Средишњица", "Завршница (последњих 6 потеза)"];
+function cardHtml(c) {
+  if (!c || !c.n) return "";
+  const name = k => CARD_AREAS[k].name || KIND_JA[k], pct = Math.round(100 * c.good / c.n);
+  const top = Math.max(1, ...c.phases.map(p => p.loss), ...c.areas.map(a => a.loss));
+  const bar = (label, v) => `<li><span class="cdL">${label}</span><span class="cdB"><i style="width:${Math.round(100 * v / top)}%"></i></span><span class="cdV">${Math.round(v)}</span></li>`;
+  const w = c.areas[0] && c.areas[0].loss >= CARD_WEAK ? c.areas[0] : null, a = w && CARD_AREAS[w.key];
+  const tip = w ? `<div class="cdTip">Највећа слабост: „${name(w.key)}” (изгубљено око ${Math.round(w.loss)} поена).<br><a href="${a.tip}">📖 ${a.say}</a><br><a href="learn/quiz.html#q=${a.quiz}">🧩 Вежбај у квизу</a></div>` :
+    `<div class="cdTip">Нема велике слабости.</div>`;
+  return `<div class="card"><b>Сведочанство</b><div class="cdTop"><span class="cdPct">${pct}%</span>скоро једнако добри као најбољи потез (${c.good}/${c.n} потеза) · губитак по потезу око ${(c.loss / c.n).toFixed(1)} поена</div>` +
+    `<div class="sub">Губитак по фазама (поени)</div><ul>${c.phases.map((p, i) => p.n ? bar(CARD_PHASES[i], p.loss) : "").join("")}</ul>` +
+    (c.areas.length ? `<div class="sub">Где су изгубљени поени (поени)</div><ul>${c.areas.map(x => bar(name(x.key), x.loss)).join("")}</ul>` : "") +
+    tip + `<small>Град, пут, манастир и ливада су потези у којима би ВИ ту ставила мипла. Бројеви су процене ВИ и мењају се од партије до партије, па упореди више партија.</small></div>`;
+}
+// Сведочанствоを作れる対局: 自分の対局（AI同士・入力したПотезиの途中は除く）
+const canCard = () => !!(window.LOCAL_API && G && G.record && !G.replay);
 // ---- Исправљање грубих грешака（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「Исправљање грубих грешака」）。Крај партијеまで指した自分の対局のГруба грешкаを、直前の局面・同じタイルで置き直し、
 // AIが採点してからпрепорученоを見せる。答えを先に見せないのがねらい。局面は web/play_local.js の RetryGame（このブラウザに残さない）
 const canRetry = () => !!(window.LOCAL_API && G && G.record && !isResigned(G) && !G.replay);
-// 振り返り（初心者モードの採点）のГруба грешка
+// Преглед（初心者モードの採点）のГруба грешка
 function reviewRetryItems() { return (G && G.review || []).filter(r => isBlunder(r.loss)).map(r => ({ply: r.ply, loss: r.loss})); }
 function retryButton(n) { return n && canRetry() ? `<button type="button" class="rtStart primary">✎ Исправи своје грубе грешке (${n})</button>` : ""; }
 // 再生中: 採点が済んだЧовекのГруба грешка（AI同士のПотези・Крај партијеしていないПотезиは出さない）
@@ -2780,6 +2826,10 @@ function onResultClick(e) {
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
   if (e.target.classList.contains("rtStart")) retryStart(G.record, reviewRetryItems());
+  if (e.target.classList.contains("cardGo")) {
+    if (endDlg.open) endDlg.close();
+    replayOpen(G.record, 0).then(() => { if (G && G.replay) { cardRun(); $("rpCardBox").scrollIntoView({block: "nearest", behavior: "smooth"}); } });
+  }
   if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
@@ -2913,7 +2963,7 @@ const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、ЧовекがAIと指している対局だけ（AI同士の対局・Понављањеは「Први (црвени)」などの名前と合うようБоја местаのまま）
-// 自分の対局の再生（Крај партије後の振り返り・最近の対局）も対局中と同じ色にする。Боја местаにНазадとЧовекとAIのЦрвениПлавиが入れ替わって見えた（2026-12-11 satou）
+// 自分の対局の再生（Крај партије後のПреглед・最近の対局）も対局中と同じ色にする。Боја местаにНазадとЧовекとAIのЦрвениПлавиが入れ替わって見えた（2026-12-11 satou）
 function ownGame() { return !!G && !isAva() && (!G.replay || replayOwn); }
 function applyColors() {
   PCOL[0] = SEAT_COL[0]; PCOL[1] = SEAT_COL[1];
@@ -3387,6 +3437,35 @@ $("rpBreak").onclick = async () => {
   }
   syncBreak(); refresh();
 };
+// ---------- Сведочанство（再生中。web/play_local.js の cardStep）: 自分の手を全部採点してСведочанствоを出す ----------
+let cdFor = null, cdHtml = "", cdRun = null;
+function syncCard() {
+  const on = !!(window.LOCAL_API && G && G.replay && !isAva());
+  if (cdFor !== replayRec) { cdFor = replayRec; cdHtml = ""; cdRun = null; }
+  $("rpCard").hidden = !on || !!cdHtml || !!cdRun;
+  $("rpCardBox").hidden = !on || !(cdHtml || cdRun);
+  if (on && cdHtml) $("rpCardBox").innerHTML = cdHtml;
+  else if (on && cdRun && !$("rpCardBox").textContent) $("rpCardBox").textContent = "…";
+}
+async function cardRun() {
+  if (cdRun || !G || !G.replay) return;
+  const run = cdRun = {}, rec = replayRec;
+  syncCard();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_card");
+      if (cdRun !== run || replayRec !== rec || !G || !G.replay || !st) return;
+      if (st.unavailable) { cdRun = null; break; }
+      if (st.card) { cdHtml = cardHtml(st.card) || "<div class=\"card\">Ниједан потез није могао да се оцени.</div>"; cdRun = null; break; }
+      $("rpCardBox").textContent = `ВИ оцењује потезе (${sideName(G.human_seat)})… ${st.done}/${st.total}`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("card", err.message);
+    if (cdRun === run) cdRun = null;
+  }
+  syncCard(); refresh();
+}
+$("rpCard").onclick = cardRun;
 // 採点は今の手を先に、空いたら2手先まで前もって調べる（進めたときにすぐпрепорученоが出る。前は進めるたびに数秒待ち、
 // 一度最後まで進めて戻らないと出ないように見えた。2026-12-11 satou）。rpJob: 調べている手数
 let rpJob = null;

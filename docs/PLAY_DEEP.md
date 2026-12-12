@@ -247,6 +247,21 @@ python scripts/build_pages.py
 - カンニング対策: 終局まで指した棋譜の人の手だけ。対局中の局面を入れてAIに聞く使い方はできない（「対局の入力」を公開しない方針と同じ）。
 - 確かめ方: `tests/test_play_js.py` の `test_retry_blunder_grades_new_move_then_shows_answer`、`scripts/ui_check.mjs` の `exerciseRetry`（スマホ・PC）。
 
+## 成績表（振り返りを勉強に使う）
+
+2026-12 satou「振り返りを勉強用に」で4案から選択（chess.com の Game Review の場面ごとの正確さ・lichess の Insights と同じ考え）。
+
+- 中身（`web/play_local.js` の `reportCard`）: 自分の手の採点から、最善手とほぼ同じ手（損1点未満）の割合、1手あたりの損、
+  場面ごとの損（序盤＝24手目まで、終盤＝最後の12手＝各自の最後の6手番、ほかは中盤）、どこで損したか（損1点以上の手）。
+- どこで損したか: AIの最善手と自分の手のミープルの置き方を比べる。同じ置き方＝「タイルの置き場所」、AIは置かない＝「ミープルの置きすぎ」、
+  終盤にAIは置くのに置かなかった＝「最後のミープルの使い残し」、ほかはAIが置いた先（都市・道・修道院・草原）。
+- 一番損した分野（3点以上）に合うコツ集のページとクイズの問題へ案内する（`web/play.html` の `CARD_AREAS`）。
+  クイズは `quiz.html#q=<問題の id>` でその問題を開く。公開する問題が変わったら `tests/test_webplay.py` の
+  `test_report_card_links_exist` が落ちるので、別の問題に差し替える。
+- 出る場所: 初心者モードで終局した対局は振り返りの欄にすぐ（`view.card`）。ほかは「成績表を作る」で再生を開き、
+  自分の手を1手ずつ採点してから出す（`/api/replay_card`、スマホで1〜3分）。
+- 点検: `tests/test_play_js.py` の `test_report_card_sums_own_graded_moves`、`scripts/ui_check.mjs` の終局の振り返り（スマホ幅で崩れないか・リンク）。
+
 ## 対局の入力（BGA や盤で遊んだ対局を並べ直す）
 
 2026-12 satou「BGA の対戦履歴を AI で判定する振り返り機能」の調べで、BGA の利用規約は BGA 以外の道具での

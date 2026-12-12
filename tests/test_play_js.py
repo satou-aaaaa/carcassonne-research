@@ -487,3 +487,29 @@ def test_coach_last_grades_only_the_latest_own_move():
     assert got["log"] == 1  # 棋譜ログにも1行（初心者モードと同じ書き方）
     assert got["again"] is None
     assert got["staleCoach"] is None and got["stale"] is None
+
+
+def test_report_card_sums_own_graded_moves():
+    """終局の成績表（docs/play.html の「成績表」の元、web/play_local.js の reportCard）: 初心者モードの採点から、
+    最善手とほぼ同じ手（損1点未満）の数・場面ごとの損・どこで損したかを出し、足すと採点の合計に戻る。
+    再生の「成績表を作る」（/api/replay_card）は自分の手を1手ずつ採点して進み、全部済むと同じ形の成績表を返す。"""
+    got = run_js({"cmd": "card", "seed": 5, "seat": 1})
+    scored = [r for r in got["review"] if r["loss"] is not None]
+    for c in (got["card"], got["replay"]):
+        assert c is not None
+        assert sum(p["n"] for p in c["phases"]) == c["n"]
+        assert abs(sum(p["loss"] for p in c["phases"]) - c["loss"]) < 0.2
+        assert sum(a["loss"] for a in c["areas"]) <= c["loss"] + 0.2
+        assert {a["key"] for a in c["areas"]} <= {"C", "R", "M", "F", "extra", "last", "place"}
+        assert [a["loss"] for a in c["areas"]] == sorted(
+            (a["loss"] for a in c["areas"]), reverse=True
+        )
+    card = got["card"]
+    assert card["n"] == len(scored)
+    assert card["good"] == sum(r["loss"] < 1 for r in scored)
+    assert abs(card["loss"] - sum(r["loss"] for r in scored)) < 0.2
+    # 再生: 自分の手（人の席の手）を全部採点してから成績表
+    mine = len(got["review"])
+    steps = got["steps"]
+    assert steps == sorted(steps) and steps[-1] == mine
+    assert got["replay"]["n"] == mine

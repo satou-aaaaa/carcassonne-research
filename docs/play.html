@@ -233,6 +233,20 @@
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
   #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* 成績表（cardHtml）: 振り返り欄と再生欄の #rpCardBox で同じ見た目 */
+  .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
+  .card .cdTop { margin-top:2px; }
+  .card .cdPct { font-size:22px; font-weight:700; margin-inline-end:6px; font-variant-numeric:tabular-nums; }
+  .card .sub { margin-top:6px; font-size:12.5px; color:var(--muted); }
+  .card ul { list-style:none; margin:2px 0 0; padding:0; }
+  .card li { display:flex; align-items:center; gap:6px; margin:2px 0; }
+  .card .cdL { flex:0 0 9.5em; }
+  .card .cdB { flex:1; height:10px; background:var(--bg); border-radius:5px; overflow:hidden; }
+  .card .cdB i { display:block; height:100%; background:#c62828; opacity:.75; border-radius:5px; }
+  .card .cdV { flex:0 0 2.5em; text-align:end; font-variant-numeric:tabular-nums; font-weight:600; }
+  .card .cdTip { margin-top:6px; padding:4px 6px; background:rgba(103,58,183,.08); border-radius:6px; }
+  .card small { display:block; margin-top:4px; color:var(--muted); font-size:12px; }
+  #rpCardBox:empty { display:none; }
   #recList { display:flex; flex-direction:column; gap:6px; max-height:50vh; overflow:auto; }
   #recList button { text-align:left; }
   #recDlg .note { font-size:13px; color:var(--muted); margin:0 0 8px; }
@@ -515,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個人の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6c078478"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"cfc2cd5b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -681,6 +695,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpGraphBox"><div class="cap">点差の移り変わり: 今ゲームが終わったら人が何点リードか（上ほど人が有利）。押すとその手へ</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="点差のグラフ"></svg><span class="lead up" id="rpLeadUp">▲ 人リード</span><span class="lead dn" id="rpLeadDn">▼ AIリード</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> 一手ごとにAIの評価を出す（AIならどこに置いたか・何点損したか）</label>
     <div id="rpNote" aria-live="polite"></div>
+    <button type="button" id="rpCard" hidden title="自分の手をすべてAIが採点し、最善手とほぼ同じ手の割合・場面ごとの損・弱点と練習の案内を出す（スマホでは1〜3分かかります）">成績表を作る</button>
+    <div id="rpCardBox" hidden aria-live="polite"></div>
     <button type="button" id="rpBreak" hidden title="全部の手をAIが採点し、先手の有利・それぞれのミス・引きの運が点差をどれだけ動かしたかを出す（スマホでは1〜2分かかります）">勝敗の内訳を調べる</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="この棋譜と同じタイルの順番で、自分も指してみる（席は選べます）"><span aria-hidden="true">🔁</span> この山札で対局する</button>
@@ -934,7 +950,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=8a170bda25"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=06f2a4e3e9"></script>
+<script src="play_local.js?v=5471c0c8ef"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2374,7 +2390,7 @@ function refresh() {
   syncLevelIcons();
   $("aboutAi").hidden = !((G.last_coach && G.last_coach.best && G.last_coach.best.by) || (G.hint && G.hint.by));
   $("rpDeck").hidden = !(window.LOCAL_API && G.replay && !(replayRec && replayRec.entered));  // 入力した対局の山札は、選んだ手番より先が仮の並び
-  syncBreak();
+  syncBreak(); syncCard();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
@@ -2519,7 +2535,8 @@ const REVIEW_TOP = 3;
 function reviewHtml() {
   const more = `<div class="learn">もっと学ぶ: <a href="learn/ai_tips.html">強いAIのコツ</a> ・ <a href="learn/quiz.html">次の一手クイズ</a> ・ <a href="learn/strategy.html">戦略ガイド</a></div>`;
   const rv = G.review;
-  if (!rv) return `<div class="review"><b>振り返り</b><br>この対局は「この対局を再生」で1手ずつAIに採点してもらえます。初心者モードで対局すると、ここに損の大きかった手が並びます。${more}</div>`;
+  if (!rv) return `<div class="review"><b>振り返り</b><br>「成績表を作る」で自分の手をAIがすべて採点し、弱点と練習の案内を出します（1〜3分）。初心者モードで対局すると、ここにすぐ出ます。` +
+    (canCard() ? `<br><button type="button" class="cardGo primary">成績表を作る</button>` : "") + `${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>振り返り</b><br>採点できた手がありませんでした。${more}</div>`;
   const good = scored.filter(r => r.loss < 1).length;
@@ -2537,9 +2554,38 @@ function reviewHtml() {
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
   const [tk, tn] = Object.entries(kinds).sort((a, b) => b[1] - a[1])[0] || ["", 0];
   const trend = tn >= 2 ? `<br>損の大きかった手では、AIの答えは「${tk}」が多め（${tn}手）。` : "";
-  return `<div class="review"><b>振り返り</b>（AIの見積もり）<br>採点した ${scored.length} 手のうち、AIの最善手とほぼ同じいい手は ${good} 手。損は合計で約 ${total} 点。${trend}` + counts + retryButton(nBad) +
+  return `<div class="review"><b>振り返り</b>（AIの見積もり）<br>採点した ${scored.length} 手のうち、AIの最善手とほぼ同じいい手は ${good} 手。損は合計で約 ${total} 点。${trend}` + counts + retryButton(nBad) + cardHtml(G.card) +
     (items ? `<div class="sub">損の大きかった手（押すと、その手を置いた盤から再生）</div><ol>${items}</ol>` : `<br>大きな損はありませんでした。`) + more + `</div>`;
 }
+// ---- 成績表（振り返りを勉強に使う。chess.com の Game Review の場面ごとの正確さ・lichess の Insights と同じ考え。2026-12 satou が選択）
+// 自分の手の採点（web/play_local.js の reportCard）から、最善手とほぼ同じ手の割合・場面ごとの損・どこで損したかを出し、
+// 一番損した分野に合うコツ集のページとクイズの問題へ案内する。問題の id とページは tests/test_webplay.py が存在を確かめる
+const CARD_WEAK = 3;  // これ未満の損なら「大きな弱点なし」
+const CARD_AREAS = {
+  C: {tip: "learn/ai_tips/city.html", say: "都市は、自分で新しく始めて育てる", quiz: "s29t30"},
+  R: {tip: "learn/ai_tips/road.html", say: "道に乗せるのは「すぐ終わる道」だけ", quiz: "s0t48"},
+  M: {tip: "learn/ai_tips/monastery.html", say: "修道院は、周りを自分で埋めて9点を取りに行く", quiz: "s0t58"},
+  F: {tip: "learn/ai_tips/farm.html", say: "農民は数を絞り、完成した都市の多い草原へ", quiz: "s130t58"},
+  extra: {name: "ミープルの置きすぎ", tip: "learn/ai_tips/keep.html", say: "序盤に一気に使い切らない", quiz: "s9t30"},
+  last: {name: "最後のミープルの使い残し", tip: "learn/ai_tips/last.html", say: "最後の6手番は、手元のミープルを使い切る", quiz: "hg_0165c01d_p70"},
+  place: {name: "タイルの置き場所", tip: "learn/strategy/holes.html", say: "穴の埋まりやすさ", quiz: "s93t44"},
+};
+const CARD_PHASES = ["序盤（12手番まで）", "中盤", "終盤（最後の6手番）"];
+function cardHtml(c) {
+  if (!c || !c.n) return "";
+  const name = k => CARD_AREAS[k].name || KIND_JA[k], pct = Math.round(100 * c.good / c.n);
+  const top = Math.max(1, ...c.phases.map(p => p.loss), ...c.areas.map(a => a.loss));
+  const bar = (label, v) => `<li><span class="cdL">${label}</span><span class="cdB"><i style="width:${Math.round(100 * v / top)}%"></i></span><span class="cdV">${Math.round(v)}</span></li>`;
+  const w = c.areas[0] && c.areas[0].loss >= CARD_WEAK ? c.areas[0] : null, a = w && CARD_AREAS[w.key];
+  const tip = w ? `<div class="cdTip">一番の弱点は「${name(w.key)}」（約${Math.round(w.loss)}点の損）。<br><a href="${a.tip}">📖 ${a.say}</a><br><a href="learn/quiz.html#q=${a.quiz}">🧩 クイズで練習</a></div>` :
+    `<div class="cdTip">大きな弱点は見つかりませんでした。</div>`;
+  return `<div class="card"><b>成績表</b><div class="cdTop"><span class="cdPct">${pct}%</span>最善手とほぼ同じ手（${c.good}/${c.n}手）・1手あたりの損 約${(c.loss / c.n).toFixed(1)}点</div>` +
+    `<div class="sub">場面ごとの損（点）</div><ul>${c.phases.map((p, i) => p.n ? bar(CARD_PHASES[i], p.loss) : "").join("")}</ul>` +
+    (c.areas.length ? `<div class="sub">どこで損したか（点）</div><ul>${c.areas.map(x => bar(name(x.key), x.loss)).join("")}</ul>` : "") +
+    tip + `<small>都市・道・修道院・草原は、AIならそこにミープルを置いた手の損です。数字はAIの見積もりで1局ではぶれるので、何局か続けて比べてください。</small></div>`;
+}
+// 成績表を作れる対局: 自分の対局（AI同士・入力した棋譜の途中は除く）
+const canCard = () => !!(window.LOCAL_API && G && G.record && !G.replay);
 // ---- 悪手のやり直し（lichess の Learn from your mistakes・chess.com の Retry・ぴよ将棋の「あの局面に再挑戦」と同じ考え。
 // 2026-12 satou が選択。docs/PLAY_DEEP.md「悪手のやり直し」）。終局まで指した自分の対局の悪手を、直前の局面・同じタイルで置き直し、
 // AIが採点してからおすすめを見せる。答えを先に見せないのがねらい。局面は web/play_local.js の RetryGame（このブラウザに残さない）
@@ -2780,6 +2826,10 @@ function onResultClick(e) {
   if (e.target.id === "btnKofiHide") { kofiClosed = recordId(G.record); $("endKofi").innerHTML = ""; }
   if (e.target.id === "btnReplayThis") replayOpen(G.record, 0).then(toBoard);
   if (e.target.classList.contains("rtStart")) retryStart(G.record, reviewRetryItems());
+  if (e.target.classList.contains("cardGo")) {
+    if (endDlg.open) endDlg.close();
+    replayOpen(G.record, 0).then(() => { if (G && G.replay) { cardRun(); $("rpCardBox").scrollIntoView({block: "nearest", behavior: "smooth"}); } });
+  }
   if (e.target.classList.contains("rvGo")) { if (endDlg.open) endDlg.close(); replayOpen(G.record, +e.target.dataset.ply).then(toBoard); }
   if (e.target.id === "btnLinkThis") copyReplayLink(G.record, e.target);
   if (e.target.id === "btnSaveRec") {
@@ -3387,6 +3437,35 @@ $("rpBreak").onclick = async () => {
   }
   syncBreak(); refresh();
 };
+// ---------- 成績表（再生中。web/play_local.js の cardStep）: 自分の手を全部採点して成績表を出す ----------
+let cdFor = null, cdHtml = "", cdRun = null;
+function syncCard() {
+  const on = !!(window.LOCAL_API && G && G.replay && !isAva());
+  if (cdFor !== replayRec) { cdFor = replayRec; cdHtml = ""; cdRun = null; }
+  $("rpCard").hidden = !on || !!cdHtml || !!cdRun;
+  $("rpCardBox").hidden = !on || !(cdHtml || cdRun);
+  if (on && cdHtml) $("rpCardBox").innerHTML = cdHtml;
+  else if (on && cdRun && !$("rpCardBox").textContent) $("rpCardBox").textContent = "…";
+}
+async function cardRun() {
+  if (cdRun || !G || !G.replay) return;
+  const run = cdRun = {}, rec = replayRec;
+  syncCard();
+  try {
+    for (;;) {
+      const st = await api("/api/replay_card");
+      if (cdRun !== run || replayRec !== rec || !G || !G.replay || !st) return;
+      if (st.unavailable) { cdRun = null; break; }
+      if (st.card) { cdHtml = cardHtml(st.card) || "<div class=\"card\">採点できた手がありませんでした。</div>"; cdRun = null; break; }
+      $("rpCardBox").textContent = `${sideName(G.human_seat)}の手をAIが採点しています… ${st.done}/${st.total}手`;
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("card", err.message);
+    if (cdRun === run) cdRun = null;
+  }
+  syncCard(); refresh();
+}
+$("rpCard").onclick = cardRun;
 // 採点は今の手を先に、空いたら2手先まで前もって調べる（進めたときにすぐおすすめが出る。前は進めるたびに数秒待ち、
 // 一度最後まで進めて戻らないと出ないように見えた。2026-12-11 satou）。rpJob: 調べている手数
 let rpJob = null;
