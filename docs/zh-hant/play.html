@@ -529,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"acc896d5"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"e0dcdec2"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2565,7 +2565,7 @@ const CARD_AREAS = {
   C: {tip: "learn/ai_tips/city.html", say: "城市要自己開新的並養大", quiz: "s29t30"},
   R: {tip: "learn/ai_tips/road.html", say: "道路只佔「很快結束的路」", quiz: "s0t48"},
   M: {tip: "learn/ai_tips/monastery.html", say: "修道院要自己填滿周圍，拿下 9 分", quiz: "s0t58"},
-  F: {tip: "learn/ai_tips/farm.html", say: "農夫少而精，放在已完成城市多的草原", quiz: "eg_1001_g26_p68"},
+  F: {tip: "learn/ai_tips/farm.html", say: "農夫少而精，放在已完成城市多的草原", quiz: "s130t58"},
   extra: {name: "米寶放得太多", tip: "learn/ai_tips/keep.html", say: "開局別一口氣用光", quiz: "s9t30"},
   last: {name: "最後的米寶沒用完", tip: "learn/ai_tips/last.html", say: "最後 6 個回合，把手上的米寶用完", quiz: "hg_0165c01d_p70"},
   place: {name: "板塊的位置", tip: "learn/strategy/holes.html", say: "缺口的難易度", quiz: "s93t44"},

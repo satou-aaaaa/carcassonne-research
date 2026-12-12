@@ -529,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個사람の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"bebdf1e6"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"45b4de3d"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2565,7 +2565,7 @@ const CARD_AREAS = {
   C: {tip: "learn/ai_tips/city.html", say: "도시는 직접 새로 시작해 키우기", quiz: "s29t30"},
   R: {tip: "learn/ai_tips/road.html", say: "길에 올리는 것은 “곧 끝나는 길”뿐", quiz: "s0t48"},
   M: {tip: "learn/ai_tips/monastery.html", say: "수도원은 주변을 직접 채워 9점을 노리기", quiz: "s0t58"},
-  F: {tip: "learn/ai_tips/farm.html", say: "농부는 수를 줄이고, 완성된 도시가 많은 들판으로", quiz: "eg_1001_g26_p68"},
+  F: {tip: "learn/ai_tips/farm.html", say: "농부는 수를 줄이고, 완성된 도시가 많은 들판으로", quiz: "s130t58"},
   extra: {name: "미플을 너무 많이 놓음", tip: "learn/ai_tips/keep.html", say: "초반에 한꺼번에 다 쓰지 않기", quiz: "s9t30"},
   last: {name: "마지막 미플을 남김", tip: "learn/ai_tips/last.html", say: "마지막 6차례에는 손에 있는 미플을 다 쓰기", quiz: "hg_0165c01d_p70"},
   place: {name: "타일 놓는 자리", tip: "learn/strategy/holes.html", say: "구멍이 메워지기 쉬운 정도", quiz: "s93t44"},

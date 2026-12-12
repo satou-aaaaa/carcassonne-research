@@ -529,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個इंसानの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"a679cb47"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"5596189d"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2565,7 +2565,7 @@ const CARD_AREAS = {
   C: {tip: "learn/ai_tips/city.html", say: "अपने नए शहर शुरू करें और उन्हें बढ़ाएँ", quiz: "s29t30"},
   R: {tip: "learn/ai_tips/road.html", say: "सिर्फ़ जल्दी खत्म होने वाली सड़कें लें", quiz: "s0t48"},
   M: {tip: "learn/ai_tips/monastery.html", say: "अपने मठ के चारों ओर खुद भरें और 9 अंक का लक्ष्य रखें", quiz: "s0t58"},
-  F: {tip: "learn/ai_tips/farm.html", say: "कम किसान, उन मैदानों में जहाँ कई पूरे शहर हों", quiz: "eg_1001_g26_p68"},
+  F: {tip: "learn/ai_tips/farm.html", say: "कम किसान, उन मैदानों में जहाँ कई पूरे शहर हों", quiz: "s130t58"},
   extra: {name: "बहुत ज़्यादा मीपल रखे", tip: "learn/ai_tips/keep.html", say: "शुरू में ही सब खर्च न करें", quiz: "s9t30"},
   last: {name: "आख़िरी मीपल बिना इस्तेमाल रह गए", tip: "learn/ai_tips/last.html", say: "अपनी आखिरी छह बारियों में मीपल इस्तेमाल कर लें", quiz: "hg_0165c01d_p70"},
   place: {name: "टाइल रखने की जगह", tip: "learn/strategy/holes.html", say: "छेद कितनी आसानी से भरते हैं", quiz: "s93t44"},
