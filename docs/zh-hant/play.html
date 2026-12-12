@@ -529,7 +529,7 @@
 // 名前・メールは聞かず、盤の外の個玩家の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"22255124"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"acc896d5"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -2579,7 +2579,7 @@ function cardHtml(c) {
   const w = c.areas[0] && c.areas[0].loss >= CARD_WEAK ? c.areas[0] : null, a = w && CARD_AREAS[w.key];
   const tip = w ? `<div class="cdTip">最大的弱點是「${name(w.key)}」（約損失${Math.round(w.loss)}分）。<br><a href="${a.tip}">📖 ${a.say}</a><br><a href="learn/quiz.html#q=${a.quiz}">🧩 用測驗練習</a></div>` :
     `<div class="cdTip">沒有發現大的弱點。</div>`;
-  return `<div class="card"><b>成績單</b><div class="cdTop"><span class="cdPct">${pct}%</span>幾乎與最佳手相同（${c.good}/${c.n}手）・每手平均損失約${(c.loss / c.n).toFixed(1)}分</div>` +
+  return `<div class="card"><b>成績單</b><div class="cdTop"><span class="cdPct">${pct}%</span>幾乎與最佳手相同（${c.good}/${c.n}手）·每手平均損失約${(c.loss / c.n).toFixed(1)}分</div>` +
     `<div class="sub">各階段的損失（分）</div><ul>${c.phases.map((p, i) => p.n ? bar(CARD_PHASES[i], p.loss) : "").join("")}</ul>` +
     (c.areas.length ? `<div class="sub">在哪裡損失了分數（分）</div><ul>${c.areas.map(x => bar(name(x.key), x.loss)).join("")}</ul>` : "") +
     tip + `<small>城市、道路、修道院、草地是指AI會在那裡放米寶的手。數字是AI的估計，每局都會有波動，請比較幾局。</small></div>`;
