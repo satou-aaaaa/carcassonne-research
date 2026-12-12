@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import i18n  # noqa: E402
+import i18n
 
 LOOK = ROOT / "web" / "look"
 
