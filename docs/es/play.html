@@ -5,17 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jugar contra la IA | Introducción a Carcassonne</title>
 <meta name="description" content="Juega a Carcassonne a dos (juego básico) contra una IA fuerte en tu navegador. Gratis y sin registro. En el modo principiante la IA califica cada jugada y, tras la partida, puedes repasar tus jugadas más costosas.">
-<script>try { const t = localStorage.getItem("cc_theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* 保存できないブラウザ */ }</script>
 <style>
   .local-only { display:none; }
   :root { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --p0:#d64541; --p1:#2f6fd6; --accent:#2e7d32; --coach:#8e44ad; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   }
-  /* Diseño del tablero（「Apariencia」の窓 #lookDlg で選び cc_theme に覚える。何もなければ端末の明るさに合わせる）。
+  /* Diseño del tablero（「Apariencia」の窓 #lookDlg で選び cc_theme に覚える）。<html data-look> にデザイン、data-theme に明暗を入れるのは
+     <head> の look_head（scripts/i18n.py）で、何も選んでいなければ端末の明るさで木のテーブル（wood）かCafé nocturno（cafe）。
+     デザインごとの色は web/look/look.css（サイトの全ページと共通）、対戦ページだけの飾りはこの下の [data-look] の決まり。
      Mesa de madera・Mesa de piedraは盤の下地だけ模様（boardFill）、Tu imagen（photo）は盤の下地に選んだ画像（paintBoardBg）で、札や窓はClaro色のまま。プレイヤーのRojo・AzulはPuestoの名前（Primero (rojo)）と結びつくので変えない */
-  :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone], :root[data-theme=photo] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
+  :root[data-theme=light] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
+  /* デザインごとの飾り（色は web/look/look.css）。欄は紙・帯に影・ボタンは丸く。タイルの絵は変えない */
+  :root[data-look=wood] body { background:#efe6d6 url(look/linen.webp) 0 0 / 512px; }
+  :root[data-look=wood] aside { background:transparent; border-inline-start:0; box-shadow:-6px 0 18px rgba(60,35,10,.22); }
+  :root[data-look=wood] #turnBar { background:linear-gradient(#fffaf0, #f3e9d6); box-shadow:0 3px 10px rgba(60,35,10,.25); border-bottom-color:transparent; }
+  :root[data-look=cafe] aside { background:#241d18; }
+  :root[data-look=cafe] #turnBar { background:linear-gradient(#3a2e25, #2a221c); }
+  :root[data-look=cafe] button.primary { background:linear-gradient(#e0b54a, #b8892a); color:#2a1d10; border-color:#b8892a; }
+  :root[data-look=map] body { background:#e9dcbc url(look/parch.webp) 0 0 / 512px; }
+  :root[data-look=map] aside { background:transparent; border-inline-start:3px double #8a6a3c; }
+  :root[data-look=map] #turnBar { background:transparent; border-bottom:3px double #8a6a3c; }
+  :root[data-look=map] button { border-radius:3px; }
+  :root[data-look=map] button.primary { color:#f3e8cc; }
+  :root[data-look=light] aside { border-inline-start:0; box-shadow:-4px 0 16px rgba(0,0,0,.08); }
+  :root:is([data-look=wood], [data-look=cafe]) button { border-radius:999px; }
+  :root[data-look=wood] button.primary { background:linear-gradient(#3b8a42, #2a6630); box-shadow:0 2px 0 #1d4a22; }
+  :root:is([data-look=wood], [data-look=cafe], [data-look=map]) :is(h1, h2, h3, h4) { font-family:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
   /* Ordenar paneles（「Apariencia」→「Ordenar」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
@@ -529,7 +546,7 @@
 // 名前・メールは聞かず、盤の外の個Humanoの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"ca7f88dd"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b4c517ed"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -650,7 +667,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--li
 @media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
 html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </style>
-</head>
+<script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('cc_theme')||''}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var v=t||(m&&m.matches?'cafe':'wood');r.setAttribute('data-look',v);r.setAttribute('data-theme',v==='cafe'||v==='dark'?'dark':'light')}ap();if(m&&m.addEventListener)m.addEventListener('change',function(){if(!t){ap();if(window.onLookChange)window.onLookChange()}});window.ccLook=function(n){t=n||'';ap()}})();</script><link rel="stylesheet" href="../look/look.css?v=b1b654961a"></head>
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・PistaとDeshacer（Board Game Arena の上の帯と同じ役割） -->
@@ -904,10 +921,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note">El color de la IA cambia para no coincidir con el tuyo.</p>
     <h4>Diseño del tablero</h4>
     <div id="themeList" class="themeList" role="radiogroup" aria-label="Diseño del tablero">
-      <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Predeterminado (según el dispositivo)</span></label>
-      <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f4f1ea"></i><span>Claro</span></label>
+      <label><input type="radio" name="theme" value=""><i class="sw sw-auto"></i><span>Predeterminado (según el dispositivo)</span></label>
+      <label><input type="radio" name="theme" value="wood"><i class="sw sw-wood"></i><span>Mesa de madera</span></label>
+      <label><input type="radio" name="theme" value="cafe"><i class="sw sw-cafe"></i><span>Café nocturno</span></label>
+      <label><input type="radio" name="theme" value="map"><i class="sw sw-map"></i><span>Mapa antiguo</span></label>
+      <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f6f3ec"></i><span>Claro</span></label>
       <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Noche</span></label>
-      <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Mesa de madera</span></label>
       <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Mesa de piedra</span></label>
       <label><input type="radio" name="theme" value="photo"><i class="sw" id="bgSw" style="background:repeating-conic-gradient(#d8d2c4 0 25%,#f4f1ea 0 50%) 0 0/14px 14px"></i><span>Tu imagen</span></label>
     </div>
@@ -1127,6 +1146,7 @@ function draw() {
   syncBadPop();
   if (!G) return;
   const s = view.s;
+  tileShadows(s);
   const drops = new Map(anims.filter(a => a.type === "drop").map(a => [keyOf(a.x, a.y), a]));
   for (const b of G.board) {
     const d = drops.get(keyOf(b.x, b.y));
@@ -2959,7 +2979,8 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { 
 // ---------- Apariencia（自分のアイコン・駒の色・Diseño del tablero。どれもこのブラウザの中にだけ保存し、外には送らない） ----------
 const MYICON_KEY = "cc_my_icon", MYCOL_KEY = "cc_my_color", THEME_KEY = "cc_theme", BGIMG_KEY = "cc_board_img";
 const MY_COLS = {red: "#d64541", blue: "#2f6fd6", yellow: "#e6b000", black: "#333333"};
-const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
+const THEMES = ["", "wood", "cafe", "map", "light", "dark", "stone", "photo"];
+window.onLookChange = () => { boardPat = null; requestDraw(); };  // 端末の明暗が変わった（おまかせのとき）
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、HumanoがAIと指している対局だけ（AI同士の対局・Revivirは「Primero (rojo)」などの名前と合うようColor del puestoのまま）
@@ -3012,7 +3033,7 @@ function loadBg() {
   if (bgSrc) { const im = new Image(); im.onload = requestDraw; im.src = bgSrc; bgImg = im; }
 }
 function paintBoardBg(W, H) {
-  if (document.documentElement.dataset.theme === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
+  if (lookName() === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
     // 盤全体を覆うように（はみ出した分は切る）。タイルや置ける場所の印が見えるよう少しだけ白を重ねる
     const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, k = Math.max(W / iw, H / ih);
     ctx.drawImage(bgImg, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
@@ -3020,14 +3041,55 @@ function paintBoardBg(W, H) {
     return;
   }
   ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
+  const L = LOOK_LIGHT[lookName()];
+  if (L) {  // 上から当たる光と、まわりの暗がり（机の上に置いてある感じ）。毎回描くのはグラデーション1枚だけ
+    const g = ctx.createRadialGradient(W * .5, H * .35, 0, W * .5, H * .45, Math.max(W, H) * .75);
+    g.addColorStop(0, L[0]); g.addColorStop(.55, "rgba(0,0,0,0)"); g.addColorStop(1, L[1]);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+}
+// デザイン（look.css の data-look）。写真の模様は web/look/*.webp（scripts/make_look_textures.py）を読み終えたら使う。
+// 読み込み中や読めないときは色だけで塗る（盤はすぐ出す）
+const LOOK_IMG = { wood: "oak", cafe: "walnut", map: "parch", light: "linen" };
+const LOOK_LIGHT = { wood: ["rgba(255,240,210,.16)", "rgba(60,30,10,.28)"], cafe: ["rgba(255,200,120,.20)", "rgba(0,0,0,.55)"], map: ["rgba(255,255,255,0)", "rgba(110,70,20,.38)"] };
+const lookName = () => document.documentElement.dataset.look || "";
+const lookImgs = {};
+function lookImage(n) {
+  if (!lookImgs[n]) {
+    const im = new Image(), css = document.querySelector('link[href*="look/look.css"]');
+    im.onload = () => { boardPat = null; requestDraw(); };
+    im.src = new URL(n + ".webp", css ? css.href : location.href).href;
+    lookImgs[n] = im;
+  }
+  const im = lookImgs[n];
+  return im.complete && im.naturalWidth ? im : null;
 }
 function boardFill() {
-  const t = document.documentElement.dataset.theme || "";
-  if (t !== "wood" && t !== "stone") return getComputedStyle(document.body).backgroundColor;
+  const t = lookName();
+  if (LOOK_IMG[t]) {
+    const im = lookImage(LOOK_IMG[t]);
+    if (!im) return getComputedStyle(document.body).backgroundColor;
+    if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(im, "repeat")];
+    return boardPat[1];
+  }
+  if (t !== "stone") return getComputedStyle(document.body).backgroundColor;
   if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(boardTexture(t), "repeat")];
   return boardPat[1];
 }
-// Mesa de madera（横向きの板と木目）・Mesa de piedra（ずらして並べた石板）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
+// タイルの影（置いてある感じ）。ぼかした四角を1回だけ描いておき、タイルごとに貼る（shadowBlur を毎回使うと重い）
+let tileShadowCv = null;
+function tileShadows(s) {
+  if (!LOOK_IMG[lookName()] || !G) return;
+  const R = 64, P = 20;
+  if (!tileShadowCv) {
+    const c = document.createElement("canvas"); c.width = c.height = R + 2 * P;
+    const g = c.getContext("2d"); g.shadowColor = "rgba(30,15,0,.5)"; g.shadowBlur = 9; g.shadowOffsetX = 1000;
+    g.fillStyle = "#000"; g.fillRect(P - 1000, P, R, R); tileShadowCv = c;
+  }
+  const k = s / R, d = P * k;
+  for (const b of G.board) ctx.drawImage(tileShadowCv, cellLeft(b.x) - d + s * .03, cellTop(b.y) - d + s * .06, s + 2 * d, s + 2 * d);
+}
+// Mesa de piedra（ずらして並べた石板。木のテーブルは web/look/oak.webp）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
 function boardTexture(t) {
   const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
   const g = c.getContext("2d");
@@ -3058,14 +3120,15 @@ function boardTexture(t) {
 }
 function setTheme(t) {
   if (!THEMES.includes(t)) t = "";
-  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
-  store.set(THEME_KEY, t); boardPat = null; requestDraw();
+  store.set(THEME_KEY, t);
+  if (window.ccLook) window.ccLook(t);  // <html data-look・data-theme>（look_head）
+  boardPat = null; requestDraw();
 }
 function syncLook() {
   const mine = myIcon(), prev = $("myIconPrev");
   if (mine) prev.src = mine; else if (ICONS.human) prev.src = ICONS.human; else prev.removeAttribute("src");
   $("myIconDel").hidden = !mine;
-  const t = document.documentElement.dataset.theme || "", c = store.get(MYCOL_KEY) || "";
+  const t = store.get(THEME_KEY) || "", c = store.get(MYCOL_KEY) || "";
   for (const r of document.querySelectorAll('#themeList input')) r.checked = r.value === t;
   for (const r of document.querySelectorAll('#colorList input')) r.checked = r.value === (MY_COLS[c] ? c : "");
   $("bgDel").hidden = !bgSrc;
@@ -3101,7 +3164,7 @@ $("bgFile").onchange = async e => {
 };
 $("bgDel").onclick = () => {
   try { localStorage.removeItem(BGIMG_KEY); } catch (e) { /* 何もしない */ }
-  loadBg(); if (document.documentElement.dataset.theme === "photo") setTheme(""); syncLook();
+  loadBg(); if (lookName() === "photo") setTheme(""); syncLook();
 };
 loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };

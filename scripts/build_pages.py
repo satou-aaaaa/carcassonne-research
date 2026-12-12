@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -30,10 +31,20 @@ BUILDERS = [
 ]
 
 
+def write_look() -> None:
+    """「見た目」のデザイン（web/look/ の look.css と木目・紙の画像）を docs/look/ へ写す。どのページも
+    scripts/i18n.py の look_head で読む。"""
+    out = ROOT / "docs" / "look"
+    out.mkdir(exist_ok=True)
+    for src in sorted((ROOT / "web" / "look").iterdir()):
+        shutil.copyfile(src, out / src.name)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="作り直して git の差分がなければ成功")
     args = ap.parse_args()
+    write_look()
     for b in BUILDERS:
         subprocess.run([sys.executable, str(ROOT / "scripts" / b)], check=True, cwd=ROOT)
     if args.check:
