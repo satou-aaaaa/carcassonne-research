@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* Konec igreの窓のSreča pri vlečenju（syncLuck）: 一言と、折りたたんだRazčlenitev igre */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   /* Spričevalo（cardHtml）: Pregled欄と再生欄の #rpCardBox で同じVidez */
   .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
   .card .cdTop { margin-top:2px; }
@@ -529,7 +538,7 @@
 // 名前・メールは聞かず、盤の外の個Človekの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"001e3e76"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"0fa19624"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -697,7 +706,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpCard" hidden title="UI oceni vse tvoje poteze in pokaže, kako pogosto si zadel najboljšo potezo, izgubo po fazah igre in slabosti s povezavami za vajo (na telefonu 1–3 minute)">Naredi spričevalo</button>
     <div id="rpCardBox" hidden aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="UI oceni vsako potezo in pokaže, koliko so prednost prvega igralca, napake obeh strani in sreča pri vlečenju spremenili razliko v točkah (na telefonu 1–2 minuti)">Zakaj se je tako končalo?</button>
+    <button type="button" id="rpBreak" hidden title="UI oceni vsako potezo in pokaže, koliko so prednost prvega igralca, napake obeh strani in sreča pri vlečenju spremenili razliko v točkah (na telefonu približno minuto)">Zakaj se je tako končalo?</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="Sami odigrajte enak vrstni red ploščic kot v tej igri (sedež izberete sami)"><span aria-hidden="true">🔁</span> Igraj s tem kupom</button>
     <div class="row"><button type="button" id="rpLink" title="Kopiraj povezavo, s katero lahko kdor koli predvaja to partijo">Kopiraj povezavo za ogled</button><button type="button" id="rpClose">Ustavi predvajanje</button></div>
@@ -847,6 +856,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- Sreča pri vlečenju（syncLuck）。スマホではPotezeをPošljiボタンの下（Pošljiボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -950,7 +961,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=f47fdddc7d"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=2b66c2d003"></script>
+<script src="play_local.js?v=5103b66606"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2122,6 +2133,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>Delite svoj rezultat</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局のHuda napaka（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3399,25 +3411,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- Razčlenitev igre（web/play_local.js の breakdownStep）: Prvi igralec in prva ploščica・それぞれのミス・Sreča pri vlečenjuに点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（Potezeごと。Konec igreの窓のSreča pri vlečenjuと再生の「Razčlenitev igre」で共用。同じPotezeをPregledとき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+はČlovekに有利。緑・Rdeči）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// Sreča pri vlečenjuの一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "Sreča pri vlečenju je bila približno izenačena.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `Sreča pri vlečenju je bila naklonjena: ${who}, za približno ${pts} točk.`;
+}
+// 採点の進み具合（再生の「Zakaj se je tako končalo?」と同じ文）
+function bdProg(st) { return `UI ocenjuje vse poteze … ${st.done}/${st.total} potez`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // Sreča pri vlečenjuは引いたČlovekごとに分ける（前の版の結果はSkupajだけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>Sreča pri vlečenju</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>Sreča pri vlečenju (vlekel/-la: ${me})</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>Sreča pri vlečenju (vlekel/-la: ${op})</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>Razčlenitev igre</b> (vpliv na razliko; + v korist: ${me})` +
     `<table><tr><td>Prvi igralec in prva ploščica</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>Napake: ${me}</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>Napake: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>Sreča pri vlečenju</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>Napake: ${op}</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>Izid (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "V tej igri je sreča pri vlečenju zelo vplivala." : "V tej igri je kakovost potez vplivala bolj kot sreča pri vlečenju.") +
-    "<p>Napake so vsota ocenjene razlike vsake poteze od najboljše poteze. Ocena je razlika v točkah, ki jo Koedo-kun izračuna dve potezi naprej; ne uporablja naključja, zato vsaka naprava vsakič da enake številke. Računa se drugače kot ocena UI po potezah, zato se izgube tam morda ne ujemajo.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "V tej igri je sreča pri vlečenju zelo vplivala." : "V tej igri je kakovost potez vplivala bolj kot sreča pri vlečenju.") +
+    "<p>" + "Sreča pri vlečenju je vsota tega, koliko je vsako vlečenje premaknilo oceno, v primerjavi s povprečjem vseh vlečenj, ki so bila še mogoča." +
+    "Napake so vsota ocenjene razlike vsake poteze od najboljše poteze. Ocena je razlika v točkah, ki jo Koedo-kun izračuna dve potezi naprej; ne uporablja naključja, zato vsaka naprava vsakič da enake številke. Računa se drugače kot ocena UI po potezah, zato se izgube tam morda ne ujemajo." + "</p>";
+}
+// Konec igreの窓のSreča pri vlečenju（AlphaMeeple Zero などのKonec igreの解析にある「タイルの運」を、Razčlenitev igreと同じ計算で自動で出す。2026-12-12 satou）。
+// Konec igreしたら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じPotezeをPregledと続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>Sreča pri vlečenju</b><div class="lk">${luckLine(got)}</div><details><summary>Pokaži razčlenitev igre</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>Sreča pri vlečenju</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3428,8 +3489,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `UI ocenjuje vse poteze … ${st.done}/${st.total} potez`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);

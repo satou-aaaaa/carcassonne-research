@@ -232,7 +232,16 @@
   #rpBreakBox td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
   #rpBreakBox tr.sum td { border-top:2px solid var(--line, #ccc); }
   #rpBreakBox .up { color:#2e7d32; } #rpBreakBox .dn { color:#c62828; }
-  #rpBreakBox p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  #rpBreakBox p, #endLuck p { margin:4px 0 0; color:var(--muted); font-size:12px; }
+  /* 종국の窓の뽑기 운（syncLuck）: 一言と、折りたたんだ승패의 내역 */
+  #endLuck { font-size:13px; line-height:1.5; padding:8px 10px; border:1px solid var(--line, #ddd); border-radius:8px; }
+  #endLuck .lk { margin-top:2px; }
+  #endLuck details { margin-top:4px; }
+  #endLuck table { border-collapse:collapse; width:100%; margin:4px 0; }
+  #endLuck td { padding:2px 4px; border-top:1px solid var(--line, #eee); }
+  #endLuck td.v { text-align:end; font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:600; }
+  #endLuck tr.sum td { border-top:2px solid var(--line, #ccc); }
+  #endLuck .up { color:#2e7d32; } #endLuck .dn { color:#c62828; }
   /* 성적표（cardHtml）: 되돌아보기欄と再生欄の #rpCardBox で同じ모양 */
   .card { margin-top:8px; padding:6px 8px; border:1px solid var(--line, #ddd); border-radius:6px; font-size:13px; line-height:1.5; }
   .card .cdTop { margin-top:2px; }
@@ -529,7 +538,7 @@
 // 名前・メールは聞かず、盤の外の個사람の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"45b4de3d"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"d9d020e2"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -697,7 +706,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div id="rpNote" aria-live="polite"></div>
     <button type="button" id="rpCard" hidden title="AI가 내 모든 수를 채점해 최선수와 같은 수의 비율, 국면별 손해, 약점과 연습 링크를 보여 줍니다(스마트폰에서 1~3분)">성적표 만들기</button>
     <div id="rpCardBox" hidden aria-live="polite"></div>
-    <button type="button" id="rpBreak" hidden title="AI가 모든 수를 채점해, 선 플레이어의 유리함·각자의 실수·타일 뽑기 운이 점수 차를 얼마나 움직였는지 보여 줍니다(스마트폰에서는 1~2분 걸립니다)">승패의 내역 보기</button>
+    <button type="button" id="rpBreak" hidden title="AI가 모든 수를 채점해, 선 플레이어의 유리함·각자의 실수·타일 뽑기 운이 점수 차를 얼마나 움직였는지 보여 줍니다(스마트폰에서는 약 1분 걸립니다)">승패의 내역 보기</button>
     <div id="rpBreakBox" hidden aria-live="polite"></div>
     <button type="button" id="rpDeck" hidden title="이 기보와 같은 타일 순서로 직접 두어 보기(자리는 고를 수 있음)"><span aria-hidden="true">🔁</span> 이 타일 더미로 대국</button>
     <div class="row"><button type="button" id="rpLink" title="이 기보를 누구나 재생할 수 있는 링크 복사">재생 링크 복사</button><button type="button" id="rpClose">재생 끝내기</button></div>
@@ -847,6 +856,8 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   </div>
   <div class="ecol">
     <div id="recPop" hidden></div>
+    <!-- 뽑기 운（syncLuck）。スマホでは기보を보내기ボタンの下（보내기ボタンを画面の中に残す） -->
+    <div id="endLuck" hidden aria-live="polite"></div>
     <div id="endKofi"></div>
   </div>
 </dialog>
@@ -950,7 +961,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=026bf6e4ba"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=a8d16cb713"></script>
+<script src="play_local.js?v=3d0bfeeedc"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2122,6 +2133,7 @@ function syncEnd() {
   $("endShare").innerHTML = res ? "" : `<b>결과 공유하기</b><div class="row">${bragButtons("end")}</div>`;
   $("endKofi").innerHTML = kofiHtml() + feedbackHtml();
   $("pairSum").textContent = pairText();
+  syncLuck();
   // この対局の악수（初心者モードの採点）。押すとその手を置いた盤から再生する
   const bads = (G.review || []).filter(r => isBlunder(r.loss));
   $("endBad").hidden = !bads.length;
@@ -3399,25 +3411,74 @@ function replayNote(r) {
 // 今の手の採点を頼む（Sharakussonneで数秒、動かせない端末では最強設定で1〜数秒。手数を動かしたら古い結果は捨てる）
 // ---------- 승패의 내역（web/play_local.js の breakdownStep）: 선 플레이어와 첫 타일・それぞれのミス・뽑기 운に点差を分ける ----------
 let bdFor = null, bdHtml = "", bdRun = null;
+// 内訳の結果（기보ごと。종국の窓の뽑기 운と再生の「승패의 내역」で共用。同じ기보を복기とき調べ直さない）
+const bdDone = new Map();
 function syncBreak() {
   const on = !!(window.LOCAL_API && G && G.replay && G.replay.complete);
   if (bdFor !== replayRec) { bdFor = replayRec; bdHtml = ""; bdRun = null; }
+  const got = on && replayRec && bdDone.get(recordId(replayRec));
+  if (got && !bdHtml && !bdRun) bdHtml = breakHtml(got);
   $("rpBreak").hidden = !on || !!bdHtml || !!bdRun;
   $("rpBreakBox").hidden = !on || !(bdHtml || bdRun);
   if (on && bdHtml) $("rpBreakBox").innerHTML = bdHtml;
 }
+// 点差への影響の数（+は사람に有利。緑・빨강）
+function bdNum(v) { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; }
+// 뽑기 운の一言: どちらに何点有利だったか（2点未満は五分）
+function luckLine(r) {
+  if (Math.abs(r.luck) < 2) return "뽑기 운은 거의 비슷했습니다.";
+  const who = sideName(r.luck > 0 ? G.human_seat : 1 - G.human_seat), pts = Math.round(Math.abs(r.luck));
+  return `뽑기 운은 ${who} 쪽에 약 ${pts}점 유리했습니다.`;
+}
+// 採点の進み具合（再生の「승패의 내역 보기」と同じ文）
+function bdProg(st) { return `AI가 모든 수를 채점하고 있습니다… ${st.done}/${st.total}수`; }
 function breakHtml(r) {
-  const h = G.human_seat, me = sideName(h), op = sideName(1 - h);
-  const f = v => { const x = Math.round(v * 10) / 10; return `<span class="${x > 0 ? "up" : x < 0 ? "dn" : ""}">${x > 0 ? "+" : x < 0 ? "−" : "±"}${Math.abs(x).toFixed(1)}</span>`; };
+  const h = G.human_seat, me = sideName(h), op = sideName(1 - h), f = bdNum;
   const skill = r.lossOp - r.lossMe;
+  // 뽑기 운は引いた사람ごとに分ける（前の版の結果は합계だけ）
+  const luckRows = r.luckMe === undefined ? `<tr><td>뽑기 운</td><td class="v">${f(r.luck)}</td></tr>` :
+    `<tr><td>뽑기 운 (${me}의 뽑기)</td><td class="v">${f(r.luckMe)}</td></tr>` +
+    `<tr><td>뽑기 운 (${op}의 뽑기)</td><td class="v">${f(r.luckOp)}</td></tr>`;
   return `<b>승패의 내역</b>(점수 차에 미친 영향. +는 ${me}에게 유리)` +
     `<table><tr><td>선 플레이어와 첫 타일</td><td class="v">${f(r.start)}</td></tr>` +
     `<tr><td>${me}의 실수</td><td class="v">${f(-r.lossMe)}</td></tr>` +
-    `<tr><td>${op}의 실수</td><td class="v">${f(r.lossOp)}</td></tr>` +
-    `<tr><td>뽑기 운</td><td class="v">${f(r.luck)}</td></tr>` +
+    `<tr><td>${op}의 실수</td><td class="v">${f(r.lossOp)}</td></tr>` + luckRows +
     `<tr class="sum"><td>결과(${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})</td><td class="v">${f(r.fin)}</td></tr></table>` +
-    (Math.abs(r.luck) > Math.abs(skill) ? "이 대국은 뽑기 운의 영향이 크게 나왔습니다." : "이 대국은 뽑기 운보다 수의 좋고 나쁨의 차이가 크게 나왔습니다.") +
-    "<p>실수는 각 수와 가장 좋은 수의 예상 차이를 더한 것입니다. 예상은 코에도 군이 두 수 앞까지 읽은 점수 차이며, 무작위를 쓰지 않으므로 어느 기기에서 몇 번을 조사해도 같은 숫자가 나옵니다. 한 수씩의 AI 평가와는 읽는 방법이 달라서 손해 숫자가 맞지 않을 수 있습니다.</p>";
+    luckLine(r) + (Math.abs(r.luck) > Math.abs(skill) ? "이 대국은 뽑기 운의 영향이 크게 나왔습니다." : "이 대국은 뽑기 운보다 수의 좋고 나쁨의 차이가 크게 나왔습니다.") +
+    "<p>" + "뽑기 운은 각 뽑기가 평가를 얼마나 움직였는지를, 아직 가능했던 모든 뽑기의 평균과 비교해 더한 값입니다." +
+    "실수는 각 수와 가장 좋은 수의 예상 차이를 더한 것입니다. 예상은 코에도 군이 두 수 앞까지 읽은 점수 차이며, 무작위를 쓰지 않으므로 어느 기기에서 몇 번을 조사해도 같은 숫자가 나옵니다. 한 수씩의 AI 평가와는 읽는 방법이 달라서 손해 숫자가 맞지 않을 수 있습니다." + "</p>";
+}
+// 종국の窓の뽑기 운（AlphaMeeple Zero などの종국の解析にある「タイルの運」を、승패의 내역と同じ計算で自動で出す。2026-12-12 satou）。
+// 종국したら裏で全部の手を採点し（スマホで約1分）、窓の #endLuck に一言と内訳の表を出す。投了・途中の対局は出さない。
+// 別の対局を始めた・再生を開いたら止める（採点の途中は play_local.js に残り、同じ기보を복기と続きから使う）
+let luckRun = null;
+function syncLuck() {
+  const box = $("endLuck"), rec = G && G.over && !G.replay && !G.edit && !isResigned(G) && G.record;
+  if (!window.LOCAL_API || !rec) { box.hidden = true; return; }
+  const id = recordId(rec), got = bdDone.get(id);
+  box.hidden = false;
+  if (got) { box.innerHTML = `<b>뽑기 운</b><div class="lk">${luckLine(got)}</div><details><summary>승패의 내역 보기</summary>${breakHtml(got)}</details>`; return; }
+  if (!luckRun || luckRun.id !== id) startLuck(rec, id);
+}
+async function startLuck(rec, id) {
+  const run = luckRun = { id };
+  const box = $("endLuck"), still = () => luckRun === run && G && G.over && !G.replay && G.record && recordId(G.record) === id;
+  box.innerHTML = `<b>뽑기 운</b><div class="lk"></div>`;
+  box.querySelector(".lk").textContent = bdProg({done: 0, total: rec.moves.length});
+  try {
+    for (;;) {
+      const st = await api("/api/record_breakdown", {record: rec});
+      if (!still()) { if (luckRun === run) luckRun = null; return; }
+      if (st.unavailable) { box.hidden = true; return; }
+      if (st.result) { bdDone.set(id, st.result); break; }
+      box.querySelector(".lk").textContent = bdProg(st);
+    }
+  } catch (err) {
+    if (window.bugNote) window.bugNote("luck", err.message);
+    box.hidden = true; return;
+  }
+  luckRun = null;
+  syncLuck();
 }
 $("rpBreak").onclick = async () => {
   if (bdRun || !G || !G.replay) return;
@@ -3428,8 +3489,8 @@ $("rpBreak").onclick = async () => {
       const st = await api("/api/replay_breakdown");
       if (bdRun !== run || replayRec !== rec || !G || !G.replay) return;
       if (st.unavailable) { bdRun = null; break; }
-      if (st.result) { bdHtml = breakHtml(st.result); bdRun = null; break; }
-      $("rpBreakBox").textContent = `AI가 모든 수를 채점하고 있습니다… ${st.done}/${st.total}수`;
+      if (st.result) { bdDone.set(recordId(rec), st.result); bdHtml = breakHtml(st.result); bdRun = null; break; }
+      $("rpBreakBox").textContent = bdProg(st);
     }
   } catch (err) {
     if (window.bugNote) window.bugNote("breakdown", err.message);

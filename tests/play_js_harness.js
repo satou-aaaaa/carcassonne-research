@@ -164,6 +164,22 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify(out));
   })();
+} else if (args.cmd === "recbd") {
+  // 終局の窓のタイル運（/api/record_breakdown）: 今の対局を変えずに裏で内訳を出し、同じ棋譜の再生では採点し直さない
+  const vm = require("vm"), fs = require("fs");
+  const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout };
+  box.self = box;
+  vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+  const LOCAL_API = box.LOCAL_API;
+  (async () => {
+    const live = await LOCAL_API("/api/new", { seed: 5, human_seat: 0, level: "greedy", name: "" });
+    let st, steps = 0, done = [];
+    do { st = await LOCAL_API("/api/record_breakdown", { record: args.record }); steps++; done.push(st.done); } while (!st.result && !st.unavailable && steps < 500);
+    const after = await LOCAL_API("/api/state", {}).catch(() => null);
+    await LOCAL_API("/api/replay", { record: args.record, ply: 0 });
+    const again = await LOCAL_API("/api/replay_breakdown", {});
+    console.log(JSON.stringify({ steps, done, result: st.result, again: again.result, liveSeed: live.seed, afterSeed: after && after.seed }));
+  })();
 } else if (args.cmd === "bdfixed") {
   // 勝敗の内訳の採点がいつも同じ採点役（moveValues）か: 内訳を2回出す（2回目は先に1手ごとのAIの評価を乱数の種を変えて
   // 何手か出してから）。最後の手の採点（指した手 a・一番良い手 v）と、その手で終局した実際の点差（手番側視点）も返す
