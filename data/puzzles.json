@@ -12186,6 +12186,1020 @@
   }
  },
  {
+  "id": "s130t58",
+  "seed": 130,
+  "gap": 3.11,
+  "gap_old": 3.28,
+  "share": 0.7026,
+  "history": [
+   [
+    0,
+    1,
+    17,
+    2,
+    0
+   ],
+   [
+    0,
+    2,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    1,
+    2,
+    6,
+    0,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -1,
+    14,
+    2,
+    0
+   ],
+   [
+    0,
+    4,
+    4,
+    2,
+    null
+   ],
+   [
+    0,
+    -2,
+    15,
+    0,
+    2
+   ],
+   [
+    -1,
+    2,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    -3,
+    22,
+    1,
+    null
+   ],
+   [
+    -1,
+    0,
+    18,
+    3,
+    0
+   ],
+   [
+    0,
+    -4,
+    18,
+    2,
+    0
+   ],
+   [
+    -2,
+    0,
+    19,
+    1,
+    3
+   ],
+   [
+    1,
+    3,
+    3,
+    2,
+    null
+   ],
+   [
+    -1,
+    3,
+    3,
+    3,
+    null
+   ],
+   [
+    -1,
+    -4,
+    23,
+    3,
+    2
+   ],
+   [
+    -1,
+    -1,
+    1,
+    0,
+    1
+   ],
+   [
+    0,
+    -5,
+    13,
+    0,
+    null
+   ],
+   [
+    -2,
+    -1,
+    22,
+    1,
+    0
+   ],
+   [
+    0,
+    -6,
+    17,
+    0,
+    null
+   ],
+   [
+    2,
+    0,
+    9,
+    1,
+    0
+   ],
+   [
+    2,
+    2,
+    9,
+    2,
+    null
+   ],
+   [
+    2,
+    3,
+    1,
+    0,
+    null
+   ],
+   [
+    1,
+    -1,
+    22,
+    1,
+    null
+   ],
+   [
+    -2,
+    1,
+    20,
+    0,
+    null
+   ],
+   [
+    -1,
+    -5,
+    23,
+    1,
+    null
+   ],
+   [
+    -1,
+    1,
+    0,
+    0,
+    null
+   ],
+   [
+    -2,
+    -2,
+    0,
+    1,
+    null
+   ],
+   [
+    1,
+    -2,
+    18,
+    2,
+    null
+   ],
+   [
+    1,
+    -3,
+    14,
+    0,
+    0
+   ],
+   [
+    -3,
+    -2,
+    5,
+    2,
+    0
+   ],
+   [
+    2,
+    -2,
+    11,
+    0,
+    2
+   ],
+   [
+    -1,
+    -2,
+    0,
+    3,
+    null
+   ],
+   [
+    -1,
+    -3,
+    22,
+    1,
+    0
+   ],
+   [
+    -2,
+    2,
+    0,
+    0,
+    0
+   ],
+   [
+    -3,
+    2,
+    8,
+    3,
+    0
+   ],
+   [
+    -3,
+    1,
+    7,
+    2,
+    null
+   ],
+   [
+    2,
+    -3,
+    14,
+    0,
+    0
+   ],
+   [
+    1,
+    -6,
+    22,
+    1,
+    1
+   ],
+   [
+    -3,
+    -1,
+    9,
+    2,
+    null
+   ],
+   [
+    -2,
+    3,
+    10,
+    0,
+    null
+   ],
+   [
+    3,
+    -2,
+    17,
+    2,
+    0
+   ],
+   [
+    1,
+    -5,
+    22,
+    1,
+    null
+   ],
+   [
+    -2,
+    -3,
+    1,
+    0,
+    1
+   ],
+   [
+    -1,
+    -6,
+    7,
+    2,
+    1
+   ],
+   [
+    3,
+    -3,
+    16,
+    0,
+    1
+   ],
+   [
+    0,
+    -7,
+    8,
+    1,
+    0
+   ],
+   [
+    -2,
+    -4,
+    0,
+    0,
+    0
+   ],
+   [
+    -1,
+    -7,
+    7,
+    3,
+    null
+   ],
+   [
+    -3,
+    -4,
+    2,
+    1,
+    null
+   ],
+   [
+    3,
+    0,
+    14,
+    3,
+    null
+   ],
+   [
+    -2,
+    -5,
+    15,
+    2,
+    null
+   ],
+   [
+    2,
+    -1,
+    12,
+    0,
+    null
+   ],
+   [
+    -1,
+    -8,
+    0,
+    2,
+    null
+   ],
+   [
+    2,
+    1,
+    16,
+    0,
+    null
+   ],
+   [
+    -3,
+    -5,
+    23,
+    0,
+    0
+   ],
+   [
+    -4,
+    -5,
+    23,
+    3,
+    1
+   ]
+  ],
+  "board": [
+   {
+    "x": 0,
+    "y": 0,
+    "t": 19,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": 1,
+    "t": 17,
+    "v": 2
+   },
+   {
+    "x": 0,
+    "y": 2,
+    "t": 0,
+    "v": 3
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "t": 3,
+    "v": 3
+   },
+   {
+    "x": 1,
+    "y": 2,
+    "t": 6,
+    "v": 0
+   },
+   {
+    "x": 1,
+    "y": 0,
+    "t": 0,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -1,
+    "t": 14,
+    "v": 2
+   },
+   {
+    "x": 0,
+    "y": 4,
+    "t": 4,
+    "v": 2
+   },
+   {
+    "x": 0,
+    "y": -2,
+    "t": 15,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": 2,
+    "t": 1,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -3,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": -1,
+    "y": 0,
+    "t": 18,
+    "v": 3
+   },
+   {
+    "x": 0,
+    "y": -4,
+    "t": 18,
+    "v": 2
+   },
+   {
+    "x": -2,
+    "y": 0,
+    "t": 19,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": 3,
+    "t": 3,
+    "v": 2
+   },
+   {
+    "x": -1,
+    "y": 3,
+    "t": 3,
+    "v": 3
+   },
+   {
+    "x": -1,
+    "y": -4,
+    "t": 23,
+    "v": 3
+   },
+   {
+    "x": -1,
+    "y": -1,
+    "t": 1,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -5,
+    "t": 13,
+    "v": 0
+   },
+   {
+    "x": -2,
+    "y": -1,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": 0,
+    "y": -6,
+    "t": 17,
+    "v": 0
+   },
+   {
+    "x": 2,
+    "y": 0,
+    "t": 9,
+    "v": 1
+   },
+   {
+    "x": 2,
+    "y": 2,
+    "t": 9,
+    "v": 2
+   },
+   {
+    "x": 2,
+    "y": 3,
+    "t": 1,
+    "v": 0
+   },
+   {
+    "x": 1,
+    "y": -1,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": -2,
+    "y": 1,
+    "t": 20,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": -5,
+    "t": 23,
+    "v": 1
+   },
+   {
+    "x": -1,
+    "y": 1,
+    "t": 0,
+    "v": 0
+   },
+   {
+    "x": -2,
+    "y": -2,
+    "t": 0,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": -2,
+    "t": 18,
+    "v": 2
+   },
+   {
+    "x": 1,
+    "y": -3,
+    "t": 14,
+    "v": 0
+   },
+   {
+    "x": -3,
+    "y": -2,
+    "t": 5,
+    "v": 2
+   },
+   {
+    "x": 2,
+    "y": -2,
+    "t": 11,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": -2,
+    "t": 0,
+    "v": 3
+   },
+   {
+    "x": -1,
+    "y": -3,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": -2,
+    "y": 2,
+    "t": 0,
+    "v": 0
+   },
+   {
+    "x": -3,
+    "y": 2,
+    "t": 8,
+    "v": 3
+   },
+   {
+    "x": -3,
+    "y": 1,
+    "t": 7,
+    "v": 2
+   },
+   {
+    "x": 2,
+    "y": -3,
+    "t": 14,
+    "v": 0
+   },
+   {
+    "x": 1,
+    "y": -6,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": -3,
+    "y": -1,
+    "t": 9,
+    "v": 2
+   },
+   {
+    "x": -2,
+    "y": 3,
+    "t": 10,
+    "v": 0
+   },
+   {
+    "x": 3,
+    "y": -2,
+    "t": 17,
+    "v": 2
+   },
+   {
+    "x": 1,
+    "y": -5,
+    "t": 22,
+    "v": 1
+   },
+   {
+    "x": -2,
+    "y": -3,
+    "t": 1,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": -6,
+    "t": 7,
+    "v": 2
+   },
+   {
+    "x": 3,
+    "y": -3,
+    "t": 16,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -7,
+    "t": 8,
+    "v": 1
+   },
+   {
+    "x": -2,
+    "y": -4,
+    "t": 0,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": -7,
+    "t": 7,
+    "v": 3
+   },
+   {
+    "x": -3,
+    "y": -4,
+    "t": 2,
+    "v": 1
+   },
+   {
+    "x": 3,
+    "y": 0,
+    "t": 14,
+    "v": 3
+   },
+   {
+    "x": -2,
+    "y": -5,
+    "t": 15,
+    "v": 2
+   },
+   {
+    "x": 2,
+    "y": -1,
+    "t": 12,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": -8,
+    "t": 0,
+    "v": 2
+   },
+   {
+    "x": 2,
+    "y": 1,
+    "t": 16,
+    "v": 0
+   },
+   {
+    "x": -3,
+    "y": -5,
+    "t": 23,
+    "v": 0
+   },
+   {
+    "x": -4,
+    "y": -5,
+    "t": 23,
+    "v": 3
+   }
+  ],
+  "meeples": [
+   {
+    "x": 0,
+    "y": 2,
+    "piece": 0,
+    "player": 1
+   },
+   {
+    "x": 0,
+    "y": 3,
+    "piece": 0,
+    "player": 0
+   },
+   {
+    "x": 1,
+    "y": 2,
+    "piece": 0,
+    "player": 1
+   },
+   {
+    "x": -2,
+    "y": 0,
+    "piece": 3,
+    "player": 0
+   },
+   {
+    "x": -3,
+    "y": -2,
+    "piece": 0,
+    "player": 0
+   },
+   {
+    "x": 2,
+    "y": -2,
+    "piece": 2,
+    "player": 1
+   },
+   {
+    "x": -3,
+    "y": 2,
+    "piece": 0,
+    "player": 1
+   },
+   {
+    "x": 1,
+    "y": -6,
+    "piece": 1,
+    "player": 0
+   },
+   {
+    "x": -2,
+    "y": -3,
+    "piece": 1,
+    "player": 1
+   },
+   {
+    "x": -1,
+    "y": -6,
+    "piece": 1,
+    "player": 0
+   },
+   {
+    "x": 3,
+    "y": -3,
+    "piece": 1,
+    "player": 1
+   },
+   {
+    "x": 0,
+    "y": -7,
+    "piece": 0,
+    "player": 0
+   }
+  ],
+  "scores": [
+   53,
+   39
+  ],
+  "projected": [
+   98,
+   82
+  ],
+  "supply": [
+   1,
+   1
+  ],
+  "player": 1,
+  "current": 11,
+  "remaining": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   2,
+   0,
+   1,
+   2,
+   0
+  ],
+  "deck_left": 13,
+  "turn": 58,
+  "options": [
+   {
+    "move": [
+     4,
+     -3,
+     1,
+     2
+    ],
+    "visits": 0.994,
+    "diff": -7.07,
+    "diff_old": -7.04,
+    "visits_old": 0.6747,
+    "facts": {
+     "gain_me": 4,
+     "gain_opp": 0,
+     "proj_me": 9,
+     "proj_opp": 3,
+     "meeple": {
+      "kind": "F",
+      "kind_ja": "草原",
+      "returned": false,
+      "done_cities": 1,
+      "shared": false
+     }
+    },
+    "ai_win": 0.4165
+   },
+   {
+    "move": [
+     4,
+     -3,
+     1,
+     0
+    ],
+    "visits": 0.0001,
+    "diff": -11.07,
+    "diff_old": -11.13,
+    "visits_old": 0.0276,
+    "facts": {
+     "gain_me": 4,
+     "gain_opp": 0,
+     "proj_me": 7,
+     "proj_opp": 3,
+     "meeple": {
+      "kind": "C",
+      "kind_ja": "都市",
+      "returned": false,
+      "tiles": 1,
+      "shared": false
+     }
+    },
+    "ai_win": 0.1297
+   },
+   {
+    "move": [
+     -3,
+     3,
+     0,
+     0
+    ],
+    "visits": 0.0001,
+    "diff": -12.38,
+    "diff_old": -12.68,
+    "visits_old": 0.0099,
+    "facts": {
+     "gain_me": 0,
+     "gain_opp": 0,
+     "proj_me": 2,
+     "proj_opp": 0,
+     "meeple": {
+      "kind": "C",
+      "kind_ja": "都市",
+      "returned": false,
+      "tiles": 1,
+      "shared": false
+     }
+    },
+    "ai_win": 0.1189
+   },
+   {
+    "move": [
+     3,
+     1,
+     1,
+     2
+    ],
+    "visits": 0.0001,
+    "diff": -10.18,
+    "diff_old": -10.32,
+    "visits_old": 0.0104,
+    "facts": {
+     "gain_me": 0,
+     "gain_opp": 0,
+     "proj_me": 9,
+     "proj_opp": 3,
+     "meeple": {
+      "kind": "F",
+      "kind_ja": "草原",
+      "returned": false,
+      "done_cities": 2,
+      "shared": false
+     }
+    },
+    "ai_win": 0.1758
+   }
+  ],
+  "title": "都市を閉じたら、同じタイルに農民も",
+  "prompt": "あなたは青。終盤（山札の残り13枚）で、手持ちのミープルは1人。右のほうに、青のミープルがいる1枚だけの都市があります。引いたタイルは両端が都市の口で、この都市を閉じられます。",
+  "explain": [
+   "正解は、青の1枚の都市を閉じ、同じタイルの真ん中の草原に農民を置く手です。都市は2枚で完成して4点が入り、都市にいたミープルもすぐ手元に戻ります。",
+   "農民を置いた草原には、いま閉じた都市が接しています。終局のとき、草原の農民は接する完成都市1つにつき3点なので、置いた時点で3点が決まります。ミープルが1人戻るので、手持ちは1人のままです。",
+   "同じ場所でタイルの反対側の口（1枚だけの新しい都市）にミープルを置く手は、残りが少ないので完成しにくく、今のままなら1点です。右上の草原に農民を置く手は、完成都市2つが接していて6点の見込みですが、青の都市は開いたままでミープルも戻りません。"
+  ],
+  "lesson": "都市を閉じる手番は、同じタイルの草原に農民を置けないか見る。閉じた都市が接する草原なら3点が決まり、都市のミープルが戻るので手持ちも減らない。",
+  "notes": [
+   "都市が完成して4点、ミープルが戻る。農民の草原に完成都市が1つ接して3点の見込み。",
+   "都市が完成して4点。反対側の1枚の新しい都市にミープル（今のままなら1点）。",
+   "左上の青の都市を2枚にのばし、別の1枚の都市にミープル。どちらも未完成。",
+   "完成都市2つが接する草原に農民（6点の見込み）。青の都市は開いたままで、ミープルも戻らない。"
+  ],
+  "en": {
+   "title": "Close a city, then add a farmer on the same tile",
+   "prompt": "You are Blue. It is late in the game (13 tiles left) and you have 1 meeple in hand. On the right is a one-tile city with a Blue meeple. The tile you drew has a city edge at both ends and can close that city.",
+   "explain": [
+    "The answer is to close Blue's one-tile city and put a farmer on the field in the middle of the same tile. The city is complete with 2 tiles for 4 points, and the meeple in it comes straight back to you.",
+    "The farmer's field touches the city you just closed. At the end of the game a farmer scores 3 points for each completed city its field touches, so 3 points are already secured. One meeple comes back, so you still have 1 in hand.",
+    "Placing on the same spot with a meeple on the far edge (a new one-tile city) is hard to finish with so few tiles left and is worth 1 point as it stands. Putting a farmer on the upper-right field projects 6 points from two completed cities, but Blue's city stays open and its meeple does not come back."
+   ],
+   "lesson": "When you close a city, check whether you can also put a farmer on the same tile. A field touching the city you closed locks in 3 points, and since the city's meeple comes back, you do not lose a meeple in hand.",
+   "notes": [
+    "Completes the city for 4 points and the meeple returns. The farmer's field touches 1 completed city: 3 points projected.",
+    "Completes the city for 4 points. Meeple on the new one-tile city on the far edge (1 point as it stands).",
+    "Extends Blue's top-left city to 2 tiles and puts a meeple on another one-tile city. Neither is complete.",
+    "Farmer on a field touching 2 completed cities (6 points projected). Blue's city stays open and its meeple does not return."
+   ]
+  },
+  "checked_by": {
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
+  }
+ },
+ {
   "id": "eg_1004_g2_p68",
   "exact": true,
   "source": "rec_1004_g2_p68",

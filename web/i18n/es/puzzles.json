@@ -312,5 +312,22 @@
    "Misma casilla, sin seguidor. Termina con 14 puntos de diferencia.",
    "Seguidor en el camino en la casilla vacía de abajo a la izquierda. Termina con 15 puntos de diferencia."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Cerrar la ciudad y sumar un granjero",
+  "prompt": "Eres Azul. Final de la partida (quedan 13 losetas), 1 seguidor en la mano. A la derecha hay una ciudad de una loseta de Azul. La loseta robada tiene borde de ciudad en ambos extremos y puede cerrarla.",
+  "explain": [
+   "La respuesta: cerrar la ciudad de Azul y poner un granjero en el campo del centro de la misma loseta. La ciudad de 2 losetas da 4 puntos y su seguidor vuelve enseguida.",
+   "El campo del granjero toca la ciudad recién cerrada. Al final, un granjero da 3 puntos por cada ciudad completada que toque su campo, así que 3 puntos ya están asegurados. Vuelve un seguidor, así que sigues con 1 en la mano.",
+   "Un seguidor en el borde opuesto (una nueva ciudad de una loseta) es difícil de completar con tan pocas losetas: 1 punto tal como está. Un granjero en el campo de arriba a la derecha apunta a 6 puntos por 2 ciudades completadas, pero la ciudad de Azul queda abierta y su seguidor no vuelve."
+  ],
+  "lesson": "Al cerrar una ciudad, mira si también puedes poner un granjero en la misma loseta. Un campo que toca la ciudad cerrada asegura 3 puntos y, como el seguidor de la ciudad vuelve, tu mano no se reduce.",
+  "notes": [
+   "Ciudad completada por 4 puntos, el seguidor vuelve. El campo del granjero toca 1 ciudad completada: 3 puntos.",
+   "Ciudad completada por 4 puntos. Seguidor en la nueva ciudad de una loseta (1 punto tal como está).",
+   "Amplía la ciudad de Azul de arriba a la izquierda a 2 losetas y pone un seguidor en otra ciudad de una loseta. Ninguna está completa.",
+   "Granjero en un campo que toca 2 ciudades completadas (6 puntos). La ciudad de Azul queda abierta y el seguidor no vuelve."
+  ]
  }
 }

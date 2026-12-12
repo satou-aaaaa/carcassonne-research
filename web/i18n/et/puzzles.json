@@ -312,5 +312,22 @@
    "Sama ruut, nuputa. Lõpeb 14-punktise vahega.",
    "Nupp teel all vasakul oleval tühjal ruudul. Lõpeb 15-punktise vahega."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Sulge linn ja lisa talupoeg",
+  "prompt": "Oled Sinine. Mängu lõpp (alles 13 klotsi), käes 1 nupp. Paremal on Sinise ühe klotsi linn. Tõmmatud klotsil on mõlemas otsas linna serv ja see saab linna sulgeda.",
+  "explain": [
+   "Vastus: sulge Sinise linn ja pane talupoeg sama klotsi keskel olevale põllule. 2 klotsi linn annab 4 punkti ja selle nupp tuleb kohe tagasi.",
+   "Talupoja põld piirneb just suletud linnaga. Lõpus saab talupoeg iga põlluga piirneva valmis linna eest 3 punkti, seega 3 punkti on juba kindel. Üks nupp tuleb tagasi, nii et käes on endiselt 1.",
+   "Nuppu vastasservas (uus ühe klotsi linn) on nii väheste klotsidega raske valmis saada: praegu 1 punkt. Talupoeg paremal üleval olevale põllule annab 2 valmis linna eest 6 punkti, kuid Sinise linn jääb lahti ja selle nupp tagasi ei tule."
+  ],
+  "lesson": "Kui sulged linna, vaata, kas saad samale klotsile panna ka talupoja. Suletud linnaga piirnev põld kindlustab 3 punkti ja kuna linna nupp tuleb tagasi, ei jää käsi väiksemaks.",
+  "notes": [
+   "Linn valmis, 4 punkti, nupp tuleb tagasi. Talupoja põld piirneb 1 valmis linnaga: 3 punkti.",
+   "Linn valmis, 4 punkti. Nupp uuele ühe klotsi linnale (praegu 1 punkt).",
+   "Pikendab Sinise vasakul üleval olevat linna 2 klotsini ja paneb nupu teisele ühe klotsi linnale. Kumbki pole valmis.",
+   "Talupoeg põllule, mis piirneb 2 valmis linnaga (6 punkti). Sinise linn jääb lahti ja nupp tagasi ei tule."
+  ]
  }
 }

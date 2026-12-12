@@ -312,5 +312,22 @@
    "Stessa casella, nessun meeple. Finisce con 14 punti di scarto.",
    "Meeple sulla strada nella casella vuota in basso a sinistra. Finisce con 15 punti di scarto."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Chiudi la città, poi un contadino",
+  "prompt": "Sei Blu. Fine partita (13 tessere rimaste), 1 meeple in mano. A destra c’è una città di una tessera di Blu. La tessera pescata ha un bordo di città a entrambe le estremità e può chiuderla.",
+  "explain": [
+   "La risposta: chiudere la città di Blu e mettere un contadino nel campo al centro della stessa tessera. La città di 2 tessere vale 4 punti e il suo meeple torna subito.",
+   "Il campo del contadino tocca la città appena chiusa. A fine partita un contadino vale 3 punti per ogni città completata che tocca il suo campo, quindi 3 punti sono già sicuri. Torna un meeple, quindi ne hai ancora 1 in mano.",
+   "Un meeple sul bordo opposto (una nuova città di una tessera) è difficile da completare con così poche tessere: 1 punto così com’è. Un contadino nel campo in alto a destra punta a 6 punti grazie a 2 città completate, ma la città di Blu resta aperta e il suo meeple non torna."
+  ],
+  "lesson": "Quando chiudi una città, guarda se puoi mettere anche un contadino sulla stessa tessera. Un campo che tocca la città chiusa assicura 3 punti e, poiché il meeple della città torna, la tua mano non cala.",
+  "notes": [
+   "Città completata per 4 punti, il meeple torna. Il campo del contadino tocca 1 città completata: 3 punti.",
+   "Città completata per 4 punti. Meeple sulla nuova città di una tessera (1 punto così com’è).",
+   "Allunga a 2 tessere la città di Blu in alto a sinistra e mette un meeple su un’altra città di una tessera. Nessuna è completata.",
+   "Contadino in un campo che tocca 2 città completate (6 punti). La città di Blu resta aperta e il meeple non torna."
+  ]
  }
 }

@@ -312,5 +312,22 @@
    "Isto polje, bez sljedbenika. Završava razlikom od 14 bodova.",
    "Sljedbenik na cesti na praznom polju dolje lijevo. Završava razlikom od 15 bodova."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Zatvori grad i dodaj seljaka",
+  "prompt": "Ti si Plavi. Kraj igre (ostalo 13 pločica), 1 sljedbenik u ruci. Desno je Plavi grad od jedne pločice. Izvučena pločica ima rub grada na oba kraja i može ga zatvoriti.",
+  "explain": [
+   "Odgovor: zatvoriti Plavi grad i staviti seljaka na livadu u sredini iste pločice. Grad od 2 pločice donosi 4 boda, a njegov se sljedbenik odmah vraća.",
+   "Seljakova livada dodiruje upravo zatvoreni grad. Na kraju seljak dobiva 3 boda za svaki završeni grad uz svoju livadu, pa su 3 boda već sigurna. Jedan se sljedbenik vraća, pa u ruci i dalje imaš 1.",
+   "Sljedbenika na suprotnom rubu (novi grad od jedne pločice) teško je završiti s tako malo pločica: zasad 1 bod. Seljak na livadi gore desno donosi 6 bodova od 2 završena grada, ali Plavi grad ostaje otvoren i sljedbenik se ne vraća."
+  ],
+  "lesson": "Kad zatvaraš grad, pogledaj možeš li na istu pločicu staviti i seljaka. Livada uz zatvoreni grad osigurava 3 boda, a budući da se sljedbenik iz grada vraća, ruka ti se ne smanjuje.",
+  "notes": [
+   "Grad završen za 4 boda, sljedbenik se vraća. Seljakova livada dodiruje 1 završeni grad: 3 boda.",
+   "Grad završen za 4 boda. Sljedbenik na novom gradu od jedne pločice (zasad 1 bod).",
+   "Produžuje Plavi grad gore lijevo na 2 pločice i stavlja sljedbenika na drugi grad od jedne pločice. Nijedan nije završen.",
+   "Seljak na livadi uz 2 završena grada (6 bodova). Plavi grad ostaje otvoren, a sljedbenik se ne vraća."
+  ]
  }
 }
