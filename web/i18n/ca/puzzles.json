@@ -312,5 +312,22 @@
    "Mateixa casella, sense seguidor. Acaba amb 14 punts de diferència.",
    "Seguidor de camí a la casella buida de baix a l’esquerra. Acaba amb 15 punts de diferència."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Tancar la ciutat i afegir un pagès",
+  "prompt": "Ets Blau. Final de partida (queden 13 peces), 1 seguidor a la mà. A la dreta hi ha una ciutat d’una peça de Blau. La peça robada té vora de ciutat als dos extrems i la pot tancar.",
+  "explain": [
+   "La resposta: tancar la ciutat de Blau i posar un pagès al prat del mig de la mateixa peça. La ciutat de 2 peces dona 4 punts i el seu seguidor torna de seguida.",
+   "El prat del pagès toca la ciutat que s’acaba de tancar. Al final, un pagès dona 3 punts per cada ciutat completada que toca el seu prat, així que ja hi ha 3 punts assegurats. Torna un seguidor, així que en segueixes tenint 1 a la mà.",
+   "Un seguidor a la vora oposada (una ciutat nova d’una peça) és difícil de completar amb tan poques peces: 1 punt tal com està. Un pagès al prat de dalt a la dreta apunta a 6 punts per 2 ciutats completades, però la ciutat de Blau queda oberta i el seguidor no torna."
+  ],
+  "lesson": "Quan tanquis una ciutat, mira si també pots posar un pagès a la mateixa peça. Un prat que toca la ciutat tancada assegura 3 punts i, com que el seguidor de la ciutat torna, la mà no es redueix.",
+  "notes": [
+   "Ciutat completada per 4 punts, el seguidor torna. El prat del pagès toca 1 ciutat completada: 3 punts.",
+   "Ciutat completada per 4 punts. Seguidor a la ciutat nova d’una peça (1 punt tal com està).",
+   "Allarga a 2 peces la ciutat de Blau de dalt a l’esquerra i posa un seguidor en una altra ciutat d’una peça. Cap no és completa.",
+   "Pagès en un prat que toca 2 ciutats completades (6 punts). La ciutat de Blau queda oberta i el seguidor no torna."
+  ]
  }
 }

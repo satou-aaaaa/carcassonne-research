@@ -312,5 +312,22 @@
    "Zelfde vak, geen meeple. Eindigt met een verschil van 14 punten.",
    "Wegmeeple op het lege vak linksonder. Eindigt met een verschil van 15 punten."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Stad sluiten, en er een boer bij",
+  "prompt": "Je bent Blauw. Eindfase (nog 13 tegels), 1 meeple in de hand. Rechts ligt een stad van één tegel van Blauw. De getrokken tegel heeft aan beide uiteinden een stadsrand en kan die stad sluiten.",
+  "explain": [
+   "Het antwoord: sluit de stad van Blauw en zet een boer in het weiland midden op dezelfde tegel. De stad van 2 tegels levert 4 punten op en de meeple komt meteen terug.",
+   "Het weiland van de boer grenst aan de stad die je net sloot. Aan het einde levert een boer 3 punten op per voltooide stad aan zijn weiland, dus 3 punten zijn al zeker. Er komt een meeple terug, dus je houdt er 1 in de hand.",
+   "Een meeple aan de andere rand (een nieuwe stad van één tegel) is met zo weinig tegels moeilijk af te maken: zo 1 punt. Een boer in het weiland rechtsboven verwacht 6 punten door 2 voltooide steden, maar de stad van Blauw blijft open en de meeple komt niet terug."
+  ],
+  "lesson": "Kijk bij het sluiten van een stad of je op dezelfde tegel ook een boer kunt zetten. Een weiland aan de gesloten stad zet 3 punten vast, en omdat de meeple van de stad terugkomt, houd je evenveel in de hand.",
+  "notes": [
+   "Stad voltooid voor 4 punten, meeple komt terug. Het weiland van de boer grenst aan 1 voltooide stad: 3 punten.",
+   "Stad voltooid voor 4 punten. Meeple op de nieuwe stad van één tegel (zo 1 punt).",
+   "Verlengt de stad van Blauw linksboven tot 2 tegels, meeple op een andere stad van één tegel. Geen van beide is voltooid.",
+   "Boer in een weiland aan 2 voltooide steden (6 punten). De stad van Blauw blijft open en de meeple komt niet terug."
+  ]
  }
 }

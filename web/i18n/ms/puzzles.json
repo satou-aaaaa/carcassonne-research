@@ -312,5 +312,22 @@
    "Petak sama, tiada meeple. Tamat dengan beza 14 mata.",
    "Meeple jalan di petak kosong di kiri bawah. Tamat dengan beza 15 mata."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Tutup bandar, kemudian letak petani",
+  "prompt": "Anda Biru. Akhir permainan (tinggal 13 jubin), 1 meeple di tangan. Di kanan ada bandar satu jubin milik Biru. Jubin yang dicabut mempunyai tepi bandar di kedua-dua hujung dan boleh menutup bandar itu.",
+  "explain": [
+   "Jawapannya: tutup bandar Biru dan letak petani di padang di tengah jubin yang sama. Bandar 2 jubin memberi 4 mata, dan meeple-nya terus kembali.",
+   "Padang petani bersentuh dengan bandar yang baru ditutup. Pada akhir permainan, petani mendapat 3 mata bagi setiap bandar lengkap yang bersentuh dengan padangnya, jadi 3 mata sudah pasti. Satu meeple kembali, jadi anda masih ada 1 di tangan.",
+   "Meeple di tepi bertentangan (bandar baharu satu jubin) sukar dilengkapkan dengan jubin sesedikit ini: 1 mata buat masa ini. Petani di padang kanan atas memberi 6 mata daripada 2 bandar lengkap, tetapi bandar Biru kekal terbuka dan meeple-nya tidak kembali."
+  ],
+  "lesson": "Apabila menutup bandar, lihat sama ada anda juga boleh meletakkan petani pada jubin yang sama. Padang yang bersentuh dengan bandar yang ditutup memastikan 3 mata, dan kerana meeple bandar kembali, tangan anda tidak berkurang.",
+  "notes": [
+   "Bandar lengkap, 4 mata, meeple kembali. Padang petani bersentuh dengan 1 bandar lengkap: 3 mata.",
+   "Bandar lengkap, 4 mata. Meeple di bandar baharu satu jubin (1 mata buat masa ini).",
+   "Memanjangkan bandar Biru di kiri atas kepada 2 jubin dan meletakkan meeple di bandar satu jubin yang lain. Tiada yang lengkap.",
+   "Petani di padang yang bersentuh dengan 2 bandar lengkap (6 mata). Bandar Biru kekal terbuka dan meeple tidak kembali."
+  ]
  }
 }

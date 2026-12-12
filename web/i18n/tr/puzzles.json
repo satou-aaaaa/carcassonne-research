@@ -312,5 +312,22 @@
    "Aynı kare, piyon yok. 14 puan farkla biter.",
    "Sol alttaki boş karede yol piyonu. 15 puan farkla biter."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Şehri kapat, bir de çiftçi koy",
+  "prompt": "Mavisin. Oyun sonu (13 karo kaldı), elde 1 piyon. Sağda Mavi’nin tek karolu şehri var. Çekilen karonun iki ucunda da şehir kenarı var ve bu şehri kapatabilir.",
+  "explain": [
+   "Cevap: Mavi’nin şehrini kapatıp aynı karonun ortasındaki tarlaya bir çiftçi koymak. 2 karolu şehir 4 puan getirir ve piyonu hemen geri döner.",
+   "Çiftçinin tarlası az önce kapanan şehre değiyor. Oyun sonunda çiftçi, tarlasına değen her tamamlanmış şehir için 3 puan alır; yani 3 puan şimdiden garanti. Bir piyon geri döndüğü için elinde hâlâ 1 tane var.",
+   "Karşı kenara piyon koymak (tek karolu yeni bir şehir) bu kadar az karoyla zor tamamlanır: şu haliyle 1 puan. Sağ üstteki tarlaya çiftçi koymak 2 tamamlanmış şehirden 6 puan getirir, ama Mavi’nin şehri açık kalır ve piyonu geri dönmez."
+  ],
+  "lesson": "Bir şehri kapatırken aynı karoya çiftçi de koyup koyamayacağına bak. Kapanan şehre değen tarla 3 puanı garantiler ve şehrin piyonu geri döndüğü için elin azalmaz.",
+  "notes": [
+   "Şehir tamamlandı, 4 puan, piyon geri döner. Çiftçinin tarlası 1 tamamlanmış şehre değer: 3 puan.",
+   "Şehir tamamlandı, 4 puan. Yeni tek karolu şehre piyon (şu haliyle 1 puan).",
+   "Mavi’nin sol üstteki şehrini 2 karoya uzatır ve başka bir tek karolu şehre piyon koyar. Hiçbiri tamamlanmaz.",
+   "2 tamamlanmış şehre değen tarlaya çiftçi (6 puan). Mavi’nin şehri açık kalır, piyon geri dönmez."
+  ]
  }
 }

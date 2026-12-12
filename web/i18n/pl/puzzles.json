@@ -312,5 +312,22 @@
    "To samo miejsce, bez podwładnego. Koniec z różnicą 14 punktów.",
    "Podwładny na trakcie na pustym miejscu w lewym dolnym rogu. Koniec z różnicą 15 punktów."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Zamknij miasto i dołóż chłopa",
+  "prompt": "Jesteś Niebieskim. Końcówka gry (zostało 13 płytek), 1 podwładny w ręce. Po prawej jest jednopłytkowe miasto Niebieskiego. Dobrana płytka ma krawędź miasta na obu końcach i może je zamknąć.",
+  "explain": [
+   "Odpowiedź: zamknąć miasto Niebieskiego i postawić chłopa na polu pośrodku tej samej płytki. Miasto z 2 płytek daje 4 punkty, a jego podwładny od razu wraca.",
+   "Pole chłopa graniczy z właśnie zamkniętym miastem. Na koniec chłop dostaje 3 punkty za każde ukończone miasto przy swoim polu, więc 3 punkty są już pewne. Wraca jeden podwładny, więc nadal masz 1 w ręce.",
+   "Podwładny na przeciwnej krawędzi (nowe miasto z jednej płytki) trudno ukończyć przy tak małej liczbie płytek: obecnie 1 punkt. Chłop na polu w prawym górnym rogu daje 6 punktów z 2 ukończonych miast, ale miasto Niebieskiego zostaje otwarte, a jego podwładny nie wraca."
+  ],
+  "lesson": "Zamykając miasto, sprawdź, czy na tej samej płytce możesz też postawić chłopa. Pole przy zamkniętym mieście daje pewne 3 punkty, a ponieważ podwładny z miasta wraca, w ręce nie ubywa.",
+  "notes": [
+   "Miasto ukończone za 4 punkty, podwładny wraca. Pole chłopa graniczy z 1 ukończonym miastem: 3 punkty.",
+   "Miasto ukończone za 4 punkty. Podwładny na nowym mieście z jednej płytki (obecnie 1 punkt).",
+   "Wydłuża miasto Niebieskiego w lewym górnym rogu do 2 płytek i stawia podwładnego na innym mieście z jednej płytki. Żadne nie jest ukończone.",
+   "Chłop na polu przy 2 ukończonych miastach (6 punktów). Miasto Niebieskiego zostaje otwarte, a podwładny nie wraca."
+  ]
  }
 }

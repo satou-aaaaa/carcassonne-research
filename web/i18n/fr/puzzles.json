@@ -312,5 +312,22 @@
    "Même case, sans meeple. Fin avec 14 points d’écart.",
    "Meeple sur la route dans la case vide en bas à gauche. Fin avec 15 points d’écart."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Fermer la ville, puis un paysan",
+  "prompt": "Vous êtes Bleu. Fin de partie (13 tuiles restantes), 1 meeple en main. À droite se trouve une ville d’une tuile de Bleu. La tuile piochée a un bord de ville à chaque extrémité et peut la fermer.",
+  "explain": [
+   "La réponse : fermer la ville de Bleu et poser un paysan sur le pré au milieu de la même tuile. La ville de 2 tuiles rapporte 4 points et son meeple revient aussitôt.",
+   "Le pré du paysan touche la ville qu’on vient de fermer. En fin de partie, un paysan rapporte 3 points par ville complétée touchant son pré, donc 3 points sont déjà acquis. Un meeple revient, vous en gardez donc 1 en main.",
+   "Un meeple sur le bord opposé (une nouvelle ville d’une tuile) sera difficile à compléter avec si peu de tuiles : 1 point en l’état. Un paysan sur le pré en haut à droite vise 6 points grâce à 2 villes complétées, mais la ville de Bleu reste ouverte et son meeple ne revient pas."
+  ],
+  "lesson": "Quand vous fermez une ville, regardez si vous pouvez aussi poser un paysan sur la même tuile. Un pré touchant la ville fermée assure 3 points, et comme le meeple de la ville revient, votre main ne diminue pas.",
+  "notes": [
+   "Ville complétée pour 4 points, le meeple revient. Le pré du paysan touche 1 ville complétée : 3 points.",
+   "Ville complétée pour 4 points. Meeple sur la nouvelle ville d’une tuile (1 point en l’état).",
+   "Agrandit la ville de Bleu en haut à gauche à 2 tuiles, meeple sur une autre ville d’une tuile. Aucune n’est complétée.",
+   "Paysan sur un pré touchant 2 villes complétées (6 points). La ville de Bleu reste ouverte, le meeple ne revient pas."
+  ]
  }
 }

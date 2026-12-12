@@ -312,5 +312,22 @@
    "Stejné pole, bez figurky. Konec s rozdílem 14 bodů.",
    "Figurka na cestě na prázdném poli vlevo dole. Konec s rozdílem 15 bodů."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Uzavři město a přidej sedláka",
+  "prompt": "Jsi Modrý. Konec hry (zbývá 13 dílků), 1 figurka v zásobě. Vpravo je Modrého město z jednoho dílku. Tažený dílek má okraj města na obou koncích a může ho uzavřít.",
+  "explain": [
+   "Odpověď: uzavřít Modrého město a postavit sedláka na louku uprostřed téhož dílku. Město ze 2 dílků dá 4 body a jeho figurka se hned vrátí.",
+   "Sedlákova louka sousedí s právě uzavřeným městem. Na konci dostane sedlák 3 body za každé dokončené město u své louky, takže 3 body jsou už jisté. Jedna figurka se vrátí, takže v zásobě máš stále 1.",
+   "Figurku na protějším okraji (nové město z jednoho dílku) je s tak málo dílky těžké dokončit: zatím 1 bod. Sedlák na louce vpravo nahoře slibuje 6 bodů ze 2 dokončených měst, ale Modrého město zůstane otevřené a jeho figurka se nevrátí."
+  ],
+  "lesson": "Když uzavíráš město, podívej se, jestli na stejný dílek nemůžeš postavit i sedláka. Louka u uzavřeného města zajistí 3 body, a protože se figurka z města vrátí, zásoba se ti nezmenší.",
+  "notes": [
+   "Město dokončeno za 4 body, figurka se vrátí. Sedlákova louka sousedí s 1 dokončeným městem: 3 body.",
+   "Město dokončeno za 4 body. Figurka na novém městě z jednoho dílku (zatím 1 bod).",
+   "Prodlouží Modrého město vlevo nahoře na 2 dílky a postaví figurku na jiné město z jednoho dílku. Ani jedno není dokončené.",
+   "Sedlák na louce u 2 dokončených měst (6 bodů). Modrého město zůstane otevřené a figurka se nevrátí."
+  ]
  }
 }

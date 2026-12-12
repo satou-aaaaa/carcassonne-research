@@ -312,5 +312,22 @@
    "Tas pats langelis, be žmogeliuko. Baigiasi 14 taškų skirtumu.",
    "Žmogeliukas ant kelio tuščiame langelyje apačioje kairėje. Baigiasi 15 taškų skirtumu."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Užbaik miestą ir pridėk valstietį",
+  "prompt": "Tu esi Mėlynasis. Žaidimo pabaiga (liko 13 plytelių), rankoje 1 žmogeliukas. Dešinėje yra Mėlynojo vienos plytelės miestas. Ištraukta plytelė abiejuose galuose turi miesto kraštą ir gali jį užbaigti.",
+  "explain": [
+   "Atsakymas: užbaigti Mėlynojo miestą ir pastatyti valstietį lauke tos pačios plytelės viduryje. 2 plytelių miestas duoda 4 taškus, o jo žmogeliukas iškart grįžta.",
+   "Valstiečio laukas liečiasi su ką tik užbaigtu miestu. Pabaigoje valstietis gauna 3 taškus už kiekvieną užbaigtą miestą prie savo lauko, todėl 3 taškai jau užtikrinti. Grįžta vienas žmogeliukas, todėl rankoje vis dar 1.",
+   "Žmogeliuką priešingame krašte (naujas vienos plytelės miestas) su tiek mažai plytelių sunku užbaigti: kol kas 1 taškas. Valstietis lauke viršuje dešinėje duoda 6 taškus iš 2 užbaigtų miestų, bet Mėlynojo miestas lieka atviras ir jo žmogeliukas negrįžta."
+  ],
+  "lesson": "Užbaigdamas miestą, pažiūrėk, ar ant tos pačios plytelės gali pastatyti ir valstietį. Laukas prie užbaigto miesto užtikrina 3 taškus, o kadangi miesto žmogeliukas grįžta, ranka nesumažėja.",
+  "notes": [
+   "Miestas užbaigtas, 4 taškai, žmogeliukas grįžta. Valstiečio laukas liečiasi su 1 užbaigtu miestu: 3 taškai.",
+   "Miestas užbaigtas, 4 taškai. Žmogeliukas naujame vienos plytelės mieste (kol kas 1 taškas).",
+   "Pailgina Mėlynojo miestą viršuje kairėje iki 2 plytelių ir stato žmogeliuką kitame vienos plytelės mieste. Nė vienas neužbaigtas.",
+   "Valstietis lauke prie 2 užbaigtų miestų (6 taškai). Mėlynojo miestas lieka atviras, žmogeliukas negrįžta."
+  ]
  }
 }

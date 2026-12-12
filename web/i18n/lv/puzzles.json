@@ -312,5 +312,22 @@
    "Tas pats lauks, bez sekotāja. Beidzas ar 14 punktu starpību.",
    "Sekotājs uz ceļa tukšajā laukā apakšā pa kreisi. Beidzas ar 15 punktu starpību."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Noslēdz pilsētu un pieliec zemnieku",
+  "prompt": "Tu esi Zilais. Spēles beigas (palikušas 13 flīzes), rokā 1 sekotājs. Pa labi ir Zilā vienas flīzes pilsēta. Izvilktajai flīzei abos galos ir pilsētas mala, un tā var šo pilsētu noslēgt.",
+  "explain": [
+   "Atbilde: noslēgt Zilā pilsētu un nolikt zemnieku tīrumā tās pašas flīzes vidū. 2 flīžu pilsēta dod 4 punktus, un tās sekotājs uzreiz atgriežas.",
+   "Zemnieka tīrums pieskaras tikko noslēgtajai pilsētai. Beigās zemnieks saņem 3 punktus par katru pabeigtu pilsētu pie sava tīruma, tāpēc 3 punkti jau ir droši. Viens sekotājs atgriežas, tāpēc rokā joprojām ir 1.",
+   "Sekotāju pretējā malā (jauna vienas flīzes pilsēta) ar tik maz flīzēm grūti pabeigt: pašlaik 1 punkts. Zemnieks tīrumā augšā pa labi dod 6 punktus no 2 pabeigtām pilsētām, bet Zilā pilsēta paliek atvērta un tās sekotājs neatgriežas."
+  ],
+  "lesson": "Noslēdzot pilsētu, paskaties, vai uz tās pašas flīzes vari nolikt arī zemnieku. Tīrums pie noslēgtās pilsētas nodrošina 3 punktus, un, tā kā pilsētas sekotājs atgriežas, roka nesamazinās.",
+  "notes": [
+   "Pilsēta pabeigta, 4 punkti, sekotājs atgriežas. Zemnieka tīrums pieskaras 1 pabeigtai pilsētai: 3 punkti.",
+   "Pilsēta pabeigta, 4 punkti. Sekotājs jaunajā vienas flīzes pilsētā (pašlaik 1 punkts).",
+   "Pagarina Zilā pilsētu augšā pa kreisi līdz 2 flīzēm un noliek sekotāju citā vienas flīzes pilsētā. Neviena nav pabeigta.",
+   "Zemnieks tīrumā pie 2 pabeigtām pilsētām (6 punkti). Zilā pilsēta paliek atvērta, sekotājs neatgriežas."
+  ]
  }
 }

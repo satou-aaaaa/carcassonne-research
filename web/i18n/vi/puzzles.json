@@ -312,5 +312,22 @@
    "Cùng ô, không có meeple. Kết thúc với cách biệt 14 điểm.",
    "Meeple trên đường ở ô trống phía dưới bên trái. Kết thúc với cách biệt 15 điểm."
   ]
+ },
+ "s130t58": {
+  "src": "5ae186c4011d",
+  "title": "Khép thành phố, rồi đặt nông dân",
+  "prompt": "Bạn là Xanh. Cuối ván (còn 13 ô), trong tay còn 1 meeple. Bên phải có thành phố một ô của Xanh. Ô vừa rút có cạnh thành phố ở cả hai đầu và có thể khép thành phố đó.",
+  "explain": [
+   "Đáp án: khép thành phố của Xanh và đặt nông dân lên cánh đồng ở giữa chính ô đó. Thành phố 2 ô được 4 điểm và meeple của nó quay về ngay.",
+   "Cánh đồng của nông dân giáp thành phố vừa khép. Cuối ván, nông dân được 3 điểm cho mỗi thành phố hoàn thành giáp cánh đồng của mình, nên 3 điểm đã chắc chắn. Một meeple quay về, nên trong tay vẫn còn 1.",
+   "Đặt meeple ở cạnh đối diện (một thành phố mới một ô) khó hoàn thành khi còn ít ô như vậy: hiện chỉ 1 điểm. Đặt nông dân ở cánh đồng phía trên bên phải được 6 điểm từ 2 thành phố hoàn thành, nhưng thành phố của Xanh vẫn mở và meeple không quay về."
+  ],
+  "lesson": "Khi khép một thành phố, hãy xem có thể đặt thêm nông dân trên cùng ô không. Cánh đồng giáp thành phố vừa khép chắc chắn có 3 điểm, và vì meeple của thành phố quay về nên số meeple trong tay không giảm.",
+  "notes": [
+   "Thành phố hoàn thành, 4 điểm, meeple quay về. Cánh đồng của nông dân giáp 1 thành phố hoàn thành: 3 điểm.",
+   "Thành phố hoàn thành, 4 điểm. Meeple trên thành phố mới một ô (hiện 1 điểm).",
+   "Nối dài thành phố của Xanh ở phía trên bên trái thành 2 ô và đặt meeple lên một thành phố một ô khác. Không cái nào hoàn thành.",
+   "Nông dân trên cánh đồng giáp 2 thành phố hoàn thành (6 điểm). Thành phố của Xanh vẫn mở và meeple không quay về."
+  ]
  }
 }
