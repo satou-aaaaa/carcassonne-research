@@ -1,30 +1,30 @@
 {
  "summary": {
   "deep": {
-   "games": 47,
-   "human_wins": 12,
+   "games": 50,
+   "human_wins": 13,
    "draws": 1,
    "win": {
-    "luck": 67.3,
-    "skill": -24.5,
-    "human_moves": -27.0,
-    "ai_moves": 2.5
+    "luck": 64.3,
+    "skill": -20.3,
+    "human_moves": -22.8,
+    "ai_moves": 2.6
    },
    "loss": {
-    "luck": -14.2,
+    "luck": -13.8,
     "skill": -35.0,
     "human_moves": -34.5,
-    "ai_moves": -0.6
+    "ai_moves": -0.5
    },
    "win_kinds": {
     "luck": 11,
-    "skill": 2
+    "skill": 3
    },
    "win_after_ai_80": 2,
    "turned_win": 59,
-   "turned_loss": 11,
+   "turned_loss": 14,
    "slips": {
-    "ai_moves": 1665,
+    "ai_moves": 1773,
     "count": 24,
     "games": 12,
     "phase": {
@@ -177,36 +177,36 @@
    "clean_losses": {
     "losses": 34,
     "half": 17,
-    "wins": 12,
+    "wins": 13,
     "coach_loss": [
      28.6,
      45.3,
-     28.3
+     29.3
     ],
     "margin": [
      -17.6,
      -19.2,
-     18.6
+     17.8
     ],
     "luck": [
      -13.8,
      -14.5,
-     59.1
+     67.3
     ],
     "human_moves": [
      -32.0,
      -37.0,
-     -19.2
+     -27.0
     ],
     "ai_moves": [
      -3.1,
      1.9,
-     3.0
+     2.5
     ],
     "start": [
      48.8,
      49.6,
-     53.0
+     53.3
     ],
     "close": [
      5,
@@ -5583,9 +5583,235 @@
    ],
    "peak_ai": 70.9,
    "no": 112,
+   "coach_loss": 41.5,
+   "swings": [],
+   "ai_slips": []
+  },
+  {
+   "gid": "ebef54e0c420e0d1",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 34,
+   "start": 40.8,
+   "luck": 25.5,
+   "human_moves": 30.5,
+   "ai_moves": 3.2,
+   "skill": 33.7,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 50,
+     "pp": 20.7
+    }
+   ],
+   "peak_ai": 62.6,
+   "no": 113,
    "coach_loss": null,
    "swings": [],
    "ai_slips": []
+  },
+  {
+   "gid": "7019d6f28d31046b",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -19,
+   "start": 42.9,
+   "luck": -11.5,
+   "human_moves": -35.8,
+   "ai_moves": 4.5,
+   "skill": -31.3,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0,
+   "no": 114,
+   "coach_loss": null,
+   "ai_slips": []
+  },
+  {
+   "gid": "d1983cdc8093dad5",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -24,
+   "start": 41.9,
+   "luck": -4.8,
+   "human_moves": -34.8,
+   "ai_moves": -2.3,
+   "skill": -37.2,
+   "doubt": 1,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 38,
+     "pp": 16.7
+    },
+    {
+     "ply": 45,
+     "pp": -19.0
+    }
+   ],
+   "peak_ai": 100.0,
+   "no": 115,
+   "coach_loss": null,
+   "ai_slips": []
+  },
+  {
+   "gid": "95270daae4919f76",
+   "ai": "d1b-h256-060000",
+   "level": "lite",
+   "human_seat": 1,
+   "margin": 3,
+   "start": 42.6,
+   "luck": 91.9,
+   "human_moves": -79.5,
+   "ai_moves": 45.0,
+   "skill": -34.5,
+   "doubt": 3,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 63,
+     "pp": 10.5
+    },
+    {
+     "ply": 65,
+     "pp": 11.5
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 56,
+     "pp": 34.3
+    },
+    {
+     "ply": 68,
+     "pp": 20.0
+    }
+   ],
+   "peak_ai": 75.9,
+   "no": 116,
+   "coach_loss": null,
+   "swings": [
+    {
+     "ply": 63,
+     "who": "ai",
+     "pp": 10.5,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 65,
+     "who": "ai",
+     "pp": 11.5,
+     "phase": "late",
+     "tags": [
+      "置く:都市"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "c62f9021a334dfe2",
+   "ai": "d1b-h256-060000",
+   "level": "lite",
+   "human_seat": 0,
+   "margin": 21,
+   "start": 57.4,
+   "luck": 92.1,
+   "human_moves": 67.8,
+   "ai_moves": -117.2,
+   "skill": -49.5,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 67,
+     "pp": 40.7
+    }
+   ],
+   "peak_ai": 49.1,
+   "no": 117,
+   "coach_loss": null,
+   "swings": [
+    {
+     "ply": 61,
+     "who": "human",
+     "pp": 9.8,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    },
+    {
+     "ply": 63,
+     "who": "human",
+     "pp": 11.9,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
+  },
+  {
+   "gid": "a138e0791183c0df",
+   "ai": "d1b-h256-060000",
+   "level": "lite",
+   "human_seat": 0,
+   "margin": 20,
+   "start": 57.4,
+   "luck": 85.7,
+   "human_moves": -13.5,
+   "ai_moves": -29.6,
+   "skill": -43.1,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 61,
+     "pp": 21.7
+    },
+    {
+     "ply": 67,
+     "pp": 15.4
+    }
+   ],
+   "peak_ai": 50.6,
+   "no": 118,
+   "coach_loss": null,
+   "swings": [
+    {
+     "ply": 59,
+     "who": "human",
+     "pp": 8.5,
+     "phase": "late",
+     "tags": [
+      "完成:道",
+      "置く:道"
+     ]
+    },
+    {
+     "ply": 65,
+     "who": "human",
+     "pp": 8.2,
+     "phase": "late",
+     "tags": [
+      "見送り"
+     ]
+    }
+   ]
   }
  ]
 }
