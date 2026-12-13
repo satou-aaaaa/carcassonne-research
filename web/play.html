@@ -1399,7 +1399,7 @@ function setRead(on) {
 // 盤面が変わったら読み直す（同じ盤面の読みは play_local.js が覚えている）
 function refreshRead() {
   const sec = $("readSec");
-  if (!showRead || !G || G.retry || !window.DEEP_READ) { sec.hidden = true; setBar(false); markLog(null); return; }
+  if (!showRead || !G || G.retry || !window.DEEP_READ) { readKeyNow = null; sec.hidden = true; setBar(false); markLog(null); return; }
   sec.hidden = false;
   const key = readKeyOf();
   if (key === readKeyNow) return renderRead();
@@ -1475,6 +1475,7 @@ let readPick = null;  // グラフの点を押して選んだ手（手数）。n
 const pct = v => Math.round(v * 100) + "%";
 const dropPct = j => Math.round(j.before * 100) - Math.round(j.after * 100);  // 表示した2つの%の差（丸めの食い違いを出さない）
 function renderRead() {
+  if (!G) return;  // 読みが届く前に対局が閉じられた（自動報告 Cannot read properties of null (reading 'human_seat')）
   const h = G.human_seat, me = sideName(h), op = sideName(1 - h), r = readNow && readNow.key === readKeyOf() ? readNow.read : null;
   const judges = readJudges(), nowPly = G.replay ? G.replay.ply : G.board.length - 1;
   // 勝率のバー（読みが届くまでは前の値のまま）

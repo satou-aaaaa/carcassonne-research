@@ -119,6 +119,7 @@ function makeBox(opts) {
     }
   };
   for (const st of args.steps) {
+    if (st.visibility) { box.document.visibilityState = st.visibility; continue; }
     if (st.tick) { tick(st.tick); continue; }
     if (st.sleep) { await new Promise(r => setTimeout(r, st.sleep)); continue; }
     if (st.join) { out.steps.push(...(await Promise.all(pending.splice(0)))); continue; }

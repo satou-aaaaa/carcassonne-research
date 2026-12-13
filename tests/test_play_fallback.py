@@ -88,6 +88,24 @@ def test_silent_worker_is_not_given_up_too_early():
     assert "cc_deep_busy" in out["storage"]
 
 
+def test_hidden_tab_does_not_count_as_silent():
+    # 裏に回したタブはブラウザが Worker も止める。何時間裏にいても「止まった」とみなさず、見える所に戻ってから60秒数える
+    out = run(
+        gpu=True,
+        workers=["silent", "ok"],
+        steps=[new("deep", bg=True), {"sleep": 100}, {"visibility": "hidden"}, {"tick": 5_000}]
+        + [
+            {"tick": 3_600_000},
+            {"visibility": "visible"},
+            {"tick": 5_000},
+            {"sleep": 100},
+            {"api": "/api/tiles"},
+        ],
+    )
+    assert [w["terminated"] for w in out["workers"]] == [False]
+    assert out["steps"][0]["unavailable"] == {}
+
+
 def test_when_every_net_fails_koedo_plays_on():
     out = run(
         gpu=True,
