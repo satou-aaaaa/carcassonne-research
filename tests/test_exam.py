@@ -124,6 +124,19 @@ def test_results_page_has_answers_and_shares():
     assert q["best"] == exam.best_move(P1)
     assert q["scores_of"][best_key(P1)] == {"points": 10, "loss": 0.0, "share": 100}
     assert q["explain"] == P1["explain"]
+    assert q["correct"] == 100  # 正解率（10点の手を選んだ人の割合）
+    assert exam.page_data(EXAM, None)["summary"] == []  # 受付中は総評を出さない
+
+
+def test_results_card_and_share_button():
+    """結果が出たページは、リンクのカードが結果発表の画像になり、自分の点数を X でシェアするボタンを持つ。"""
+    e = exam.load_exam("exam1")
+    if not (exam.EXAM_DIR / "exam1_results.json").exists():
+        return
+    page = exam.build_page(e, exam.SITE + "exam/")
+    assert 'og:image" content="' + exam.SITE + "exam/exam1-results.png" in page
+    assert (exam.OUT_DIR / "exam1-results.png").exists()
+    assert "x.com/intent/tweet" in page and "結果をシェアする" in page
 
 
 def test_form_ingest_skips_exam_answers(tmp_path):

@@ -99,6 +99,10 @@ def page_data(exam: dict, results: dict | None) -> dict:
                 v["share"] = round(100 * share.get(k, 0) / n)
             q["scores_of"] = sc
             q["best"] = best_move(p)
+            # 正解率（10点の手を選んだ人の割合）と、採点のあとに書いた「多かった別の手とその理由」
+            ok = sum(c for k, c in share.items() if sc.get(k, {}).get("points") == 10)
+            q["correct"] = round(100 * ok / n)
+            q["note"] = exam.get("results_notes", {}).get("notes", {}).get(p["id"], "")
             q.update({k: p[k] for k in ("title", "explain", "lesson")})
         puzzles.append(q)
     form = json.loads(FORM.read_text(encoding="utf-8"))
@@ -111,6 +115,7 @@ def page_data(exam: dict, results: dict | None) -> dict:
         "tiles": tile_library(),
         "puzzles": puzzles,
         "results": results,
+        "summary": exam.get("results_notes", {}).get("summary", []) if results is not None else [],
         "form": {"url": form["form"], "entry": form["entry"]},
         "grades": [list(g) for g in GRADES],
         "ng_en": list(hg.NG_EN),
@@ -134,9 +139,18 @@ def build_page(exam: dict, url: str) -> str:
     blob = json.dumps(page_data(exam, results), ensure_ascii=False, separators=(",", ":"))
     body = TEMPLATE.read_text(encoding="utf-8")
     body = body.replace("__QUIZ_CSS__", css).replace("__DRAW_JS__", draw)
+    desc = exam["desc"]
+    if results is not None:  # 結果が出たら、リンクのカードの説明も結果発表に
+        desc = f"結果発表: 受験者{results['count']}人・平均{results['mean']}点。全国順位と{len(exam['puzzles'])}問の答え・解説。"
     body = body.replace("__TITLE__", html.escape(exam["title"])).replace(
-        "__DESC__", html.escape(exam["desc"])
+        "__DESC__", html.escape(desc)
     )
+    # SNS のカード: 結果が出たら結果発表の画像（scripts/make_exam_result_card.mjs が作る docs/exam/<id>-results.png）
+    card = OUT_DIR / f"{exam['id']}-results.png"
+    og = (
+        f"{SITE}exam/{card.name}" if results is not None and card.exists() else f"{SITE}og-card.png"
+    )
+    body = body.replace("__OG_IMAGE__", og)
     body = body.replace("__URL__", url).replace("__SITE__", SITE)
     body = body.replace("__TILE_ART__", (ROOT / "web" / "tile_art.js").read_text(encoding="utf-8"))
     body = body.replace("__EXAM_DATA__", blob.replace("</", "<\\/"))

@@ -4,7 +4,9 @@
 <meta property="og:title" content="__TITLE__">
 <meta property="og:description" content="__DESC__">
 <meta property="og:url" content="__URL__">
-<meta property="og:image" content="__SITE__og-card.png">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
@@ -48,6 +50,17 @@ main.noboard > .card { margin-top: 0; }
 .rank tr.me td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
 .sent { color: var(--good); font-weight: 700; }
 .card p.video { margin: 6px 0 0; }
+.rates { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.rates button { display: grid; grid-template-columns: 4.2em 1fr 3.2em; align-items: center; gap: 8px; width: 100%; min-height: 44px; font: 500 13.5px var(--body); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--line); padding: 4px 0; cursor: pointer; text-align: start; }
+.rates .bar { height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden; }
+.rates .bar i { display: block; height: 100%; background: var(--good); }
+.rates .bar i.low { background: var(--gold); }
+.rates .t { grid-column: 2 / 4; font-size: 12.5px; color: var(--muted); margin-top: -2px; }
+.rates .n { text-align: end; font-variant-numeric: tabular-nums; font-weight: 700; }
+.share { margin: 12px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.share .row { flex-wrap: wrap; }
+.share .xbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #000; color: #fff; font-weight: 700; text-decoration: none; }
+.crowd { margin-top: 6px; font-size: 13.5px; }
 .video a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 700; }
 </style>
 <div class="wrap">
@@ -228,8 +241,8 @@ function renderCover() {
   if (phase === "before") body = `<p>受付は <b>${fmtDate(OPEN)}</b> からです。始まったらこのページで受験できます。</p>`;
   else if (phase === "open" && st.sent) body = `<p class="sent">答えを送りました。ありがとうございます！</p><p>結果発表（全国順位・答え・解説）は <b>${EX.results_at ? fmtDate(RESULTS_AT) : `受付が終わった ${fmtDate(CLOSE)} のあと`}</b> です。このページをもう一度開いてください。</p>`;
   else if (phase === "closed") body = `<p>受付は終わりました。${EX.results_at ? `結果発表は <b>${fmtDate(RESULTS_AT)}</b> です。` : "いま採点しています。結果発表まで少しお待ちください。"}</p>`;
-  else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
-    <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>`;
+  else if (phase === "results") body = `<p>結果発表です。受験者 <b>${RES.count}人</b>・平均 <b>${RES.mean.toFixed(1)}点</b>${me ? `・あなたは <b>${me.points}点・${me.grade}ランク（${me.rank}位）</b>` : ""}。</p>
+    <p class="note">ランクの人数: ${Object.entries(RES.grades).map(([g, n]) => `${g} ${n}人`).join("・")}</p>${shareHtml()}`;
   // 紹介動画は公開時刻（EX.video.from）を過ぎてから出す（それまでは非公開で開けないため）
   const vid = EX.video && NOW >= Date.parse(EX.video.from) && /^https:\/\/(youtu\.be|www\.youtube\.com)\//.test(EX.video.url)
     ? `<p class="video"><a href="${esc(EX.video.url)}" target="_blank" rel="noopener">▶ ${esc(EX.video.label)}</a></p>` : "";
@@ -245,9 +258,32 @@ function renderCover() {
     <div class="row">${phase === "open" && !st.sent ? `<button class="btn primary" id="btnStart">${nAnswered() ? "続きから解く" : "受験をはじめる"}</button>` : ""}
       ${phase === "results" ? `<button class="btn primary" id="btnStart">答えと解説を見る</button><a class="btn" href="#rank">全国順位</a>` : ""}
       ${phase === "open" && st.sent ? `<button class="btn" id="btnStart">自分の答えを見る</button>` : ""}</div>
-    ${phase === "results" ? rankHtml() : ""}`;
+    ${phase === "results" ? reviewHtml() + rankHtml() : ""}`;
+  $("card").querySelectorAll(".rates button").forEach(b => b.onclick = () => go(+b.dataset.i));
   const b = $("btnStart");
   if (b) b.onclick = () => go(Math.max(0, phase === "open" && !st.sent ? PUZ.findIndex(p => answers[p.id] === undefined) : 0));
+}
+// 結果のまとめ: 採点のあとに書いた総評と、問題ごとの正解率（押すとその問題の答えと解説へ）
+function reviewHtml() {
+  const rows = PUZ.map((p, i) => `<li><button type="button" data-i="${i}"><span>問題${i + 1}</span><span class="bar"><i class="${p.correct < 70 ? "low" : ""}" style="width:${p.correct}%"></i></span><span class="n">${p.correct}%</span><span class="t">${stage(p)}・${esc(p.title)}</span></button></li>`).join("");
+  return `<h2>まとめ</h2>${(DATA.summary || []).map(t => `<p>${esc(t)}</p>`).join("")}
+    <h3>問題ごとの正解率</h3><ul class="rates">${rows}</ul>`;
+}
+// 自分の点数・ランク・順位を X でシェアする（対戦ページの「Xでシェア」と同じく投稿画面を開くだけ。名前・答えは入れない）
+const SHARE_URL = "__SITE__exam/", SHARE_TAGS = "カルカソンヌ,カルカソンヌ模試";
+function shareText() {
+  const me = RES.ranking.find(r => r.client === st.client);
+  if (me) return `${EX.title}の結果は ${me.points}点・${me.grade}ランク（全国${RES.count}人中${me.rank}位）でした！`;
+  if (!nAnswered()) return "";
+  const total = PUZ.reduce((s, p) => s + myPoints(p), 0);
+  return `${EX.title}を解いてみたら ${total}点・${grade(total)}ランクでした！（受験者${RES.count}人の平均は${RES.mean.toFixed(1)}点）`;
+}
+function shareHtml() {
+  const t = shareText();
+  if (!t) return "";
+  const url = `https://x.com/intent/tweet?text=${encodeURIComponent(t + " あなたも解いてみませんか？")}&url=${encodeURIComponent(SHARE_URL)}&hashtags=${encodeURIComponent(SHARE_TAGS)}`;
+  return `<div class="share"><b>結果をシェアする</b><div class="row"><a class="xbtn" id="shareX" href="${esc(url)}" target="_blank" rel="noopener">Xでシェア</a></div>
+    <p class="note">投稿画面が開くだけで、押すまで投稿されません。入るのは点数・ランク・順位と模試ページへのリンクだけです。</p></div>`;
 }
 function rankHtml() {
   const rows = RES.ranking.slice(0, 100).map(r => `<tr class="${r.client === st.client ? "me" : ""}"><td class="n">${r.rank}</td><td>${r.name ? esc(r.name) : "（匿名）"}</td><td class="n">${r.points}点</td><td>${r.grade}</td></tr>`).join("");
@@ -296,7 +332,8 @@ function renderActions() {
     const ok = mine && mine.points === 10;
     step.innerHTML = `<div class="steps">${k !== undefined ? `<button class="btn" id="vMine">あなたの手</button>` : ""}<button class="btn" id="vBest">AIの答え（正解）</button></div>
       <div class="mine">${k !== undefined ? `あなたの手: ${describe(P, keyMove(k))} → <b>${mine.points}点</b>${mine.loss ? `（AIの答えより約${mine.loss.toFixed(1)}点の損）` : ""}<br>` : "この問題は答えていません。<br>"}
-      AIの答え: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>`;
+      AIの答え: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>
+      <p class="crowd"><b>みんなの正解率 ${P.correct}%</b>${P.note ? `。${esc(P.note)}` : ""}</p>`;
     after.innerHTML = `<div class="explain"><div class="verdict ${ok ? "ok" : "ng"}">${k === undefined ? "未回答" : ok ? "正解！" : "不正解"}</div>${P.explain.map(p => `<p>${esc(p)}</p>`).join("")}${P.lesson ? `<p class="lesson">${esc(P.lesson)}</p>` : ""}</div>`;
     const showMove = (mv, color, label) => { view = {move: mv, color, label}; draw(); };
     if ($("vMine")) $("vMine").onclick = () => showMove(keyMove(k), css("--gold"), "あなたの手");
@@ -355,7 +392,7 @@ function renderSummary() {
     const total = PUZ.reduce((s, p) => s + myPoints(p), 0), me = RES.ranking.find(r => r.client === st.client);
     const right = PUZ.filter(p => myPoints(p) === 10).length;
     body = `<div class="final"><div class="eyebrow">${nAnswered() ? "あなたの成績" : "答えと解説"}</div>${nAnswered() ? `<div class="big">${total}点・${grade(total)}ランク</div><p>正解 ${right} / ${PUZ.length}問</p>` : ""}
-      <p>${me ? `全国 ${RES.count}人中 <b>${me.rank}位</b>。` : ""}平均 ${RES.mean}点。</p></div>`;
+      <p>${me ? `全国 ${RES.count}人中 <b>${me.rank}位</b>。` : ""}平均 ${RES.mean.toFixed(1)}点。</p>${shareHtml()}</div>`;
   } else if (locked()) {
     body = `<p class="sent">${st.sent ? "答えを送りました。結果発表をお待ちください。" : "受付の時間外です。"}</p>`;
     // 前の版は Google フォームを開くだけで「送りました」にしていた。フォームで「送信」を押し忘れた人のために、同じ答えをもう一度送れる
