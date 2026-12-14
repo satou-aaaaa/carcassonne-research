@@ -1,0 +1,227 @@
+{
+ "count": 22,
+ "mean": 87.0,
+ "grades": {
+  "S": 12,
+  "A": 8,
+  "B": 2,
+  "C": 0
+ },
+ "ranking": [
+  {
+   "client": "tsly13nsv6",
+   "name": "MB",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "u7bl5v54wu",
+   "name": "Meow",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "5ik9425kw8",
+   "name": "Maruchan",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "0awfbl2daa",
+   "name": "",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "my6vm1eib5",
+   "name": "",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "7a0m61ynm7",
+   "name": "なかむらけいご",
+   "points": 100,
+   "grade": "S",
+   "rank": 1
+  },
+  {
+   "client": "giwxrp9geq",
+   "name": "かいくんだよー",
+   "points": 92,
+   "grade": "S",
+   "rank": 7
+  },
+  {
+   "client": "33j5u45huv",
+   "name": "ふじさわ",
+   "points": 92,
+   "grade": "S",
+   "rank": 7
+  },
+  {
+   "client": "l2sc4k4nn",
+   "name": "えーすけ",
+   "points": 92,
+   "grade": "S",
+   "rank": 7
+  },
+  {
+   "client": "edb4jzx0hq",
+   "name": "むらかみ。",
+   "points": 92,
+   "grade": "S",
+   "rank": 7
+  },
+  {
+   "client": "40pdx4ep79",
+   "name": "",
+   "points": 90,
+   "grade": "S",
+   "rank": 11
+  },
+  {
+   "client": "1hc34nq0bn",
+   "name": "maho",
+   "points": 90,
+   "grade": "S",
+   "rank": 11
+  },
+  {
+   "client": "s4rbv0tztm",
+   "name": "honda0510",
+   "points": 87,
+   "grade": "A",
+   "rank": 13
+  },
+  {
+   "client": "9cc6yqaq65",
+   "name": "ふっけん",
+   "points": 87,
+   "grade": "A",
+   "rank": 13
+  },
+  {
+   "client": "7s2w4gh65b",
+   "name": "さとう",
+   "points": 85,
+   "grade": "A",
+   "rank": 15
+  },
+  {
+   "client": "unozieq05e",
+   "name": "R",
+   "points": 82,
+   "grade": "A",
+   "rank": 16
+  },
+  {
+   "client": "mlrm7hwanq",
+   "name": "YguruguruY",
+   "points": 77,
+   "grade": "A",
+   "rank": 17
+  },
+  {
+   "client": "r2bnekebyz",
+   "name": "わわわ",
+   "points": 75,
+   "grade": "A",
+   "rank": 18
+  },
+  {
+   "client": "4bkrhydmee",
+   "name": "mozasan",
+   "points": 74,
+   "grade": "A",
+   "rank": 19
+  },
+  {
+   "client": "3enviqo0ij",
+   "name": "ヒコ",
+   "points": 72,
+   "grade": "A",
+   "rank": 20
+  },
+  {
+   "client": "ph1kh8i321",
+   "name": "",
+   "points": 69,
+   "grade": "B",
+   "rank": 21
+  },
+  {
+   "client": "39ba6xied2",
+   "name": "M",
+   "points": 58,
+   "grade": "B",
+   "rank": 22
+  }
+ ],
+ "answered": {
+  "s278t4": 22,
+  "s288t9": 22,
+  "s278t14": 22,
+  "s216t18": 22,
+  "s203t21": 22,
+  "s203t22": 22,
+  "s245t27": 22,
+  "s206t30": 22,
+  "s307t60": 22,
+  "s320t61": 22
+ },
+ "share": {
+  "s278t4": {
+   "1,2,3,0": 21,
+   "1,2,3,n": 1
+  },
+  "s288t9": {
+   "1,1,1,0": 21,
+   "1,1,1,1": 1
+  },
+  "s278t14": {
+   "-1,2,0,n": 14,
+   "1,3,0,n": 6,
+   "-2,2,0,n": 1,
+   "2,2,0,n": 1
+  },
+  "s216t18": {
+   "1,3,2,2": 19,
+   "1,-1,0,2": 3
+  },
+  "s203t21": {
+   "-1,1,0,1": 22
+  },
+  "s203t22": {
+   "2,-1,3,n": 2,
+   "2,-1,3,1": 11,
+   "-1,-1,2,2": 5,
+   "2,0,1,2": 3,
+   "-3,-1,2,2": 1
+  },
+  "s245t27": {
+   "1,-1,0,n": 21,
+   "-3,1,2,n": 1
+  },
+  "s206t30": {
+   "-1,3,0,0": 21,
+   "2,2,2,0": 1
+  },
+  "s307t60": {
+   "1,-1,3,n": 15,
+   "-5,2,1,n": 4,
+   "-4,-1,2,n": 1,
+   "4,1,0,n": 1,
+   "-5,0,3,n": 1
+  },
+  "s320t61": {
+   "-1,-4,0,n": 20,
+   "-5,3,1,n": 2
+  }
+ }
+}

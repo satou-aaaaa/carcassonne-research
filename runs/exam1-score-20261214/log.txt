@@ -1,0 +1,1 @@
+exam1: 22人・平均 87.0点 → /home/runner/work/carcassonne-research/carcassonne-research/data/exam/exam1_results.json

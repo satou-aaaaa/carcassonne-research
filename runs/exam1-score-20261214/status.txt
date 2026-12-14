@@ -1,0 +1,5 @@
+finished: 2026-12-14T09:24Z
+exit_code: 0
+commit: 66e20c4c8f53a973c06d6332ea990e68c7f41f27
+run: https://github.com/satou-aaaaa/carcassonne-research/actions/runs/49252682954
+command: python scripts/exam.py score exam1 && cp data/exam/exam1_results.json "$RESEARCH_OUT/"
