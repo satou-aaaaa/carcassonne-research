@@ -166,6 +166,8 @@ main.noboard > .card { margin-top: 0; }
 .rank { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .rank th, .rank td { padding: 5px 6px; border-bottom: 1px solid var(--line); text-align: start; }
 .rank td.n { text-align: end; }
+.rank th:first-child, .rank th:nth-child(3) { width: 5em; text-align: end; }
+.rank th:last-child { width: 4.5em; }
 .rank tr.me td { background: color-mix(in srgb, var(--gold) 22%, transparent); }
 .sent { color: var(--good); font-weight: 700; }
 .card p.video { margin: 6px 0 0; }
