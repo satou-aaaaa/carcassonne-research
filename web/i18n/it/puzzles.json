@@ -329,5 +329,21 @@
    "Allunga a 2 tessere la città di Blu in alto a sinistra e mette un meeple su un’altra città di una tessera. Nessuna è completata.",
    "Contadino in un campo che tocca 2 città completate (6 punti). La città di Blu resta aperta e il meeple non torna."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Chiudere una città con l’ultimo meeple",
+  "prompt": "Questo problema viene da una partita contro una persona. Sei Blu, con il tuo ultimo meeple in mano (Rosso non ne ha). Il punteggio è 29–40, e se la partita finisse ora saresti sotto 57–77, quindi una rimonta è improbabile. Hai pescato una tessera con città su un solo lato. Restano 3 tessere (la stessa tessera, una con città su due lati e un incrocio a tre vie); il tuo avversario, tu e il tuo avversario le pescate in quest’ordine.",
+  "explain": [
+   "La risposta: mettere la tessera nella casella vuota in basso al centro, chiudere la piccola città della tessera sopra e mettervi il tuo ultimo meeple. La città di 2 tessere è completata e vale 4 punti, e il meeple torna subito in mano.",
+   "Il meeple tornato si può piazzare di nuovo al turno successivo. Anche con l’ultimo meeple, una città o una strada completata subito ti dà i punti senza costi. Con gioco perfetto la partita finisce 64–65 a 79, con uno scarto medio di −14,3 punti.",
+   "Nella partita reale la tessera è stata messa senza meeple nella casella vuota in basso a sinistra. Il meeple resta in mano, ma i 4 punti di questa città vanno persi: scarto medio −17,2. Un contadino nella casella vuota a destra dà −16,7."
+  ],
+  "lesson": "Se una città o una strada si completa subito, il tuo ultimo meeple torna indietro. Prendi i punti e usalo di nuovo al turno dopo.",
+  "notes": [
+   "Chiudi la città, +4; il meeple torna subito. Media −14,3.",
+   "In basso a sinistra, senza meeple. Persi i 4 punti della città; media −17,2.",
+   "Contadino nella casella vuota a destra. Media −16,7."
+  ]
  }
 }

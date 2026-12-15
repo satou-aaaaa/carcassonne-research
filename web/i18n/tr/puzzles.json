@@ -329,5 +329,21 @@
    "Mavi’nin sol üstteki şehrini 2 karoya uzatır ve başka bir tek karolu şehre piyon koyar. Hiçbiri tamamlanmaz.",
    "2 tamamlanmış şehre değen tarlaya çiftçi (6 puan). Mavi’nin şehri açık kalır, piyon geri dönmez."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Son piyonunla bir şehri kapat",
+  "prompt": "Bu soru bir insana karşı oynanan oyundan alınmıştır. Mavisiniz, elinizde son piyonunuz var (Kırmızı’nın yok). Skor 29–40; oyun şimdi bitse 57–77 geride olurdunuz, yani geri dönüş zor. Yalnızca bir kenarında şehir olan bir karo çektiniz. 3 karo kaldı (aynı karo, iki kenarında şehir olan bir karo ve üç yollu kavşak); rakip, siz ve rakip bu sırayla çekeceksiniz.",
+  "explain": [
+   "Cevap: karoyu alttaki ortadaki boş kareye koyup üstteki karonun küçük şehrini kapatmak ve son piyonunuzu bu şehre koymak. 2 karolu şehir tamamlanır ve 4 puan getirir; piyon hemen elinize döner.",
+   "Geri dönen piyonu bir sonraki turda yeniden koyabilirsiniz. Son piyon bile olsa, hemen tamamlanan bir şehir ya da yol puanı kayıpsız verir. Kusursuz oyunla oyun 64–65’e 79 biter, ortalama fark −14,3 puan.",
+   "Gerçek oyunda karo, piyonsuz olarak sol alttaki boş kareye konmuştu. Piyon elde kalır ama bu şehrin 4 puanı kaybolur: ortalama −17,2. Sağdaki boş kareye çiftçi koymak −16,7 verir."
+  ],
+  "lesson": "Bir şehir ya da yol hemen tamamlanıyorsa son piyonunuz da geri döner. Puanı alın ve bir sonraki turda yeniden kullanın.",
+  "notes": [
+   "Şehri kapat, +4; piyon hemen döner. Ortalama −14,3.",
+   "Sol alt, piyonsuz. Şehrin 4 puanı kaybolur; ortalama −17,2.",
+   "Sağdaki boş kareye çiftçi. Ortalama −16,7."
+  ]
  }
 }

@@ -329,5 +329,21 @@
    "Forlenger Blås by øverst til venstre til 2 brikker og setter en følgesvenn på en annen by på én brikke. Ingen er ferdige.",
    "Bonde på en eng som grenser til 2 ferdige byer (6 poeng). Blås by blir stående åpen, og følgesvennen kommer ikke tilbake."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Lukk en by med din siste følgesvenn",
+  "prompt": "Denne oppgaven kommer fra et parti mot et menneske. Du er Blå, med din siste følgesvenn i forrådet (Rød har ingen). Stillingen er 29–40, og hvis spillet sluttet nå, ville du ligget bak 57–77, så en innhenting er lite sannsynlig. Du trakk en brikke med by på bare én side. Det er 3 brikker igjen (samme brikke, en brikke med by på to sider og et treveiskryss); motstanderen, du og motstanderen trekker dem i den rekkefølgen.",
+  "explain": [
+   "Svaret: legg brikken på den tomme ruten nederst i midten, lukk den lille byen på brikken over, og sett din siste følgesvenn i byen. Byen på 2 brikker er ferdig og gir 4 poeng, og følgesvennen kommer straks tilbake til forrådet.",
+   "Følgesvennen som kom tilbake, kan settes ut igjen neste tur. Selv med den siste følgesvennen gir en by eller vei som blir ferdig med en gang, poengene uten kostnad. Med perfekt spill ender partiet 64–65 mot 79, en gjennomsnittlig margin på −14,3 poeng.",
+   "I det virkelige partiet ble brikken lagt uten følgesvenn på den tomme ruten nede til venstre. Følgesvennen blir i forrådet, men de 4 poengene for denne byen går tapt: gjennomsnitt −17,2. En bonde på den tomme ruten til høyre gir −16,7."
+  ],
+  "lesson": "Blir en by eller vei ferdig med en gang, kommer også din siste følgesvenn tilbake. Ta poengene og bruk den igjen neste tur.",
+  "notes": [
+   "Lukk byen, +4; følgesvennen kommer straks tilbake. Gjennomsnitt −14,3.",
+   "Nede til venstre, ingen følgesvenn. Byens 4 poeng går tapt; gjennomsnitt −17,2.",
+   "Bonde på den tomme ruten til høyre. Gjennomsnitt −16,7."
+  ]
  }
 }

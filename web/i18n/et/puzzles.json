@@ -329,5 +329,21 @@
    "Pikendab Sinise vasakul üleval olevat linna 2 klotsini ja paneb nupu teisele ühe klotsi linnale. Kumbki pole valmis.",
    "Talupoeg põllule, mis piirneb 2 valmis linnaga (6 punkti). Sinise linn jääb lahti ja nupp tagasi ei tule."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Sulge linn oma viimase nupuga",
+  "prompt": "See ülesanne pärineb mängust inimese vastu. Sina oled Sinine ja varus on sinu viimane nupp (Punasel pole ühtegi). Seis on 29–40 ja kui mäng lõpeks praegu, jääksid 57–77 maha, nii et järelejõudmine on ebatõenäoline. Tõmbasid plaadi, millel on linn ainult ühel küljel. Alles on 3 plaati (sama plaat, plaat, millel on linn kahel küljel, ja kolmeharuline ristmik); vastane, sina ja vastane tõmbate need selles järjekorras.",
+  "explain": [
+   "Vastus: pane plaat all keskel olevale tühjale ruudule, sulge sellega ülemise plaadi väike linn ja pane oma viimane nupp sellesse linna. 2 plaadi linn saab valmis ja annab 4 punkti ning nupp tuleb kohe varusse tagasi.",
+   "Tagasi tulnud nupu saad järgmisel käigul uuesti panna. Ka viimase nupuga annab kohe valmiv linn või tee punktid ilma kuluta. Täiusliku mängu korral lõpeb mäng 64–65 : 79, keskmiselt −14,3-punktise vahega.",
+   "Päris mängus pandi plaat ilma nuputa all vasakul olevale tühjale ruudule. Nupp jääb varusse, kuid selle linna 4 punkti lähevad kaotsi: keskmiselt −17,2. Talupoeg paremal oleval tühjal ruudul annab −16,7."
+  ],
+  "lesson": "Kui linn või tee saab kohe valmis, tuleb ka viimane nupp tagasi. Võta punktid ja kasuta seda järgmisel käigul uuesti.",
+  "notes": [
+   "Sulge linn, +4; nupp tuleb kohe tagasi. Keskmiselt −14,3.",
+   "All vasakul, nuputa. Linna 4 punkti lähevad kaotsi; keskmiselt −17,2.",
+   "Talupoeg paremal oleval tühjal ruudul. Keskmiselt −16,7."
+  ]
  }
 }

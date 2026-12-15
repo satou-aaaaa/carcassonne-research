@@ -329,5 +329,21 @@
    "Nối dài thành phố của Xanh ở phía trên bên trái thành 2 ô và đặt meeple lên một thành phố một ô khác. Không cái nào hoàn thành.",
    "Nông dân trên cánh đồng giáp 2 thành phố hoàn thành (6 điểm). Thành phố của Xanh vẫn mở và meeple không quay về."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Khép thành phố bằng meeple cuối cùng",
+  "prompt": "Bài này lấy từ một ván đấu với người. Bạn là Xanh, trong tay còn meeple cuối cùng (Đỏ không còn). Tỉ số là 29–40, và nếu ván kết thúc lúc này bạn thua 57–77, nên khó mà lội ngược dòng. Bạn rút được mảnh chỉ có thành phố ở một cạnh. Còn 3 mảnh (một mảnh giống hệt, một mảnh có thành phố ở hai cạnh và một ngã ba); đối thủ, bạn rồi đối thủ rút theo thứ tự đó.",
+  "explain": [
+   "Đáp án: đặt mảnh vào ô trống ở giữa phía dưới, khép thành phố nhỏ trên mảnh phía trên và đặt meeple cuối cùng vào thành phố đó. Thành phố 2 mảnh hoàn thành được 4 điểm, và meeple quay về tay ngay.",
+   "Meeple quay về có thể đặt lại ở lượt sau. Dù là meeple cuối cùng, thành phố hay con đường hoàn thành ngay sẽ cho điểm mà không mất gì. Khi chơi hoàn hảo, ván kết thúc 64–65 với 79, cách biệt trung bình −14,3 điểm.",
+   "Trong ván thật, người chơi đặt mảnh vào ô trống phía dưới bên trái mà không đặt meeple. Meeple vẫn còn trong tay, nhưng mất 4 điểm của thành phố này: trung bình −17,2. Đặt nông dân ở ô trống bên phải cho −16,7."
+  ],
+  "lesson": "Nếu thành phố hay con đường hoàn thành ngay, meeple cuối cùng cũng quay về. Lấy điểm rồi dùng lại ở lượt sau.",
+  "notes": [
+   "Khép thành phố, +4; meeple quay về ngay. Trung bình −14,3.",
+   "Dưới bên trái, không có meeple. Mất 4 điểm của thành phố; trung bình −17,2.",
+   "Nông dân ở ô trống bên phải. Trung bình −16,7."
+  ]
  }
 }

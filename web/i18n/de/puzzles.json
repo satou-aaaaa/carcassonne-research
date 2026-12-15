@@ -329,5 +329,21 @@
    "Verlängert Blaus Stadt oben links auf 2 Plättchen, Gefolgsmann auf einer anderen Stadt aus einem Plättchen. Beide unfertig.",
    "Bauer auf einer Wiese an 2 fertigen Städten (6 Punkte). Blaus Stadt bleibt offen, der Gefolgsmann kommt nicht zurück."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Mit dem letzten Gefolgsmann eine Stadt schließen",
+  "prompt": "Diese Aufgabe stammt aus einer Partie gegen einen Menschen. Du bist Blau und hast deinen letzten Gefolgsmann im Vorrat (Rot keinen). Es steht 29–40, und wenn das Spiel jetzt endete, lägst du 57–77 hinten; eine Aufholjagd ist kaum noch möglich. Du hast ein Plättchen mit Stadt an nur einer Seite gezogen. Es bleiben 3 Plättchen (dasselbe Plättchen, eines mit Stadt an zwei Seiten und eine Dreierkreuzung); dein Gegner, du und dein Gegner ziehen sie in dieser Reihenfolge.",
+  "explain": [
+   "Die Antwort: das Plättchen auf das leere Feld unten in der Mitte legen, die kleine Stadt auf dem Plättchen darüber schließen und deinen letzten Gefolgsmann in diese Stadt setzen. Die Stadt aus 2 Plättchen ist fertig und bringt 4 Punkte, und der Gefolgsmann kommt sofort in deinen Vorrat zurück.",
+   "Den zurückgekehrten Gefolgsmann kannst du im nächsten Zug wieder einsetzen. Auch mit dem letzten Gefolgsmann bekommst du bei einer Stadt oder Straße, die sofort fertig wird, die Punkte ohne Verlust. Bei bestem Spiel endet die Partie 64–65 zu 79, im Schnitt mit −14,3 Punkten Abstand.",
+   "In der echten Partie wurde das Plättchen ohne Gefolgsmann auf das leere Feld unten links gelegt. Der Gefolgsmann bleibt im Vorrat, aber die 4 Punkte für diese Stadt gehen verloren; im Schnitt −17,2. Ein Bauer auf dem leeren Feld rechts ergibt −16,7."
+  ],
+  "lesson": "Wird eine Stadt oder Straße sofort fertig, kommt auch dein letzter Gefolgsmann zurück. Nimm die Punkte und setze ihn im nächsten Zug wieder ein.",
+  "notes": [
+   "Stadt schließen, +4; der Gefolgsmann kommt sofort zurück. Im Schnitt −14,3.",
+   "Unten links, kein Gefolgsmann. Die 4 Punkte der Stadt fehlen; im Schnitt −17,2.",
+   "Bauer auf dem leeren Feld rechts. Im Schnitt −16,7."
+  ]
  }
 }

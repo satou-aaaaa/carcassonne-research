@@ -329,5 +329,21 @@
    "Kék bal felső városát 2 lapkásra hosszabbítja, és követőt tesz egy másik egylapkás városra. Egyik sem kész.",
    "Földműves egy 2 kész várossal érintkező mezőn (6 pont). Kék városa nyitva marad, a követő nem jön vissza."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Zárj le egy várost az utolsó követőddel",
+  "prompt": "Ez a feladat egy ember elleni játszmából származik. Kék vagy, és a kezedben van az utolsó követőd (Pirosnak nincs). Az állás 29–40, és ha most érne véget a játék, 57–77-re vesztésre állnál, így a fordítás nem valószínű. Olyan lapkát húztál, amelynek csak egy oldalán van város. 3 lapka maradt (ugyanilyen lapka, egy két oldalán várost mutató lapka és egy hármas elágazás); az ellenfeled, te, majd az ellenfeled húzza őket ebben a sorrendben.",
+  "explain": [
+   "A válasz: tedd a lapkát a lent középen lévő üres mezőre, zárd le vele a fölötte lévő lapka kis városát, és tedd bele az utolsó követődet. A 2 lapkás város elkészül, 4 pontot ér, a követő pedig rögtön visszakerül a kezedbe.",
+   "A visszakapott követőt a következő körödben újra leteheted. Még az utolsó követővel is, egy azonnal elkészülő város vagy út veszteség nélkül adja a pontokat. Tökéletes játékkal a játszma 64–65 : 79-re ér véget, átlagosan −14,3 pontos különbséggel.",
+   "A valódi játszmában a lapkát követő nélkül tették a bal alsó üres mezőre. A követő a kézben marad, de ennek a városnak a 4 pontja elvész: átlagosan −17,2. Egy földműves a jobb oldali üres mezőn −16,7-et ad."
+  ],
+  "lesson": "Ha egy város vagy út azonnal elkészül, az utolsó követőd is visszajön. Vedd el a pontokat, és használd újra a következő körben.",
+  "notes": [
+   "Zárd le a várost, +4; a követő rögtön visszajön. Átlagosan −14,3.",
+   "Bal lent, követő nélkül. A város 4 pontja elvész; átlagosan −17,2.",
+   "Földműves a jobb oldali üres mezőn. Átlagosan −16,7."
+  ]
  }
 }

@@ -329,5 +329,21 @@
    "Memanjangkan bandar Biru di kiri atas kepada 2 jubin dan meletakkan meeple di bandar satu jubin yang lain. Tiada yang lengkap.",
    "Petani di padang yang bersentuh dengan 2 bandar lengkap (6 mata). Bandar Biru kekal terbuka dan meeple tidak kembali."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Tutup bandar dengan meeple terakhir",
+  "prompt": "Soalan ini daripada permainan menentang manusia. Anda Biru, dengan meeple terakhir di tangan (Merah tiada). Mata ialah 29–40, dan jika permainan tamat sekarang anda ketinggalan 57–77, jadi sukar untuk bangkit. Anda mendapat jubin dengan bandar pada satu sisi sahaja. Tinggal 3 jubin (jubin yang sama, jubin dengan bandar pada dua sisi dan simpang tiga); lawan, anda dan lawan mengambilnya mengikut susunan itu.",
+  "explain": [
+   "Jawapannya: letak jubin di petak kosong bawah tengah, tutup bandar kecil pada jubin di atasnya dan letak meeple terakhir anda di bandar itu. Bandar 2 jubin siap dan memberi 4 mata, dan meeple terus kembali ke tangan.",
+   "Meeple yang kembali boleh diletak semula pada giliran seterusnya. Walaupun meeple terakhir, bandar atau jalan yang terus siap memberi mata tanpa sebarang kerugian. Dengan permainan sempurna, permainan tamat 64–65 lawan 79, beza purata −14.3 mata.",
+   "Dalam permainan sebenar, jubin diletak tanpa meeple di petak kosong kiri bawah. Meeple kekal di tangan, tetapi 4 mata bandar ini hilang: purata −17.2. Petani di petak kosong sebelah kanan memberi −16.7."
+  ],
+  "lesson": "Jika bandar atau jalan terus siap, meeple terakhir pun kembali. Ambil mata dan gunakannya semula pada giliran seterusnya.",
+  "notes": [
+   "Tutup bandar, +4; meeple terus kembali. Purata −14.3.",
+   "Kiri bawah, tiada meeple. 4 mata bandar hilang; purata −17.2.",
+   "Petani di petak kosong sebelah kanan. Purata −16.7."
+  ]
  }
 }

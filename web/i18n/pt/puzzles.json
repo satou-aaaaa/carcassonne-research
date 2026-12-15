@@ -329,5 +329,21 @@
    "Aumenta para 2 peças a cidade do Azul no canto superior esquerdo e põe um meeple em outra cidade de uma peça. Nenhuma está completa.",
    "Camponês num campo que toca 2 cidades completas (6 pontos). A cidade do Azul fica aberta e o meeple não volta."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Fechar uma cidade com o último meeple",
+  "prompt": "Este problema vem de uma partida contra uma pessoa. Você é o Azul, com o seu último meeple na mão (o Vermelho não tem nenhum). O placar está 29–40 e, se a partida acabasse agora, você perderia por 57–77, então uma virada é improvável. Você comprou uma peça com cidade em um só lado. Restam 3 peças (a mesma peça, uma com cidade em dois lados e um entroncamento de três vias); seu adversário, você e seu adversário as compram nessa ordem.",
+  "explain": [
+   "A resposta: colocar a peça no espaço vazio de baixo, no centro, fechar a pequena cidade da peça de cima e pôr ali o seu último meeple. A cidade de 2 peças fica completa e vale 4 pontos, e o meeple volta na hora para a sua mão.",
+   "O meeple que voltou pode ser colocado de novo no seu próximo turno. Mesmo com o último meeple, uma cidade ou estrada que se completa na hora dá os pontos sem custo. Com jogo perfeito, a partida termina 64–65 a 79, com diferença média de −14,3 pontos.",
+   "Na partida real, a peça foi colocada sem meeple no espaço vazio de baixo à esquerda. O meeple fica na mão, mas os 4 pontos desta cidade se perdem: diferença média −17,2. Um camponês no espaço vazio à direita dá −16,7."
+  ],
+  "lesson": "Se uma cidade ou estrada se completa na hora, o seu último meeple volta. Pegue os pontos e use-o de novo no próximo turno.",
+  "notes": [
+   "Fechar a cidade, +4; o meeple volta na hora. Média −14,3.",
+   "Embaixo à esquerda, sem meeple. Perdem-se os 4 pontos da cidade; média −17,2.",
+   "Camponês no espaço vazio à direita. Média −16,7."
+  ]
  }
 }

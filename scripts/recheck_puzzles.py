@@ -117,12 +117,12 @@ def recheck_exact(p: dict) -> dict:
     moves = [
         [x, y, p["current"], vi, piece] for x, y, vi, piece in (o["move"] for o in p["options"])
     ]
-    wins = [round(endgame_quiz.exact_value(fast, S, m, "win"), 6) for m in moves]
+    wins = [round(v, 6) for v in endgame_quiz.exact_values(fast, S, moves, "win")]
     out = {"id": p["id"], "wins": wins}
     vals = wins
     if p.get("obj") == "diff":
         vals = out["diffs"] = [
-            round(endgame_quiz.exact_value(fast, S, m, "diff"), 6) for m in moves
+            round(v, 6) for v in endgame_quiz.exact_values(fast, S, moves, "diff")
         ]
     top = max(range(len(vals)), key=lambda i: (vals[i], -i))
     out["best_ok"] = top == 0 and all(v < vals[0] for v in vals[1:])

@@ -329,5 +329,21 @@
    "Memperpanjang kota Biru di kiri atas menjadi 2 ubin dan menaruh meeple di kota satu ubin lain. Tidak ada yang selesai.",
    "Petani di padang yang menyentuh 2 kota selesai (6 poin). Kota Biru tetap terbuka dan meeple tidak kembali."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Tutup kota dengan meeple terakhir",
+  "prompt": "Soal ini berasal dari permainan melawan manusia. Anda Biru, dengan meeple terakhir di tangan (Merah tidak punya). Skor 29–40, dan jika permainan berakhir sekarang Anda tertinggal 57–77, jadi membalikkan keadaan sulit. Anda mengambil ubin dengan kota di satu sisi saja. Tersisa 3 ubin (ubin yang sama, ubin dengan kota di dua sisi, dan pertigaan); lawan, Anda, lalu lawan mengambilnya dengan urutan itu.",
+  "explain": [
+   "Jawabannya: letakkan ubin di petak kosong bawah tengah, tutup kota kecil pada ubin di atasnya, dan taruh meeple terakhir Anda di kota itu. Kota 2 ubin selesai dan memberi 4 poin, dan meeple langsung kembali ke tangan.",
+   "Meeple yang kembali bisa ditaruh lagi pada giliran berikutnya. Bahkan dengan meeple terakhir, kota atau jalan yang langsung selesai memberi poin tanpa kerugian. Dengan permainan sempurna, permainan berakhir 64–65 lawan 79, selisih rata-rata −14,3 poin.",
+   "Dalam permainan sebenarnya, ubin diletakkan tanpa meeple di petak kosong kiri bawah. Meeple tetap di tangan, tetapi 4 poin kota ini hilang: rata-rata −17,2. Petani di petak kosong sebelah kanan memberi −16,7."
+  ],
+  "lesson": "Jika kota atau jalan langsung selesai, meeple terakhir pun kembali. Ambil poinnya dan pakai lagi pada giliran berikutnya.",
+  "notes": [
+   "Tutup kota, +4; meeple langsung kembali. Rata-rata −14,3.",
+   "Kiri bawah, tanpa meeple. 4 poin kota hilang; rata-rata −17,2.",
+   "Petani di petak kosong sebelah kanan. Rata-rata −16,7."
+  ]
  }
 }

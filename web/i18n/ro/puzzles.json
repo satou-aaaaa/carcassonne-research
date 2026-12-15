@@ -329,5 +329,21 @@
    "Lungește orașul lui Albastru din stânga sus la 2 piese și pune un omuleț pe alt oraș de o piesă. Niciunul nu e terminat.",
    "Fermier pe o câmpie care atinge 2 orașe terminate (6 puncte). Orașul lui Albastru rămâne deschis și omulețul nu se întoarce."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Închide un oraș cu ultimul omuleț",
+  "prompt": "Această problemă provine dintr-o partidă împotriva unui om. Ești Albastru, cu ultimul tău omuleț în rezervă (Roșu nu are niciunul). Scorul este 29–40, iar dacă jocul s-ar termina acum ai fi condus 57–77, deci o revenire e puțin probabilă. Ai tras o plăcuță cu oraș pe o singură latură. Au mai rămas 3 plăcuțe (aceeași plăcuță, una cu oraș pe două laturi și o intersecție cu trei drumuri); adversarul, tu și adversarul le trageți în această ordine.",
+  "explain": [
+   "Răspunsul: pune plăcuța pe pătratul gol de jos din mijloc, închide astfel micul oraș de pe plăcuța de deasupra și pune în el ultimul tău omuleț. Orașul de 2 plăcuțe e terminat și aduce 4 puncte, iar omulețul se întoarce imediat în rezervă.",
+   "Omulețul întors poate fi pus din nou la tura următoare. Chiar și cu ultimul omuleț, un oraș sau un drum terminat imediat îți aduce punctele fără niciun cost. Cu joc perfect, partida se termină 64–65 la 79, cu o diferență medie de −14,3 puncte.",
+   "În partida reală, plăcuța a fost pusă fără omuleț pe pătratul gol din stânga jos. Omulețul rămâne în rezervă, dar cele 4 puncte ale acestui oraș se pierd: în medie −17,2. Un fermier pe pătratul gol din dreapta dă −16,7."
+  ],
+  "lesson": "Dacă un oraș sau un drum se termină imediat, chiar și ultimul tău omuleț se întoarce. Ia punctele și folosește-l din nou la tura următoare.",
+  "notes": [
+   "Închide orașul, +4; omulețul se întoarce imediat. În medie −14,3.",
+   "Stânga jos, fără omuleț. Se pierd cele 4 puncte ale orașului; în medie −17,2.",
+   "Fermier pe pătratul gol din dreapta. În medie −16,7."
+  ]
  }
 }

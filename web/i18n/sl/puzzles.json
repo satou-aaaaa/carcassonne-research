@@ -329,5 +329,21 @@
    "Podaljša Modrega mesto levo zgoraj na 2 ploščici in postavi možica na drugo mesto iz ene ploščice. Nobeno ni dokončano.",
    "Kmet na travniku ob 2 dokončanih mestih (6 točk). Modrega mesto ostane odprto in možic se ne vrne."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Zapri mesto z zadnjim možicem",
+  "prompt": "Ta naloga izvira iz partije proti človeku. Igrate kot Modri in v zalogi imate zadnjega možica (Rdeči nima nobenega). Rezultat je 29–40, če bi se igra končala zdaj, pa bi zaostajali 57–77, zato je preobrat malo verjeten. Izvlekli ste ploščico z mestom samo na eni strani. Ostale so 3 ploščice (enaka ploščica, ploščica z mestom na dveh straneh in razcep treh cest); nasprotnik, vi in nasprotnik jih vlečete v tem vrstnem redu.",
+  "explain": [
+   "Odgovor: položiti ploščico na prazno polje spodaj na sredini, z njo zapreti majhno mesto na ploščici nad njim in vanj postaviti zadnjega možica. Mesto iz 2 ploščic je dokončano in prinese 4 točke, možic pa se takoj vrne v zalogo.",
+   "Vrnjenega možica lahko v naslednji potezi znova postavite. Tudi z zadnjim možicem vam mesto ali cesta, ki se takoj dokonča, prinese točke brez izgube. Pri popolni igri se partija konča 64–65 proti 79, s povprečno razliko −14,3 točke.",
+   "V pravi partiji je bila ploščica brez možica položena na prazno polje spodaj levo. Možic ostane v zalogi, a 4 točke za to mesto se izgubijo: povprečno −17,2. Kmet na praznem polju desno da −16,7."
+  ],
+  "lesson": "Če se mesto ali cesta takoj dokonča, se vrne tudi vaš zadnji možic. Vzemite točke in ga v naslednji potezi znova uporabite.",
+  "notes": [
+   "Zapreti mesto, +4; možic se takoj vrne. Povprečno −14,3.",
+   "Spodaj levo, brez možica. 4 točke mesta se izgubijo; povprečno −17,2.",
+   "Kmet na praznem polju desno. Povprečno −16,7."
+  ]
  }
 }
