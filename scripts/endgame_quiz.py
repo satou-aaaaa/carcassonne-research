@@ -67,19 +67,24 @@ def _cell(x, y):
 
 def exact_value(fast, S, move: list, obj: str = "win") -> float:
     """手番側がこの手を指したときの読み切りの値（obj="win": 勝つ確率、"diff": 終局の点差の期待値）。"""
+    return exact_values(fast, S, [move], obj)[0]
+
+
+def exact_values(fast, S, moves: list[list], obj: str = "win") -> list[float]:
+    """exact_value を複数の手でまとめて求める（読み切りは1回だけ。残り3枚以上の局面では1回数十秒かかる）。"""
     from carcassonne.endgame import OBJ_DIFF, OBJ_WIN, solve
     from carcassonne.fast import SC_PL
 
     pl = int(S[10][SC_PL])
     _, rows, _ = solve(fast, S, OBJ_DIFF if obj == "diff" else OBJ_WIN)
-    x, y, ti, vi, piece = move
-    g = int(fast.T[11][ti]) + vi
-    pc = -1 if piece is None else piece
-    hit = np.nonzero((rows[:, 0] == _cell(x, y)) & (rows[:, 1] == g) & (rows[:, 2] == pc))[0]
-    v = float(rows[hit[0], 3])
-    if pl == 0:
-        return v
-    return -v if obj == "diff" else 1.0 - v
+    out = []
+    for x, y, ti, vi, piece in moves:
+        g = int(fast.T[11][ti]) + vi
+        pc = -1 if piece is None else piece
+        hit = np.nonzero((rows[:, 0] == _cell(x, y)) & (rows[:, 1] == g) & (rows[:, 2] == pc))[0]
+        v = float(rows[hit[0], 3])
+        out.append(v if pl == 0 else (-v if obj == "diff" else 1.0 - v))
+    return out
 
 
 def exact_win(fast, S, move: list) -> float:

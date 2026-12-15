@@ -329,5 +329,21 @@
    "Jatkaa Sinisen vasemman yläkulman kaupungin kahden laatan kokoiseksi ja asettaa seuraajan toiseen yhden laatan kaupunkiin. Kumpikaan ei ole valmis.",
    "Talonpoika pellolle, joka koskettaa kahta valmista kaupunkia (6 pistettä). Sinisen kaupunki jää auki eikä seuraaja palaa."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Sulje kaupunki viimeisellä seuraajalla",
+  "prompt": "Tämä tehtävä on ihmistä vastaan pelatusta pelistä. Olet Sininen, ja varastossasi on viimeinen seuraajasi (Punaisella ei yhtään). Tilanne on 29–40, ja jos peli päättyisi nyt, olisit tappiolla 57–77, joten kirimistä on vaikea uskoa. Nostit laatan, jonka vain yhdellä sivulla on kaupunkia. Jäljellä on 3 laattaa (sama laatta, laatta, jonka kahdella sivulla on kaupunkia, ja kolmen tien risteys); vastustaja, sinä ja vastustaja nostatte ne tässä järjestyksessä.",
+  "explain": [
+   "Vastaus: aseta laatta alhaalla keskellä olevaan tyhjään ruutuun, sulje sillä yläpuolisen laatan pieni kaupunki ja aseta viimeinen seuraajasi siihen kaupunkiin. Kahden laatan kaupunki valmistuu ja tuo 4 pistettä, ja seuraaja palaa heti varastoosi.",
+   "Palannut seuraaja voidaan asettaa uudelleen seuraavalla vuorolla. Viimeisenkin seuraajan kanssa heti valmistuva kaupunki tai tie antaa pisteet ilman kustannusta. Täydellisellä pelillä peli päättyy 64–65 vastaan 79, keskimäärin −14,3 pisteen erolla.",
+   "Oikeassa pelissä laatta asetettiin ilman seuraajaa vasemman alakulman tyhjään ruutuun. Seuraaja jää varastoon, mutta tämän kaupungin 4 pistettä menetetään: keskimäärin −17,2. Talonpoika oikealla olevaan tyhjään ruutuun antaa −16,7."
+  ],
+  "lesson": "Jos kaupunki tai tie valmistuu heti, viimeinenkin seuraajasi palaa. Ota pisteet ja käytä se uudelleen seuraavalla vuorolla.",
+  "notes": [
+   "Sulje kaupunki, +4; seuraaja palaa heti. Keskimäärin −14,3.",
+   "Vasemmalla alhaalla, ei seuraajaa. Kaupungin 4 pistettä menetetään; keskimäärin −17,2.",
+   "Talonpoika oikealla olevaan tyhjään ruutuun. Keskimäärin −16,7."
+  ]
  }
 }

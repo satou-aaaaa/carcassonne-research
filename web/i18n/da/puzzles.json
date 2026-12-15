@@ -329,5 +329,21 @@
    "Forlænger Blås by øverst til venstre til 2 brikker og sætter en følger på en anden by på én brik. Ingen af dem er færdige.",
    "Bonde på en mark, der rører 2 færdige byer (6 point). Blås by forbliver åben, og følgeren kommer ikke tilbage."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Luk en by med din sidste følger",
+  "prompt": "Denne opgave stammer fra et parti mod et menneske. Du er Blå med din sidste følger i forrådet (Rød har ingen). Stillingen er 29–40, og sluttede spillet nu, ville du være bagud 57–77, så en indhentning er usandsynlig. Du har trukket en brik med by på kun én side. Der er 3 brikker tilbage (den samme brik, en brik med by på to sider og et trevejskryds); din modstander, du og din modstander trækker dem i den rækkefølge.",
+  "explain": [
+   "Svaret: læg brikken på det tomme felt nederst i midten, luk den lille by på brikken ovenover, og sæt din sidste følger i byen. Byen på 2 brikker er færdig og giver 4 point, og følgeren kommer straks tilbage til dit forråd.",
+   "Den følger, der kommer tilbage, kan sættes igen i din næste tur. Selv med din sidste følger giver en by eller vej, der bliver færdig med det samme, pointene uden omkostning. Med perfekt spil ender partiet 64–65 mod 79, en gennemsnitlig forskel på −14,3 point.",
+   "I det rigtige parti blev brikken lagt uden følger på det tomme felt nederst til venstre. Følgeren bliver i forrådet, men de 4 point for denne by går tabt: gennemsnit −17,2. En bonde på det tomme felt til højre giver −16,7."
+  ],
+  "lesson": "Bliver en by eller vej færdig med det samme, kommer selv din sidste følger tilbage. Tag pointene, og brug den igen næste tur.",
+  "notes": [
+   "Luk byen, +4; følgeren kommer straks tilbage. Gennemsnit −14,3.",
+   "Nederst til venstre, ingen følger. Byens 4 point går tabt; gennemsnit −17,2.",
+   "Bonde på det tomme felt til højre. Gennemsnit −16,7."
+  ]
  }
 }

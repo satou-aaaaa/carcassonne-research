@@ -329,5 +329,21 @@
    "Predĺži Modrého mesto vľavo hore na 2 kartičky a postaví figúrku na iné mesto z jednej kartičky. Ani jedno nie je dokončené.",
    "Sedliak na lúke pri 2 dokončených mestách (6 bodov). Modrého mesto zostane otvorené a figúrka sa nevráti."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Uzavri mesto poslednou figúrkou",
+  "prompt": "Táto úloha pochádza z partie proti človeku. Ste Modrý a v zásobe máte svoju poslednú figúrku (Červený žiadnu). Stav je 29–40 a keby hra skončila teraz, prehrávali by ste 57–77, takže obrat je nepravdepodobný. Potiahli ste kartičku s mestom len na jednej strane. Zostávajú 3 kartičky (tá istá kartička, kartička s mestom na dvoch stranách a trojité rázcestie); súper, vy a súper ich ťaháte v tomto poradí.",
+  "explain": [
+   "Odpoveď: položiť kartičku na prázdne pole dole v strede, uzavrieť tým malé mesto na kartičke nad ním a postaviť doň svoju poslednú figúrku. Mesto z 2 kartičiek je hotové za 4 body a figúrka sa hneď vráti do zásoby.",
+   "Vrátenú figúrku môžete v ďalšom ťahu znova postaviť. Aj s poslednou figúrkou vám mesto alebo cesta, ktorá sa hneď dokončí, dá body bez straty. Pri dokonalej hre sa partia skončí 64–65 : 79, s priemerným rozdielom −14,3 bodu.",
+   "V skutočnej partii bola kartička položená bez figúrky na prázdne pole vľavo dole. Figúrka zostane v zásobe, ale 4 body za toto mesto prepadnú: priemerne −17,2. Sedliak na prázdnom poli vpravo dá −16,7."
+  ],
+  "lesson": "Ak sa mesto alebo cesta hneď dokončí, vráti sa aj vaša posledná figúrka. Vezmite body a v ďalšom ťahu ju použite znova.",
+  "notes": [
+   "Uzavrieť mesto, +4; figúrka sa hneď vráti. Priemerne −14,3.",
+   "Vľavo dole, bez figúrky. 4 body za mesto prepadnú; priemerne −17,2.",
+   "Sedliak na prázdnom poli vpravo. Priemerne −16,7."
+  ]
  }
 }

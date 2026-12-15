@@ -329,5 +329,21 @@
    "Pagarina Zilā pilsētu augšā pa kreisi līdz 2 flīzēm un noliek sekotāju citā vienas flīzes pilsētā. Neviena nav pabeigta.",
    "Zemnieks tīrumā pie 2 pabeigtām pilsētām (6 punkti). Zilā pilsēta paliek atvērta, sekotājs neatgriežas."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Noslēdz pilsētu ar pēdējo sekotāju",
+  "prompt": "Šis uzdevums ir no spēles pret cilvēku. Tu esi Zilais, rezervē tev ir pēdējais sekotājs (Sarkanajam nav neviena). Rezultāts ir 29–40, un, ja spēle beigtos tagad, tu zaudētu ar 57–77, tātad atspēlēties ir maz ticams. Tu paņēmi flīzi ar pilsētu tikai vienā pusē. Atlikušas 3 flīzes (tāda pati flīze, flīze ar pilsētu divās pusēs un trīs ceļu krustojums); pretinieks, tu un pretinieks tās velkat šādā secībā.",
+  "explain": [
+   "Atbilde: novietot flīzi tukšajā laukā apakšā vidū, ar to noslēgt mazo pilsētu uz augšējās flīzes un ielikt tajā savu pēdējo sekotāju. 2 flīžu pilsēta ir pabeigta un dod 4 punktus, un sekotājs uzreiz atgriežas rezervē.",
+   "Atgriezušos sekotāju nākamajā gājienā vari likt vēlreiz. Pat ar pēdējo sekotāju uzreiz pabeigta pilsēta vai ceļš dod punktus bez zaudējumiem. Ar perfektu spēli partija beidzas 64–65 pret 79, ar vidējo starpību −14,3 punkti.",
+   "Īstajā spēlē flīze tika nolikta bez sekotāja tukšajā laukā apakšā pa kreisi. Sekotājs paliek rezervē, bet 4 punkti par šo pilsētu tiek zaudēti: vidēji −17,2. Zemnieks tukšajā laukā pa labi dod −16,7."
+  ],
+  "lesson": "Ja pilsēta vai ceļš tiek pabeigts uzreiz, atgriežas pat tavs pēdējais sekotājs. Paņem punktus un izmanto to vēlreiz nākamajā gājienā.",
+  "notes": [
+   "Noslēgt pilsētu, +4; sekotājs uzreiz atgriežas. Vidēji −14,3.",
+   "Apakšā pa kreisi, bez sekotāja. Pilsētas 4 punkti zaudēti; vidēji −17,2.",
+   "Zemnieks tukšajā laukā pa labi. Vidēji −16,7."
+  ]
  }
 }

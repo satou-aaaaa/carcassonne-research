@@ -329,5 +329,21 @@
    "Verlengt de stad van Blauw linksboven tot 2 tegels, meeple op een andere stad van één tegel. Geen van beide is voltooid.",
    "Boer in een weiland aan 2 voltooide steden (6 punten). De stad van Blauw blijft open en de meeple komt niet terug."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Een stad sluiten met je laatste meeple",
+  "prompt": "Deze opgave komt uit een partij tegen een mens. Je bent Blauw, met je laatste meeple in voorraad (Rood heeft er geen). De stand is 29–40, en als het spel nu zou eindigen stond je 57–77 achter, dus een inhaalrace is onwaarschijnlijk. Je trok een tegel met stad aan maar één kant. Er zijn nog 3 tegels over (dezelfde tegel, een tegel met stad aan twee kanten en een driesprong); je tegenstander, jij en je tegenstander trekken ze in die volgorde.",
+  "explain": [
+   "Het antwoord: leg de tegel op het lege vak onderaan in het midden, sluit daarmee de kleine stad op de tegel erboven en zet je laatste meeple in die stad. De stad van 2 tegels is af en levert 4 punten op, en de meeple komt meteen terug in je voorraad.",
+   "De teruggekomen meeple kun je je volgende beurt weer inzetten. Ook met je laatste meeple levert een stad of weg die meteen af is de punten op zonder dat het iets kost. Bij perfect spel eindigt het 64–65 tegen 79, met een gemiddeld verschil van −14,3 punten.",
+   "In de echte partij werd de tegel zonder meeple op het lege vak linksonder gelegd. De meeple blijft in voorraad, maar de 4 punten voor deze stad gaan verloren: gemiddeld −17,2. Een boer op het lege vak rechts geeft −16,7."
+  ],
+  "lesson": "Is een stad of weg meteen af, dan komt ook je laatste meeple terug. Pak de punten en zet hem de volgende beurt opnieuw in.",
+  "notes": [
+   "Stad sluiten, +4; de meeple komt meteen terug. Gemiddeld −14,3.",
+   "Linksonder, geen meeple. De 4 punten van de stad gaan verloren; gemiddeld −17,2.",
+   "Boer op het lege vak rechts. Gemiddeld −16,7."
+  ]
  }
 }

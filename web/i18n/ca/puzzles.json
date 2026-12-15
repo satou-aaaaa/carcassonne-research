@@ -329,5 +329,21 @@
    "Allarga a 2 peces la ciutat de Blau de dalt a l’esquerra i posa un seguidor en una altra ciutat d’una peça. Cap no és completa.",
    "Pagès en un prat que toca 2 ciutats completades (6 punts). La ciutat de Blau queda oberta i el seguidor no torna."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Tancar una ciutat amb l’últim seguidor",
+  "prompt": "Aquest problema surt d’una partida contra una persona. Sou Blau, amb el vostre últim seguidor a la mà (Vermell no en té cap). El marcador és 29–40, i si la partida acabés ara aniríeu perdent 57–77, així que remuntar és poc probable. Heu tret una peça amb ciutat en un sol costat. Queden 3 peces (la mateixa peça, una amb ciutat en dos costats i un encreuament de tres camins); el rival, vosaltres i el rival les traieu en aquest ordre.",
+  "explain": [
+   "La resposta: posar la peça a la casella buida de baix al centre, tancar la petita ciutat de la peça de dalt i posar-hi el vostre últim seguidor. La ciutat de 2 peces queda completa per 4 punts, i el seguidor torna de seguida a la mà.",
+   "El seguidor que torna es pot tornar a posar al torn següent. Fins i tot amb l’últim seguidor, una ciutat o un camí que es completa de seguida us dona els punts sense cap cost. Amb joc perfecte, la partida acaba 64–65 a 79, amb una diferència mitjana de −14,3 punts.",
+   "A la partida real, la peça es va posar sense seguidor a la casella buida de baix a l’esquerra. El seguidor es queda a la mà, però es perden els 4 punts d’aquesta ciutat: diferència mitjana −17,2. Un pagès a la casella buida de la dreta dona −16,7."
+  ],
+  "lesson": "Si una ciutat o un camí es completa de seguida, el vostre últim seguidor torna. Preneu els punts i torneu-lo a fer servir al torn següent.",
+  "notes": [
+   "Tancar la ciutat, +4; el seguidor torna de seguida. Mitjana −14,3.",
+   "A baix a l’esquerra, sense seguidor. Es perden els 4 punts de la ciutat; mitjana −17,2.",
+   "Pagès a la casella buida de la dreta. Mitjana −16,7."
+  ]
  }
 }

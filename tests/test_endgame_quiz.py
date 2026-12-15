@@ -9,12 +9,24 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_puzzles
 import endgame_quiz
+import pytest
 import recheck_puzzles
 
 from carcassonne.puzzles import snapshot
 
 PUZ = json.loads((ROOT / "data/puzzles.json").read_text(encoding="utf-8"))
 EXACT = [p for p in PUZ if p.get("exact")]
+# 山札の残り3枚以上の問題は読み切りに1問数分かかるので、読み切り直しは slow で回す（R-031）
+HEAVY = 3
+
+
+def _solve_params(pred):
+    """読み切り直しのテストの引数。残り HEAVY 枚以上の問題は slow にする。"""
+    ps = [p for p in EXACT if pred(p)]
+    return [
+        pytest.param(p, id=p["id"], marks=[pytest.mark.slow] if p["deck_left"] >= HEAVY else [])
+        for p in ps
+    ]
 
 
 def test_there_are_endgame_puzzles():
@@ -33,12 +45,15 @@ def test_position_matches_deck_and_history():
             assert snap[k] == p[k], (p["id"], k)
 
 
-def test_answers_are_exact():
-    """読み切り直しても、正解（先頭）の勝つ確率がほかの選択肢より厳密に高く、書いてある値と同じ。"""
-    for p in EXACT:
-        r = recheck_puzzles.recheck_exact(p)
-        assert r["best_ok"], p["id"]
-        assert r["wins"] == [o["win"] for o in p["options"]], p["id"]
+@pytest.mark.parametrize("p", _solve_params(lambda p: True))
+def test_answers_are_exact(p):
+    """読み切り直しても、正解（先頭）がほかの選択肢より厳密に良く、書いてある値と同じ。"""
+    r = recheck_puzzles.recheck_exact(p)
+    assert r["best_ok"], p["id"]
+    assert r["wins"] == [o["win"] for o in p["options"]], p["id"]
+    if p.get("obj") == "diff":
+        # 勝ち負けが動かない局面の問題（"obj": "diff"、R-020）は、読み切りの終局の点差で正解が1つに決まる
+        assert r["diffs"] == [o["diff"] for o in p["options"]], p["id"]
 
 
 def test_page_data_and_order():
@@ -50,15 +65,20 @@ def test_page_data_and_order():
 
 
 def test_diff_objective_puzzles():
-    """勝ち負けが動かない局面の問題（"obj": "diff"、R-020）は、読み切りの終局の点差で正解が1つに決まる。"""
+    """勝ち負けが動かない局面の問題（"obj": "diff"）は、ページに点差を出す（読み切り直しは test_answers_are_exact）。"""
     diff = [p for p in EXACT if p.get("obj") == "diff"]
     assert diff
     for p in diff:
-        r = recheck_puzzles.recheck_exact(p)
-        assert r["best_ok"], p["id"]
-        assert r["diffs"] == [o["diff"] for o in p["options"]], p["id"]
         q = build_puzzles.to_page(p)
         assert q["obj"] == "diff" and all("diff" in o for o in q["options"])
+
+
+def test_heavy_puzzles_are_marked_slow():
+    """残り3枚以上の問題の読み切り直しは slow（--quick で飛ばす）、残り2枚以下は毎回回す。"""
+    for prm in _solve_params(lambda p: True):
+        p = prm.values[0]
+        slow = any(m.name == "slow" for m in prm.marks)
+        assert slow == (p["deck_left"] >= HEAVY), p["id"]
 
 
 def test_human_game_puzzles_match_the_record():

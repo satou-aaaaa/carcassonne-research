@@ -329,5 +329,21 @@
    "Prodlouží Modrého město vlevo nahoře na 2 dílky a postaví figurku na jiné město z jednoho dílku. Ani jedno není dokončené.",
    "Sedlák na louce u 2 dokončených měst (6 bodů). Modrého město zůstane otevřené a figurka se nevrátí."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Uzavři město poslední figurkou",
+  "prompt": "Tato úloha pochází z partie proti člověku. Hrajete za modrého a v zásobě máte svou poslední figurku (červený nemá žádnou). Skóre je 29–40, a kdyby hra skončila teď, prohrávali byste 57–77, takže obrat je nepravděpodobný. Vytáhli jste kartu s městem jen na jedné straně. Zbývají 3 karty (stejná karta, karta s městem na dvou stranách a trojité rozcestí); soupeř, vy a soupeř je táhnete v tomto pořadí.",
+  "explain": [
+   "Odpověď: položit kartu na prázdné pole dole uprostřed, uzavřít tím malé město na kartě nad ním a postavit do něj svou poslední figurku. Město ze 2 karet je hotové za 4 body a figurka se hned vrátí do zásoby.",
+   "Vrácenou figurku můžete v dalším tahu znovu postavit. I s poslední figurkou vám město nebo cesta, která se hned dokončí, dá body bez ztráty. Při dokonalé hře skončí partie 64–65 : 79, s průměrným rozdílem −14,3 bodu.",
+   "Ve skutečné partii byla karta položena bez figurky na prázdné pole vlevo dole. Figurka zůstane v zásobě, ale 4 body za toto město přijdou vniveč: průměrně −17,2. Sedlák na prázdném poli vpravo dá −16,7."
+  ],
+  "lesson": "Pokud se město nebo cesta hned dokončí, vrátí se i vaše poslední figurka. Vezměte body a v dalším tahu ji použijte znovu.",
+  "notes": [
+   "Uzavřít město, +4; figurka se hned vrátí. Průměrně −14,3.",
+   "Vlevo dole, bez figurky. 4 body za město přijdou vniveč; průměrně −17,2.",
+   "Sedlák na prázdném poli vpravo. Průměrně −16,7."
+  ]
  }
 }

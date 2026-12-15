@@ -329,5 +329,21 @@
    "Agrandit la ville de Bleu en haut à gauche à 2 tuiles, meeple sur une autre ville d’une tuile. Aucune n’est complétée.",
    "Paysan sur un pré touchant 2 villes complétées (6 points). La ville de Bleu reste ouverte, le meeple ne revient pas."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Fermer une ville avec son dernier meeple",
+  "prompt": "Ce problème vient d’une partie contre un humain. Vous êtes Bleu, avec votre dernier meeple en réserve (Rouge n’en a plus). Le score est de 29–40, et si la partie s’arrêtait maintenant, vous seriez mené 57–77 : une remontée est peu probable. Vous avez pioché une tuile avec une ville sur un seul côté. Il reste 3 tuiles (la même tuile, une tuile avec des villes sur deux côtés et un carrefour à trois branches) ; votre adversaire, vous, puis votre adversaire les piochez dans cet ordre.",
+  "explain": [
+   "La réponse : poser la tuile sur la case vide en bas au centre, fermer la petite ville de la tuile du dessus et y mettre votre dernier meeple. La ville de 2 tuiles est terminée et rapporte 4 points, et le meeple revient aussitôt dans votre réserve.",
+   "Le meeple revenu peut être reposé au tour suivant. Même avec le dernier meeple, une ville ou une route terminée tout de suite rapporte ses points sans rien coûter. Avec un jeu parfait, la partie finit 64–65 à 79, avec un écart moyen de −14,3 points.",
+   "Dans la vraie partie, la tuile a été posée sans meeple sur la case vide en bas à gauche. Le meeple reste en réserve, mais les 4 points de cette ville sont perdus : écart moyen −17,2. Un paysan sur la case vide à droite donne −16,7."
+  ],
+  "lesson": "Si une ville ou une route est terminée tout de suite, votre dernier meeple revient. Prenez les points et reposez-le au tour suivant.",
+  "notes": [
+   "Fermer la ville, +4 ; le meeple revient aussitôt. Écart moyen −14,3.",
+   "En bas à gauche, sans meeple. Les 4 points de la ville sont perdus ; −17,2 en moyenne.",
+   "Paysan sur la case vide à droite. −16,7 en moyenne."
+  ]
  }
 }

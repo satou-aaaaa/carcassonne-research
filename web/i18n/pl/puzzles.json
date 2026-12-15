@@ -329,5 +329,21 @@
    "Wydłuża miasto Niebieskiego w lewym górnym rogu do 2 płytek i stawia podwładnego na innym mieście z jednej płytki. Żadne nie jest ukończone.",
    "Chłop na polu przy 2 ukończonych miastach (6 punktów). Miasto Niebieskiego zostaje otwarte, a podwładny nie wraca."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Zamknij miasto ostatnim podwładnym",
+  "prompt": "To zadanie pochodzi z partii z człowiekiem. Grasz Niebieskim i w zapasie masz ostatniego podwładnego (Czerwony nie ma żadnego). Wynik to 29–40, a gdyby gra skończyła się teraz, przegrywałbyś 57–77, więc odrobienie strat jest mało prawdopodobne. Dobrałeś płytkę z miastem tylko po jednej stronie. Zostały 3 płytki (ta sama płytka, płytka z miastem po dwóch stronach i rozwidlenie na trzy trakty); przeciwnik, ty i przeciwnik dobieracie je w tej kolejności.",
+  "explain": [
+   "Odpowiedź: położyć płytkę na pustym miejscu na dole pośrodku, zamknąć nią małe miasto na płytce powyżej i postawić w nim ostatniego podwładnego. Miasto z 2 płytek jest ukończone i daje 4 punkty, a podwładny od razu wraca do zapasu.",
+   "Podwładnego, który wrócił, możesz postawić ponownie w następnej turze. Nawet ostatnim podwładnym miasto lub trakt ukończone od razu dają punkty bez straty. Przy idealnej grze partia kończy się 64–65 do 79, ze średnią różnicą −14,3 punktu.",
+   "W prawdziwej partii płytkę położono bez podwładnego na pustym miejscu w lewym dolnym rogu. Podwładny zostaje w zapasie, ale 4 punkty za to miasto przepadają: średnio −17,2. Chłop na pustym miejscu po prawej daje −16,7."
+  ],
+  "lesson": "Jeśli miasto lub trakt zostaną ukończone od razu, wróci nawet ostatni podwładny. Weź punkty i użyj go znowu w następnej turze.",
+  "notes": [
+   "Zamknąć miasto, +4; podwładny od razu wraca. Średnio −14,3.",
+   "Lewy dolny róg, bez podwładnego. 4 punkty za miasto przepadają; średnio −17,2.",
+   "Chłop na pustym miejscu po prawej. Średnio −16,7."
+  ]
  }
 }

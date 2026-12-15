@@ -329,5 +329,21 @@
    "Amplía la ciudad de Azul de arriba a la izquierda a 2 losetas y pone un seguidor en otra ciudad de una loseta. Ninguna está completa.",
    "Granjero en un campo que toca 2 ciudades completadas (6 puntos). La ciudad de Azul queda abierta y el seguidor no vuelve."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Cerrar una ciudad con tu último seguidor",
+  "prompt": "Este problema viene de una partida contra una persona. Juegas con Azul, con tu último seguidor en la mano (Rojo no tiene ninguno). El marcador está 29–40 y, si la partida terminara ahora, irías perdiendo 57–77, así que remontar es poco probable. Has robado una loseta con ciudad en un solo lado. Quedan 3 losetas (la misma loseta, una con ciudad en dos lados y un cruce de tres caminos); tu rival, tú y tu rival las robáis en ese orden.",
+  "explain": [
+   "La respuesta: colocar la loseta en la casilla vacía de abajo en el centro, cerrar la pequeña ciudad de la loseta de arriba y poner allí tu último seguidor. La ciudad de 2 losetas se completa por 4 puntos y el seguidor vuelve enseguida a tu mano.",
+   "El seguidor que vuelve se puede colocar otra vez en tu siguiente turno. Incluso con el último seguidor, una ciudad o un camino que se completa en el acto te da los puntos sin coste. Con juego perfecto, la partida termina 64–65 a 79, con una diferencia media de −14,3 puntos.",
+   "En la partida real, la loseta se colocó sin seguidor en la casilla vacía de abajo a la izquierda. El seguidor se queda en la mano, pero se pierden los 4 puntos de esta ciudad: diferencia media −17,2. Un granjero en la casilla vacía de la derecha da −16,7."
+  ],
+  "lesson": "Si una ciudad o un camino se completa en el acto, tu último seguidor vuelve. Toma los puntos y úsalo de nuevo en el siguiente turno.",
+  "notes": [
+   "Cerrar la ciudad, +4; el seguidor vuelve enseguida. Media −14,3.",
+   "Abajo a la izquierda, sin seguidor. Se pierden los 4 puntos de la ciudad; media −17,2.",
+   "Granjero en la casilla vacía de la derecha. Media −16,7."
+  ]
  }
 }

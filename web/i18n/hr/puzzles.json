@@ -329,5 +329,21 @@
    "Produžuje Plavi grad gore lijevo na 2 pločice i stavlja sljedbenika na drugi grad od jedne pločice. Nijedan nije završen.",
    "Seljak na livadi uz 2 završena grada (6 bodova). Plavi grad ostaje otvoren, a sljedbenik se ne vraća."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Zatvori grad posljednjim sljedbenikom",
+  "prompt": "Ovaj zadatak potječe iz partije protiv čovjeka. Vi ste Plavi i u zalihi imate posljednjeg sljedbenika (Crveni nema nijednog). Rezultat je 29–40, a da igra sada završi gubili biste 57–77, pa je preokret malo vjerojatan. Izvukli ste pločicu s gradom samo na jednoj strani. Ostale su 3 pločice (ista pločica, pločica s gradom na dvije strane i raskrižje triju cesta); protivnik, vi i protivnik vučete ih tim redom.",
+  "explain": [
+   "Odgovor: staviti pločicu na prazno polje dolje u sredini, zatvoriti njome mali grad na pločici iznad i u njega staviti posljednjeg sljedbenika. Grad od 2 pločice je dovršen i donosi 4 boda, a sljedbenik se odmah vraća u zalihu.",
+   "Vraćenog sljedbenika možete ponovno postaviti u sljedećem potezu. Čak i s posljednjim sljedbenikom, grad ili cesta koji se odmah dovrše daju bodove bez gubitka. Uz savršenu igru partija završava 64–65 prema 79, s prosječnom razlikom od −14,3 boda.",
+   "U stvarnoj partiji pločica je stavljena bez sljedbenika na prazno polje dolje lijevo. Sljedbenik ostaje u zalihi, ali 4 boda za ovaj grad se gube: prosječno −17,2. Seljak na praznom polju desno daje −16,7."
+  ],
+  "lesson": "Ako se grad ili cesta odmah dovrše, vraća se i vaš posljednji sljedbenik. Uzmite bodove i upotrijebite ga ponovno u sljedećem potezu.",
+  "notes": [
+   "Zatvoriti grad, +4; sljedbenik se odmah vraća. Prosječno −14,3.",
+   "Dolje lijevo, bez sljedbenika. Gube se 4 boda grada; prosječno −17,2.",
+   "Seljak na praznom polju desno. Prosječno −16,7."
+  ]
  }
 }

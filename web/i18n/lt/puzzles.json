@@ -329,5 +329,21 @@
    "Pailgina Mėlynojo miestą viršuje kairėje iki 2 plytelių ir stato žmogeliuką kitame vienos plytelės mieste. Nė vienas neužbaigtas.",
    "Valstietis lauke prie 2 užbaigtų miestų (6 taškai). Mėlynojo miestas lieka atviras, žmogeliukas negrįžta."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Užbaik miestą paskutiniu žmogeliuku",
+  "prompt": "Šis uždavinys paimtas iš partijos su žmogumi. Jūs – Mėlynasis, atsargoje turite paskutinį žmogeliuką (Raudonasis neturi). Rezultatas 29–40, o jei partija baigtųsi dabar, pralaimėtumėte 57–77, tad atsigriebti mažai tikėtina. Ištraukėte plytelę su miestu tik vienoje pusėje. Liko 3 plytelės (tokia pati plytelė, plytelė su miestu dviejose pusėse ir trijų kelių sankryža); varžovas, jūs ir varžovas jas traukiate tokia tvarka.",
+  "explain": [
+   "Atsakymas: padėti plytelę į tuščią langelį apačioje viduryje, ja užbaigti mažą miestą viršutinėje plytelėje ir pastatyti jame paskutinį žmogeliuką. 2 plytelių miestas užbaigtas ir duoda 4 taškus, o žmogeliukas iškart grįžta į atsargą.",
+   "Grįžusį žmogeliuką kitą ėjimą galite vėl pastatyti. Net ir paskutiniu žmogeliuku iškart užbaigiamas miestas ar kelias duoda taškus be jokių nuostolių. Žaidžiant tobulai, partija baigiasi 64–65 prieš 79, vidutinis skirtumas −14,3 taško.",
+   "Tikroje partijoje plytelė buvo padėta be žmogeliuko į tuščią langelį apačioje kairėje. Žmogeliukas lieka atsargoje, bet 4 taškai už šį miestą prarandami: vidutiniškai −17,2. Valstietis tuščiame langelyje dešinėje duoda −16,7."
+  ],
+  "lesson": "Jei miestas ar kelias užbaigiamas iškart, grįžta net paskutinis žmogeliukas. Pasiimkite taškus ir kitą ėjimą panaudokite jį vėl.",
+  "notes": [
+   "Užbaigti miestą, +4; žmogeliukas iškart grįžta. Vidutiniškai −14,3.",
+   "Apačioje kairėje, be žmogeliuko. Prarandami 4 miesto taškai; vidutiniškai −17,2.",
+   "Valstietis tuščiame langelyje dešinėje. Vidutiniškai −16,7."
+  ]
  }
 }

@@ -329,5 +329,21 @@
    "Förlänger Blås stad uppe till vänster till 2 brickor och ställer en meeple på en annan stad på en bricka. Ingen är färdig.",
    "Bonde på ett fält som gränsar till 2 färdiga städer (6 poäng). Blås stad förblir öppen och meeplen kommer inte tillbaka."
   ]
+ },
+ "hg_f1f59bd3_p67": {
+  "src": "32de966c9a17",
+  "title": "Avsluta en stad med din sista meeple",
+  "prompt": "Uppgiften kommer från ett parti mot en människa. Du är Blå, med din sista meeple i handen (Röd har ingen). Ställningen är 29–40, och slutade spelet nu skulle du ligga under med 57–77, så en upphämtning är osannolik. Du drog en bricka med stad på bara en sida. 3 brickor återstår (samma bricka, en bricka med stad på två sidor och en trevägskorsning); motståndaren, du och motståndaren drar dem i den ordningen.",
+  "explain": [
+   "Svaret: lägg brickan på den tomma rutan längst ner i mitten, avsluta den lilla staden på brickan ovanför och ställ din sista meeple i staden. Staden på 2 brickor blir klar och ger 4 poäng, och meeplen kommer genast tillbaka till handen.",
+   "Meeplen som kom tillbaka kan placeras igen nästa tur. Även med den sista meeplen ger en stad eller väg som blir klar direkt poängen utan kostnad. Med perfekt spel slutar partiet 64–65 mot 79, en genomsnittlig marginal på −14,3 poäng.",
+   "I det riktiga partiet lades brickan utan meeple på den tomma rutan nere till vänster. Meeplen stannar i handen, men stadens 4 poäng går förlorade: i snitt −17,2. En bonde på den tomma rutan till höger ger −16,7."
+  ],
+  "lesson": "Blir en stad eller väg klar direkt kommer även din sista meeple tillbaka. Ta poängen och använd den igen nästa tur.",
+  "notes": [
+   "Avsluta staden, +4; meeplen kommer genast tillbaka. I snitt −14,3.",
+   "Nere till vänster, ingen meeple. Stadens 4 poäng går förlorade; i snitt −17,2.",
+   "Bonde på den tomma rutan till höger. I snitt −16,7."
+  ]
  }
 }
