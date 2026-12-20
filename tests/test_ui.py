@@ -39,7 +39,8 @@ def test_pages_pass_ui_check():
         cwd=ROOT,
         capture_output=True,
         text=True,
-        timeout=300,
+        # 対戦ページの操作の点検（投了・問題に送る・レッスンなど）が増えて、日英だけでも約6分かかる（2026-12-20）
+        timeout=480,
         check=False,
     )
     assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-2000:]
