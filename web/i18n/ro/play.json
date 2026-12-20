@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Puțini fermieri, în câmpii cu multe orașe terminate",
  "序盤に一気に使い切らない": "Nu-i folosi pe toți devreme",
  "最後の6手番は、手元のミープルを使い切る": "În ultimele tale șase ture, folosește-ți omuleții",
- "穴の埋まりやすさ": "Cât de ușor se umplu golurile"
+ "穴の埋まりやすさ": "Cât de ușor se umplu golurile",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Trimite poziția curentă (rândul tău) drept candidată pentru Quiz: următoarea mutare",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Trimite ca problemă",
+ "この局面を問題に送りますか？": "Trimiți această poziție ca problemă?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Trimite poziția curentă (rândul tău și piesa trasă) drept problemă candidată pentru <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Quiz: următoarea mutare</a>. AI-ul află răspunsul, iar pozițiile bune sunt publicate cu o explicație. Vei vedea răspunsul abia după publicare.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Dacă problema este publicată, numele tău apare ca „Problemă de”. Nu introduce numele real, adresa de e-mail sau ID-ul de pe rețele sociale. Pozițiile trimise sunt publicate conform <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Termenii de utilizare și date</a> și nu pot fi șterse.",
+ "規約に同意して送る": "Accept termenii și trimit",
+ "この局面は送信済みです。": "Ai trimis deja această poziție.",
+ "送りました": "Trimis",
+ "送りました。ありがとうございます。": "Trimis. Mulțumim!"
 }

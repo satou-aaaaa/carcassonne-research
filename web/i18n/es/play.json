@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Pocos granjeros, en campos con muchas ciudades completadas",
  "序盤に一気に使い切らない": "No los gastes todos pronto",
  "最後の6手番は、手元のミープルを使い切る": "En tus últimos seis turnos, gasta tus seguidores",
- "穴の埋まりやすさ": "Qué huecos se llenan"
+ "穴の埋まりやすさ": "Qué huecos se llenan",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Enviar la posición actual (tu turno) como candidata para el Quiz: siguiente jugada",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Enviar como problema",
+ "この局面を問題に送りますか？": "¿Enviar esta posición como problema?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Envía la posición actual (tu turno y la loseta que robaste) como problema candidato para el <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Quiz: siguiente jugada</a>. La IA busca la respuesta y las buenas posiciones se publican con una explicación. No verás la respuesta hasta que se publique.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Si se publica el problema, tu nombre aparece como «Problema de». No escribas tu nombre real, correo electrónico ni usuario de redes sociales. Las posiciones enviadas se publican según los <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Términos de uso y datos</a> y no se pueden borrar.",
+ "規約に同意して送る": "Aceptar los términos y enviar",
+ "この局面は送信済みです。": "Ya enviaste esta posición.",
+ "送りました": "Enviado",
+ "送りました。ありがとうございます。": "Enviado. ¡Gracias!"
 }

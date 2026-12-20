@@ -43,6 +43,7 @@ FINDINGS_CACHE = (
     ROOT / "docs" / "results" / "human_findings_cache.json"
 )  # 局ごとの採点（新しい局だけ採点する。1局1行）
 FORM = ROOT / "data" / "human_games_form.json"
+QUIZ = ROOT / "data" / "quiz_submissions.jsonl"  # 対戦ページの「この局面を問題に送る」で届いた局面
 # 1回の report で新しく採点する局数の上限。採点は1局で数十秒かかるので、一度にたくさん届いても
 # ワークフローの時間切れ（90分）にならないよう、残りは次の回にまわす（研究ノートは採点済みの局で作る）
 MAX_SCORE = 40
@@ -94,6 +95,12 @@ def cmd_ingest_form(a) -> int:
         late = hg.late_rows(rows, hg.known_keys(a.games), datetime.now(UTC))
         out = hg.ingest_rows([t for _, t in rows], a.games)
         out["late"] = late
+        # 「この局面を問題に送る」の局面（同じフォーム）は別のファイルへ（src/carcassonne/quiz_submissions.py）
+        from carcassonne import quiz_submissions as qs
+
+        q = qs.ingest_rows(rows, QUIZ)
+        out["quiz_added"] = q["added"]
+        out["errors"] = out.get("errors", []) + q["errors"]
     Path(a.result).write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
     print(out)
     return 0

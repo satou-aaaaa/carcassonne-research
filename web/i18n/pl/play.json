@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Niewielu chłopów, na polach z wieloma ukończonymi miastami",
  "序盤に一気に使い切らない": "Nie zużywaj wszystkich na początku",
  "最後の6手番は、手元のミープルを使い切る": "W ostatnich sześciu turach zużyj podwładnych",
- "穴の埋まりやすさ": "Jak łatwo zapełniają się dziury"
+ "穴の埋まりやすさ": "Jak łatwo zapełniają się dziury",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Wyślij obecną pozycję (twój ruch) jako kandydata do quizu „następny ruch”",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Wyślij jako zadanie",
+ "この局面を問題に送りますか？": "Wysłać tę pozycję jako zadanie?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Wysyła obecną pozycję (twój ruch i dobrany kafelek) jako kandydata na zadanie do: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Quiz: następny ruch</a>. AI ustala odpowiedź, a dobre pozycje trafiają do quizu z wyjaśnieniem. Odpowiedź zobaczysz dopiero po publikacji.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Jeśli zadanie zostanie opublikowane, twoja nazwa pojawi się jako „Autor zadania”. Nie wpisuj prawdziwego imienia i nazwiska, adresu e-mail ani nazwy z mediów społecznościowych. Wysłane pozycje są publikowane zgodnie z dokumentem <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Regulamin i dane</a> i nie można ich usunąć.",
+ "規約に同意して送る": "Akceptuję regulamin i wysyłam",
+ "この局面は送信済みです。": "Ta pozycja została już wysłana.",
+ "送りました": "Wysłano",
+ "送りました。ありがとうございます。": "Wysłano. Dziękujemy!"
 }

@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Málo sedláků, na loukách s mnoha uzavřenými městy",
  "序盤に一気に使い切らない": "Nevyčerpejte je brzy",
  "最後の6手番は、手元のミープルを使い切る": "V posledních šesti tazích vyčerpejte své figurky",
- "穴の埋まりやすさ": "Jak snadno se zaplňují díry"
+ "穴の埋まりやすさ": "Jak snadno se zaplňují díry",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Odeslat současnou pozici (jste na tahu) jako kandidáta do kvízu Další tah",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Odeslat jako úlohu",
+ "この局面を問題に送りますか？": "Odeslat tuto pozici jako úlohu?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Odešle současnou pozici (váš tah a taženou dlaždici) jako kandidáta na úlohu do: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Kvíz: další tah</a>. AI zjistí odpověď a dobré pozice přidáme s vysvětlením. Odpověď uvidíte až po zveřejnění.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Když úlohu zveřejníme, vaše jméno se objeví jako „Úlohu poslal(a)“. Nezadávejte skutečné jméno, e-mail ani ID ze sociálních sítí. Odeslané pozice se zveřejňují podle dokumentu <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Podmínky používání a data</a> a nelze je smazat.",
+ "規約に同意して送る": "Souhlasit s podmínkami a odeslat",
+ "この局面は送信済みです。": "Tuto pozici jste už odeslali.",
+ "送りました": "Odesláno",
+ "送りました。ありがとうございます。": "Odesláno. Děkujeme!"
 }

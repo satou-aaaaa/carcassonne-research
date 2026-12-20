@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTECTED = ["data/human_games.jsonl"]
+PROTECTED = ["data/human_games.jsonl", "data/quiz_submissions.jsonl"]  # 棋譜と、問題に送られた局面
 
 
 def git_show(ref: str, path: str) -> str | None:

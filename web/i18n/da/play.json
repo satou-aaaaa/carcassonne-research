@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Få bønder, på marker med mange færdige byer",
  "序盤に一気に使い切らない": "Brug dem ikke alle tidligt",
  "最後の6手番は、手元のミープルを使い切る": "Brug dine følgere i de sidste seks ture",
- "穴の埋まりやすさ": "Hvor let huller fyldes"
+ "穴の埋まりやすさ": "Hvor let huller fyldes",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Send den nuværende stilling (din tur) som kandidat til Quiz: næste træk",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Send som opgave",
+ "この局面を問題に送りますか？": "Send denne stilling som opgave?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Sender den nuværende stilling (din tur og brikken du trak) som opgavekandidat til <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Quiz: næste træk</a>. AI’en finder svaret, og gode stillinger udgives med en forklaring. Du ser først svaret, når den er udgivet.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Hvis opgaven udgives, vises dit navn som »Opgave af«. Skriv ikke dit rigtige navn, din e-mailadresse eller dit brugernavn på sociale medier. Indsendte stillinger offentliggøres efter <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Vilkår for brug og data</a> og kan ikke slettes.",
+ "規約に同意して送る": "Accepter vilkårene og send",
+ "この局面は送信済みです。": "Du har allerede sendt denne stilling.",
+ "送りました": "Sendt",
+ "送りました。ありがとうございます。": "Sendt. Tak!"
 }

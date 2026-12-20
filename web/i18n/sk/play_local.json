@@ -73,5 +73,7 @@
  "やり直し中は使えません": "Počas opakovania nedostupné",
  "レッスンの手と違います": "To nie je ťah z lekcie",
  "レッスンの途中は戻せません": "Počas lekcie nemožno vracať ťahy",
- "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})"
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})",
+ "対局中だけ送れます": "Odoslať sa dá len počas partie",
+ "自分の手番で送れます": "Odoslať sa dá len vo vašom ťahu"
 }

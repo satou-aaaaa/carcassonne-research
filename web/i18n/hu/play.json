@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Kevés földműves, sok lezárt várost érintő mezőkön",
  "序盤に一気に使い切らない": "Ne használd el mindet korán",
  "最後の6手番は、手元のミープルを使い切る": "Az utolsó hat körödben használd el a követőidet",
- "穴の埋まりやすさ": "Lyukak kitölthetősége"
+ "穴の埋まりやすさ": "Lyukak kitölthetősége",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "A jelenlegi állás (te következel) beküldése a Következő lépés kvíz jelöltjeként",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Beküldés feladványnak",
+ "この局面を問題に送りますか？": "Beküldöd ezt az állást feladványnak?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Beküldi a jelenlegi állást (a te köröd és a húzott lapka) feladványjelöltként ide: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Következő lépés kvíz</a>. Az MI kideríti a választ, a jó állásokat magyarázattal közzétesszük. A választ csak a közzététel után látod.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Ha a feladványt közzétesszük, a neved „Beküldte” felirattal jelenik meg. Ne adj meg valódi nevet, e-mail-címet vagy közösségimédia-azonosítót. A beküldött állások a(z) <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Felhasználási feltételek és adatok</a> szerint nyilvánosak, és nem törölhetők.",
+ "規約に同意して送る": "Elfogadom a feltételeket és beküldöm",
+ "この局面は送信済みです。": "Ezt az állást már beküldted.",
+ "送りました": "Elküldve",
+ "送りました。ありがとうございます。": "Elküldve. Köszönjük!"
 }

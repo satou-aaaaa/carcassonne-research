@@ -73,5 +73,7 @@
  "やり直し中は使えません": "No disponible al repetir",
  "レッスンの手と違います": "Esa no es la jugada de la lección",
  "レッスンの途中は戻せません": "No se puede deshacer durante la lección",
- "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Pista: casi tan buena como la mejor jugada de la IA. Bien. (Menos de 1 punto de diferencia: ${ai})"
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Pista: casi tan buena como la mejor jugada de la IA. Bien. (Menos de 1 punto de diferencia: ${ai})",
+ "対局中だけ送れます": "Solo se puede enviar durante una partida",
+ "自分の手番で送れます": "Solo se puede enviar en tu turno"
 }

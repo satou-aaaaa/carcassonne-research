@@ -73,5 +73,7 @@
  "やり直し中は使えません": "Atkārtošanas laikā nav pieejams",
  "レッスンの手と違います": "Tas nav nodarbības gājiens",
  "レッスンの途中は戻せません": "Nodarbības laikā gājienus atsaukt nevar",
- "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Padoms: gandrīz tikpat labi kā MI labākais gājiens. Lieliski. (Starpība mazāka par 1 punktu: ${ai})"
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Padoms: gandrīz tikpat labi kā MI labākais gājiens. Lieliski. (Starpība mazāka par 1 punktu: ${ai})",
+ "対局中だけ送れます": "Sūtīt var tikai spēles laikā",
+ "自分の手番で送れます": "Sūtīt var tikai savā gājienā"
 }

@@ -24,7 +24,7 @@ const path = require("path");
 const DOCS = path.join(__dirname, "..", "docs");
 const C = require(path.join(DOCS, "carcassonne_engine.js"));
 const DATA = require(path.join(DOCS, "play_data.js"));
-const { aiMove, gameRecord, moveWhy, analyzeMoves } = require(path.join(DOCS, "play_local.js"));
+const { aiMove, gameRecord, quizPosition, moveWhy, analyzeMoves } = require(path.join(DOCS, "play_local.js"));
 
 const eng = new C.Engine(DATA.tables);
 const args = JSON.parse(process.argv[2]);
@@ -78,6 +78,22 @@ if (args.cmd === "games") {
       history.push(m);
     }
     out.push(gameRecord(C, eng, DATA, { S, deck, history, human_seat: seed % 2, level: "strong", coach: false, hints: 0, undos: 1 }));
+  }
+  console.log(JSON.stringify(out));
+} else if (args.cmd === "position") {
+  // 「この局面を問題に送る」の局面（20手指したところ。手番の人を人の席にする）
+  const out = [];
+  for (const seed of args.seeds) {
+    eng.rng.seed(seed);
+    const deck = eng.shuffledDeck(seed);
+    const S = eng.newGame(deck);
+    const history = [];
+    for (let k = 0; k < 20; k++) {
+      const m = eng.randomMove(S, 0.5);
+      eng.applyMove(S, m[0], m[1], m[2]);
+      history.push(m);
+    }
+    out.push(quizPosition(C, eng, DATA, { S, deck, history, human_seat: S.sc[C.SC_PL], level: "strong", coach: false, hints: 0, undos: 0 }));
   }
   console.log(JSON.stringify(out));
 } else if (args.cmd === "replay") {

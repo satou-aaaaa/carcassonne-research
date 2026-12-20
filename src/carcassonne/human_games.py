@@ -506,14 +506,23 @@ def is_exam(text: str) -> bool:
     return text.lstrip().startswith('{"exam"')
 
 
+def is_quiz(text: str) -> bool:
+    """「この局面を問題に送る」の局面（{"quiz": ...}。同じフォームで受け取る）。棋譜ではないので取り込まない
+    （quiz_submissions.ingest_rows が受け取る）。"""
+    return text.lstrip().startswith('{"quiz"')
+
+
 def ingest_rows(texts, path: str | Path, ts: TileSet | None = None) -> dict:
-    """Google フォームの回答（棋譜の JSON の文字列の並び）を検査して足す。数を返す（added / duplicate / invalid / exam）。"""
+    """Google フォームの回答（棋譜の JSON の文字列の並び）を検査して足す。数を返す（added / duplicate / invalid / exam / quiz）。"""
     ts = ts or load_tileset()
     out = {"added": 0, "duplicate": 0, "invalid": 0, "errors": []}
     known = known_keys(path)
     for row, text in enumerate(texts, start=1):  # 棋譜の欄が空でない回答の何件目か
         if is_exam(text):  # 模試の答えは棋譜ではない（数えるだけ）
             out["exam"] = out.get("exam", 0) + 1
+            continue
+        if is_quiz(text):  # 問題に送った局面（途中までの棋譜）も棋譜ではない
+            out["quiz"] = out.get("quiz", 0) + 1
             continue
         try:
             if len(text) > MAX_BODY:
@@ -578,7 +587,9 @@ def late_rows(
     out = []
     for stamp, text in rows:
         t = parse_form_time(stamp)
-        if t is None:
+        if t is None or is_quiz(
+            text
+        ):  # 問題に送った局面は棋譜として取り込まないので、待たせたことにならない
             continue
         try:
             k = _raw_key(json.loads(text))

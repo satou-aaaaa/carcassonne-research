@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Málo sedliakov, na lúkach s mnohými dokončenými mestami",
  "序盤に一気に使い切らない": "Nemíňajte ich všetky skoro",
  "最後の6手番は、手元のミープルを使い切る": "V posledných šiestich ťahoch miňte figúrky",
- "穴の埋まりやすさ": "Ako ľahko sa zapĺňajú diery"
+ "穴の埋まりやすさ": "Ako ľahko sa zapĺňajú diery",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Odoslať aktuálnu pozíciu (ste na ťahu) ako kandidáta do kvízu o ďalšom ťahu",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Odoslať ako úlohu",
+ "この局面を問題に送りますか？": "Odoslať túto pozíciu ako úlohu?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Odošle aktuálnu pozíciu (váš ťah a ťahanú kartičku) ako kandidáta na úlohu do: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Kvíz o ďalšom ťahu</a>. AI zistí odpoveď a dobré pozície pridáme s vysvetlením. Odpoveď uvidíte až po zverejnení.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Keď úlohu zverejníme, vaše meno sa zobrazí ako „Úlohu poslal(a)“. Nezadávajte skutočné meno, e-mail ani ID zo sociálnych sietí. Odoslané pozície sa zverejňujú podľa dokumentu <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Podmienky používania a údaje</a> a nedajú sa vymazať.",
+ "規約に同意して送る": "Súhlasiť s podmienkami a odoslať",
+ "この局面は送信済みです。": "Túto pozíciu ste už odoslali.",
+ "送りました": "Odoslané",
+ "送りました。ありがとうございます。": "Odoslané. Ďakujeme!"
 }

@@ -73,5 +73,7 @@
  "やり直し中は使えません": "Tidak tersedia saat mengulang",
  "レッスンの手と違います": "Itu bukan langkah pelajaran",
  "レッスンの途中は戻せません": "Tidak bisa membatalkan selama pelajaran",
- "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Petunjuk: hampir sebagus langkah terbaik AI. Bagus. (Selisih kurang dari 1 poin: ${ai})"
+ "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Petunjuk: hampir sebagus langkah terbaik AI. Bagus. (Selisih kurang dari 1 poin: ${ai})",
+ "対局中だけ送れます": "Hanya bisa dikirim saat permainan berlangsung",
+ "自分の手番で送れます": "Hanya bisa dikirim pada giliranmu"
 }
