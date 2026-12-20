@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Maz zemnieku – tīrumos ar daudzām pabeigtām pilsētām",
  "序盤に一気に使い切らない": "Neiztērē tos visus agri",
  "最後の6手番は、手元のミープルを使い切る": "Pēdējos sešos gājienos iztērē savus sekotājus",
- "穴の埋まりやすさ": "Cik viegli aizpildās caurumi"
+ "穴の埋まりやすさ": "Cik viegli aizpildās caurumi",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Nosūtīt pašreizējo pozīciju (tavs gājiens) kā kandidātu nākamā gājiena viktorīnai",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Nosūtīt kā uzdevumu",
+ "この局面を問題に送りますか？": "Vai nosūtīt šo pozīciju kā uzdevumu?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Nosūta pašreizējo pozīciju (tavs gājiens un izvilktā flīze) kā uzdevuma kandidātu: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Nākamā gājiena viktorīna</a>. MI noskaidro atbildi, un labās pozīcijas tiek publicētas ar skaidrojumu. Atbildi redzēsi tikai pēc publicēšanas.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Ja uzdevumu publicēs, tavs vārds būs redzams kā “Uzdevumu iesūtīja”. Neievadi īsto vārdu, e-pasta adresi vai sociālo tīklu ID. Nosūtītās pozīcijas tiek publicētas saskaņā ar dokumentu <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Lietošanas noteikumi un dati</a>, un tās nevar izdzēst.",
+ "規約に同意して送る": "Piekrist noteikumiem un nosūtīt",
+ "この局面は送信済みです。": "Šo pozīciju tu jau esi nosūtījis.",
+ "送りました": "Nosūtīts",
+ "送りました。ありがとうございます。": "Nosūtīts. Paldies!"
 }

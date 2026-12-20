@@ -212,8 +212,12 @@
     };
   }
 
+  // 「この局面を問題に送る」で送る局面: 対局中（Människaの手番）の途中までの棋譜に、先頭の印 "quiz" を付けたもの。
+  // 棋譜と同じ Google フォームで受け取り、先頭が {"quiz" の行を src/carcassonne/quiz_submissions.py が受け取る
+  function quizPosition(C, eng, data, g) { return { quiz: 1, ...gameRecord(C, eng, data, g) }; }
+
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, moveValues, runJob, gameRecord, nnOf, moveWhy, isMobile, analyzeNets };
+    module.exports = { aiMove, analyzeMoves, moveValues, runJob, gameRecord, quizPosition, nnOf, moveWhy, isMobile, analyzeNets };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -1581,6 +1585,12 @@
     if (path === "/api/deep_stop") {
       deepStop();
       return null;
+    }
+    if (path === "/api/position_record") {
+      // 対局中の自分の手番の局面（問題に送る）。レッスン・再生・入力・やり直しでは送らない
+      if (!game || game instanceof ReplayGame || game instanceof EditGame || game instanceof RetryGame || game.lesson) throw new Error("Du kan bara skicka under ett parti");
+      if (game.isOver() || game.S.sc[C.SC_PL] !== game.human_seat) throw new Error("Du kan bara skicka på din tur");
+      return quizPosition(C, eng, DATA, game);
     }
     if (path === "/api/resign") {
       if (!game || game instanceof ReplayGame || game instanceof EditGame || game instanceof RetryGame) throw new Error("Inget parti pågår");

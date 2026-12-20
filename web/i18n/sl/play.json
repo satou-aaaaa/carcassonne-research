@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Malo kmetov, na travnikih z veliko dokončanimi mesti",
  "序盤に一気に使い切らない": "Ne porabite jih vseh zgodaj",
  "最後の6手番は、手元のミープルを使い切る": "V zadnjih šestih potezah porabite možice",
- "穴の埋まりやすさ": "Kako hitro se zapolnijo luknje"
+ "穴の埋まりやすさ": "Kako hitro se zapolnijo luknje",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Pošlji trenutni položaj (na potezi si) kot kandidata za kviz Naslednja poteza",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Pošlji kot nalogo",
+ "この局面を問題に送りますか？": "Pošljem ta položaj kot nalogo?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Pošlje trenutni položaj (tvoja poteza in izvlečena ploščica) kot kandidata za nalogo v: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Kviz: naslednja poteza</a>. UI poišče odgovor, dobri položaji pa so objavljeni z razlago. Odgovor vidiš šele po objavi.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Če je naloga objavljena, se tvoje ime prikaže kot »Nalogo poslal(a)«. Ne vpisuj pravega imena, e-poštnega naslova ali ID-ja z družbenih omrežij. Poslani položaji so objavljeni v skladu z dokumentom <a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">Pogoje uporabe in podatke</a> in jih ni mogoče izbrisati.",
+ "規約に同意して送る": "Strinjam se s pogoji in pošljem",
+ "この局面は送信済みです。": "Ta položaj si že poslal(a).",
+ "送りました": "Poslano",
+ "送りました。ありがとうございます。": "Poslano. Hvala!"
 }

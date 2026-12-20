@@ -570,6 +570,75 @@ async function exerciseResign(browser, base, file, isMobile, shotDir = null) {
   return problems;
 }
 
+// この局面を問題に送る（2026-12-20 satou が選択）: 対局中の自分の手番で「問題に送る」→ 窓（「やめる」が選ばれた状態）→
+// ハンドルネームを入れて送ると、棋譜と同じフォームへ {"quiz" で始まる途中までの棋譜を POST する。「送りました」は送信が
+// 終わってから出し、同じ局面はもう送れない。答え（おすすめ・勝率）は出さない。送り先は横取りして本物には送らない
+async function exerciseQuizSend(browser, base, file, isMobile, shotDir = null) {
+  const problems = [];
+  const ctx = await browser.newContext({
+    viewport: isMobile ? { width: 390, height: 844 } : { width: 1280, height: 800 }, isMobile, hasTouch: isMobile, deviceScaleFactor: 1,
+    locale: localeOf(file),
+  });
+  const page = await ctx.newPage();
+  page.on("pageerror", (e) => problems.push(`スクリプトエラー: ${String(e).slice(0, 160)}`));
+  let posted = null, release;
+  const gate = new Promise((r) => (release = r));
+  await page.route("https://docs.google.com/forms/**", async (route) => {
+    posted = { url: route.request().url(), method: route.request().method(), body: route.request().postData() || "" };
+    await gate;
+    await route.fulfill({ status: 200, body: "ok" });
+  });
+  await page.goto(base + file, { waitUntil: "load" });
+  await page.waitForSelector("#dlg[open]");
+  await page.evaluate(() => { $("fSeed").value = "3"; $("fLevel").value = "greedy"; });
+  await page.locator("#dlg button.primary").click();
+  const myTurnNow = () => page.waitForFunction(() => G && G.board && !busy && (G.over || myTurn()), null, { timeout: 30000 });
+  for (let t = 0; t < 4; t++) {
+    await myTurnNow();
+    await page.evaluate(() => { const p = G.placements[0]; sendMove(p.x, p.y, p.v, null); });
+  }
+  await myTurnNow();
+  const btn = page.locator("#btnQuizSend");
+  if (!(await btn.isVisible())) { problems.push("対局中に「問題に送る」のボタンが見えない"); release(); await ctx.close(); return problems; }
+  await btn.scrollIntoViewIfNeeded();
+  const box = await btn.boundingBox();
+  if (isMobile && box && box.height < 44) problems.push(`「問題に送る」のボタンが低い（${Math.round(box.height)}px、44px 未満）`);
+  if (await btn.isDisabled()) problems.push("自分の手番なのに「問題に送る」が押せない");
+  await btn.click();
+  await page.waitForSelector("#quizDlg[open]", { timeout: 5000 }).catch(() => problems.push("「問題に送る」を押しても窓が出ない"));
+  if (!(await page.evaluate(() => document.activeElement === $("quizNo")))) problems.push("窓を開いたとき「やめる」が選ばれていない");
+  const W = isMobile ? 390 : 1280;
+  const dlgBox = await page.locator("#quizDlg").boundingBox();
+  if (dlgBox && (dlgBox.x < 0 || dlgBox.x + dlgBox.width > W + 1)) problems.push("問題に送る窓が画面からはみ出す");
+  await page.locator("#qzName").fill("たろう");
+  if (shotDir) await page.screenshot({ path: `${shotDir}/${file.replace(/[\/]/g, "_")}_quiz_send_${isMobile ? "mobile" : "pc"}.png` });
+  await page.locator("#quizYes").click();
+  await page.waitForTimeout(300);
+  if (!posted) problems.push("送るを押しても formResponse へ送らない");
+  else {
+    if (posted.method !== "POST" || !posted.url.endsWith("/formResponse")) problems.push(`送り先が違う: ${posted.method} ${posted.url}`);
+    const body = [...new URLSearchParams(posted.body).values()][0] || "";
+    let obj = null;
+    try { obj = JSON.parse(body); } catch { /* 下で数える */ }
+    if (!body.startsWith('{"quiz"') || !obj) problems.push(`送る中身が {"quiz" で始まらない: ${body.slice(0, 40)}`);
+    else {
+      if (obj.name !== "たろう") problems.push(`ハンドルネームが送られていない（${obj.name}）`);
+      if (obj.moves.length !== 8 || obj.human_seat !== (await page.evaluate(() => G.human_seat))) problems.push(`送った局面が違う（${obj.moves.length} 手）`);
+    }
+  }
+  if (await page.evaluate(() => $("quizYes").textContent.includes("送りました") || /ありがとう|Thank/.test($("quizMsg").textContent))) problems.push("送信が終わる前に「送りました」が出ている");
+  release();
+  await page.waitForFunction(() => $("quizYes").disabled && $("quizMsg").textContent.length > 0, null, { timeout: 3000 })
+    .catch(() => problems.push("送信が終わっても「送りました」が出ない"));
+  await page.locator("#quizNo").click();
+  await btn.click();
+  await page.waitForSelector("#quizDlg[open]");
+  if (!(await page.locator("#quizYes").isDisabled())) problems.push("同じ局面をもう一度送れてしまう");
+  await page.locator("#quizNo").click();
+  await ctx.close();
+  return problems;
+}
+
 // 悪手のやり直し（振り返り・再生の「悪手をやり直す」。lichess の Learn from your mistakes と同じ考え、2026-12 satou が選択）:
 // 終局した対局の自分の手2つを「悪手」としてやり直し、欄が盤と同じ画面に見えるか・置く前に答え（おすすめ）や勝率・ヒントを出さないか・
 // 置くと採点とおすすめが出るか・もう一度/答えを見る/次の問題/終わるが動くか・終わると終局の画面に戻り終局の窓が勝手に開かないか
@@ -1642,6 +1711,12 @@ async function main() {
           console.log(`${rs.length ? "✗" : "✓"} ${file} 投了 [${m ? "スマホ 390px" : "PC 1280px"}]`);
           for (const e of rs) console.log(`    ✗ ${e}`);
           failed += rs.length ? 1 : 0;
+        }
+        for (const m of [true, false]) {
+          const qz = await crashRetry("QuizSend", () => exerciseQuizSend(browser, base, file, m, shotDir));
+          console.log(`${qz.length ? "✗" : "✓"} ${file} 問題に送る [${m ? "スマホ 390px" : "PC 1280px"}]`);
+          for (const e of qz) console.log(`    ✗ ${e}`);
+          failed += qz.length ? 1 : 0;
         }
         for (const m of [true, false]) {
           const ls = await crashRetry("Lesson", () => exerciseLesson(browser, base, file, m, shotDir));

@@ -527,6 +527,12 @@
   #bugDlg select { width:100%; }
   #bugDlg pre { white-space:pre-wrap; word-break:break-all; font-size:11px; max-height:160px; overflow:auto; background:var(--bg); padding:6px; border-radius:6px; }
   #bugDlg .note { font-size:12px; color:var(--muted); }
+  #quizDlg { max-width:min(92vw, 460px); }
+  #quizDlg .note { font-size:12.5px; color:var(--muted); line-height:1.5; }
+  #quizDlg .qzName { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; }
+  #quizDlg .qzName input { flex:1 1 9em; min-width:0; min-height:40px; font-size:16px; box-sizing:border-box; }
+  #quizDlg button { min-height:44px; }
+  #quizMsg:empty { display:none; }
   #bugDlg .done { color:var(--accent); font-weight:600; }
   #bugDlg button { min-height:44px; }
 </style>
@@ -535,10 +541,10 @@
 // 不具合のお知らせ。ページで起きたエラー（window の error・unhandledrejection、Worker の失敗）を拾い、
 // 画面の下に「Laporkan pepijat」の帯を出す。Hantarのはページの中から（Google フォームの formResponse へ直接 POST、
 // 別タブを開かない）。エラーの内容・ページの版・端末とブラウザの情報を付属情報の欄に自動で入れる。
-// 名前・メールは聞かず、盤の外の個Manusiaの情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
+// 名前・メールは聞かず、盤の外の個Manusiaの情報は入れない。「Dihantar」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"81ef04f1"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"51007ee3"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -685,6 +691,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div class="row" id="newRow">
     <button class="primary" id="btnNew">Permainan baharu</button>
     <button id="btnResign" type="button" hidden title="Tamatkan permainan ini sebagai kemenangan AI (rekod setakat ini disimpan)"><span aria-hidden="true">🏳</span> Menyerah</button>
+    <button id="btnQuizSend" type="button" hidden title="Hantar kedudukan semasa (giliran anda) sebagai calon soalan Kuiz Langkah Seterusnya"><span aria-hidden="true">📮</span> Hantar sebagai soalan</button>
     <button id="btnRematch" hidden title="Susunan jubin sama: tukar pemain pertama dan kedua dengan AI dan main semula"><span aria-hidden="true">🔁</span> Main semula, jubin sama, tempat ditukar</button>
     <button id="btnOpenRec" type="button" hidden title="Main semula permainan yang tamat atau rekod tersimpan langkah demi langkah">Main semula permainan</button>
     <button id="btnEdit" type="button" hidden title="Susun semula langkah demi langkah permainan yang anda main di BGA atau di meja, dan tanya AI">Masukkan permainan</button>
@@ -895,6 +902,18 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <button type="button" id="resignYes" class="danger">Menyerah</button>
   </div>
 </dialog>
+<!-- この局面を問題にHantar（次の一手クイズの候補。Langkahと同じ Google フォームへ、ページの中からHantar） -->
+<dialog id="quizDlg" aria-labelledby="quizHead">
+  <h3 id="quizHead" style="margin-top:0">Hantar kedudukan ini sebagai soalan?</h3>
+  <p>Menghantar kedudukan semasa (giliran anda dan jubin yang anda cabut) sebagai calon soalan untuk <a href="learn/quiz.html" target="_blank" rel="noopener">Kuiz Langkah Seterusnya</a>. AI mencari jawapannya, dan kedudukan yang baik disiarkan bersama penjelasan. Jawapan hanya kelihatan selepas disiarkan.</p>
+  <div class="qzName"><label for="qzName">Nama samaran (pilihan)</label><input id="qzName" type="text" autocomplete="nickname" placeholder="Kosongkan untuk tanpa nama"></div>
+  <p class="note">Jika soalan disiarkan, nama anda dipaparkan sebagai “Soalan oleh”. Jangan masukkan nama sebenar, alamat e-mel atau ID media sosial. Kedudukan yang dihantar diterbitkan mengikut <a href="terms.html" target="_blank" rel="noopener">Syarat Penggunaan dan Data</a> dan tidak boleh dipadam.</p>
+  <p id="quizMsg" class="note" aria-live="polite"></p>
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button type="button" id="quizNo">Batal</button>
+    <button type="button" id="quizYes" class="primary">Setuju dengan syarat dan hantar</button>
+  </div>
+</dialog>
 <!-- Rupa: 自分のアイコン（このブラウザの中にだけ保存）とReka bentuk papan -->
 <dialog id="lookDlg" aria-labelledby="lookHead">
   <form method="dialog">
@@ -961,7 +980,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=7776bf5a75"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=96cfec55aa"></script>
+<script src="play_local.js?v=67da7fc146"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -2044,6 +2063,48 @@ $("resignYes").onclick = async () => {
 };
 // 投了できるのは対局中の自分の手番だけ（AIの考え中は待つ）。入力・再生では出さない
 function canResign() { return !!(playing() && !G.edit && G.player === G.human_seat && !busy); }
+// この局面を問題にHantar（2026-12-20。他サイトの「局面を問題に提案」の考え方だけを参考にした）。
+// Hantarのは対局中の自分の手番の局面だけ（入力・再生・レッスンでは出さない）。送り先はLangkahと同じフォームで、
+// 先頭の {"quiz" で見分ける（src/carcassonne/quiz_submissions.py）。答えはクイズに載るまで見せない。
+// 「Dihantar」は POST が終わってから出す（satou の決まり）。送った局面はこのブラウザに覚え、同じ局面は二度送らない
+const QUIZ_SENT_KEY = "cc_quiz_sent";
+function canQuizSend() { return !!(window.LOCAL_API && REC_FORM && playing() && !G.edit && !G.lesson); }
+function quizSentList() { try { return JSON.parse(store.get(QUIZ_SENT_KEY) || "[]"); } catch (e) { return []; } }
+function quizPosKey(r) { return recordId(r) + ":" + r.moves.length; }
+const quizDlg = $("quizDlg");
+let quizPos = null;
+$("btnQuizSend").onclick = async () => {
+  if (!canQuizSend() || !myTurn()) return;
+  try { quizPos = await api("/api/position_record", {}); } catch (err) { alert(err.message); return; }
+  const sent = quizSentList().includes(quizPosKey(quizPos));
+  $("qzName").maxLength = HANDLE_MAX; $("qzName").value = cleanHandle(store.get(HANDLE_KEY));
+  $("quizMsg").textContent = sent ? "Anda sudah menghantar kedudukan ini." : "";
+  $("quizYes").disabled = sent; $("quizYes").textContent = "Setuju dengan syarat dan hantar";
+  quizDlg.showModal(); $("quizNo").focus();
+};
+$("quizNo").onclick = () => quizDlg.close();
+$("qzName").addEventListener("input", e => store.set(HANDLE_KEY, e.target.value.slice(0, HANDLE_MAX * 2)));
+$("quizYes").onclick = async () => {
+  if (!quizPos) return;
+  const name = cleanHandle($("qzName").value), body = JSON.stringify(handleProblem(name) || !name ? quizPos : {...quizPos, name});
+  const yes = $("quizYes"), msg = $("quizMsg");
+  yes.disabled = true; yes.textContent = "Menghantar…"; msg.textContent = "";
+  try {
+    await postForm(REC_FORM, body);
+    const list = quizSentList(); list.push(quizPosKey(quizPos)); store.set(QUIZ_SENT_KEY, JSON.stringify(list.slice(-50)));
+    yes.textContent = "Dihantar"; msg.textContent = "Dihantar. Terima kasih!";
+  } catch (e) {
+    yes.disabled = false; yes.textContent = "Hantar semula"; msg.textContent = "Gagal menghantar. Semak sambungan dan tekan sekali lagi.";
+  }
+};
+// Google フォームの formResponse へ直接 POST する（アカウント不要・ページを離れない）。返事は別ドメインなので
+// 中身は読めない（no-cors）。届けば成功、通信が切れていれば失敗（模試 web/exam_template.html と同じ）
+function postForm(form, body) {
+  const url = form.url.replace(/\/viewform.*$/, "/formResponse");
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 20000);
+  return fetch(url, {method: "POST", mode: "no-cors", signal: ctl.signal,
+    body: new URLSearchParams({[form.entry]: body})}).finally(() => clearTimeout(timer));
+}
 // Buat asal: Buat asal langkah terakhir anda dan balasan AI
 $("btnBack").onclick = async () => {
   if (!G || !G.can_undo || busy) return;
@@ -2229,7 +2290,7 @@ function refreshInfo() {
   $("featInfo").textContent = t;
 }
 function refresh() {
-  if (!G) { $("readSec").hidden = true; $("btnResign").hidden = true; syncRecPop(); draw(); return; }
+  if (!G) { $("readSec").hidden = true; $("btnResign").hidden = true; $("btnQuizSend").hidden = true; syncRecPop(); draw(); return; }
   applyColors();  // 色（PCOL）を先にそろえる。後で呼ぶと再生に切り替えた直後の手持ちミープル・勝率の帯が前の色のまま描かれた
   refreshRead();
   const h = G.human_seat, a = 1 - h;
@@ -2406,6 +2467,7 @@ function refresh() {
   syncBreak(); syncCard();
   $("btnRematch").hidden = $("btnRematchBar").hidden = $("rematchBox").hidden = !G.over || !!G.replay || !lastForm;
   $("btnResign").hidden = !(playing() && !G.edit); $("btnResign").disabled = !canResign();
+  $("btnQuizSend").hidden = !canQuizSend(); $("btnQuizSend").disabled = !(canQuizSend() && myTurn() && G.current !== null);
   const nb = $("nextBox"), showNext = !!(G.over && !G.replay && !G.edit);
   if (showNext && nb.hidden) {  // 出すたびに前回の設定を入れる（Tempat dudukは前の対局と入れ替えて先後を交互に）
     $("nSeat").value = String(1 - G.human_seat); $("nLevel").value = $("fLevel").value; $("nCoach").checked = $("fCoach").checked;

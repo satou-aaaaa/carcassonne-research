@@ -528,5 +528,14 @@
  "農民は数を絞り、完成した都市の多い草原へ": "Vähän talonpoikia, pelloille joilla on monta valmista kaupunkia",
  "序盤に一気に使い切らない": "Älä käytä kaikkia heti alussa",
  "最後の6手番は、手元のミープルを使い切る": "Käytä seuraajasi kuudella viimeisellä vuorollasi",
- "穴の埋まりやすさ": "Kuinka helposti aukot täyttyvät"
+ "穴の埋まりやすさ": "Kuinka helposti aukot täyttyvät",
+ "今の局面（あなたの番）を、次の一手クイズの問題の候補として送る": "Lähetä nykyinen asema (sinun vuorosi) ehdokkaaksi Seuraavan siirron visaan",
+ "<span aria-hidden=\"true\">📮</span> 問題に送る": "<span aria-hidden=\"true\">📮</span> Lähetä tehtäväksi",
+ "この局面を問題に送りますか？": "Lähetetäänkö tämä asema tehtäväksi?",
+ "今の局面（あなたの番と引いたタイル）を、<a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">次の一手クイズ</a>の問題の候補として送ります。AIが答えを調べ、良い局面に解説を付けて載せます。答えは載るまで分かりません。": "Lähettää nykyisen aseman (sinun vuorosi ja nostamasi laatta) tehtäväehdokkaaksi: <a href=\"quiz.html\" target=\"_blank\" rel=\"noopener\">Seuraavan siirron visa</a>. Tekoäly selvittää vastauksen, ja hyvät asemat julkaistaan selityksen kanssa. Näet vastauksen vasta julkaisun jälkeen.",
+ "名前はクイズに載せたとき「問題提供」として出ます。本名・メールアドレス・SNSのIDは入れないでください。送った局面は<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">利用規約・データの扱い</a>のとおり公開され、消せません。": "Jos tehtävä julkaistaan, nimesi näkyy muodossa ”Tehtävän lähetti”. Älä kirjoita oikeaa nimeäsi, sähköpostiosoitettasi tai some-tunnustasi. Lähetetyt asemat julkaistaan (<a href=\"terms.html\" target=\"_blank\" rel=\"noopener\">käyttöehdot ja tiedot</a>) mukaisesti, eikä niitä voi poistaa.",
+ "規約に同意して送る": "Hyväksy ehdot ja lähetä",
+ "この局面は送信済みです。": "Olet jo lähettänyt tämän aseman.",
+ "送りました": "Lähetetty",
+ "送りました。ありがとうございます。": "Lähetetty. Kiitos!"
 }
