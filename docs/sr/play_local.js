@@ -491,9 +491,14 @@
     w.heard = Date.now();  // 最後に Worker から届いた時刻（待つ手が無い間に頼んだときも、頼んだ時刻にする）
     // 裏に回したタブはブラウザが Worker も時計も止める（返事が無いのは壊れたからではない）ので、見えていない間は黙った時間に数えない
     // （2026-12-13 感想フォームの自動報告 deep_worker: timeout が [deep +14246s]・[deep +2463s] で来ていた）
+    // 見張りの時計そのものが止まっていた（前の見張りから90秒以上あいた）ときも、ページごと止められていたとみなす。
+    // X などアプリ内ブラウザ（WebView）は、裏に回しても visibilityState を "hidden" にしないことがある（2026-12-18 deep gpu: timeout [deep +1154s]）
+    let lastWatch = Date.now();
     const watch = setInterval(() => {
+      const now = Date.now(), frozen = now - lastWatch > 90000;
+      lastWatch = now;
       if (!N.jobs.size) return;
-      if (root.document && root.document.visibilityState === "hidden") { w.heard = Date.now(); return; }
+      if (frozen || (root.document && root.document.visibilityState === "hidden")) { w.heard = now; return; }
       if (Date.now() - w.heard > DEEP_SILENT_MS) w.fail("timeout");
     }, 5000);
     // 失敗したら（読み込めない・GPU のエラー・止まったなど）Worker を捨て、待っている計算を次の方式でやり直す。
