@@ -106,6 +106,25 @@ def test_hidden_tab_does_not_count_as_silent():
     assert out["steps"][0]["unavailable"] == {}
 
 
+def test_frozen_page_without_hidden_state_does_not_count_as_silent():
+    # アプリ内ブラウザ（WebView）は裏に回しても visibilityState が "visible" のまま、ページごと止められる。
+    # 見張りの時計が長く止まっていたときは、戻ってから60秒数える（2026-12-18 の自動報告 deep gpu: timeout [deep +1154s]）
+    out = run(
+        gpu=True,
+        workers=["silent", "ok"],
+        steps=[
+            new("deep", bg=True),
+            {"sleep": 100},
+            {"tick": 1_154_000},
+            {"tick": 5_000},
+            {"sleep": 100},
+        ]
+        + [{"api": "/api/tiles"}],
+    )
+    assert [w["terminated"] for w in out["workers"]] == [False]
+    assert out["steps"][0]["unavailable"] == {}
+
+
 def test_when_every_net_fails_koedo_plays_on():
     out = run(
         gpu=True,
