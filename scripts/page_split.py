@@ -82,7 +82,7 @@ nav.upager { margin-top: 28px; display: grid; gap: 10px; grid-template-columns: 
 nav.upager a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.5; min-height: 44px; }
 nav.upager a .k { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); }
 nav.upager a:hover, nav.upager a:focus-visible { border-color: var(--field); outline: none; }
-nav.upager a.nx { grid-column: 2; text-align: right; border-color: var(--field); }
+nav.upager a.nx { grid-column: 2; text-align: end; border-color: var(--field); }
 nav.upager a.up { grid-column: 1 / -1; text-align: center; font-weight: 700; }
 @media (max-width: 480px) { nav.upager { grid-template-columns: minmax(0, 1fr); } nav.upager a.nx { grid-column: 1; } }
 </style>"""
