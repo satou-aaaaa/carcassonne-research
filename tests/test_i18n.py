@@ -181,3 +181,8 @@ def test_screen_code_does_not_branch_on_japanese_text():
             text,
         )
         assert not bad, f"{f}: 表示の文で分岐しています: {bad[:5]}"
+    # テストの台（play_js_harness.js）も、採点の行は文の頭ではなく ev.coach で数える
+    # （ここだけ「ヒント」で数えていて、言い方を「採点:」に変えたら数が0になった。2026-12-22）
+    h = (ROOT / "tests" / "play_js_harness.js").read_text(encoding="utf-8")
+    bad = re.findall(r"\.startsWith\(\s*[\"'`](?:ヒント|採点)", h)
+    assert not bad, f"play_js_harness.js: 採点の行を文で見分けています: {bad}"

@@ -165,7 +165,7 @@ if (args.cmd === "games") {
     const next = await LOCAL_API("/api/move", { x: q.x, y: q.y, variant: q.v, piece: null });
     const stale = await LOCAL_API("/api/coach_last", { ply });  // 次の手を指したあとは前の手を採点しない
     console.log(JSON.stringify({ before, none, wrong, coach: got && got.last_coach, ply, again, staleCoach: next.last_coach, stale,
-      log: got && got.events.filter(e => e.text.startsWith("ヒント")).length }));
+      log: got && got.events.filter(e => e.coach).length }));
   })();
 } else if (args.cmd === "breakdown") {
   // 勝敗の内訳（/api/replay_breakdown）を全部の手の採点が済むまで呼び、進み具合の回数と結果
