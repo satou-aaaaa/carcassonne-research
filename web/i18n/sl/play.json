@@ -545,5 +545,10 @@
  "操作の音を出す": "Predvajaj zvoke",
  "大きさ": "Glasnost",
  "試しに鳴らす": "Preizkusi zvok",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Kratki zvoki ob polaganju ali vrtenju ploščice, postavitvi meepla, točkah, ko si na vrsti, in ob koncu igre. V tihem načinu jih telefon morda ne predvaja."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Kratki zvoki ob polaganju ali vrtenju ploščice, postavitvi meepla, točkah, ko si na vrsti, in ob koncu igre. V tihem načinu jih telefon morda ne predvaja.",
+ "音の種類": "Vrsta zvoka",
+ "木のコマ": "Lesene figure",
+ "ベル": "Zvončki",
+ "ピコピコ": "Retro",
+ "控えめ": "Tih"
 }

@@ -545,5 +545,10 @@
  "操作の音を出す": "Phát âm thanh",
  "大きさ": "Âm lượng",
  "試しに鳴らす": "Thử âm thanh",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Có tiếng ngắn khi đặt hoặc xoay ô, đặt meeple, ghi điểm, khi đến lượt bạn và khi kết thúc ván. Điện thoại ở chế độ im lặng có thể không phát."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Có tiếng ngắn khi đặt hoặc xoay ô, đặt meeple, ghi điểm, khi đến lượt bạn và khi kết thúc ván. Điện thoại ở chế độ im lặng có thể không phát.",
+ "音の種類": "Kiểu âm thanh",
+ "木のコマ": "Quân gỗ",
+ "ベル": "Chuông",
+ "ピコピコ": "Cổ điển",
+ "控えめ": "Nhẹ nhàng"
 }

@@ -545,5 +545,10 @@
  "操作の音を出す": "Hangok lejátszása",
  "大きさ": "Hangerő",
  "試しに鳴らす": "Hang kipróbálása",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Rövid hangok szólnak lapka lerakásakor és forgatásakor, alattvaló lehelyezésekor, pontszerzéskor, amikor te jössz, és a játék végén. Néma módban a telefon talán nem játssza le őket."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Rövid hangok szólnak lapka lerakásakor és forgatásakor, alattvaló lehelyezésekor, pontszerzéskor, amikor te jössz, és a játék végén. Néma módban a telefon talán nem játssza le őket.",
+ "音の種類": "Hang fajtája",
+ "木のコマ": "Fafigurák",
+ "ベル": "Csengők",
+ "ピコピコ": "Retró",
+ "控えめ": "Halk"
 }

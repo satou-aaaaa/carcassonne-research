@@ -36,6 +36,8 @@
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
   #lookDlg label.chk, #sndVolRow label { color:inherit; font-size:14px; margin:4px 0; }
   #sndVolRow { align-items:center; flex-wrap:nowrap; }
+  .themeList.sndSets { margin:6px 0; grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .themeList.sndSets .sw { border:0; background:none; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:22px; height:30px; }
   #sndVolRow input[type=range] { min-width:0; }
   /* 欄の並べ替え（「見た目」→「並べ替える」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
   .mvBar, #arrHead, .mobOnly { display:none; }
@@ -952,6 +954,12 @@
     <p class="note" id="bgErr" role="alert" hidden>この画像は読み込めませんでした。</p>
     <h4>音</h4>
     <label class="chk"><input type="checkbox" id="sndOn"> 操作の音を出す</label>
+    <div id="sndSetList" class="themeList sndSets" role="radiogroup" aria-label="音の種類">
+      <label><input type="radio" name="sndset" value="wood"><i class="sw" aria-hidden="true">🪵</i><span>木のコマ</span></label>
+      <label><input type="radio" name="sndset" value="bell"><i class="sw" aria-hidden="true">🔔</i><span>ベル</span></label>
+      <label><input type="radio" name="sndset" value="chip"><i class="sw" aria-hidden="true">👾</i><span>ピコピコ</span></label>
+      <label><input type="radio" name="sndset" value="soft"><i class="sw" aria-hidden="true">🤫</i><span>控えめ</span></label>
+    </div>
     <div class="row" id="sndVolRow"><label for="sndVol">大きさ</label><input type="range" id="sndVol" min="5" max="100" step="5" style="flex:1"><button type="button" id="sndTry">試しに鳴らす</button></div>
     <p class="note">タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。</p>
     <h4>欄の並び</h4>
@@ -1033,8 +1041,13 @@ const Sound = (() => {
     s.connect(bp).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
     tone(c, freq * 1.6, freq, t, dur * 1.4, gain * 0.9, "triangle");
   }
-  const notes = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain));
-  const KINDS = {
+  const notes = (c, t, fs, step, gain, dur, type) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain, type));
+  // ベル: 基音と、金属らしい少しずれた倍音（2.76倍）を重ねる
+  const bell = (c, f, t, dur, gain) => { tone(c, f, f, t, dur, gain); tone(c, f * 2.76, f * 2.76, t, dur * 0.5, gain * 0.35); };
+  const bells = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => bell(c, f, t + i * step, dur, gain));
+  // 音の種類（「見た目」で選ぶ。cc_sound_set）。どの種類も同じ場面の名前をそろえる
+  const SETS = {};
+  SETS.wood = {
     tap:    (c, t, v) => knock(c, t, 220, 0.5 * v),                 // 仮置き
     rotate: (c, t, v) => tone(c, 1400, 1100, t, 0.035, 0.25 * v, "triangle"),
     place:  (c, t, v) => knock(c, t, 150, 0.8 * v, 0.09),           // タイルを確定・AIのタイル
@@ -1044,8 +1057,39 @@ const Sound = (() => {
     win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047], 0.13, 0.3 * v, 0.5),
     lose:   (c, t, v) => notes(c, t, [523, 440, 349], 0.18, 0.25 * v, 0.5),
   };
+  SETS.bell = {  // ベル: 澄んだ鈴の音
+    tap:    (c, t, v) => bell(c, 1568, t, 0.12, 0.12 * v),
+    rotate: (c, t, v) => bell(c, 2093, t, 0.06, 0.08 * v),
+    place:  (c, t, v) => bell(c, 1047, t, 0.3, 0.22 * v),
+    meeple: (c, t, v) => bell(c, 1319, t, 0.35, 0.22 * v),
+    score:  (c, t, v) => bells(c, t, [1047, 1319, 1568], 0.08, 0.18 * v, 0.6),
+    turn:   (c, t, v) => bells(c, t, [1568, 2093], 0.14, 0.12 * v, 0.5),
+    win:    (c, t, v) => bells(c, t, [1047, 1319, 1568, 2093, 2637], 0.11, 0.18 * v, 0.9),
+    lose:   (c, t, v) => bells(c, t, [1568, 1319, 1047, 784], 0.2, 0.15 * v, 0.8),
+  };
+  SETS.chip = {  // ピコピコ: 昔のゲーム機のような四角い波
+    tap:    (c, t, v) => tone(c, 660, 660, t, 0.04, 0.12 * v, "square"),
+    rotate: (c, t, v) => tone(c, 990, 1320, t, 0.04, 0.08 * v, "square"),
+    place:  (c, t, v) => notes(c, t, [440, 330], 0.04, 0.14 * v, 0.06, "square"),
+    meeple: (c, t, v) => tone(c, 520, 1040, t, 0.09, 0.13 * v, "square"),
+    score:  (c, t, v) => notes(c, t, [988, 1319], 0.07, 0.12 * v, 0.12, "square"),
+    turn:   (c, t, v) => notes(c, t, [784, 1047], 0.08, 0.1 * v, 0.1, "square"),
+    win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047, 784, 1047], 0.09, 0.12 * v, 0.14, "square"),
+    lose:   (c, t, v) => notes(c, t, [392, 370, 349, 330], 0.16, 0.12 * v, 0.2, "square"),
+  };
+  SETS.soft = {  // 控えめ: 小さく短い音だけ（得点・終局も短く）
+    tap:    (c, t, v) => knock(c, t, 260, 0.25 * v, 0.04),
+    rotate: (c, t, v) => tone(c, 1200, 1000, t, 0.025, 0.1 * v, "triangle"),
+    place:  (c, t, v) => knock(c, t, 180, 0.4 * v, 0.06),
+    meeple: (c, t, v) => tone(c, 440, 330, t, 0.07, 0.25 * v),
+    score:  (c, t, v) => tone(c, 880, 880, t, 0.18, 0.12 * v),
+    turn:   (c, t, v) => tone(c, 660, 660, t, 0.15, 0.1 * v),
+    win:    (c, t, v) => notes(c, t, [659, 880], 0.12, 0.14 * v, 0.3),
+    lose:   (c, t, v) => notes(c, t, [440, 392], 0.16, 0.12 * v, 0.3),
+  };
+  const setName = () => { const k = get("cc_sound_set"); return SETS[k] ? k : "wood"; };
   function play(kind, delayMs = 0) {
-    const c = ac(), k = KINDS[kind];
+    const c = ac(), k = SETS[setName()][kind];
     if (!c || !k) return;
     const v = Math.pow(vol() * 0.01, 1.5);  // 耳の感じ方に合わせて、小さい側を細かく
     try { k(c, c.currentTime + 0.005 + delayMs / 1000, v); } catch (e) { /* 音が出なくても対局は続ける */ }
@@ -1054,7 +1098,7 @@ const Sound = (() => {
   const wake = () => { if (on()) ac(); };
   addEventListener("pointerdown", wake, {capture: true, passive: true});
   addEventListener("keydown", wake, {capture: true});
-  return {play, on, vol, setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
+  return {play, on, vol, setName, setSet: k => set("cc_sound_set", k), setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
 })();
 const PCOL = [...SEAT_COL];  // 今の対局で使う色。自分の駒の色を選んでいれば applyColors が自分の側を入れ替える
 let rpTimer = null;  // 棋譜の自動再生のタイマー（下の rpToggle）
@@ -3291,9 +3335,12 @@ function syncLook() {
 }
 function syncSound() {
   $("sndOn").checked = Sound.on(); $("sndVol").value = Sound.vol(); $("sndVol").disabled = $("sndTry").disabled = !Sound.on();
+  for (const r of document.querySelectorAll("#sndSetList input")) { r.checked = r.value === Sound.setName(); r.disabled = !Sound.on(); }
 }
 $("sndOn").onchange = e => { Sound.setOn(e.target.checked); syncSound(); if (e.target.checked) Sound.play("meeple"); };
 $("sndVol").oninput = e => Sound.setVol(e.target.value);
+// 種類を選んだら、その種類の音を続けて聞かせる（置く→ミープル→得点）
+for (const r of document.querySelectorAll("#sndSetList input")) r.onchange = () => { Sound.setSet(r.value); Sound.play("place"); Sound.play("meeple", 250); Sound.play("score", 500); };
 $("sndVol").onchange = () => Sound.play("place");
 $("sndTry").onclick = () => { Sound.play("place"); Sound.play("score", 250); };
 $("btnLook").onclick = () => { syncSound(); $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };

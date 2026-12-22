@@ -545,5 +545,10 @@
  "操作の音を出す": "Redă sunete",
  "大きさ": "Volum",
  "試しに鳴らす": "Testează sunetul",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sunete scurte la plasarea sau rotirea unei piese, plasarea unui meeple, punctaj, când e rândul tău și la finalul jocului. În modul silențios telefonul s-ar putea să nu le redea."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sunete scurte la plasarea sau rotirea unei piese, plasarea unui meeple, punctaj, când e rândul tău și la finalul jocului. În modul silențios telefonul s-ar putea să nu le redea.",
+ "音の種類": "Tip de sunet",
+ "木のコマ": "Piese de lemn",
+ "ベル": "Clopoței",
+ "ピコピコ": "Retro",
+ "控えめ": "Discret"
 }

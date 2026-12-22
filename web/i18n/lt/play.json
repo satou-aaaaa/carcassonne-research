@@ -545,5 +545,10 @@
  "操作の音を出す": "Groti garsus",
  "大きさ": "Garsumas",
  "試しに鳴らす": "Išbandyti garsą",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Trumpi garsai skamba dedant ar sukant plytelę, dedant figūrėlę, gaunant taškų, kai jūsų ėjimas, ir žaidimo pabaigoje. Begarsiu režimu telefonas jų gali negroti."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Trumpi garsai skamba dedant ar sukant plytelę, dedant figūrėlę, gaunant taškų, kai jūsų ėjimas, ir žaidimo pabaigoje. Begarsiu režimu telefonas jų gali negroti.",
+ "音の種類": "Garso tipas",
+ "木のコマ": "Medinės figūrėlės",
+ "ベル": "Varpeliai",
+ "ピコピコ": "Retro",
+ "控えめ": "Tylus"
 }

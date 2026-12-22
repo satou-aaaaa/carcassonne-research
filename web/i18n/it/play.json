@@ -545,5 +545,10 @@
  "操作の音を出す": "Attiva i suoni",
  "大きさ": "Volume",
  "試しに鳴らす": "Prova il suono",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Brevi suoni quando posi o ruoti una tessera, posi un meeple, fai punti, quando tocca a te e a fine partita. In modalità silenziosa il telefono potrebbe non riprodurli."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Brevi suoni quando posi o ruoti una tessera, posi un meeple, fai punti, quando tocca a te e a fine partita. In modalità silenziosa il telefono potrebbe non riprodurli.",
+ "音の種類": "Tipo di suono",
+ "木のコマ": "Pezzi di legno",
+ "ベル": "Campanelli",
+ "ピコピコ": "Retrò",
+ "控えめ": "Discreto"
 }

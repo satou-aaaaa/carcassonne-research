@@ -545,5 +545,10 @@
  "操作の音を出す": "Sesleri çal",
  "大きさ": "Ses düzeyi",
  "試しに鳴らす": "Sesi dene",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Karo koyduğunuzda veya döndürdüğünüzde, meeple koyduğunuzda, puan aldığınızda, sıra size geldiğinde ve oyun sonunda kısa sesler çalar. Sessiz moddaki telefonlar çalmayabilir."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Karo koyduğunuzda veya döndürdüğünüzde, meeple koyduğunuzda, puan aldığınızda, sıra size geldiğinde ve oyun sonunda kısa sesler çalar. Sessiz moddaki telefonlar çalmayabilir.",
+ "音の種類": "Ses türü",
+ "木のコマ": "Ahşap taşlar",
+ "ベル": "Çanlar",
+ "ピコピコ": "Retro",
+ "控えめ": "Sessiz"
 }

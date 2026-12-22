@@ -545,5 +545,10 @@
  "操作の音を出す": "Toista äänet",
  "大きさ": "Äänenvoimakkuus",
  "試しに鳴らす": "Kokeile ääntä",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Lyhyet äänet kuuluvat, kun asetat tai käännät laatan, asetat meeplen, saat pisteitä, on vuorosi ja peli päättyy. Äänettömällä tilalla puhelin ei ehkä toista niitä."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Lyhyet äänet kuuluvat, kun asetat tai käännät laatan, asetat meeplen, saat pisteitä, on vuorosi ja peli päättyy. Äänettömällä tilalla puhelin ei ehkä toista niitä.",
+ "音の種類": "Äänen tyyppi",
+ "木のコマ": "Puunappulat",
+ "ベル": "Kellot",
+ "ピコピコ": "Retro",
+ "控えめ": "Hiljainen"
 }

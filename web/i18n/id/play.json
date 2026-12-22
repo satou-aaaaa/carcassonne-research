@@ -545,5 +545,10 @@
  "操作の音を出す": "Putar suara",
  "大きさ": "Volume",
  "試しに鳴らす": "Coba suara",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Suara pendek berbunyi saat menaruh atau memutar ubin, menaruh meeple, mencetak poin, saat giliran Anda, dan di akhir permainan. Ponsel dalam mode senyap mungkin tidak membunyikannya."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Suara pendek berbunyi saat menaruh atau memutar ubin, menaruh meeple, mencetak poin, saat giliran Anda, dan di akhir permainan. Ponsel dalam mode senyap mungkin tidak membunyikannya.",
+ "音の種類": "Jenis suara",
+ "木のコマ": "Bidak kayu",
+ "ベル": "Lonceng",
+ "ピコピコ": "Retro",
+ "控えめ": "Pelan"
 }

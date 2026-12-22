@@ -36,6 +36,8 @@
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
   #lookDlg label.chk, #sndVolRow label { color:inherit; font-size:14px; margin:4px 0; }
   #sndVolRow { align-items:center; flex-wrap:nowrap; }
+  .themeList.sndSets { margin:6px 0; grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .themeList.sndSets .sw { border:0; background:none; display:flex; align-items:center; justify-content:center; font-style:normal; font-size:22px; height:30px; }
   #sndVolRow input[type=range] { min-width:0; }
   /* Ordne paneler（「Utseende」→「Ordne」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
   .mvBar, #arrHead, .mobOnly { display:none; }
@@ -89,7 +91,7 @@
   #tileBar button.primary { font-weight:600; }
   aside { width:360px; background:var(--panel); border-left:1px solid var(--line); padding:12px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; }
   h2 { font-size:13px; margin:0 0 6px; color:var(--muted); font-weight:600; }
-  /* 右の欄: 「Poeng」「Trukket brikke」「AIの見立て」をひとかたまりのHandlinger欄に、記録（Trekklogg・残りタイル）とRegler・リンクはその下に控えめに */
+  /* 右の欄: 「Poeng」「Trukket brikke」「AIの見立て」をひとかたまりのHandlinger欄に、記録（Trekklogg・残りタイル）とRegler・リンクはその下にDiskretに */
   #scoreSec h2 { display:none; }
   /* 対局者の札: 上が相手（AI）、下がDu（lichess と同じ並び）。Trukket brikkeは手番のMenneskeの札の中に出す */
   .score { flex-direction:column; }
@@ -155,7 +157,7 @@
   button:disabled { opacity:.45; cursor:default; }
   button.sel { outline:2px solid var(--accent); font-weight:600; }
   button.hinted { outline:2px solid #8e44ad; }
-  /* 対局中は「Nytt parti」を控えめな枠線のボタンにして、緑の「Bekreft」と見分けやすくし、置き場所もTrekkloggのFlytt ned離す
+  /* 対局中は「Nytt parti」をDiskretな枠線のボタンにして、緑の「Bekreft」と見分けやすくし、置き場所もTrekkloggのFlytt ned離す
      （押し間違えると対局が消えるため。Partiet er slutt後・対局前は緑に戻して上に出す） */
   body.playing #newRow { order:1; margin-top:auto; } body.playing #foot { margin-top:0; }
   button.danger { background:#b03a2e; color:#fff; border-color:#b03a2e; }
@@ -539,7 +541,7 @@
   }
 </style>
 <style>
-  /* 不具合のお知らせ（下の bugReport）。エラーが起きたら画面の下に控えめな帯を出し、押すとページの中でSend窓を開く */
+  /* 不具合のお知らせ（下の bugReport）。エラーが起きたら画面の下にDiskretな帯を出し、押すとページの中でSend窓を開く */
   #bugBar { position:fixed; inset-inline:8px; bottom:8px; z-index:50; max-width:560px; margin-inline:auto; display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-inline-start:4px solid #e0a000; border-radius:10px; box-shadow:0 4px 16px rgba(0,0,0,.18); font-size:13px; line-height:1.4; }
   #bugBar span { flex:1; }
   #bugBar button { min-height:40px; white-space:nowrap; }
@@ -565,7 +567,7 @@
 // 名前・メールは聞かず、盤の外の個Menneskeの情報は入れない。「Sendt」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"b8d894bb"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"6de64dc8"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -968,6 +970,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note" id="bgErr" role="alert" hidden>Kunne ikke lese dette bildet.</p>
     <h4>Lyd</h4>
     <label class="chk"><input type="checkbox" id="sndOn"> Spill av lyder</label>
+    <div id="sndSetList" class="themeList sndSets" role="radiogroup" aria-label="Lydtype">
+      <label><input type="radio" name="sndset" value="wood"><i class="sw" aria-hidden="true">🪵</i><span>Trebrikker</span></label>
+      <label><input type="radio" name="sndset" value="bell"><i class="sw" aria-hidden="true">🔔</i><span>Bjeller</span></label>
+      <label><input type="radio" name="sndset" value="chip"><i class="sw" aria-hidden="true">👾</i><span>Retro</span></label>
+      <label><input type="radio" name="sndset" value="soft"><i class="sw" aria-hidden="true">🤫</i><span>Diskret</span></label>
+    </div>
     <div class="row" id="sndVolRow"><label for="sndVol">Volum</label><input type="range" id="sndVol" min="5" max="100" step="5" style="flex:1"><button type="button" id="sndTry">Test lyd</button></div>
     <p class="note">Korte lyder spilles når du legger eller snur en brikke, setter ut en meeple, får poeng, når det er din tur, og når spillet er slutt. I stillemodus spiller telefonen dem kanskje ikke.</p>
     <h4>Rekkefølge på paneler</h4>
@@ -1053,8 +1061,13 @@ const Sound = (() => {
     s.connect(bp).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
     tone(c, freq * 1.6, freq, t, dur * 1.4, gain * 0.9, "triangle");
   }
-  const notes = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain));
-  const KINDS = {
+  const notes = (c, t, fs, step, gain, dur, type) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain, type));
+  // Bjeller: 基Lydと、金属らしい少しずれた倍Lyd（2.76倍）を重ねる
+  const bell = (c, f, t, dur, gain) => { tone(c, f, f, t, dur, gain); tone(c, f * 2.76, f * 2.76, t, dur * 0.5, gain * 0.35); };
+  const bells = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => bell(c, f, t + i * step, dur, gain));
+  // Lydtype（「Utseende」で選ぶ。cc_sound_set）。どのTypeも同じ場面の名前をそろえる
+  const SETS = {};
+  SETS.wood = {
     tap:    (c, t, v) => knock(c, t, 220, 0.5 * v),                 // 仮置き
     rotate: (c, t, v) => tone(c, 1400, 1100, t, 0.035, 0.25 * v, "triangle"),
     place:  (c, t, v) => knock(c, t, 150, 0.8 * v, 0.09),           // タイルをBekreft・KI-ens brikke
@@ -1064,8 +1077,39 @@ const Sound = (() => {
     win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047], 0.13, 0.3 * v, 0.5),
     lose:   (c, t, v) => notes(c, t, [523, 440, 349], 0.18, 0.25 * v, 0.5),
   };
+  SETS.bell = {  // Bjeller: 澄んだ鈴のLyd
+    tap:    (c, t, v) => bell(c, 1568, t, 0.12, 0.12 * v),
+    rotate: (c, t, v) => bell(c, 2093, t, 0.06, 0.08 * v),
+    place:  (c, t, v) => bell(c, 1047, t, 0.3, 0.22 * v),
+    meeple: (c, t, v) => bell(c, 1319, t, 0.35, 0.22 * v),
+    score:  (c, t, v) => bells(c, t, [1047, 1319, 1568], 0.08, 0.18 * v, 0.6),
+    turn:   (c, t, v) => bells(c, t, [1568, 2093], 0.14, 0.12 * v, 0.5),
+    win:    (c, t, v) => bells(c, t, [1047, 1319, 1568, 2093, 2637], 0.11, 0.18 * v, 0.9),
+    lose:   (c, t, v) => bells(c, t, [1568, 1319, 1047, 784], 0.2, 0.15 * v, 0.8),
+  };
+  SETS.chip = {  // Retro: 昔のゲーム機のような四角い波
+    tap:    (c, t, v) => tone(c, 660, 660, t, 0.04, 0.12 * v, "square"),
+    rotate: (c, t, v) => tone(c, 990, 1320, t, 0.04, 0.08 * v, "square"),
+    place:  (c, t, v) => notes(c, t, [440, 330], 0.04, 0.14 * v, 0.06, "square"),
+    meeple: (c, t, v) => tone(c, 520, 1040, t, 0.09, 0.13 * v, "square"),
+    score:  (c, t, v) => notes(c, t, [988, 1319], 0.07, 0.12 * v, 0.12, "square"),
+    turn:   (c, t, v) => notes(c, t, [784, 1047], 0.08, 0.1 * v, 0.1, "square"),
+    win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047, 784, 1047], 0.09, 0.12 * v, 0.14, "square"),
+    lose:   (c, t, v) => notes(c, t, [392, 370, 349, 330], 0.16, 0.12 * v, 0.2, "square"),
+  };
+  SETS.soft = {  // Diskret: 小さく短いLydだけ（Poeng・Partiet er sluttも短く）
+    tap:    (c, t, v) => knock(c, t, 260, 0.25 * v, 0.04),
+    rotate: (c, t, v) => tone(c, 1200, 1000, t, 0.025, 0.1 * v, "triangle"),
+    place:  (c, t, v) => knock(c, t, 180, 0.4 * v, 0.06),
+    meeple: (c, t, v) => tone(c, 440, 330, t, 0.07, 0.25 * v),
+    score:  (c, t, v) => tone(c, 880, 880, t, 0.18, 0.12 * v),
+    turn:   (c, t, v) => tone(c, 660, 660, t, 0.15, 0.1 * v),
+    win:    (c, t, v) => notes(c, t, [659, 880], 0.12, 0.14 * v, 0.3),
+    lose:   (c, t, v) => notes(c, t, [440, 392], 0.16, 0.12 * v, 0.3),
+  };
+  const setName = () => { const k = get("cc_sound_set"); return SETS[k] ? k : "wood"; };
   function play(kind, delayMs = 0) {
-    const c = ac(), k = KINDS[kind];
+    const c = ac(), k = SETS[setName()][kind];
     if (!c || !k) return;
     const v = Math.pow(vol() * 0.01, 1.5);  // 耳の感じ方に合わせて、小さい側を細かく
     try { k(c, c.currentTime + 0.005 + delayMs / 1000, v); } catch (e) { /* Lydが出なくても対局はSpill videre */ }
@@ -1074,7 +1118,7 @@ const Sound = (() => {
   const wake = () => { if (on()) ac(); };
   addEventListener("pointerdown", wake, {capture: true, passive: true});
   addEventListener("keydown", wake, {capture: true});
-  return {play, on, vol, setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
+  return {play, on, vol, setName, setSet: k => set("cc_sound_set", k), setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
 })();
 const PCOL = [...SEAT_COL];  // 今の対局で使う色。自分の駒の色を選んでいれば applyColors が自分の側を入れ替える
 let rpTimer = null;  // Trekkの自動再生のタイマー（下の rpToggle）
@@ -2938,7 +2982,7 @@ document.addEventListener("input", e => {
   store.set(HANDLE_KEY, e.target.value.slice(0, HANDLE_MAX * 2));
   showHandleNote();
 });
-// 応援（Ko-fi）はPartiet er sluttの窓の下に控えめな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだはLukk
+// 応援（Ko-fi）はPartiet er sluttの窓の下にDiskretな1行。公開ページ（#home が出る版）だけ。✕ でその対局のあいだはLukk
 const KOFI_URL = "https://ko-fi.com/satouaaaaa";
 let kofiClosed = null;
 function kofiHtml() {
@@ -3311,9 +3355,12 @@ function syncLook() {
 }
 function syncSound() {
   $("sndOn").checked = Sound.on(); $("sndVol").value = Sound.vol(); $("sndVol").disabled = $("sndTry").disabled = !Sound.on();
+  for (const r of document.querySelectorAll("#sndSetList input")) { r.checked = r.value === Sound.setName(); r.disabled = !Sound.on(); }
 }
 $("sndOn").onchange = e => { Sound.setOn(e.target.checked); syncSound(); if (e.target.checked) Sound.play("meeple"); };
 $("sndVol").oninput = e => Sound.setVol(e.target.value);
+// Typeを選んだら、そのTypeのLydを続けて聞かせる（置く→ミープル→Poeng）
+for (const r of document.querySelectorAll("#sndSetList input")) r.onchange = () => { Sound.setSet(r.value); Sound.play("place"); Sound.play("meeple", 250); Sound.play("score", 500); };
 $("sndVol").onchange = () => Sound.play("place");
 $("sndTry").onclick = () => { Sound.play("place"); Sound.play("score", 250); };
 $("btnLook").onclick = () => { syncSound(); $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
