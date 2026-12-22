@@ -167,6 +167,17 @@ function inspect(isMobile) {
   for (const el of document.body.querySelectorAll("*")) {
     if (!visible(el)) continue;
     const ox = getComputedStyle(el).overflowX;
+    // スマホの上のナビ2段目（部の切り替え＋この部のページ）はわざと1行で横に流す。代わりに今のページの札が見えているかを見る
+    if (el.matches("nav.site .row2")) {
+      const cur = el.querySelector(".sub [aria-current]");
+      if (cur) {
+        const a = el.getBoundingClientRect(), b = cur.getBoundingClientRect();
+        const fade = el.scrollWidth > el.clientWidth + 1 ? 20 : 0;  // 端はぼかしてあるので、その分も内側に
+        if (b.left < a.left - 1 || b.right > a.right - fade + 1)
+          errors.push(`上のナビで今のページの札が横に隠れている: ${desc(cur)}`);
+      }
+      continue;
+    }
     if ((ox === "auto" || ox === "scroll") && el.scrollWidth > el.clientWidth + 1)
       scrollers.push(`${desc(el)} 中身${el.scrollWidth}px/幅${el.clientWidth}px`);
   }
