@@ -79,11 +79,11 @@ def test_coach_reports_loss_and_marks_record(tmp_path):
         c = g.view()["last_coach"]
         assert c["loss"] is None or c["loss"] >= 0
         assert {"x", "y", "v", "piece", "kind"} <= c["best"].keys()
-        assert coach_text(c).startswith("ヒント")
+        assert coach_text(c).startswith("採点")
         assert isinstance(c["same"], bool)
-        if c["same"] is False:  # AIの一番の手と違えば、差が小さくてもAIならどこに置いたかを書く
-            assert "AIなら" in coach_text(c)
-    assert any(e["text"].startswith("ヒント") for e in g.events)
+        if c["same"] is False:  # 最善手と違えば、差が小さくても最善手の場所を書く
+            assert "最善手は" in coach_text(c)
+    assert any(e.get("coach") and e["text"].startswith("採点") for e in g.events)
     assert g.view()["review"] is None  # 振り返りは終局後だけ
     # 待ったで取り消した手の採点は振り返りから消える
     assert len(g.reviews) == 3

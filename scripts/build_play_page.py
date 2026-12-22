@@ -308,10 +308,10 @@ def page(lang: str) -> str:
         "<title>カルカソンヌ 人間 vs AI</title>", "<title>AIと対戦 | カルカソンヌ入門</title>"
     )
     # 画面上部のページ一覧の最後に、もう一方の言語へのリンク
-    nav_end = "</a></nav>AIはこのブラウザの中で考えます。"
+    nav_end = "みんなの対局</a></nav>"
     if html.count(nav_end) != 1:
         raise SystemExit("web/play.html のページ一覧の位置が分かりません")
-    html = html.replace(nav_end, "</a>__LANG__</nav>AIはこのブラウザの中で考えます。")
+    html = html.replace(nav_end, "みんなの対局</a>__LANG__</nav>")
     if lang == "en":
         html = html.replace('<html lang="ja">', '<html lang="en">', 1)
         html = translate(html, "play")

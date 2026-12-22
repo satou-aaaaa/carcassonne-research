@@ -565,10 +565,10 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (iesaka Sharakussonne)";
+    if (b.by === "deep") return " (vērtē Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
-    if (b.by === "lite") return " (iesaka Sharakussonne Lite)" + (b.late ? " (spēles beigas nav pārlasītas: orientējoši)" : b.reread ? " (spēles beigas pārlasītas)" : "");
-    if (b.by === "js") return " (iesaka Koedo-kun)";
+    if (b.by === "lite") return " (vērtē Sharakussonne Lite)" + (b.late ? " (spēles beigas nav pārlasītas: orientējoši)" : b.reread ? " (spēles beigas pārlasītas)" : "");
+    if (b.by === "js") return " (vērtē Koedo-kun)";
     return "";
   }
   function coachText(c) {
@@ -576,13 +576,13 @@
   }
   function coachBody(c) {
     const b = c.best;
-    const ai = `MI liktu violetajā punktētajā laukā, ${b.kind ? "sekotājs – " + b.kind + "" : "bez sekotāja"}`;
-    if (c.loss === null) return `Padoms: MI šo gājienu gandrīz neapsvēra; ${ai}.`;
-    // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    const ai = `labākais gājiens: violeti punktēts (${b.kind ? "sekotājs – " + b.kind + "" : "bez sekotāja"})`;
+    if (c.loss === null) return `Vērtējums: MI šo gājienu gandrīz neapsvēra; ${ai}.`;
+    // 最善手と違う手なら、差が小さくても最善手の場所を書く（2026-12-11 satou「おすすめを普通に表示」）
     // 損が1点以上でも、AIの採点の揺れの範囲なら最善と同等とする（gradeMove）
-    if (c.eq && c.loss >= 1) return `Padoms: aptuveni ${c.loss.toFixed(0)} punktus aiz labākā gājiena, MI vērtējuma svārstību robežās (tikpat labs kā labākais); ${ai}.`;
-    if (c.loss < 1) return c.same === false ? `Padoms: gandrīz tikpat labi kā MI labākais gājiens. Lieliski. (Starpība mazāka par 1 punktu: ${ai})` : "Padoms: gandrīz tikpat labi kā MI labākais gājiens. Lieliski.";
-    return `Padoms: pēc MI aplēses tas zaudē apmēram ${c.loss.toFixed(0)} punktus salīdzinājumā ar labāko gājienu; ${ai}.`;
+    if (c.eq && c.loss >= 1) return `Vērtējums: aptuveni ${c.loss.toFixed(0)} punktus aiz labākā gājiena, MI vērtējuma svārstību robežās (tikpat labs kā labākais); ${ai}.`;
+    if (c.loss < 1) return c.same === false ? `Vērtējums: gandrīz tikpat labi kā MI labākais gājiens. Lieliski. (Starpība mazāka par 1 punktu: ${ai})` : "Vērtējums: gandrīz tikpat labi kā MI labākais gājiens. Lieliski.";
+    return `Vērtējums: pēc MI aplēses tas zaudē apmēram ${c.loss.toFixed(0)} punktus salīdzinājumā ar labāko gājienu; ${ai}.`;
   }
 
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
@@ -736,7 +736,7 @@
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
       this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
-      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss, coach: true });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
     // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null
@@ -947,7 +947,8 @@
   //   終盤にAIは置くのに置かなかった＝ last（使い残し）、ほか＝AIが置いた先の種類（C pilsēta・R ceļš・M klosteris・F tīrums）
   const CARD_EARLY = 24, CARD_LATE = 12;
   function reportCard(entries, plays, nTotal) {
-    const xs = (entries || []).filter(r => r && r.best && typeof r.loss === "number" && r.ply >= 1 && r.ply <= plays.length);
+    // 最善手のタイル（best.t・v）が無い採点は除く（前の版が残した保存では無いことがあり、開いただけで落ちた。2026-12-22）
+    const xs = (entries || []).filter(r => r && r.best && LIB[r.best.t] && LIB[r.best.t].variants[r.best.v] && typeof r.loss === "number" && r.ply >= 1 && r.ply <= plays.length);
     if (!xs.length) return null;
     const kindOf = (t, v, p) => p === null || p < 0 ? null : LIB[t].variants[v].pieces[p].kind;
     const phases = [0, 1, 2].map(() => ({ n: 0, loss: 0 })), areas = {};
