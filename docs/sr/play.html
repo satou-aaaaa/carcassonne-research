@@ -34,6 +34,9 @@
   :root:is([data-look=wood], [data-look=cafe], [data-look=map]) :is(h1, h2, h3, h4) { font-family:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  #lookDlg label.chk, #sndVolRow label { color:inherit; font-size:14px; margin:4px 0; }
+  #sndVolRow { align-items:center; flex-wrap:nowrap; }
+  #sndVolRow input[type=range] { min-width:0; }
   /* Распоред панела（「Изглед」→「Поређај」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
   .mvBar, #arrHead, .mobOnly { display:none; }
   body.arranging #arrHead { display:block; order:-10; border:2px solid var(--accent); border-radius:10px; padding:8px 10px; background:var(--bg); }
@@ -162,7 +165,7 @@
   #tilebox { display:flex; gap:12px; align-items:flex-start; }
   #cur { flex:none; }
   #tileCtl { display:flex; flex-direction:column; gap:6px; min-width:0; flex:1; }
-  /* Радњеのボタンは欄の幅にそろえて並べる（大きさがばらばらだと探しにくい） */
+  /* Радњеのボタンは欄の幅にそろえて並べる（Јачинаがばらばらだと探しにくい） */
   #tileCtl .row:not(#pieceBtns) { flex-wrap:nowrap; } #tileCtl .row:not(#pieceBtns) > button { flex:1 1 0; white-space:nowrap; padding-inline:8px; }
   /* 「Потврди（Манастир）」のように長くなるПотврдиボタンは折り返し、欄からはみ出さない */
   #tileCtl .row > #btnOk { white-space:normal; min-width:0; }
@@ -190,7 +193,7 @@
   /* Sharakussonneと Sharakussonne Lite を見分けるアイコン（強さの選択・AIの名前・препорученоの手・AIの紹介） */
   .lvDesc { display:block; margin:2px 0 6px; color:var(--muted); font-size:12.5px; line-height:1.45; }
   .aiIcon { width:20px; height:20px; vertical-align:middle; border-radius:50%; margin-inline-end:4px; }
-  /* プレイヤー欄のアイコン（名前・Резултатの横。Извучена плочицаは欄の反対側の端に出るので重ならない大きさ） */
+  /* プレイヤー欄のアイコン（名前・Резултатの横。Извучена плочицаは欄の反対側の端に出るので重ならないЈачина） */
   .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
   #deepBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   .dist { color:var(--ink); max-width:360px; margin-top:4px; } .dist svg { display:block; width:100%; height:auto; } .dist text { font-size:10px; fill:var(--muted); }
@@ -562,7 +565,7 @@
 // 名前・メールは聞かず、盤の外の個Човекの情報は入れない。「Послато」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"4ef8a46d"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"4d800f8e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -963,6 +966,10 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <div class="row" style="margin-top:8px"><button type="button" id="bgPick">Изабери слику позадине</button><button type="button" id="bgDel" hidden>Уклони слику позадине</button></div>
     <input id="bgFile" type="file" accept="image/*" hidden>
     <p class="note" id="bgErr" role="alert" hidden>Ова слика не може да се прочита.</p>
+    <h4>Звук</h4>
+    <label class="chk"><input type="checkbox" id="sndOn"> Пуштај звукове</label>
+    <div class="row" id="sndVolRow"><label for="sndVol">Јачина</label><input type="range" id="sndVol" min="5" max="100" step="5" style="flex:1"><button type="button" id="sndTry">Пробај звук</button></div>
+    <p class="note">Кратки звуци при постављању или окретању плочице, постављању мипла, поенима, када си на потезу и на крају игре. У нечујном режиму телефон их можда неће пустити.</p>
     <h4>Редослед панела</h4>
     <p class="note">Поређајте панеле (резултат, шанса за победу, извучена плочица, потези итд.) како желите.</p>
     <div class="row"><button type="button" id="arrStart">Поређај</button><button type="button" id="arrReset2" hidden>Подразумевани редослед</button></div>
@@ -1008,6 +1015,67 @@ const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGra
 const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"Град", R:"Пут", F:"Поље", M:"Манастир"};
 const SEAT_COL = ["#d64541", "#2f6fd6"];  // Боја места（првиはЦрвени・другиはПлави）
+// ---------- РадњеのЗвук ----------
+// Звукのファイルは使わず、Web Audio でその場で作る（読み込むファイルを増やさない・素材の権利の心配がない）。
+// ブラウザはЧовекがРадњеするまでЗвукを止めておくので、最初のРадњеで AudioContext を作り、止まっていれば resume する
+// （MDN「Web Audio API best practices」・Chrome「Web Audio, Autoplay Policy and Games」）。設定は端末の中だけ（cc_sound・cc_sound_vol）
+const Sound = (() => {
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくてもНастави */ } };
+  let ctx = null, noise = null;
+  const on = () => get("cc_sound") !== "0";
+  const vol = () => { const v = Number(get("cc_sound_vol")); return v > 0 && v <= 100 ? v : 60; };
+  function ac() {
+    if (!on() || navigator.webdriver) return null;  // 自動の点検（ui_check）では鳴らさない
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!ctx) { try { ctx = new C(); } catch (e) { return null; } }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  // Звукの部品: 減衰するЗвук（tone）と、こもった雑Звук（knock = 木のタイルを置いた「コトッ」）
+  function tone(c, f0, f1, t, dur, gain, type = "sine") {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function knock(c, t, freq, gain, dur = 0.07) {
+    if (!noise) {
+      noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.1), c.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noise; bp.type = "bandpass"; bp.frequency.value = freq * 6; bp.Q.value = 1.2;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(bp).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
+    tone(c, freq * 1.6, freq, t, dur * 1.4, gain * 0.9, "triangle");
+  }
+  const notes = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain));
+  const KINDS = {
+    tap:    (c, t, v) => knock(c, t, 220, 0.5 * v),                 // 仮置き
+    rotate: (c, t, v) => tone(c, 1400, 1100, t, 0.035, 0.25 * v, "triangle"),
+    place:  (c, t, v) => knock(c, t, 150, 0.8 * v, 0.09),           // タイルをПотврди・Плочица ВИ
+    meeple: (c, t, v) => tone(c, 520, 300, t, 0.11, 0.55 * v),      // ミープルを置く
+    score:  (c, t, v) => notes(c, t, [784, 1175], 0.09, 0.3 * v, 0.35),  // 特徴が完成して点が入った
+    turn:   (c, t, v) => notes(c, t, [659, 880], 0.12, 0.22 * v, 0.3),   // Ви сте на потезу
+    win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047], 0.13, 0.3 * v, 0.5),
+    lose:   (c, t, v) => notes(c, t, [523, 440, 349], 0.18, 0.25 * v, 0.5),
+  };
+  function play(kind, delayMs = 0) {
+    const c = ac(), k = KINDS[kind];
+    if (!c || !k) return;
+    const v = Math.pow(vol() * 0.01, 1.5);  // 耳の感じ方に合わせて、小さい側を細かく
+    try { k(c, c.currentTime + 0.005 + delayMs / 1000, v); } catch (e) { /* Звукが出なくても対局はНастави */ }
+  }
+  // 最初のРадњеで AudioContext を起こしておく（Потез ВИのЗвукが、最初の1回だけ鳴らないのを防ぐ）
+  const wake = () => { if (on()) ac(); };
+  addEventListener("pointerdown", wake, {capture: true, passive: true});
+  addEventListener("keydown", wake, {capture: true});
+  return {play, on, vol, setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
+})();
 const PCOL = [...SEAT_COL];  // 今の対局で使う色。自分の駒の色を選んでいれば applyColors が自分の側を入れ替える
 let rpTimer = null;  // Потезиの自動再生のタイマー（下の rpToggle）
 const COACH = "#8e44ad";
@@ -1368,7 +1436,7 @@ function hintPiece() {
   return h && pending && h.x === pending.x && h.y === pending.y && h.v === pending.v ? h.piece : null;
 }
 // ミープル（形・立体の描き方は tile_art.js の TileArt.meeple。Пољеの農民は寝かせて描く）
-// (x, y) を中心に、大きさ size（px）のミープルを描く。lying なら横に寝かせる
+// (x, y) を中心に、Јачина size（px）のミープルを描く。lying なら横に寝かせる
 function meepleGlyph(x, y, size, color, lying, alpha = 1) { TileArt.meeple(ctx, x, y, size, color, lying, alpha); }
 const meepleSize = () => Math.max(13, view.s * .27);
 function drawMeeple(left, top, pi, player, b) {
@@ -1474,7 +1542,7 @@ function refreshRead() {
     .catch(err => { if (window.bugNote) window.bugNote("read", err.message); if (readKeyNow === key) $("readLine").textContent = "Анализа није могла да се добије: " + err.message; });
 }
 function signed(d) { const r = Math.round(d); return (r > 0 ? "+" : r < 0 ? "−" : "±") + Math.abs(r); }
-// 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵の大きさも合わせ直す）
+// 勝率のバーを出す・隠す（盤の高さが変わるので、盤の絵のЈачинаも合わせ直す）
 function setBar(on) {
   if ($("evalBar").hidden === !on) return;
   $("evalBar").hidden = !on;
@@ -1483,7 +1551,7 @@ function setBar(on) {
 // Потез човекаの良し悪し（lichess・chess.com のГруба грешкаの判定と同じく、勝率の下がり幅で決める）。
 // 手の前の勝率（Човекの番の読み）と、手の直後の勝率（次に引くタイルの全Врстаで平均した after）を比べる
 const JUDGES = [{min: .15, name: "Груба грешка", color: "#c62828"}, {min: .08, name: "Сумњив", color: "#ef6c00"}];
-// 初心者モードの採点（AIのнајбољи потезより何点損したか）でのГруба грешка・Сумњив。読みの JUDGES と名前・色をそろえ、大きさも互角の局面でほぼ同じ
+// 初心者モードの採点（AIのнајбољи потезより何点損したか）でのГруба грешка・Сумњив。読みの JUDGES と名前・色をそろえ、Јачинаも互角の局面でほぼ同じ
 // （Предвиђена разлика = 30·atanh(2×勝率−1) なので、勝率が15%下がる ≈ 9点、8% ≈ 5点）。対局中の知らせ・盤の印・Потези・Преглед・再生で使う
 const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {min: 5, name: JUDGES[1].name, color: JUDGES[1].color}];
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
@@ -1715,7 +1783,7 @@ function meepleNear(px, py, r) {
   }
   return best;
 }
-// ミープル候補の円の半径。候補が詰まっているタイル（十字路など）では円が重ならない大きさにする
+// ミープル候補の円の半径。候補が詰まっているタイル（十字路など）では円が重ならないЈачинаにする
 function spotRadius() {
   const an = anchors(G.current, pending.v), ps = pending.pieces;
   let md = 1;
@@ -1818,9 +1886,9 @@ function safeArea() {
   return {w: r.width, top: Math.min(lt, r.height * .6), bottom: r.height - dh};
 }
 const isMobile = () => matchMedia("(max-width: 760px)").matches;
-// スマホで自動で合わせるときの、タイル1枚の最小の大きさ（px）。これより小さいと絵もミープルも見分けられない
+// スマホで自動で合わせるときの、タイル1枚の最小のЈачина（px）。これより小さいと絵もミープルも見分けられない
 const MIN_AUTO_TILE = 36;
-// スマホで自動で合わせるときのタイルの最大の大きさ。序盤（盤が数枚）に盤の欄が空白ばかりにならないよう、絵が見やすい大きさまで広げる
+// スマホで自動で合わせるときのタイルの最大のЈачина。序盤（盤が数枚）に盤の欄が空白ばかりにならないよう、絵が見やすいЈачинаまで広げる
 const MAX_TOUCH_TILE = 112;
 // 盤と置けるマスが全部見えるようにУвећај率と位置を決める。
 // スマホで全部入れるとタイルが小さくなりすぎるときは、focus（直前に置かれたマス）を中心に MIN_AUTO_TILE で見せる
@@ -1977,6 +2045,7 @@ window.addEventListener("keydown", e => {
 // 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きしてПотврди → ②ミープルの円を押すと置いて手番がЗаврши（「Без」でパス）。
 // ②で「Назад」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
 function startPending(p) {
+  Sound.play("tap");
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null; lessonWarn = "";
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄ってУвећајする（ミープルの円を押しやすくする）。
@@ -2043,6 +2112,7 @@ function rotate() {
     pending.v = q.v; pending.pieces = q.pieces; selV = q.v; lessonWarn = "";
     const d = spinDeg(G.current, from, q.v);
     pending.spin = d ? {deg: d, t0: performance.now()} : null;
+    Sound.play("rotate");
     refresh(); return requestDraw();
   }
   selV = (selV + 1) % curVariants(); refresh();
@@ -2053,9 +2123,11 @@ function confirmMove() {
   if (!pending || !myTurn()) return;
   if (lessonBlock()) return;
   if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
+    Sound.play("place");
     pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
   }
   if (pending.stage === "meeple" && tooSoon()) return;
+  if (pending.stage === "tile") Sound.play("place");
   sendMove(pending.x, pending.y, pending.v, null);
 }
 // Потврди постављањеを2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「Без」に当たって手番が終わらないよう、
@@ -2063,6 +2135,7 @@ function confirmMove() {
 function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
 function placeMeeple(pi) {
   if (!pending || pending.stage !== "meeple" || !myTurn() || tooSoon()) return;
+  Sound.play("meeple");
   sendMove(pending.x, pending.y, pending.v, pi);
 }
 $("btnRot").onclick = rotate;
@@ -2218,7 +2291,10 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay && !prev.retry))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay && !prev.retry))) {
+    if (prev) Sound.play(recWinner(G) === G.human_seat ? "win" : "lose", 650);  // 同点はПобеда другог
+    showEnd();
+  }
 }
 // Крај партијеしたら、盤の正面にКрај партијеの窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
@@ -2281,10 +2357,13 @@ $("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0).then(()
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
+  const loud = !next.replay && !next.edit;  // Звукは対局中だけ（Понављање・Унос партијеでは鳴らさない）
   let delay = 0;
   for (const b of fresh) {
     if (sent && sent.x === b.x && sent.y === b.y) continue;  // 自分の手はすでに表示している
-    addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay}); delay += 200;
+    addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay});
+    if (loud) Sound.play("place", delay + 300);  // タイルが盤に着く所で鳴らす
+    delay += 200;
   }
   const at = fresh.length ? fresh[fresh.length - 1] : null;
   // 回収されたミープル = 完成した特徴（Крај партијеの一括回収は内訳表で示す）
@@ -2299,6 +2378,9 @@ function animateDiff(prev, next, sent) {
     }
   }
   // Крај партијеの一括Резултатは結果欄の内訳で示すので、浮き上がり表示はしない
+  if (loud && !next.over && [0, 1].some(p => next.scores[p] > prev.scores[p])) Sound.play("score", delay + 350);
+  // AIが置き終わってВи сте на потезуになった
+  if (loud && prev.player !== next.human_seat && !next.over && !next.retry && next.player === next.human_seat && next.current !== null) Sound.play("turn", delay + 750);
   for (const p of next.over ? [] : [0, 1]) {
     const d = next.scores[p] - prev.scores[p];
     if (d <= 0) continue;
@@ -2354,7 +2436,7 @@ function refresh() {
   $("spMe").innerHTML = meepleIcons(G.supply[h], PCOL[h]); $("spAi").innerHTML = meepleIcons(G.supply[a], PCOL[a]);
   $("spMe").title = `миплови ${G.supply[h]}`; $("spAi").title = `миплови ${G.supply[a]}`;
   const mob = matchMedia("(max-width: 760px)").matches;
-  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Човек" : G.name || "Ви") : `${G.replay ? G.name || "Човек" : G.name || "Ви"} (${seatLabel(h)}）`;
+  $("nameMe").textContent = isAva() ? sideName(h) : mob ? (G.replay ? G.name || "Човек" : G.name || "Ви") : `${G.replay ? G.name || "Човек" : G.name || "Ви"} (${seatLabel(h)})`;
   // スマホ幅は札が狭いので、AIの名前だけにする（Човекの名前から「први, црвени」を省くのと同じ）
   $("nameAi").textContent = isAva() ? sideName(a) : mob ? aiName(G.level) : `${NAME_AI} (${aiName(G.level)})`;
   $("boxMe").style.borderLeftColor = PCOL[h]; $("boxAi").style.borderLeftColor = PCOL[a];
@@ -2867,7 +2949,7 @@ function kofiHtml() {
     `<button type="button" id="btnKofiHide" aria-label="Затвори ову напомену" title="Затвори ову напомену">✕</button></div>`;
 }
 // ご意見・不具合のお知らせ（全ゲーム共通の Google フォーム。名前・メールは聞かない）。
-// 付属情報の欄に、直すときに要る対局の情報（言語・Јачина ВИ・点・対局の番号・画面の大きさ）を入れておく
+// 付属情報の欄に、直すときに要る対局の情報（言語・Јачина ВИ・点・対局の番号・画面のЈачина）を入れておく
 const FEEDBACK = window.PLAY_DATA ? window.PLAY_DATA.feedback : null;
 function feedbackUrl() {
   const parts = ["play", document.documentElement.lang];
@@ -3227,7 +3309,14 @@ function syncLook() {
   $("bgSw").style.backgroundSize = bgSrc ? "cover" : "";
   $("bgSw").style.backgroundPosition = bgSrc ? "center" : "";
 }
-$("btnLook").onclick = () => { $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
+function syncSound() {
+  $("sndOn").checked = Sound.on(); $("sndVol").value = Sound.vol(); $("sndVol").disabled = $("sndTry").disabled = !Sound.on();
+}
+$("sndOn").onchange = e => { Sound.setOn(e.target.checked); syncSound(); if (e.target.checked) Sound.play("meeple"); };
+$("sndVol").oninput = e => Sound.setVol(e.target.value);
+$("sndVol").onchange = () => Sound.play("place");
+$("sndTry").onclick = () => { Sound.play("place"); Sound.play("score", 250); };
+$("btnLook").onclick = () => { syncSound(); $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
 $("myIconPick").onclick = () => $("myIconFile").click();
 $("myIconFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";

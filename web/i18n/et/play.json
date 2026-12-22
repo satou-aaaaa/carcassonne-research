@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Tulemus (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Vead on iga käigu hinnangulise erinevuse summa parimast käigust. Hinnang on punktivahe, mille Koedo-kun arvutab kaks käiku ette; see ei kasuta juhust, nii et iga seade annab iga kord samad numbrid. See arvutab teisiti kui tehisintellekti käigupõhine hinnang, seega ei pruugi kaotused kokku langeda.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "Tehisintellekt hindab kõiki käike… ${st.done}/${st.total} käiku",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Vali oma ikoon ja laua kujundus",
  "見た目": "Välimus",
  "あなたのアイコン": "Sinu ikoon",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Esimest korda? Proovi <a href=\"#lesson\">algõpetust</a> (umbes 3 min)",
  "最善手": "parim käik",
  "緑のマスを押してタイルを置く": "Plaadi panemiseks puuduta rohelist ruutu",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "See käik (${who}): umbes sama hea kui TI parim. Tubli. (Vahe alla 1 punkti: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "See käik (${who}): umbes sama hea kui TI parim. Tubli. (Vahe alla 1 punkti: ${ai})",
+ "音": "Heli",
+ "操作の音を出す": "Esita helid",
+ "大きさ": "Helitugevus",
+ "試しに鳴らす": "Proovi heli",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Lühikesed helid kõlavad, kui paned või pöörad klotsi, paned nupu, saad punkte, kui on sinu kord ja mängu lõpus. Hääletu režiimis ei pruugi telefon neid esitada."
 }

@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Uitslag (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Fouten zijn de som van het geschatte verschil van elke zet met de beste zet. De schatting is het puntenverschil dat Koedo-kun twee zetten vooruit berekent; er zit geen toeval in, dus elk apparaat geeft elke keer dezelfde getallen. Het rekent anders dan de AI-beoordeling per zet, dus de verliezen daar kloppen mogelijk niet.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "De AI beoordeelt alle zetten… ${st.done}/${st.total} zetten",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Kies je eigen icoon en bordontwerp",
  "見た目": "Uiterlijk",
  "あなたのアイコン": "Jouw icoon",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Nieuw? Probeer de <a href=\"#lesson\">beginnersles</a> (ca. 3 min)",
  "最善手": "beste zet",
  "緑のマスを押してタイルを置く": "Tik op een groen vak om de tegel te leggen",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi. (Minder dan 1 punt verschil: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Deze zet (${who}): ongeveer zo goed als de beste zet van de AI. Mooi. (Minder dan 1 punt verschil: ${ai})",
+ "音": "Geluid",
+ "操作の音を出す": "Geluiden afspelen",
+ "大きさ": "Volume",
+ "試しに鳴らす": "Geluid testen",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte geluiden bij het leggen of draaien van een tegel, het plaatsen van een meeple, punten, wanneer jij aan de beurt bent en aan het einde van het spel. Op een telefoon in stille modus klinken ze misschien niet."
 }

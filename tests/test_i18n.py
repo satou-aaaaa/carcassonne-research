@@ -186,3 +186,9 @@ def test_screen_code_does_not_branch_on_japanese_text():
     h = (ROOT / "tests" / "play_js_harness.js").read_text(encoding="utf-8")
     bad = re.findall(r"\.startsWith\(\s*[\"'`](?:ヒント|採点)", h)
     assert not bad, f"play_js_harness.js: 採点の行を文で見分けています: {bad}"
+
+
+def test_leftover_is_not_hidden_by_accept_image_glob():
+    """「accept="image/*"」の「/*」をコメントの始まりと取り違えると、次の「*/」までの訳し漏れを見落とす（2026-12-22）。"""
+    html = '<input accept="image/*" hidden>\n<p>Hello</p>\n<script>\nconst a = `x（y）`;\n/* note */\n</script>'
+    assert leftover(html, "html", "de") != []
