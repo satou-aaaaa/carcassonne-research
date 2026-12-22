@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Výsledok (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Chyby sú súčtom odhadovaného rozdielu každého ťahu od najlepšieho ťahu. Odhad je bodový rozdiel, ktorý Koedo-kun prepočíta dva ťahy dopredu; nepoužíva náhodu, takže každé zariadenie dá zakaždým rovnaké čísla. Počíta sa inak ako hodnotenie AI po jednotlivých ťahoch, takže straty sa nemusia zhodovať.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI hodnotí všetky ťahy… ${st.done}/${st.total} ťahov",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Vyberte si vlastnú ikonu a vzhľad plánu",
  "見た目": "Vzhľad",
  "あなたのアイコン": "Vaša ikona",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Prvýkrát? Skúste <a href=\"#lesson\">úvodnú lekciu</a> (asi 3 min)",
  "最善手": "najlepší ťah",
  "緑のマスを押してタイルを置く": "Ťuknite na zelené pole a položte kartičku",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Tento ťah (${who}): skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Tento ťah (${who}): skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})",
+ "音": "Zvuk",
+ "操作の音を出す": "Prehrávať zvuky",
+ "大きさ": "Hlasitosť",
+ "試しに鳴らす": "Vyskúšať zvuk",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Krátke zvuky zaznejú pri položení či otočení dielika, položení figúrky, bodovaní, keď ste na ťahu, a na konci hry. V tichom režime ich telefón nemusí prehrať."
 }

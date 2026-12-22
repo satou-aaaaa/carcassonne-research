@@ -34,6 +34,9 @@
   :root:is([data-look=wood], [data-look=cafe], [data-look=map]) :is(h1, h2, h3, h4) { font-family:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
+  #lookDlg label.chk, #sndVolRow label { color:inherit; font-size:14px; margin:4px 0; }
+  #sndVolRow { align-items:center; flex-wrap:nowrap; }
+  #sndVolRow input[type=range] { min-width:0; }
   /* 欄の並べ替え（「見た目」→「並べ替える」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
   .mvBar, #arrHead, .mobOnly { display:none; }
   body.arranging #arrHead { display:block; order:-10; border:2px solid var(--accent); border-radius:10px; padding:8px 10px; background:var(--bg); }
@@ -947,6 +950,10 @@
     <div class="row" style="margin-top:8px"><button type="button" id="bgPick">背景の画像を選ぶ</button><button type="button" id="bgDel" hidden>背景の画像を消す</button></div>
     <input id="bgFile" type="file" accept="image/*" hidden>
     <p class="note" id="bgErr" role="alert" hidden>この画像は読み込めませんでした。</p>
+    <h4>音</h4>
+    <label class="chk"><input type="checkbox" id="sndOn"> 操作の音を出す</label>
+    <div class="row" id="sndVolRow"><label for="sndVol">大きさ</label><input type="range" id="sndVol" min="5" max="100" step="5" style="flex:1"><button type="button" id="sndTry">試しに鳴らす</button></div>
+    <p class="note">タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。</p>
     <h4>欄の並び</h4>
     <p class="note">得点・勝率・引いたタイル・棋譜などの欄の順番を、好きな並びに変えられます。</p>
     <div class="row"><button type="button" id="arrStart">並べ替える</button><button type="button" id="arrReset2" hidden>元の並びに戻す</button></div>
@@ -988,6 +995,67 @@ const NAME_AI = $("nameAi").textContent, RP_CAP = document.querySelector("#rpGra
 const RP_UP = $("rpLeadUp").textContent, RP_DN = $("rpLeadDn").textContent;
 const KIND_JA = {C:"都市", R:"道", F:"草原", M:"修道院"};
 const SEAT_COL = ["#d64541", "#2f6fd6"];  // 席の色（先手は赤・後手は青）
+// ---------- 操作の音 ----------
+// 音のファイルは使わず、Web Audio でその場で作る（読み込むファイルを増やさない・素材の権利の心配がない）。
+// ブラウザは人が操作するまで音を止めておくので、最初の操作で AudioContext を作り、止まっていれば resume する
+// （MDN「Web Audio API best practices」・Chrome「Web Audio, Autoplay Policy and Games」）。設定は端末の中だけ（cc_sound・cc_sound_vol）
+const Sound = (() => {
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* 保存できなくても続ける */ } };
+  let ctx = null, noise = null;
+  const on = () => get("cc_sound") !== "0";
+  const vol = () => { const v = Number(get("cc_sound_vol")); return v > 0 && v <= 100 ? v : 60; };
+  function ac() {
+    if (!on() || navigator.webdriver) return null;  // 自動の点検（ui_check）では鳴らさない
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C) return null;
+    if (!ctx) { try { ctx = new C(); } catch (e) { return null; } }
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  // 音の部品: 減衰する音（tone）と、こもった雑音（knock = 木のタイルを置いた「コトッ」）
+  function tone(c, f0, f1, t, dur, gain, type = "sine") {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function knock(c, t, freq, gain, dur = 0.07) {
+    if (!noise) {
+      noise = c.createBuffer(1, Math.floor(c.sampleRate * 0.1), c.sampleRate);
+      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = noise; bp.type = "bandpass"; bp.frequency.value = freq * 6; bp.Q.value = 1.2;
+    g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(bp).connect(g).connect(c.destination); s.start(t); s.stop(t + dur + 0.02);
+    tone(c, freq * 1.6, freq, t, dur * 1.4, gain * 0.9, "triangle");
+  }
+  const notes = (c, t, fs, step, gain, dur) => fs.forEach((f, i) => tone(c, f, f, t + i * step, dur, gain));
+  const KINDS = {
+    tap:    (c, t, v) => knock(c, t, 220, 0.5 * v),                 // 仮置き
+    rotate: (c, t, v) => tone(c, 1400, 1100, t, 0.035, 0.25 * v, "triangle"),
+    place:  (c, t, v) => knock(c, t, 150, 0.8 * v, 0.09),           // タイルを確定・AIのタイル
+    meeple: (c, t, v) => tone(c, 520, 300, t, 0.11, 0.55 * v),      // ミープルを置く
+    score:  (c, t, v) => notes(c, t, [784, 1175], 0.09, 0.3 * v, 0.35),  // 特徴が完成して点が入った
+    turn:   (c, t, v) => notes(c, t, [659, 880], 0.12, 0.22 * v, 0.3),   // あなたの番
+    win:    (c, t, v) => notes(c, t, [523, 659, 784, 1047], 0.13, 0.3 * v, 0.5),
+    lose:   (c, t, v) => notes(c, t, [523, 440, 349], 0.18, 0.25 * v, 0.5),
+  };
+  function play(kind, delayMs = 0) {
+    const c = ac(), k = KINDS[kind];
+    if (!c || !k) return;
+    const v = Math.pow(vol() * 0.01, 1.5);  // 耳の感じ方に合わせて、小さい側を細かく
+    try { k(c, c.currentTime + 0.005 + delayMs / 1000, v); } catch (e) { /* 音が出なくても対局は続ける */ }
+  }
+  // 最初の操作で AudioContext を起こしておく（AIの手の音が、最初の1回だけ鳴らないのを防ぐ）
+  const wake = () => { if (on()) ac(); };
+  addEventListener("pointerdown", wake, {capture: true, passive: true});
+  addEventListener("keydown", wake, {capture: true});
+  return {play, on, vol, setOn: b => set("cc_sound", b ? "1" : "0"), setVol: v => set("cc_sound_vol", String(v))};
+})();
 const PCOL = [...SEAT_COL];  // 今の対局で使う色。自分の駒の色を選んでいれば applyColors が自分の側を入れ替える
 let rpTimer = null;  // 棋譜の自動再生のタイマー（下の rpToggle）
 const COACH = "#8e44ad";
@@ -1957,6 +2025,7 @@ window.addEventListener("keydown", e => {
 // 置き方は BGA と同じ2段階: ①タイル（場所と向き）を仮置きして確定 → ②ミープルの円を押すと置いて手番が終わる（「置かない」でパス）。
 // ②で「戻す」を押すと①に戻れる（BGA には無い。押し間違いを手番の中で直せるように）
 function startPending(p) {
+  Sound.play("tap");
   pending = {x: p.x, y: p.y, v: p.v, pieces: p.pieces, piece: null, stage: "tile", spin: null}; selV = p.v; hoverPiece = null; inspect = null; cellInfo = null; lessonWarn = "";
   refresh();
   // スマホで盤が小さいときは、仮置きしたマスに寄って拡大する（ミープルの円を押しやすくする）。
@@ -2023,6 +2092,7 @@ function rotate() {
     pending.v = q.v; pending.pieces = q.pieces; selV = q.v; lessonWarn = "";
     const d = spinDeg(G.current, from, q.v);
     pending.spin = d ? {deg: d, t0: performance.now()} : null;
+    Sound.play("rotate");
     refresh(); return requestDraw();
   }
   selV = (selV + 1) % curVariants(); refresh();
@@ -2033,9 +2103,11 @@ function confirmMove() {
   if (!pending || !myTurn()) return;
   if (lessonBlock()) return;
   if (pending.stage === "tile" && pending.pieces.length && G.supply[G.human_seat] > 0) {
+    Sound.play("place");
     pending.stage = "meeple"; pending.spin = null; pending.at = performance.now(); hoverPiece = null; return refresh();
   }
   if (pending.stage === "meeple" && tooSoon()) return;
+  if (pending.stage === "tile") Sound.play("place");
   sendMove(pending.x, pending.y, pending.v, null);
 }
 // 配置を確定を2回続けて押した（ダブルタップ）ときに、2回目が同じ場所に出る「置かない」に当たって手番が終わらないよう、
@@ -2043,6 +2115,7 @@ function confirmMove() {
 function tooSoon() { return performance.now() - (pending.at || 0) < 350; }
 function placeMeeple(pi) {
   if (!pending || pending.stage !== "meeple" || !myTurn() || tooSoon()) return;
+  Sound.play("meeple");
   sendMove(pending.x, pending.y, pending.v, pi);
 }
 $("btnRot").onclick = rotate;
@@ -2198,7 +2271,10 @@ function setState(next) {
   if (prev && G && prev.seed === G.seed && prev.human_seat === G.human_seat && G.board.length >= prev.board.length) animateDiff(prev, G, sent);
   refresh();
   if (G && G.over && G.record && !G.replay) rememberGame(G.record);
-  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay && !prev.retry))) showEnd();
+  if (G && G.over && !G.replay && !G.edit && (!prev || (!prev.over && !prev.replay && !prev.retry))) {
+    if (prev) Sound.play(recWinner(G) === G.human_seat ? "win" : "lose", 650);  // 同点は後手の勝ち
+    showEnd();
+  }
 }
 // 終局したら、盤の正面に終局の窓（#endDlg）を出す。最後のタイルが置かれる動きを見せてから開く
 const endDlg = $("endDlg");
@@ -2261,10 +2337,13 @@ $("endReplay").onclick = () => { endDlg.close(); replayOpen(G.record, 0).then(()
 function animateDiff(prev, next, sent) {
   const had = new Set(prev.board.map(b => keyOf(b.x, b.y)));
   const fresh = next.board.filter(b => !had.has(keyOf(b.x, b.y)));
+  const loud = !next.replay && !next.edit;  // 音は対局中だけ（棋譜の再生・対局の入力では鳴らさない）
   let delay = 0;
   for (const b of fresh) {
     if (sent && sent.x === b.x && sent.y === b.y) continue;  // 自分の手はすでに表示している
-    addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay}); delay += 200;
+    addAnim({type: "drop", x: b.x, y: b.y, dur: 380, t0: performance.now() + delay});
+    if (loud) Sound.play("place", delay + 300);  // タイルが盤に着く所で鳴らす
+    delay += 200;
   }
   const at = fresh.length ? fresh[fresh.length - 1] : null;
   // 回収されたミープル = 完成した特徴（終局の一括回収は内訳表で示す）
@@ -2279,6 +2358,9 @@ function animateDiff(prev, next, sent) {
     }
   }
   // 終局の一括得点は結果欄の内訳で示すので、浮き上がり表示はしない
+  if (loud && !next.over && [0, 1].some(p => next.scores[p] > prev.scores[p])) Sound.play("score", delay + 350);
+  // AIが置き終わってあなたの番になった
+  if (loud && prev.player !== next.human_seat && !next.over && !next.retry && next.player === next.human_seat && next.current !== null) Sound.play("turn", delay + 750);
   for (const p of next.over ? [] : [0, 1]) {
     const d = next.scores[p] - prev.scores[p];
     if (d <= 0) continue;
@@ -3207,7 +3289,14 @@ function syncLook() {
   $("bgSw").style.backgroundSize = bgSrc ? "cover" : "";
   $("bgSw").style.backgroundPosition = bgSrc ? "center" : "";
 }
-$("btnLook").onclick = () => { $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
+function syncSound() {
+  $("sndOn").checked = Sound.on(); $("sndVol").value = Sound.vol(); $("sndVol").disabled = $("sndTry").disabled = !Sound.on();
+}
+$("sndOn").onchange = e => { Sound.setOn(e.target.checked); syncSound(); if (e.target.checked) Sound.play("meeple"); };
+$("sndVol").oninput = e => Sound.setVol(e.target.value);
+$("sndVol").onchange = () => Sound.play("place");
+$("sndTry").onclick = () => { Sound.play("place"); Sound.play("score", 250); };
+$("btnLook").onclick = () => { syncSound(); $("myIconErr").hidden = $("bgErr").hidden = true; syncLook(); $("lookDlg").showModal(); };
 $("myIconPick").onclick = () => $("myIconFile").click();
 $("myIconFile").onchange = async e => {
   const f = e.target.files[0]; e.target.value = "";

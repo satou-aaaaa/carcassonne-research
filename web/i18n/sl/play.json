@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Izid (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Napake so vsota ocenjene razlike vsake poteze od najboljše poteze. Ocena je razlika v točkah, ki jo Koedo-kun izračuna dve potezi naprej; ne uporablja naključja, zato vsaka naprava vsakič da enake številke. Računa se drugače kot ocena UI po potezah, zato se izgube tam morda ne ujemajo.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "UI ocenjuje vse poteze … ${st.done}/${st.total} potez",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Izberite svojo ikono in videz plošče",
  "見た目": "Videz",
  "あなたのアイコン": "Vaša ikona",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Prvič tukaj? Preizkusite <a href=\"#lesson\">uvodno lekcijo</a> (približno 3 min)",
  "最善手": "najboljša poteza",
  "緑のマスを押してタイルを置く": "Tapnite zeleno polje, da položite ploščico",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo. (Razlika manj kot 1 točka: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Ta poteza (${who}): približno tako dobra kot najboljša poteza UI. Lepo. (Razlika manj kot 1 točka: ${ai})",
+ "音": "Zvok",
+ "操作の音を出す": "Predvajaj zvoke",
+ "大きさ": "Glasnost",
+ "試しに鳴らす": "Preizkusi zvok",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Kratki zvoki ob polaganju ali vrtenju ploščice, postavitvi meepla, točkah, ko si na vrsti, in ob koncu igre. V tihem načinu jih telefon morda ne predvaja."
 }
