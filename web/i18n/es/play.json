@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultado (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Los errores son la suma de la diferencia estimada de cada jugada con la mejor jugada. La estimación es la diferencia de puntos que Koedo-kun calcula dos jugadas por delante; no usa azar, así que todos los dispositivos dan siempre los mismos números. Se calcula de forma distinta a la evaluación de la IA jugada a jugada, así que las pérdidas pueden no coincidir.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "La IA está puntuando todas las jugadas… ${st.done}/${st.total} jugadas",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Elige tu icono y el diseño del tablero",
  "見た目": "Apariencia",
  "あなたのアイコン": "Tu icono",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "¿Primera vez? Prueba la <a href=\"#lesson\">lección de inicio</a> (unos 3 min)",
  "最善手": "mejor jugada",
  "緑のマスを押してタイルを置く": "Toca una casilla verde para colocar la loseta",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Esta jugada (${who}): casi tan buena como la mejor de la IA. Bien. (Menos de 1 punto de diferencia: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Esta jugada (${who}): casi tan buena como la mejor de la IA. Bien. (Menos de 1 punto de diferencia: ${ai})",
+ "音": "Sonido",
+ "操作の音を出す": "Reproducir sonidos",
+ "大きさ": "Volumen",
+ "試しに鳴らす": "Probar sonido",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Suenan sonidos cortos al colocar o girar una loseta, colocar un meeple, puntuar, cuando es tu turno y al final de la partida. En modo silencio el móvil puede no reproducirlos."
 }

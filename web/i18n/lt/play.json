@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Rezultatas (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Klaidos – tai kiekvieno ėjimo apskaičiuoto atotrūkio nuo geriausio ėjimo suma. Įvertis – taškų skirtumas, kurį Koedo-kun apskaičiuoja dviem ėjimais į priekį; jis nenaudoja atsitiktinumo, todėl kiekvienas įrenginys kaskart pateikia tuos pačius skaičius. Jis skaičiuojamas kitaip nei DI vertinimas kiekvienam ėjimui, todėl nuostoliai gali nesutapti.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "DI vertina visus ėjimus… ${st.done}/${st.total} ėjimų",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Pasirinkite savo piktogramą ir lentos išvaizdą",
  "見た目": "Išvaizda",
  "あなたのアイコン": "Jūsų piktograma",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Pirmą kartą? Išbandykite <a href=\"#lesson\">įvadinę pamoką</a> (apie 3 min.)",
  "最善手": "geriausias ėjimas",
  "緑のマスを押してタイルを置く": "Palieskite žalią langelį, kad padėtumėte plytelę",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku. (Skirtumas mažesnis nei 1 taškas: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Šis ėjimas (${who}): beveik toks pat geras kaip geriausias DI ėjimas. Puiku. (Skirtumas mažesnis nei 1 taškas: ${ai})",
+ "音": "Garsas",
+ "操作の音を出す": "Groti garsus",
+ "大きさ": "Garsumas",
+ "試しに鳴らす": "Išbandyti garsą",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Trumpi garsai skamba dedant ar sukant plytelę, dedant figūrėlę, gaunant taškų, kai jūsų ėjimas, ir žaidimo pabaigoje. Begarsiu režimu telefonas jų gali negroti."
 }

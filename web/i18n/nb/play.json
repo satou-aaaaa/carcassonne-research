@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Resultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Feil er summen av hvert trekks anslåtte avstand til det beste trekket. Anslaget er poengforskjellen Koedo-kun regner to trekk fram; det bruker ingen tilfeldighet, så alle enheter gir de samme tallene hver gang. Det regnes annerledes enn AI-ens vurdering trekk for trekk, så tapene der stemmer kanskje ikke.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "AI-en vurderer alle trekk … ${st.done}/${st.total} trekk",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Velg ditt eget ikon og brettdesign",
  "見た目": "Utseende",
  "あなたのアイコン": "Ditt ikon",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Ny her? Prøv <a href=\"#lesson\">nybegynnerleksjonen</a> (ca. 3 min)",
  "最善手": "beste trekk",
  "緑のマスを押してタイルを置く": "Trykk på en grønn rute for å legge brikken",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Dette trekket (${who}): omtrent like bra som KI-ens beste. Fint. (Under 1 poengs forskjell: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Dette trekket (${who}): omtrent like bra som KI-ens beste. Fint. (Under 1 poengs forskjell: ${ai})",
+ "音": "Lyd",
+ "操作の音を出す": "Spill av lyder",
+ "大きさ": "Volum",
+ "試しに鳴らす": "Test lyd",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte lyder spilles når du legger eller snur en brikke, setter ut en meeple, får poeng, når det er din tur, og når spillet er slutt. I stillemodus spiller telefonen dem kanskje ikke."
 }

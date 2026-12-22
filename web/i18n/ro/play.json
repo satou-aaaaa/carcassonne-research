@@ -389,7 +389,7 @@
  "結果（${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]}）": "Rezultat (${me} ${r.scores[h]} − ${op} ${r.scores[1 - h]})",
  "ミスは、各手で一番良い手との見積もりの差の合計です。見積もりは小江戸くんが2手先まで読んだ点差で、乱数を使わないので、どの端末で何回調べても同じ数字になります。一手ごとのAIの評価とは読み方が違うので、損の数字が合わないことがあります。": "Greșelile sunt suma diferenței estimate dintre fiecare mutare și cea mai bună mutare. Estimarea este diferența de puncte pe care Koedo-kun o calculează cu două mutări înainte; nu folosește hazardul, așa că fiecare dispozitiv dă de fiecare dată aceleași numere. Se calculează altfel decât evaluarea IA mutare cu mutare, așa că pierderile pot să nu coincidă.",
  "AIが全部の手を採点しています… ${st.done}/${st.total}手": "IA notează toate mutările… ${st.done}/${st.total} mutări",
- "}（${seatLabel(h)}": "} (${seatLabel(h)}",
+ "}（${seatLabel(h)}）": "} (${seatLabel(h)})",
  "自分のアイコンと盤のデザインを選ぶ": "Alege-ți iconița și aspectul tablei",
  "見た目": "Aspect",
  "あなたのアイコン": "Iconița ta",
@@ -540,5 +540,10 @@
  "はじめての人は <a href=\"#lesson\">入門レッスン</a>（約3分）へ": "Prima dată? Încearcă <a href=\"#lesson\">lecția introductivă</a> (circa 3 min)",
  "最善手": "cea mai bună mutare",
  "緑のマスを押してタイルを置く": "Atinge un pătrat verde ca să pui plăcuța",
- "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo. (Diferență sub 1 punct: ${ai})"
+ "この手（${who}）: 最善手とほぼ同じ、いい手です（差は1点未満）。${ai}。": "Această mutare (${who}): cam la fel de bună ca cea mai bună a AI-ului. Bravo. (Diferență sub 1 punct: ${ai})",
+ "音": "Sunet",
+ "操作の音を出す": "Redă sunete",
+ "大きさ": "Volum",
+ "試しに鳴らす": "Testează sunetul",
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sunete scurte la plasarea sau rotirea unei piese, plasarea unui meeple, punctaj, când e rândul tău și la finalul jocului. În modul silențios telefonul s-ar putea să nu le redea."
 }
