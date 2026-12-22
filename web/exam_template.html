@@ -83,7 +83,7 @@ main.noboard > .card { margin-top: 0; }
   </main>
   <footer>
     採点は、AIがその局面で置けるすべての手を1手ずつ読んで見積もった「その手を選んだときの最終的な点差」で行います（正解は対戦ページの「最強」と同じシャラクソンヌでも確かめています）。
-    正解（AIの一番の手と見積もりの差が1点未満）は10点、差が3点未満は5点、6点未満は2点、それより大きい差は0点です。
+    正解（最善手と見積もりの差が1点未満）は10点、差が3点未満は5点、6点未満は2点、それより大きい差は0点です。
     合計90点以上はSランク、70点以上はA、50点以上はB、それ未満はCです。運（タイルの引き）は入らないので、同じ問題を解いた人どうしで腕だけを比べられます。
     答えと解説は、受付が終わってから公開します。
   </footer>
@@ -252,7 +252,7 @@ function renderCover() {
     <h2>${esc(EX.title)}</h2>${body}
     <ul class="rules">
       <li>${stageCount.map(([g, n]) => `${g}${n}問`).join("・")}の${PUZ.length}問。AIと対戦するときと同じように、引いたタイルを置いて回し、ミープルを置いて答えます。</li>
-      <li>AIの一番の手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
+      <li>最善手と同じ（見積もりの差が1点未満）なら正解で10点。惜しい手は5点・2点の部分点。100点満点で、S・A・B・Cのランクが付きます。</li>
       <li>運（タイルの引き）は入りません。全員が同じ問題なので、腕だけで比べられます。</li>
       <li>受験は1回だけ。送るまでは答えを直せます。時間制限はありません。</li>
       <li>答えと解説・全国順位は、${EX.results_at ? `<b>${fmtDate(RESULTS_AT)}</b> の結果発表で` : "受付が終わってから"}公開します。</li>
@@ -332,15 +332,15 @@ function renderActions() {
   if (phase === "results") {
     const k = answers[P.id], mine = k !== undefined ? scoreOf(P, k) : null, best = P.best;
     const ok = mine && mine.points === 10;
-    step.innerHTML = `<div class="steps">${k !== undefined ? `<button class="btn" id="vMine">あなたの手</button>` : ""}<button class="btn" id="vBest">AIの答え（正解）</button></div>
-      <div class="mine">${k !== undefined ? `あなたの手: ${describe(P, keyMove(k))} → <b>${mine.points}点</b>${mine.loss ? `（AIの答えより約${mine.loss.toFixed(1)}点の損）` : ""}<br>` : "この問題は答えていません。<br>"}
-      AIの答え: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>
+    step.innerHTML = `<div class="steps">${k !== undefined ? `<button class="btn" id="vMine">あなたの手</button>` : ""}<button class="btn" id="vBest">最善手（正解）</button></div>
+      <div class="mine">${k !== undefined ? `あなたの手: ${describe(P, keyMove(k))} → <b>${mine.points}点</b>${mine.loss ? `（最善手より約${mine.loss.toFixed(1)}点の損）` : ""}<br>` : "この問題は答えていません。<br>"}
+      最善手: ${describe(P, best)}（選んだ人 ${scoreOf(P, moveKey(best)).share}%）</div>
       <p class="crowd"><b>みんなの正解率 ${P.correct}%</b>${P.note ? `。${esc(P.note)}` : ""}</p>`;
     after.innerHTML = `<div class="explain"><div class="verdict ${ok ? "ok" : "ng"}">${k === undefined ? "未回答" : ok ? "正解！" : "不正解"}</div>${P.explain.map(p => `<p>${esc(p)}</p>`).join("")}${P.lesson ? `<p class="lesson">${esc(P.lesson)}</p>` : ""}</div>`;
     const showMove = (mv, color, label) => { view = {move: mv, color, label}; draw(); };
     if ($("vMine")) $("vMine").onclick = () => showMove(keyMove(k), css("--gold"), "あなたの手");
-    $("vBest").onclick = () => showMove(best, css("--good"), "AIの答え（正解）");
-    if (!view) showMove(best, css("--good"), "AIの答え（正解）");
+    $("vBest").onclick = () => showMove(best, css("--good"), "最善手（正解）");
+    if (!view) showMove(best, css("--good"), "最善手（正解）");
     act.innerHTML = `<button class="btn primary" id="btnNext">${nextLbl}</button>`;
     $("btnNext").onclick = () => go(idx + 1);
     return;
