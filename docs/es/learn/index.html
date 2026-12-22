@@ -47,6 +47,8 @@ ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; heig
 ol.cards li.finish a::before { content: "★"; }
 ol.cards b, ul.cards b { font-size: 18px; }
 ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.lesson { margin-top: 14px; font-size: 15px; }
+.lesson a { color: var(--field); font-weight: 700; }
 .more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
 .more a { color: var(--field); }
 
@@ -123,6 +125,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="eyebrow">COURSE</p>
   <h1>Curso de <span>Carcassonne</span></h1>
   <p class="lede">Cuatro capítulos te llevan de no conocer las reglas a jugar como una IA fuerte. Cada capítulo termina con un enlace al siguiente.</p>
+  <p class="lesson"><a href="../play.html#lesson">Aprende jugando: lección de inicio (5 jugadas, unos 3 min)</a></p>
 </header>
 <ol class="cards">
   <li><a href="rules.html"><b>Capítulo 1: Reglas</b><small>Cómo funciona un turno, cómo colocar losetas y seguidores, y cómo se puntúa, explicado con diagramas.</small></a></li>

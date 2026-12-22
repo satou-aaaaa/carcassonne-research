@@ -47,6 +47,8 @@ ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; heig
 ol.cards li.finish a::before { content: "★"; }
 ol.cards b, ul.cards b { font-size: 18px; }
 ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.lesson { margin-top: 14px; font-size: 15px; }
+.lesson a { color: var(--field); font-weight: 700; }
 .more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
 .more a { color: var(--field); }
 
@@ -123,6 +125,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="eyebrow">COURSE</p>
   <h1>카르카손 <span>강좌</span></h1>
   <p class="lede">규칙을 모르는 단계부터 강한 AI 같은 플레이까지, 4개의 장으로 차례대로 나아갑니다. 각 장 끝에 다음 장으로 가는 링크가 있습니다.</p>
+  <p class="lesson"><a href="../play.html#lesson">놀면서 익히기: 입문 레슨(5수, 약 3분)</a></p>
 </header>
 <ol class="cards">
   <li><a href="rules.html"><b>1장 규칙 입문</b><small>차례의 흐름, 타일과 미플을 놓는 법, 점수 계산을 그림으로 설명합니다.</small></a></li>

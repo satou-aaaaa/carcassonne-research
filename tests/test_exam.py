@@ -226,3 +226,14 @@ def test_banner_stops_inviting_after_close():
         return
     assert json.dumps(EXAM["close"]) in b and "受付は終わりました" in b
     assert b.endswith(exam.B1)
+
+
+def test_results_banner_quiets_down_after_a_week():
+    """結果発表の枠つき告知は QUIET_DAYS 日で静かな1行のリンクに替える。模試へ行く道は残す（2026-12-22）。"""
+    if not (exam.EXAM_DIR / f"{EXAM['id']}_results.json").exists() or not EXAM.get("results_at"):
+        return
+    b = exam.banner_html(EXAM, "exam/")
+    until = exam.parse_time(EXAM["results_at"]) + exam.timedelta(days=exam.QUIET_DAYS)
+    assert str(int(until.timestamp() * 1000)) in b
+    assert "問題・結果・解説" in b and 'href="exam/"' in b
+    assert b.endswith(exam.B1)

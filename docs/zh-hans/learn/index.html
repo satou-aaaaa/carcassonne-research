@@ -47,6 +47,8 @@ ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; heig
 ol.cards li.finish a::before { content: "★"; }
 ol.cards b, ul.cards b { font-size: 18px; }
 ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.lesson { margin-top: 14px; font-size: 15px; }
+.lesson a { color: var(--field); font-weight: 700; }
 .more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
 .more a { color: var(--field); }
 
@@ -123,6 +125,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="eyebrow">COURSE</p>
   <h1>卡卡颂<span>课程</span></h1>
   <p class="lede">从不懂规则，到像强AI一样下棋，分4章循序渐进。每章末尾都有通往下一章的链接。</p>
+  <p class="lesson"><a href="../play.html#lesson">边玩边学：入门课（5步，约3分钟）</a></p>
 </header>
 <ol class="cards">
   <li><a href="rules.html"><b>第1章 规则入门</b><small>用图解说明回合流程、板块和米宝的放法，以及计分方法。</small></a></li>

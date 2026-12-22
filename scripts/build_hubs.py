@@ -51,6 +51,8 @@ ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; heig
 ol.cards li.finish a::before { content: "★"; }
 ol.cards b, ul.cards b { font-size: 18px; }
 ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.lesson { margin-top: 14px; font-size: 15px; }
+.lesson a { color: var(--field); font-weight: 700; }
 .more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
 .more a { color: var(--field); }
 """
@@ -81,6 +83,7 @@ INDEX = """<header class="hero">
   <h1>はじめての<span>カルカソンヌ</span></h1>
   <p class="lede">タイルをつなげて地図を作るボードゲーム「カルカソンヌ」を、ルールを知らないところから一歩ずつ。深層学習のAI「シャラクソンヌ」をはじめ、強いAIと対戦でき、強いAIの対局から分かったコツと練習問題もあります。</p>
   <div class="cta"><a class="main" href="play.html">AIと対戦する</a><a class="sub" href="learn/index.html">講座を1章から読む</a></div>
+  <p class="lesson"><a href="play.html#lesson">遊びながら覚える: 入門レッスン（5手・約3分）</a></p>
 </header>
 <h2>3つの部</h2>
 <ul class="parts">
@@ -96,6 +99,7 @@ LEARN = """<header class="hero">
   <p class="eyebrow">COURSE</p>
   <h1>カルカソンヌ<span>講座</span></h1>
   <p class="lede">ルールを知らないところから、強いAIのような打ち方まで、4つの章で順に進みます。各章の終わりに次の章へのリンクがあります。</p>
+  <p class="lesson"><a href="play.html#lesson">遊びながら覚える: 入門レッスン（5手・約3分）</a></p>
 </header>
 <ol class="cards">
   <li><a href="rules.html"><b>1章 ルール入門</b><small>手番の流れ、タイルとミープルの置き方、点の数え方を図で説明します。</small></a></li>

@@ -45,8 +45,9 @@ main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); g
   canvas#board { max-height: 42vh; }
   #after { scroll-margin-top: calc(42vh + 16px); }
 }
-@media (hover: none) { .keys { display: none; } }
+/* 順番に注意: 後に書いた .keys が先の @media を打ち消して、スマホにキー操作の説明が出ていた */
 .keys { display: block; }
+@media (hover: none) { .keys { display: none; } }
 .boardbox { background: var(--board); border: 1px solid var(--line); border-radius: 14px; position: relative; overflow: hidden; }
 canvas#board { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 100%; touch-action: manipulation; }
 .zoom { position: absolute; right: 10px; top: 8px; font: 600 12px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; cursor: pointer; }

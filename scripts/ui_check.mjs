@@ -202,6 +202,12 @@ function inspect(isMobile) {
   if (smallWarn.length)
     warns.push(`スマホで高さ 44px 未満が ${smallWarn.length} 個（例: ${smallWarn.slice(0, 4).join(" / ")}）`);
 
+  // スマホ（タッチ・hover なし）でキーボードの操作説明を出さない（クイズで CSS の順番の誤りで出ていた、2026-12-22）
+  if (isMobile && matchMedia("(hover: none)").matches) {
+    const kbd = [...document.querySelectorAll("kbd")].filter(visible);
+    if (kbd.length) errors.push(`スマホにキー操作の説明が出ている: ${desc(kbd[0].parentElement)}`);
+  }
+
   for (const img of document.querySelectorAll("img")) {
     if (!img.hasAttribute("alt")) errors.push(`alt のない画像: ${img.src.slice(-40)}`);
   }

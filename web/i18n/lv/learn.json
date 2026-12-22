@@ -8,5 +8,6 @@
  "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>3. nodaļa: MI padomi</b><small>Spēcīgā MI paradumi, ko iesācēji var viegli pārņemt, pamatoti ar skaitļiem.</small></a>",
  "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>4. nodaļa: Nākamā gājiena viktorīna</b><small>No iesācēja līdz pieredzējušam. Uzmini, kur MI liktu lauciņu, un izlasi skaidrojumu.</small></a>",
  "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「勝率を表示」ボタンでは、いちばん強いAIが見た勝率の移り変わりも確かめられます。</small></a>": "<a href=\"play.html\"><b>Noslēgumā: spēlē pret MI</b><small>Iesācēja režīmā pēc katra tava gājiena redzi, kur lauciņu būtu licis MI un cik punktu tu zaudēji. Poga „Uzvaras %” parāda, kā dziļās mācīšanās MI vērtē pozīciju un tavas uzvaras izredzes.</small></a>",
- "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Steidzies? Pēc 1. nodaļas izlasi tikai \"Pieci pirmie principi\" 2. nodaļā un ej uz 4. nodaļas iesācēju kopu. Pie 3. nodaļas un pieredzējušo viktorīnas atgriezies vēlāk."
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "Steidzies? Pēc 1. nodaļas izlasi tikai \"Pieci pirmie principi\" 2. nodaļā un ej uz 4. nodaļas iesācēju kopu. Pie 3. nodaļas un pieredzējušo viktorīnas atgriezies vēlāk.",
+ "遊びながら覚える: 入門レッスン（5手・約3分）": "Mācieties spēlējot: ievadnodarbība (5 gājieni, apmēram 3 min)"
 }
