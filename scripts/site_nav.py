@@ -179,11 +179,13 @@ def group_of(page: str) -> str | None:
 _NAV_SCROLL_JS = (
     "<script>(()=>{const r=document.currentScript.parentElement.querySelector('.row2');if(!r)return;"
     "const m=()=>r.classList.toggle('s',Math.abs(r.scrollLeft)>2);r.addEventListener('scroll',m,{passive:true});"
-    "const c=r.querySelector('.sub [aria-current]');if(!c||r.scrollWidth<=r.clientWidth)return;"
+    "const f=()=>{const c=r.querySelector('.sub [aria-current]');if(!c||r.scrollWidth<=r.clientWidth)return;"
     "const a=r.getBoundingClientRect(),b=c.getBoundingClientRect();"
     "const s=c.parentElement.getBoundingClientRect();"
     "if(b.right>a.right-28)r.scrollLeft+=Math.max(b.right-a.right+28,s.left-a.left);"
-    "else if(b.left<a.left+28)r.scrollLeft-=Math.max(a.left+28-b.left,a.right-s.right);m();})()</script>"
+    "else if(b.left<a.left+28)r.scrollLeft-=Math.max(a.left+28-b.left,a.right-s.right);m();};"
+    # 文字の幅は字体の読み込みで変わるので、読み込み後にももう一度合わせる（CI の点検で、字体が後から来た言語で札が隠れた）
+    "f();addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f);})()</script>"
 )
 
 
