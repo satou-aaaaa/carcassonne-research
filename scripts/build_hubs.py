@@ -119,7 +119,7 @@ RESEARCH = """<header class="hero">
 <ul class="cards">
   <li><a href="stats.html"><b>データで見る</b><small>先手はどれくらい有利？ 点はどこから来る？ 強いAI同士の対局から測ったデータと、チェス・囲碁など他のゲームとの比較。</small></a></li>
   <li><a href="games.html"><b>みんなの対局</b><small>ほかの人がAIと指した対局を、盤面で一手ずつ再生して見られます。</small></a></li>
-  <li><a href="games.html#findings"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と悪手の傾向。</small></a></li>
+  <li><a href="games.html#findings"><b>研究ノート</b><small>人との対局から分かった、人が外しやすい局面と損しやすい手の傾向。</small></a></li>
 </ul>
 <p class="more">研究の手順と、効かなかった試みも含めた記録は <a href="https://github.com/satou-aaaaa/carcassonne-research">GitHub のリポジトリ</a> にあります。</p>
 """

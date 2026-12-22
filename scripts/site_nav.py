@@ -281,7 +281,7 @@ BLURB = {
         "quiz.html": "この局面ならどこに置く？AIの答えつきの練習問題。",
         "play.html": "ブラウザでそのまま強いAIと対戦する。",
         "stats.html": "先手有利・得点源・逆転など、AIどうしの対局の集計。",
-        "games.html": "人とAIの対局を再生して、悪手の傾向を見る。",
+        "games.html": "人とAIの対局を再生して、損しやすい手の傾向を見る。",
     },
     "en": {
         "rules.html": "Learn turn flow and scoring step by step, with diagrams.",
