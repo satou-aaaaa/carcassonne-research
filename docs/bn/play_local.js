@@ -947,7 +947,8 @@
   //   終盤にAIは置くのに置かなかった＝ last（使い残し）、ほか＝AIが置いた先の種類（C শহর・R রাস্তা・M মঠ・F মাঠ）
   const CARD_EARLY = 24, CARD_LATE = 12;
   function reportCard(entries, plays, nTotal) {
-    const xs = (entries || []).filter(r => r && r.best && typeof r.loss === "number" && r.ply >= 1 && r.ply <= plays.length);
+    // 最善手のタイル（best.t・v）が無い採点は除く（前の版が残した保存では無いことがあり、開いただけで落ちた。2026-12-22）
+    const xs = (entries || []).filter(r => r && r.best && LIB[r.best.t] && LIB[r.best.t].variants[r.best.v] && typeof r.loss === "number" && r.ply >= 1 && r.ply <= plays.length);
     if (!xs.length) return null;
     const kindOf = (t, v, p) => p === null || p < 0 ? null : LIB[t].variants[v].pieces[p].kind;
     const phases = [0, 1, 2].map(() => ({ n: 0, loss: 0 })), areas = {};

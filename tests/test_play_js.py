@@ -599,3 +599,12 @@ def test_grade_move_allows_for_scoring_wobble():
         "loss": None,
         "eq": None,
     }
+
+
+def test_old_saved_game_without_tile_in_best_reopens():
+    """前の版が残した終局の対局（採点の best にタイルの t・v が無い）を開き直しても落ちず、成績表も出す。
+    2026-12-22 本番の対戦ページで、開いただけで「問題が起きました」が出ていた（reportCard が LIB[undefined]）。"""
+    got = run_js({"cmd": "oldsave", "seed": 5, "seat": 0})
+    assert got["n"] > 3
+    assert got["err"] is None
+    assert got["over"] is True and got["card"] is True

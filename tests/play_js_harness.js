@@ -308,6 +308,36 @@ if (args.cmd === "games") {
       record: r.record, errs, reopened: { over: reopened.over, resigned: reopened.resigned, moves: reopened.record && reopened.record.moves.length },
       replay: { over: rp.over, resigned: rp.replay.resigned, ply: rp.replay.ply, total: rp.replay.total } }));
   })();
+} else if (args.cmd === "oldsave") {
+  // 前の版が残した終局の対局（採点の best に t・v が無い）を開き直しても落ちないか（2026-12-22 本番で
+  // 「問題が起きました」: reportCard が LIB[undefined] を読んだ）
+  const vm = require("vm"), fs = require("fs");
+  const store = {};
+  const localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } };
+  const load = () => {
+    const box = { Carcassonne: C, PLAY_DATA: DATA, document: {}, console, setTimeout, localStorage };
+    box.self = box;
+    vm.runInNewContext(fs.readFileSync(path.join(DOCS, "play_local.js"), "utf8"), box);
+    return box.LOCAL_API;
+  };
+  const LOCAL_API = load();
+  (async () => {
+    let v = await LOCAL_API("/api/new", { seed: args.seed, human_seat: args.seat, level: "greedy", name: "", coach: true });
+    let k = 0;
+    while (!v.over) {
+      const p = v.placements[(k * 7) % v.placements.length];
+      v = await LOCAL_API("/api/move", { x: p.x, y: p.y, variant: p.v, piece: null });
+      k++;
+    }
+    const key = Object.keys(store).find(x => x === "cc_live_game");
+    const s = JSON.parse(store[key]);
+    const n = s.reviews.length;
+    for (const r of s.reviews.slice(0, 3)) { delete r.best.t; delete r.best.v; }
+    store[key] = JSON.stringify(s);
+    let reopened = null, err = null;
+    try { reopened = await load()("/api/state"); } catch (e) { err = e.message; }
+    console.log(JSON.stringify({ n, err, over: reopened && reopened.over, card: !!(reopened && reopened.card) }));
+  })();
 } else if (args.cmd === "retry") {
   // 悪手のやり直し（LOCAL_API の /api/retry_*）: 初心者モードで終局まで指し、自分の手 2 つを「悪手」としてやり直す。
   // 元と同じ手・答え（おすすめ）の手・次の問題・終わる・やめる（終局の画面に戻る）と、やり直し中に使えない操作を返す
