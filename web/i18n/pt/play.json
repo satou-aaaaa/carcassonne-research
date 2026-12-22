@@ -545,5 +545,10 @@
  "操作の音を出す": "Tocar sons",
  "大きさ": "Volume",
  "試しに鳴らす": "Testar som",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sons curtos tocam ao colocar ou girar um bloco, colocar um meeple, pontuar, quando é a sua vez e no fim da partida. No modo silencioso o celular pode não tocá-los."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sons curtos tocam ao colocar ou girar um bloco, colocar um meeple, pontuar, quando é a sua vez e no fim da partida. No modo silencioso o celular pode não tocá-los.",
+ "音の種類": "Tipo de som",
+ "木のコマ": "Peças de madeira",
+ "ベル": "Sinos",
+ "ピコピコ": "Retrô",
+ "控えめ": "Discreto"
 }

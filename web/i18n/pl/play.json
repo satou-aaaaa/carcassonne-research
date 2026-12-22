@@ -545,5 +545,10 @@
  "操作の音を出す": "Odtwarzaj dźwięki",
  "大きさ": "Głośność",
  "試しに鳴らす": "Sprawdź dźwięk",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Krótkie dźwięki przy kładzeniu i obracaniu płytki, stawianiu meepla, punktach, twojej turze i na koniec gry. W trybie cichym telefon może ich nie odtwarzać."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Krótkie dźwięki przy kładzeniu i obracaniu płytki, stawianiu meepla, punktach, twojej turze i na koniec gry. W trybie cichym telefon może ich nie odtwarzać.",
+ "音の種類": "Rodzaj dźwięku",
+ "木のコマ": "Drewniane pionki",
+ "ベル": "Dzwonki",
+ "ピコピコ": "Retro",
+ "控えめ": "Cichy"
 }

@@ -545,5 +545,10 @@
  "操作の音を出す": "Play sounds",
  "大きさ": "Volume",
  "試しに鳴らす": "Test sound",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Short sounds play when you place or rotate a tile, place a meeple, score, when it is your turn, and at the end of the game. Phones in silent mode may not play them."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Short sounds play when you place or rotate a tile, place a meeple, score, when it is your turn, and at the end of the game. Phones in silent mode may not play them.",
+ "音の種類": "Sound type",
+ "木のコマ": "Wooden pieces",
+ "ベル": "Bells",
+ "ピコピコ": "Retro",
+ "控えめ": "Quiet"
 }

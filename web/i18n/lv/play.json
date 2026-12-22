@@ -545,5 +545,10 @@
  "操作の音を出す": "Atskaņot skaņas",
  "大きさ": "Skaļums",
  "試しに鳴らす": "Pārbaudīt skaņu",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Īsas skaņas, kad liec vai pagriez flīzi, noliec mīpli, iegūsti punktus, kad ir tavs gājiens un spēles beigās. Klusajā režīmā tālrunis tās var neatskaņot."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Īsas skaņas, kad liec vai pagriez flīzi, noliec mīpli, iegūsti punktus, kad ir tavs gājiens un spēles beigās. Klusajā režīmā tālrunis tās var neatskaņot.",
+ "音の種類": "Skaņas veids",
+ "木のコマ": "Koka figūras",
+ "ベル": "Zvaniņi",
+ "ピコピコ": "Retro",
+ "控えめ": "Kluss"
 }

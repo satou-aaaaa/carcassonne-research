@@ -545,5 +545,10 @@
  "操作の音を出す": "Spill av lyder",
  "大きさ": "Volum",
  "試しに鳴らす": "Test lyd",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte lyder spilles når du legger eller snur en brikke, setter ut en meeple, får poeng, når det er din tur, og når spillet er slutt. I stillemodus spiller telefonen dem kanskje ikke."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte lyder spilles når du legger eller snur en brikke, setter ut en meeple, får poeng, når det er din tur, og når spillet er slutt. I stillemodus spiller telefonen dem kanskje ikke.",
+ "音の種類": "Lydtype",
+ "木のコマ": "Trebrikker",
+ "ベル": "Bjeller",
+ "ピコピコ": "Retro",
+ "控えめ": "Diskret"
 }

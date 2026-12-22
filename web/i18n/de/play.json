@@ -545,5 +545,10 @@
  "操作の音を出す": "Töne abspielen",
  "大きさ": "Lautstärke",
  "試しに鳴らす": "Ton testen",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Kurze Töne erklingen beim Legen und Drehen einer Karte, beim Setzen eines Meeples, bei Punkten, wenn du dran bist, und am Spielende. Im Lautlos-Modus des Handys bleiben sie eventuell stumm."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Kurze Töne erklingen beim Legen und Drehen einer Karte, beim Setzen eines Meeples, bei Punkten, wenn du dran bist, und am Spielende. Im Lautlos-Modus des Handys bleiben sie eventuell stumm.",
+ "音の種類": "Klangart",
+ "木のコマ": "Holzfiguren",
+ "ベル": "Glocken",
+ "ピコピコ": "Retro",
+ "控えめ": "Leise"
 }

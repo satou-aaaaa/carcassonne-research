@@ -545,5 +545,10 @@
  "操作の音を出す": "Přehrávat zvuky",
  "大きさ": "Hlasitost",
  "試しに鳴らす": "Vyzkoušet zvuk",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Krátké zvuky zazní při položení či otočení dílku, položení figurky, bodování, když jste na tahu, a na konci hry. V tichém režimu je telefon nemusí přehrát."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Krátké zvuky zazní při položení či otočení dílku, položení figurky, bodování, když jste na tahu, a na konci hry. V tichém režimu je telefon nemusí přehrát.",
+ "音の種類": "Druh zvuku",
+ "木のコマ": "Dřevěné figurky",
+ "ベル": "Zvonky",
+ "ピコピコ": "Retro",
+ "控えめ": "Tichý"
 }

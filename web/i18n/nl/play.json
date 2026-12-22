@@ -545,5 +545,10 @@
  "操作の音を出す": "Geluiden afspelen",
  "大きさ": "Volume",
  "試しに鳴らす": "Geluid testen",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte geluiden bij het leggen of draaien van een tegel, het plaatsen van een meeple, punten, wanneer jij aan de beurt bent en aan het einde van het spel. Op een telefoon in stille modus klinken ze misschien niet."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Korte geluiden bij het leggen of draaien van een tegel, het plaatsen van een meeple, punten, wanneer jij aan de beurt bent en aan het einde van het spel. Op een telefoon in stille modus klinken ze misschien niet.",
+ "音の種類": "Soort geluid",
+ "木のコマ": "Houten stukken",
+ "ベル": "Belletjes",
+ "ピコピコ": "Retro",
+ "控えめ": "Zacht"
 }

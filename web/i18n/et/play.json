@@ -545,5 +545,10 @@
  "操作の音を出す": "Esita helid",
  "大きさ": "Helitugevus",
  "試しに鳴らす": "Proovi heli",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Lühikesed helid kõlavad, kui paned või pöörad klotsi, paned nupu, saad punkte, kui on sinu kord ja mängu lõpus. Hääletu režiimis ei pruugi telefon neid esitada."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Lühikesed helid kõlavad, kui paned või pöörad klotsi, paned nupu, saad punkte, kui on sinu kord ja mängu lõpus. Hääletu režiimis ei pruugi telefon neid esitada.",
+ "音の種類": "Heli tüüp",
+ "木のコマ": "Puunupud",
+ "ベル": "Kellad",
+ "ピコピコ": "Retro",
+ "控えめ": "Vaikne"
 }

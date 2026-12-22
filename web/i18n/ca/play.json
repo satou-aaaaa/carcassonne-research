@@ -545,5 +545,10 @@
  "操作の音を出す": "Reprodueix sons",
  "大きさ": "Volum",
  "試しに鳴らす": "Prova el so",
- "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sonen sons curts en col·locar o girar una peça, col·locar un meeple, puntuar, quan és el teu torn i al final de la partida. En mode silenci, el mòbil potser no els reprodueix."
+ "タイルを置く・回す、ミープル、得点、あなたの番、終局で短い音が鳴ります。スマホがマナーモードのときは鳴らないことがあります。": "Sonen sons curts en col·locar o girar una peça, col·locar un meeple, puntuar, quan és el teu torn i al final de la partida. En mode silenci, el mòbil potser no els reprodueix.",
+ "音の種類": "Tipus de so",
+ "木のコマ": "Peces de fusta",
+ "ベル": "Campanetes",
+ "ピコピコ": "Retro",
+ "控えめ": "Discret"
 }
