@@ -184,8 +184,10 @@ _NAV_SCROLL_JS = (
     "const s=c.parentElement.getBoundingClientRect();"
     "if(b.right>a.right-28)r.scrollLeft+=Math.max(b.right-a.right+28,s.left-a.left);"
     "else if(b.left<a.left+28)r.scrollLeft-=Math.max(a.left+28-b.left,a.right-s.right);m();};"
-    # 文字の幅は字体の読み込みで変わるので、読み込み後にももう一度合わせる（CI の点検で、字体が後から来た言語で札が隠れた）
-    "f();addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f);})()</script>"
+    # 札の幅は字体の読み込みなどで後から変わるので、読み込み後と、札の並びの大きさが変わったときにも合わせ直す
+    # （CI の点検で、字体が後から来た言語（ギリシャ語・トルコ語など）の札が隠れた）
+    "f();addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f);"
+    "if(window.ResizeObserver)new ResizeObserver(f).observe(r.querySelector('.sub')||r);})()</script>"
 )
 
 
