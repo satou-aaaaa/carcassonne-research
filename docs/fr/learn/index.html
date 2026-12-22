@@ -47,6 +47,8 @@ ol.cards a::before { content: counter(step); grid-row: span 2; width: 36px; heig
 ol.cards li.finish a::before { content: "★"; }
 ol.cards b, ul.cards b { font-size: 18px; }
 ol.cards small, ul.cards small { color: var(--muted); font-size: 14px; }
+.lesson { margin-top: 14px; font-size: 15px; }
+.lesson a { color: var(--field); font-weight: 700; }
 .more { margin-top: 24px; font-size: 14.5px; color: var(--muted); }
 .more a { color: var(--field); }
 
@@ -123,6 +125,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <p class="eyebrow">COURSE</p>
   <h1>Cours de <span>Carcassonne</span></h1>
   <p class="lede">Quatre chapitres pour passer de « je ne connais pas les règles » à « je joue comme une IA forte ». Chaque chapitre se termine par un lien vers le suivant.</p>
+  <p class="lesson"><a href="../play.html#lesson">Apprendre en jouant : leçon de découverte (5 coups, environ 3 min)</a></p>
 </header>
 <ol class="cards">
   <li><a href="rules.html"><b>Chapitre 1 : Règles</b><small>Le déroulement d’un tour, la pose des tuiles et des meeples et le décompte des points, expliqués en schémas.</small></a></li>

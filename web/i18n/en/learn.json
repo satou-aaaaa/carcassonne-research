@@ -8,5 +8,6 @@
  "<a href=\"ai_tips.html\"><b>3章 強いAIに学ぶコツ</b><small>強いAI同士の対局を集計して分かった、初心者がまねしやすい打ち方。</small></a>": "<a href=\"ai_tips.html\"><b>Chapter 3: Lessons from the AI</b><small>Habits from the strong AI's games that beginners can easily copy, backed by numbers.</small></a>",
  "<a href=\"quiz.html\"><b>4章 次の一手クイズ</b><small>入門編から実戦編まで。AIならどこに置くかを当てて、解説を読みます。</small></a>": "<a href=\"quiz.html\"><b>Chapter 4: Next-Move Quiz</b><small>From beginner to advanced. Guess where the AI would place the tile, then read the explanation.</small></a>",
  "<a href=\"play.html\"><b>仕上げ AIと対戦</b><small>初心者モードで対戦すると、自分の手のあとにAIならどこに置いたかと何点損したかが出ます。「勝率を表示」ボタンでは、いちばん強いAIが見た勝率の移り変わりも確かめられます。</small></a>": "<a href=\"play.html\"><b>Final step: Play the AI</b><small>In beginner mode, after each of your moves you see where the AI would have placed and how many points you lost. The Win chance button shows how the strongest AI sees your win chance as the game goes on.</small></a>",
- "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "In a hurry? After chapter 1, read only \"Five things to learn first\" in chapter 2 and go to the beginner set in chapter 4. Come back to chapter 3 and the advanced quiz later."
+ "急ぐ人は、1章のあと2章の「まず覚える5つ」だけ読んで、4章の入門編に進んでもかまいません。慣れてきたら3章と4章の実戦編へ。": "In a hurry? After chapter 1, read only \"Five things to learn first\" in chapter 2 and go to the beginner set in chapter 4. Come back to chapter 3 and the advanced quiz later.",
+ "遊びながら覚える: 入門レッスン（5手・約3分）": "Learn by playing: starter lesson (5 moves, about 3 min)"
 }

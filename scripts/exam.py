@@ -18,7 +18,7 @@ import argparse
 import html
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -169,6 +169,7 @@ def build_page(exam: dict, url: str) -> str:
 # 日本語のトップと次の一手クイズに出す案内（模試は日本語だけなので、各言語の組み立て（i18n）の外で
 # 書き出し後に差し込む。exam.py は build_pages.py で build_hubs.py・build_puzzles.py の後に動く）
 BANNER_PAGES = {"index.html": "exam/", "learn/quiz.html": "../exam/"}
+QUIET_DAYS = 7  # 結果発表の告知を目立たせておく日数
 B0, B1 = "<!--exam-banner-->", "<!--/exam-banner-->"
 
 
@@ -189,6 +190,16 @@ def banner_html(exam: dict, href: str) -> str:
             text += f"・結果発表 {jst(at)}"
     # 締切から結果発表までの間も「受付・受験する」のままにならないよう、ブラウザの時計で締切後の文に替える
     after = ""
+    if done and at:
+        # 結果発表から QUIET_DAYS 日たったら、枠つきの目立つ告知をやめて静かな1行のリンクにする
+        # （何週間も「結果発表！」がページの一番上に残っていた。消すと模試へ行く道が無くなるので消さない）
+        quiet = f"{exam['title']}の問題・結果・解説"
+        until = int((parse_time(at) + timedelta(days=QUIET_DAYS)).timestamp() * 1000)
+        after = (
+            f"<script>(function(){{var p=document.currentScript.previousElementSibling,a=p.firstChild;"
+            f"if(Date.now()>={until}){{a.style.cssText='display:inline;font-weight:400;font-size:.92em;color:inherit;text-decoration:underline';"
+            f'a.textContent="📝 "+{json.dumps(quiet, ensure_ascii=False)};}}}})();</script>'
+        )
     if not done:
         late = f"{exam['title']}の受付は終わりました" + (
             f"・結果発表 {jst(at)}" if at else "・結果発表をお待ちください"
