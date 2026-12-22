@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Während der Lektion kann nichts rückgängig gemacht werden",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tipp: fast so gut wie der beste Zug der KI. Gut gemacht. (Weniger als 1 Punkt Unterschied: ${ai})",
  "対局中だけ送れます": "Senden geht nur während einer Partie",
- "自分の手番で送れます": "Senden geht nur, wenn du am Zug bist"
+ "自分の手番で送れます": "Senden geht nur, wenn du am Zug bist",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Tipp: etwa ${c.loss.toFixed(0)} Punkte hinter dem besten Zug, innerhalb der Bewertungsschwankung der KI (so gut wie der beste); ${ai}."
 }

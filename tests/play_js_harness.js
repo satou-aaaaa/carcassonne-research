@@ -18,13 +18,14 @@
 // edit:   対局の入力（LOCAL_API の /api/edit_*）で棋譜（record）を一手ずつ並べ直し、途中の待った・入力の続き・振り返りの再生を確かめる
 // card:   初心者モードで終局まで指した対局の成績表（view.card）と、同じ棋譜を再生で開いて作った成績表（/api/replay_card）。
 //         nocoach なら棋譜の採点を消して開き、自分の手を1手ずつ採点させる
+// grade:  候補手の一覧（analyze の形）と指した手から、損・最善と同等か・候補手の分布（gradeMove）
 // why:    最強設定の解析で選んだ手を指しながら、各手の理由（moveWhy）と、その手で実際に入った点（自分・相手）
 "use strict";
 const path = require("path");
 const DOCS = path.join(__dirname, "..", "docs");
 const C = require(path.join(DOCS, "carcassonne_engine.js"));
 const DATA = require(path.join(DOCS, "play_data.js"));
-const { aiMove, gameRecord, quizPosition, moveWhy, analyzeMoves } = require(path.join(DOCS, "play_local.js"));
+const { aiMove, gameRecord, quizPosition, moveWhy, analyzeMoves, gradeMove } = require(path.join(DOCS, "play_local.js"));
 
 const eng = new C.Engine(DATA.tables);
 const args = JSON.parse(process.argv[2]);
@@ -140,6 +141,9 @@ if (args.cmd === "games") {
     }
     console.log(JSON.stringify(out));
   })();
+} else if (args.cmd === "grade") {
+  // 採点の揺れを考えた判定（gradeMove）: args.opts（analyze と同じ形、訪問数の多い順）と args.played [マス, 向きID, 断片]
+  console.log(JSON.stringify(gradeMove(args.opts, args.played)));
 } else if (args.cmd === "coachlast") {
   // 初心者モードでない対局で、直前の自分の手だけを後から採点する（/api/coach_last。読みが疑問手と判定したとき）
   const vm = require("vm"), fs = require("fs");

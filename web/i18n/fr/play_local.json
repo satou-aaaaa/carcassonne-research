@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Impossible d’annuler pendant la leçon",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Indice : presque aussi bon que le meilleur coup de l’IA. Bravo. (Moins d’1 point d’écart : ${ai})",
  "対局中だけ送れます": "Envoi possible uniquement pendant une partie",
- "自分の手番で送れます": "Envoi possible uniquement à votre tour"
+ "自分の手番で送れます": "Envoi possible uniquement à votre tour",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Indice : environ ${c.loss.toFixed(0)} points derrière le meilleur coup, dans la fluctuation de l’évaluation de l’IA (aussi bon que le meilleur) ; ${ai}."
 }

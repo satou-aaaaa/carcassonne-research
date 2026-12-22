@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Počas lekcie nemožno vracať ťahy",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})",
  "対局中だけ送れます": "Odoslať sa dá len počas partie",
- "自分の手番で送れます": "Odoslať sa dá len vo vašom ťahu"
+ "自分の手番で送れます": "Odoslať sa dá len vo vašom ťahu",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Nápoveda: asi o ${c.loss.toFixed(0)} b. za najlepším ťahom, v rámci kolísania hodnotenia AI (rovnako dobrý ako najlepší); ${ai}."
 }

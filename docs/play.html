@@ -177,6 +177,8 @@
   /* プレイヤー欄のアイコン（名前・得点の横。引いたタイルは欄の反対側の端に出るので重ならない大きさ） */
   .score .plIcon { float:inline-start; width:40px; height:40px; border-radius:50%; margin-inline-end:8px; margin-top:2px; }
   #deepBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
+  .dist { color:var(--ink); max-width:360px; margin-top:4px; } .dist svg { display:block; width:100%; height:auto; } .dist text { font-size:10px; fill:var(--muted); }
+  .distCap { font-size:12px; color:var(--muted); white-space:normal; }
   #coachBox { font-size:13px; padding:6px 10px; border-left:4px solid var(--coach); background:var(--bg); color:var(--ink); border-radius:0 8px 8px 0; }
   /* hidden 属性の部品は必ず隠す（label.chk などに display を付けると hidden が効かなくなった、2026-12。ui_check.mjs も確かめる） */
   [hidden] { display:none !important; }
@@ -544,7 +546,7 @@
 // 名前・メールは聞かず、盤の外の個人の情報は入れない。「送りました」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"9c71a827"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"fadb517b"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -980,7 +982,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=8a170bda25"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=0310810308"></script>
+<script src="play_local.js?v=40a0dd8d55"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1245,7 +1247,7 @@ function draw() {
     const c = G.hint;
     ctx.strokeStyle = COACH; ctx.lineWidth = 4; ctx.setLineDash([7, 5]); ctx.strokeRect(cellLeft(c.x)+2, cellTop(c.y)+2, s-4, s-4); ctx.setLineDash([]);
     if (s >= 40) { tag(c.x, c.y, "ヒント", COACH); coachByTag(c); }
-  } else if (G.last_coach && G.last_coach.loss !== null && G.last_coach.loss < 1 && G.last_coach.same !== false && (!G.over || G.replay) && !pending) {
+  } else if (G.last_coach && nearBest(G.last_coach) && G.last_coach.same !== false && (!G.over || G.replay) && !pending) {
     // AIの一番の手と同じ手（same が無い古いデータは前と同じく何も出さない）: 重ねて描かず「AIと同じ」とだけ出す
     const pl = G.last_coach.same && coachPlayed();
     if (pl && s >= 40) tag(pl.x, pl.y, "AIと同じ", COACH, G.replay ? 1 : 0);
@@ -1469,6 +1471,39 @@ const LOSS_JUDGES = [{min: 10, name: JUDGES[0].name, color: JUDGES[0].color}, {m
 function lossJudge(loss) { return typeof loss === "number" ? LOSS_JUDGES.find(j => loss >= j.min) || null : null; }
 const isBlunder = loss => lossJudge(loss) === LOSS_JUDGES[0];
 function badTag(j) { return `<span class="rdTag" style="background:${j.color}">${j.name}</span>`; }
+// 手の段階（chess.com の Best〜Blunder・AlphaMeeple Zero の段階評価と同じ考えを、最善手との差の点で）。疑問手・悪手は LOSS_JUDGES のまま。
+// 最善 = 最善手との差がAIの採点の揺れの範囲（web/play_local.js の gradeMove の eq。揺れの分からない古い記録は損1点未満）。
+// 2026-12-22 satou「最善手もタイミングで揺れる。評価が同じぐらいならそれを考えた仕組みに」
+const GRADES = [{name: "最善", color: "#2e7d32"}, {name: "好手", color: "#558b2f", max: 2}, {name: "良い", color: "#607d8b", max: 5}, LOSS_JUDGES[1], LOSS_JUDGES[0]];
+const nearBest = c => !!c && typeof c.loss === "number" && (c.eq === true || (c.eq !== false && c.loss < 1));
+function gradeOf(c) {
+  if (!c || typeof c.loss !== "number") return null;
+  if (nearBest(c)) return GRADES[0];
+  return GRADES.slice(1, 3).find(j => c.loss < j.max) || lossJudge(c.loss);
+}
+// 候補手の点差の帯（gradeMove の dist）: AIが読んだ候補手を最善手との差の位置に点で並べ、この手を段階の色の丸で示す。
+// 帯の地の色は段階（最善・好手〜良い・疑問手・悪手）、緑の薄い幅はこの手の揺れの範囲（ここに入れば最善と同等）
+function distHtml(c) {
+  if (!c || !Array.isArray(c.dist) || c.dist.length < 2 || !(c.me >= 0) || typeof c.loss !== "number") return "";
+  const W = 320, X0 = 10, X1 = W - 14, Y = 16;
+  const top = Math.max(10, Math.min(30, Math.ceil(Math.max(...c.dist.map(d => d[0])) / 5) * 5));
+  const x = l => (X0 + (X1 - X0) * Math.min(l, top) / top).toFixed(1);
+  const zones = [[0, 2, GRADES[0].color], [2, 5, GRADES[2].color], [5, 10, LOSS_JUDGES[1].color], [10, top, LOSS_JUDGES[0].color]].filter(z => z[0] < top);
+  let svg = zones.map(([a, b, col]) => `<rect x="${x(a)}" y="6" width="${(x(b) - x(a)).toFixed(1)}" height="20" fill="${col}" opacity=".13"/>`).join("");
+  const me = c.dist[c.me];
+  svg += `<rect x="${x(0)}" y="6" width="${Math.max(1.5, x(me[1]) - x(0)).toFixed(1)}" height="20" fill="${GRADES[0].color}" opacity=".28"/>`;
+  const used = {};
+  c.dist.forEach((d, i) => {
+    if (i === c.me) return;
+    const k = Math.round(x(d[0]) / 5), n = used[k] = (used[k] || 0) + 1;  // 同じ所に重なる点は上下にずらす
+    svg += `<circle cx="${x(d[0])}" cy="${Y + [0, -6, 6, -3, 3][(n - 1) % 5]}" r="2.6" fill="currentColor" opacity=".45"/>`;
+  });
+  const g = gradeOf(c);
+  svg += `<circle cx="${x(me[0])}" cy="${Y}" r="6.5" fill="${g.color}" stroke="#fff" stroke-width="2"/>`;
+  svg += [0, 5, 10, 20, 30].filter(t => t <= top).map(t => `<text x="${x(t)}" y="38" text-anchor="middle">${t ? "−" + t : 0}${t === top && c.dist.some(d => d[0] > top) ? "+" : ""}</text>`).join("");
+  const cap = `AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）`;
+  return `<div class="dist" dir="ltr"><svg viewBox="0 0 ${W} 41" role="img" aria-label="${cap}">${svg}</svg></div><div class="distCap">${cap}</div>`;
+}
 // 直前の採点（G.last_coach）の判定。再生では人の手だけ（AI同士の棋譜は両方）
 function coachJudge() {
   const c = G && G.last_coach;
@@ -2410,8 +2445,10 @@ function refresh() {
     $("rpNext").disabled = $("rpLast").disabled = r.ply === r.total;
     drawCurve(r);
     $("rpNote").textContent = replayNote(r);
-    const rj = r.ply && $("rpEval").checked && r.analysis && (r.analysis.human || isAva()) ? lossJudge(r.analysis.loss) : null;
+    const ra = r.ply && $("rpEval").checked && r.analysis && (r.analysis.human || isAva()) ? r.analysis : null, rj = gradeOf(ra);
     if (rj) $("rpNote").insertAdjacentHTML("afterbegin", badTag(rj) + " ");
+    // 帯は説明の後ろ（スマホは欄の高さが決まっているので、先に説明を読めるように。帯は欄の中でスクロール）
+    if (ra) $("rpNote").insertAdjacentHTML("beforeend", distHtml(ra));
     $("rpBad").hidden = !rpBlunders().length;
     $("rpRetry").hidden = !rpRetryItems().length;
   }
@@ -2443,11 +2480,12 @@ function refresh() {
   const cb = $("coachBox");
   cb.hidden = !G.last_coach || !!G.replay || !!G.retry;  // やり直しの結果は #retryBar に出す
   if (G.last_coach) {
-    const j = coachJudge();
-    cb.innerHTML = j ? badTag(j) + " " : "";
+    const j = coachJudge(), gj = gradeOf(G.last_coach);
+    cb.innerHTML = gj ? badTag(gj) + " " : "";
     const by = G.last_coach.best && G.last_coach.best.by;
     if (ICONS[by]) { const im = document.createElement("img"); im.className = "aiIcon"; im.alt = ""; im.src = ICONS[by]; cb.append(im); }
     cb.append(lastCoachText());
+    cb.insertAdjacentHTML("beforeend", distHtml(G.last_coach));
     cb.style.borderLeftColor = j ? j.color : "";
   }
   // 「深く読む」の欄: Lite が読み直しなしで出したおすすめがあるとき（読んでいる間は「やめる」だけ）
@@ -2614,16 +2652,16 @@ function reviewHtml() {
     (canCard() ? `<br><button type="button" class="cardGo primary">成績表を作る</button>` : "") + `${more}</div>`;
   const scored = rv.filter(r => r.loss !== null);
   if (!scored.length) return `<div class="review"><b>振り返り</b><br>採点できた手がありませんでした。${more}</div>`;
-  const good = scored.filter(r => r.loss < 1).length;
+  const good = scored.filter(nearBest).length;
   const total = Math.round(scored.reduce((t, r) => t + r.loss, 0));
   // 悪手（約10点以上の損）は全部、ほかは損の大きい順に合わせて REVIEW_TOP 手まで。悪手・疑問手には印を付ける
   const nBad = scored.filter(r => isBlunder(r.loss)).length;
-  const top = scored.filter(r => r.loss >= 1).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, Math.max(REVIEW_TOP, nBad));
+  const top = scored.filter(r => r.loss >= 1 && !nearBest(r)).sort((a, b) => b.loss - a.loss || a.ply - b.ply).slice(0, Math.max(REVIEW_TOP, nBad));
   const put = b => b.kind ? `${b.kind}にミープル` : "ミープルは置かない";
   const items = top.map(r => { const j = lossJudge(r.loss);
     return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">${r.ply}手目を見る</button>約${r.loss.toFixed(0)}点の損。AIなら${put(r.best)}。</li>`; }).join("");
-  const counts = `<div class="rvBad">` + LOSS_JUDGES.map(j => `<span>${badTag(j)} ${scored.filter(r => lossJudge(r.loss) === j).length}</span>`).join("") +
-    `<small>損が約10点以上を悪手、約5点以上を疑問手としています。</small></div>`;
+  const counts = `<div class="rvBad">` + GRADES.map(j => `<span>${badTag(j)} ${scored.filter(r => gradeOf(r) === j).length}</span>`).join("") +
+    `<small>最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
@@ -2708,7 +2746,7 @@ function retryMessage(r) {
   if (x.gave_up || x.loss === null) return { cls: "", text: ai };
   const l = Math.round(x.loss);
   if (x.same) return { cls: "ng", text: `元と同じ手です（約${orig}点の損）。${ai}` };
-  if (x.loss < 1) return { cls: "ok", text: `正解！ AIの最善手とほぼ同じです（元の手は約${orig}点の損）。` };
+  if (nearBest(x)) return { cls: "ok", text: `正解！ AIの最善手とほぼ同じです（元の手は約${orig}点の損）。` };
   if (x.loss < 5) return { cls: "ok", text: `いい手です。損は約${l}点（元の手は約${orig}点）。${ai}` };
   if (!isBlunder(x.loss)) return { cls: "ng", text: `疑問手: 約${l}点の損（元の手は約${orig}点）。もう一歩です。${ai}` };
   return { cls: "ng", text: `まだ悪手です: 約${l}点の損（元の手は約${orig}点）。${ai}` };
@@ -3466,6 +3504,7 @@ function replayNote(r) {
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
   // スマホでは欄の高さが決まっているので、理由を「どのAIのおすすめか」より先に出す（後ろは欄の中でスクロール）
   // AIの一番の手と違えば、差が1点未満でもAIならどこに置いたかを書く（盤の紫の点線と合わせる。2026-12-11 satou）
+  if (nearBest(a) && a.loss >= 1) return now + `この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。` + by;
   if (a.loss < 1) return now + (G.last_coach && G.last_coach.same === false ? `この手（${who}）: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。` : `この手（${who}）: AIの最善手とほぼ同じ、いい手です。`) + (a.why ? "\n" + `理由: ${a.why}` + "\n" : "") + by;
   // AIの手の小さな差は、採点が対局とは別に調べ直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? "数点の差は、AIが調べ直すたびに答えが少し変わることでも出ます。" : "";

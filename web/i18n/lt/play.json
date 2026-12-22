@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Į kitą šiurkščią klaidą",
  "⚠ 次の悪手": "⚠ Kita šiurkšti klaida",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Šiurkščių klaidų šioje partijoje: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Maždaug 10 tšk. ar didesnis nuostolis yra šiurkšti klaida, maždaug 5 ar didesnis – abejotinas ėjimas.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Čia buvo šiurkšti klaida (prarasta apie ${loss} tšk.)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Šiurkšti klaida: prarasta apie ${loss} tšk.",
  "紫の点線がAIのおすすめの置き方です": "Violetinis taškuotas langelis rodo DI rekomenduojamą padėjimą",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Sutikti su sąlygomis ir siųsti",
  "この局面は送信済みです。": "Šią poziciją jau atsiuntėte.",
  "送りました": "Išsiųsta",
- "送りました。ありがとうございます。": "Išsiųsta. Ačiū!"
+ "送りました。ありがとうございます。": "Išsiųsta. Ačiū!",
+ "最善": "Geriausias",
+ "好手": "Puikus",
+ "良い": "Geras",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "DI peržiūrėti kandidatiniai ėjimai: ${c.nc}; tokie pat geri kaip geriausias: ${c.eqn}; šis ėjimas yra ${c.rank}-as (atsižvelgiant į vertinimo svyravimus)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Geriausias = skirtumas nuo geriausio ėjimo neviršija DI vertinimo svyravimų; Puikus = nuostolis mažesnis nei 2 tšk.; Geras = mažesnis nei 5; abejotinas = maždaug 5 ar daugiau; šiurkšti klaida = maždaug 10 ar daugiau.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Šis ėjimas (${who}): maždaug ${a.loss.toFixed(0)} tšk. atsilieka nuo geriausio, DI vertinimo svyravimų ribose (toks pat geras kaip geriausias); ${ai}."
 }

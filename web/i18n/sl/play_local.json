@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Med lekcijo potez ni mogoče razveljaviti",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Namig: skoraj tako dobro kot najboljša poteza UI. Lepo. (Razlika manj kot 1 točka: ${ai})",
  "対局中だけ送れます": "Pošiljanje je mogoče le med partijo",
- "自分の手番で送れます": "Pošiljanje je mogoče le na tvoji potezi"
+ "自分の手番で送れます": "Pošiljanje je mogoče le na tvoji potezi",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Namig: približno ${c.loss.toFixed(0)} točk za najboljšo potezo, znotraj nihanja ocene UI (enako dobra kot najboljša); ${ai}."
 }

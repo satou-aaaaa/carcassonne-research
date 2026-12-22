@@ -7,6 +7,17 @@
 (function (root) {
   "use strict";
   const KIND_JA = { C: "kota", R: "jalan", F: "padang rumput", M: "biara" };
+  // 採点の揺れ（下の gradeMove）: 損の標準偏差を a + b/√visits 点（上限 cap）と見て、その NOISE_Z 倍までを最善と同等とみなす。
+  // AIごとに測った値（2026-12-22、同じ局面を乱数を変えて採点し直したときの損の標準偏差。docs/PLAY_DEEP.md「採点の揺れ」）。
+  // cap: 読んだ回数がごく少ない手でも、揺れの幅（2·cap）が疑問手の5点に届かないように。Lite・不明は小江戸くんと同じ（広めに見る）
+  const NOISE = { js: { a: 0.25, b: 4, cap: 1.5 }, deep: { a: 0.2, b: 3, cap: 1 } };
+  const NOISE_Z = 2, DIST_MIN_VISITS = 4, DIST_MAX = 40;
+  function lossSd(o) {
+    if (o.exact) return 0;
+    const n = NOISE[o.by] || NOISE.js;
+    return Math.min(n.cap, n.a + n.b / Math.sqrt(Math.max(1, o.visits || 1)));
+  }
+  const round1 = v => Math.round(v * 10) / 10;
 
   // AIの1手 [マス, 向きID, 断片]。level は PLAY_DATA.levels のキー、seed で乱数を決める
   function aiMove(eng, data, S, level, seed) {
@@ -217,7 +228,7 @@
   function quizPosition(C, eng, data, g) { return { quiz: 1, ...gameRecord(C, eng, data, g) }; }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { aiMove, analyzeMoves, moveValues, runJob, gameRecord, quizPosition, nnOf, moveWhy, isMobile, analyzeNets };
+    module.exports = { aiMove, analyzeMoves, gradeMove, moveValues, runJob, gameRecord, quizPosition, nnOf, moveWhy, isMobile, analyzeNets };
     return;
   }
   root.CarcassonneLocal = { aiMove, analyzeMoves, runJob, gameRecord };
@@ -568,6 +579,8 @@
     const ai = `AI akan memilih petak bertitik ungu, ${b.kind ? "meeple di " + b.kind + "" : "tanpa meeple"}`;
     if (c.loss === null) return `Petunjuk: AI hampir tidak mempertimbangkan langkah ini; ${ai}.`;
     // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    // 損が1点以上でも、AIの採点の揺れの範囲なら最善と同等とする（gradeMove）
+    if (c.eq && c.loss >= 1) return `Petunjuk: sekitar ${c.loss.toFixed(0)} poin di bawah langkah terbaik, masih dalam fluktuasi penilaian AI (setara dengan terbaik); ${ai}.`;
     if (c.loss < 1) return c.same === false ? `Petunjuk: hampir sebagus langkah terbaik AI. Bagus. (Selisih kurang dari 1 poin: ${ai})` : "Petunjuk: hampir sebagus langkah terbaik AI. Bagus.";
     return `Petunjuk: menurut perkiraan AI, langkah ini rugi sekitar ${c.loss.toFixed(0)} poin dibanding langkah terbaik; ${ai}.`;
   }
@@ -582,6 +595,46 @@
   function sameMove(b, [cell, g, p]) {
     const [x, y] = C.xyOf(cell);
     return b.x === x && b.y === y && b.t === eng.gTi[g] && b.v === eng.gVi[g] && b.piece === (p < 0 ? null : p);
+  }
+
+  // ---- 採点の揺れと候補手の分布（docs/PLAY_DEEP.md「採点の揺れ」） ----------------------------------
+  // 2026-12-22 satou「最善手もタイミングで揺れる。評価が同じぐらいの手はそれを考えて、＋何点・−何点の手があって自分がどれを選んだか見せたい」。
+  // 同じ局面を乱数を変えて採点し直すと、一番の手は約半分の局面で入れ替わる（小江戸くん 70局面×4回）が、手どうしの差の揺れは小さい。
+  // 損（最善手との差）の標準偏差を、その手を読んだ回数 visits から a + b/√visits 点と見る（小江戸くんは visits 14→1.3点、
+  // 45→0.9、130→0.6、440→0.4、1700→0.3。シャラクソンヌは一番の手がほぼ入れ替わらず（29局面中1）、揺れも 0.1〜0.9点と小さい。
+  // KataGo が読みの回数から下側の信頼限界を取るのと同じ考え）。
+  // 読み切った手（exact）は揺れ 0。損が揺れの NOISE_Z 倍（約95%）以内なら「最善と同等」
+  // （定数と lossSd はファイルの頭。node から gradeMove だけ使うときも初期化されているように）
+  // 解析の結果 opts（訪問数の多い順、opts[0] が最善手）と指した手 [マス, 向きID, 断片] の採点:
+  //   loss: 最善手より何点少ないか（opts に無い手は null）、eq: 損が揺れの範囲内（最善と同等）か、
+  //   dist: AIが読んだ候補手（visits 4以上と指した手）の [損, 揺れの幅(2σ)] を損の小さい順に最大40手、me: dist の中の指した手の位置、
+  //   rank: 指した手より揺れを超えてはっきり良い手の数＋1（揺れを考えた順位）、eqn: 最善と同等の手の数、nc: 読んだ候補手の数
+  function gradeMove(opts, [cell, g, p]) {
+    const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p) || null;
+    const lossOf = o => Math.max(0, best.diff - o.diff);
+    if (!mine) return { loss: null, eq: null };
+    const cands = opts.filter(o => o === mine || o.exact || o.visits >= DIST_MIN_VISITS).map(o => ({ o, l: lossOf(o), b: NOISE_Z * lossSd(o) }));
+    const me = cands.find(c => c.o === mine);
+    const rank = 1 + cands.filter(c => c !== me && me.l - c.l > NOISE_Z * Math.hypot(lossSd(c.o), lossSd(mine))).length;
+    const eqn = cands.filter(c => c.o === best || c.l <= c.b).length;
+    const kept = cands.slice().sort((a, b) => a.l - b.l).slice(0, DIST_MAX);
+    if (!kept.includes(me)) kept[kept.length - 1] = me;
+    return {
+      loss: round1(me.l), eq: mine === best || me.l <= me.b,
+      dist: kept.map(c => [round1(c.l), round1(c.b)]), me: kept.indexOf(me), rank, eqn, nc: cands.length,
+    };
+  }
+  // 保存・棋譜から読んだ採点のうち、形の合う分だけ（壊れた保存で画面が落ちないように）
+  function gradeOk(r) {
+    const ok = typeof r.eq === "boolean" && Array.isArray(r.dist) && r.dist.length <= DIST_MAX && r.dist.every(d => Array.isArray(d) && d.length === 2 && d.every(Number.isFinite))
+      && Number.isInteger(r.me) && r.me >= 0 && r.me < r.dist.length && [r.rank, r.eqn, r.nc].every(Number.isInteger);
+    return ok ? r : typeof r.eq === "boolean" ? { eq: r.eq } : {};
+  }
+  // 採点の結果から画面に渡す分（dist などが無い古い保存は eq も無く、画面は損1点未満を「ほぼ同じ」とみなす）
+  const GRADE_KEYS = ["eq", "dist", "me", "rank", "eqn", "nc"];
+  function withGrade(o, gr) {
+    for (const k of GRADE_KEYS) if (gr[k] !== undefined) o[k] = gr[k];
+    return o;
   }
 
   // ---- 対局（webplay.HumanGame と同じ） ------------------------------------
@@ -678,12 +731,11 @@
     setCoach(opts, [cell, g, p], ply) {
       const best = opts && opts[0];
       if (!best) return;
-      this.last_coach = { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: null, ply };
+      const gr = gradeMove(opts, [cell, g, p]);
+      this.last_coach = withGrade({ best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: gr.loss, ply }, gr);
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
-      const mine = opts.find(o => o.cell === cell && o.g === g && o.piece === p);
-      if (mine) this.last_coach.loss = Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10;
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
-      this.reviews.push({ ply, loss: this.last_coach.loss, best: this.last_coach.best });
+      this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
       this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
@@ -905,7 +957,7 @@
       const mine = kindOf(eng.gTi[g], eng.gVi[g], p), best = kindOf(r.best.t, r.best.v, r.best.piece);
       const ph = r.ply <= CARD_EARLY ? 0 : r.ply > nTotal - CARD_LATE ? 2 : 1;
       phases[ph].n++; phases[ph].loss += r.loss; sum += r.loss;
-      if (r.loss < 1) { good++; continue; }
+      if (r.eq === true || (r.eq !== false && r.loss < 1)) { good++; continue; }  // 最善と同等（揺れの範囲。古い記録は損1点未満）
       const a = best === mine ? "place" : best === null ? "extra" : mine === null && ph === 2 ? "last" : best;
       areas[a] = (areas[a] || 0) + r.loss;
     }
@@ -947,7 +999,7 @@
       this.analysis = {};  // 手数 → その手の採点（AIの最善手と何点損したか）
       // 初心者モードで指した対局は、対局中の採点（reviews）をそのまま使う（振り返りの悪手の印がすぐ出る・調べ直さない）
       for (const r of Array.isArray(rec.reviews) ? rec.reviews : []) {
-        if (r && r.best && r.ply >= 1 && r.ply <= this.plays.length && (r.loss === null || typeof r.loss === "number")) this.analysis[r.ply] = { human: true, best: r.best, loss: r.loss };
+        if (r && r.best && r.ply >= 1 && r.ply <= this.plays.length && (r.loss === null || typeof r.loss === "number")) this.analysis[r.ply] = withGrade({ human: true, best: r.best, loss: r.loss }, gradeOk(r));
       }
       this.ply = 0;
       this.goto(0);
@@ -961,14 +1013,14 @@
       const best = opts[0], mine = opts.find(o => o.cell === cell && o.g === g && o.piece === piece);
       const S = eng.newGame(this.deck);
       for (const m of this.plays.slice(0, ply - 1)) eng.applyMove(S, m[0], m[1], m[2]);
-      const loss = mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null;
-      this.analysis[ply] = {
+      const gr = gradeMove(opts, [cell, g, piece]), loss = gr.loss;
+      this.analysis[ply] = withGrade({
         human: S.sc[C.SC_PL] === this.human_seat,
         best: bestDict((gg, p) => this.pieceKind(gg, p), best),
         loss,
         // 最善とほぼ同じ手には、なぜその手か（下の moveWhy）を添える
         why: loss !== null && loss < 1 ? moveWhy(eng, C, S, opts, [cell, g, piece]) : null,
-      };
+      }, gr);
     }
     // 勝敗の内訳（AlphaMeeple Zero・宝石の煌きラボなどにある「運か腕か」の考え方を、点差でやる）。
     // 全部の手を採点し、終局の点差（Manusia − 相手）を「先手と最初のタイル」「Manusiaのミス」「相手のミス」「引きの運」に分ける。
@@ -1004,7 +1056,7 @@
         await this.analyze(k);
         return { done: mine.filter(j => this.analysis[j]).length, total: mine.length, card: null };
       }
-      const es = mine.map(j => ({ ply: j, loss: this.analysis[j].loss, best: this.analysis[j].best }));
+      const es = mine.map(j => ({ ply: j, loss: this.analysis[j].loss, best: this.analysis[j].best, eq: this.analysis[j].eq }));
       return { done: mine.length, total: mine.length, card: reportCard(es, this.plays, this.complete ? this.plays.length : C.NT - 1) };
     }
     deepTarget() {
@@ -1042,7 +1094,7 @@
       v.replay = { ply: this.ply, total: this.plays.length, resigned: this.rec.resigned === 0 || this.rec.resigned === 1 ? this.rec.resigned : null, last: last && { x: last[0], y: last[1], p: this.last_who }, curve: this.curve, analysis: a, ava: !!this.rec.ai_vs_ai, bad, complete: this.complete };
       // AIのおすすめは損の大小によらずいつも出す（前は損1点以上だけで、多くの手で何も出なかった。2026-12-11 satou）。
       // same: AIの一番の手が指した手と同じ（盤には「AIと同じ」とだけ出す）
-      v.last_coach = a ? { best: a.best, loss: a.loss, human: a.human, same: sameMove(a.best, this.plays[this.ply - 1]) } : null;
+      v.last_coach = a ? withGrade({ best: a.best, loss: a.loss, human: a.human, same: sameMove(a.best, this.plays[this.ply - 1]) }, a) : null;
       // done: 採点が済んだ手数（ページは今の手の先を前もって採点し、進めたときにすぐ出す）
       v.replay.done = Object.keys(this.analysis).map(Number);
       return v;
@@ -1098,8 +1150,8 @@
     async grade(played) {
       const ply = this.history.length + 1;
       const opts = await compute({ kind: "analyze", deck: this.deck, history: this.history, played, seed: 7000 + ply });
-      const best = opts[0], mine = opts.find(o => o.cell === played[0] && o.g === played[1] && o.piece === played[2]);
-      return { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: mine ? Math.round(Math.max(0, best.diff - mine.diff) * 10) / 10 : null, isBest: !!mine && mine === best };
+      const best = opts[0], gr = gradeMove(opts, played);
+      return { best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: gr.loss, eq: gr.eq, isBest: best.cell === played[0] && best.g === played[1] && best.piece === played[2] };
     }
     async humanMove(x, y, v, piece) {
       if (this.done || this.result) throw new Error("Pakai “Letakkan lagi” untuk mencoba lagi");
@@ -1112,7 +1164,7 @@
       const loss = same ? it.loss : r.isBest ? 0 : r.loss;
       this.play(cell, g, p);
       this.last_coach = { best: r.best, loss, ply: it.ply };
-      this.result = { loss, same, gave_up: false };
+      this.result = { loss, same, gave_up: false, eq: same ? false : r.isBest || !!r.eq };  // eq: 最善と同等（揺れの範囲）
       if (loss !== null && (this.best[it.ply] === undefined || loss < this.best[it.ply])) this.best[it.ply] = loss;
     }
     // 置かずに答えを見る（元の手の採点のおすすめを見せる）

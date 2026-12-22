@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "No es pot desfer durant la lliçó",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Pista: gairebé tan bona com la millor jugada de la IA. Molt bé. (Menys d’1 punt de diferència: ${ai})",
  "対局中だけ送れます": "Només es pot enviar durant una partida",
- "自分の手番で送れます": "Només es pot enviar en el teu torn"
+ "自分の手番で送れます": "Només es pot enviar en el teu torn",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Pista: uns ${c.loss.toFixed(0)} punts per darrere de la millor jugada, dins de la fluctuació de l’avaluació de la IA (tan bona com la millor); ${ai}."
 }

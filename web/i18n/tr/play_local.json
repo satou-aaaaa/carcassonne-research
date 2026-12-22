@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Ders sırasında hamle geri alınamaz",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "İpucu: YZ’nin en iyi hamlesi kadar iyi. Güzel. (Fark 1 puandan az: ${ai})",
  "対局中だけ送れます": "Yalnızca oyun sırasında gönderilebilir",
- "自分の手番で送れます": "Yalnızca kendi sıranızda gönderilebilir"
+ "自分の手番で送れます": "Yalnızca kendi sıranızda gönderilebilir",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "İpucu: en iyi hamlenin yaklaşık ${c.loss.toFixed(0)} puan gerisinde, yapay zekânın puanlama dalgalanması içinde (en iyiyle eşdeğer); ${ai}."
 }

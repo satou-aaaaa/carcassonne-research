@@ -453,13 +453,19 @@ def test_retry_blunder_grades_new_move_then_shows_answer():
     assert (st["n"], st["total"], st["ply"]) == (1, 2, p1["ply"])  # 同じ手を2回渡しても1問
     assert st["board"] == p1["ply"] and st["placements"] > 0 and st["result"] is None
     assert st["best"] is None  # 置く前は答えを見せない
-    assert got["same"]["result"] == {"loss": p1["loss"], "same": True, "gave_up": False}
+    # 元と同じ手は元の損のまま、最善と同等（eq）にもしない（採点の揺れで同じ悪手が良い手と出ないように）
+    assert got["same"]["result"] == {
+        "loss": p1["loss"],
+        "same": True,
+        "gave_up": False,
+        "eq": False,
+    }
     assert got["same"]["board"] == st["board"] + 1 and got["same"]["placements"] == 0
     assert got["same"]["best"] is not None
     assert got["again"]["board"] == st["board"] and got["again"]["result"] is None
     ans = got["answer"]
     assert ans["result"]["gave_up"] and ans["board"] == st["board"] and ans["best"]
-    assert got["bestMove"]["result"]["loss"] == 0
+    assert got["bestMove"]["result"]["loss"] == 0 and got["bestMove"]["result"]["eq"]
     assert got["next"]["ply"] == p2["ply"] and got["next"]["n"] == 2
     assert got["done"]["done"] and got["done"]["placements"] == 0
     assert got["back"] == {"over": True, "retry": None, "same": True}
@@ -486,6 +492,12 @@ def test_replay_shows_ai_pick_on_every_move():
         assert c["same"] == same
         if c["same"]:
             assert o["loss"] is not None and o["loss"] < 1
+        # 候補手の点差の帯（gradeMove）: 指した手が候補にあれば、分布・揺れを考えた順位・最善と同等か
+        if o["loss"] is not None:
+            assert isinstance(c["eq"], bool) and c["dist"][c["me"]][0] == o["loss"]
+            assert 1 <= c["rank"] <= c["nc"] and 1 <= c["eqn"] <= c["nc"] and len(c["dist"]) <= 40
+            if c["same"]:
+                assert c["eq"] and c["rank"] == 1
 
 
 def test_coach_last_grades_only_the_latest_own_move():
@@ -520,10 +532,70 @@ def test_report_card_sums_own_graded_moves():
         )
     card = got["card"]
     assert card["n"] == len(scored)
-    assert card["good"] == sum(r["loss"] < 1 for r in scored)
+    # 最善手と同等＝損が採点の揺れの範囲（gradeMove の eq）
+    assert all(isinstance(r["eq"], bool) for r in scored)
+    assert card["good"] == sum(r["eq"] for r in scored)
     assert abs(card["loss"] - sum(r["loss"] for r in scored)) < 0.2
     # 再生: 自分の手（人の席の手）を全部採点してから成績表
     mine = len(got["review"])
     steps = got["steps"]
     assert steps == sorted(steps) and steps[-1] == mine
     assert got["replay"]["n"] == mine
+
+
+def _opt(cell, visits, diff, **kw):
+    return {"cell": cell, "g": 0, "piece": -1, "visits": visits, "diff": diff, **kw}
+
+
+def test_grade_move_allows_for_scoring_wobble():
+    """2026-12-22 satou「最善手もタイミングで揺れる。評価が同じぐらいならそれを考えた仕組みに」。
+    損が、その手を読んだ回数から見積もった揺れ（小江戸くんは 2σ = 2·min(1.5, 0.25 + 4/√visits) 点）以内なら最善と同等（eq）。
+    順位は揺れを超えてはっきり良い手の数＋1、分布には読んだ回数4以上の候補と指した手が損の小さい順に入る。"""
+    opts = [
+        _opt(0, 900, 10.0),
+        _opt(1, 400, 9.5),
+        _opt(2, 100, 8.0),
+        _opt(3, 30, 2.0),
+        _opt(4, 2, -20.0),
+    ]
+    near = run_js({"cmd": "grade", "opts": opts, "played": [1, 0, -1]})
+    assert near["loss"] == 0.5 and near["eq"] and near["rank"] == 1
+    assert near["nc"] == 4 and [d[0] for d in near["dist"]] == [
+        0,
+        0.5,
+        2,
+        8,
+    ]  # 2回しか読んでいない手は入らない
+    assert (
+        near["eqn"] == 2
+    )  # 損0.5点（400回、揺れの幅 2·0.45=0.9）は入り、損2点（100回、幅 2·0.65=1.3）は外れる
+    mid = run_js({"cmd": "grade", "opts": opts, "played": [2, 0, -1]})
+    assert (
+        mid["loss"] == 2 and not mid["eq"] and mid["rank"] == 2
+    )  # 0点の手とは揺れを超えて差があるが、0.5点の手とは差が揺れの内
+    # 読んだ回数の少ない手は、同じ損でも揺れの範囲が広い
+    few = run_js(
+        {"cmd": "grade", "opts": [_opt(0, 900, 10.0), _opt(1, 9, 8.0)], "played": [1, 0, -1]}
+    )
+    assert few["eq"] and few["dist"][few["me"]] == [2, 3]  # 2·min(1.5, 0.25+4/3)
+    # ただし揺れの幅は小江戸くんで最大3点（疑問手の5点を最善と同等にしない）、シャラクソンヌは揺れが小さく最大2点
+    one = run_js(
+        {"cmd": "grade", "opts": [_opt(0, 900, 10.0), _opt(1, 1, 6.0)], "played": [1, 0, -1]}
+    )
+    assert one["loss"] == 4 and not one["eq"]
+    deep = [dict(o, by="deep") for o in (_opt(0, 2400, 10.0), _opt(1, 8, 7.0))]
+    got = run_js({"cmd": "grade", "opts": deep, "played": [1, 0, -1]})
+    assert not got["eq"] and got["dist"][got["me"]] == [3, 2]
+    # 読み切った手（exact）は揺れ 0。読んでいない手（opts に無い）は損が出ない
+    exact = run_js(
+        {
+            "cmd": "grade",
+            "opts": [_opt(0, 1, 30.0, exact=True), _opt(1, 1, 29.5, exact=True)],
+            "played": [1, 0, -1],
+        }
+    )
+    assert exact["loss"] == 0.5 and not exact["eq"] and exact["rank"] == 2
+    assert run_js({"cmd": "grade", "opts": opts, "played": [9, 0, -1]}) == {
+        "loss": None,
+        "eq": None,
+    }

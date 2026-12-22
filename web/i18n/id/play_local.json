@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Tidak bisa membatalkan selama pelajaran",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Petunjuk: hampir sebagus langkah terbaik AI. Bagus. (Selisih kurang dari 1 poin: ${ai})",
  "対局中だけ送れます": "Hanya bisa dikirim saat permainan berlangsung",
- "自分の手番で送れます": "Hanya bisa dikirim pada giliranmu"
+ "自分の手番で送れます": "Hanya bisa dikirim pada giliranmu",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Petunjuk: sekitar ${c.loss.toFixed(0)} poin di bawah langkah terbaik, masih dalam fluktuasi penilaian AI (setara dengan terbaik); ${ai}."
 }

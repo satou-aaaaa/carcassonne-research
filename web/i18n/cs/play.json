@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Na další hrubou chybu",
  "⚠ 次の悪手": "⚠ Další hrubá chyba",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Hrubé chyby v této partii: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Ztráta asi 10 bodů a více je hrubá chyba, asi 5 a více pochybný tah.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Tady byla hrubá chyba (ztráta asi ${loss} bodů)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Hrubá chyba: ztráta asi ${loss} bodů",
  "紫の点線がAIのおすすめの置き方です": "Fialové tečkované pole ukazuje tah doporučený AI",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Souhlasit s podmínkami a odeslat",
  "この局面は送信済みです。": "Tuto pozici jste už odeslali.",
  "送りました": "Odesláno",
- "送りました。ありがとうございます。": "Odesláno. Děkujeme!"
+ "送りました。ありがとうございます。": "Odesláno. Děkujeme!",
+ "最善": "Nejlepší",
+ "好手": "Výborný",
+ "良い": "Dobrý",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "Kandidátních tahů, které AI přečetla: ${c.nc}; stejně dobrých jako nejlepší: ${c.eqn}; tento tah je č. ${c.rank} (s ohledem na kolísání hodnocení)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Nejlepší = rozdíl od nejlepšího tahu v rámci kolísání hodnocení AI; Výborný = ztráta pod 2 body; Dobrý = pod 5; pochybný = asi 5 a více; hrubá chyba = asi 10 a více.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Tento tah (${who}): asi o ${a.loss.toFixed(0)} b. za nejlepším tahem, v rámci kolísání hodnocení AI (stejně dobrý jako nejlepší); ${ai}."
 }

@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Du kan inte ångra under lektionen",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tips: nästan lika bra som AI:ns bästa drag. Snyggt. (Mindre än 1 poängs skillnad: ${ai})",
  "対局中だけ送れます": "Du kan bara skicka under ett parti",
- "自分の手番で送れます": "Du kan bara skicka på din tur"
+ "自分の手番で送れます": "Du kan bara skicka på din tur",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Tips: cirka ${c.loss.toFixed(0)} poäng efter bästa draget, inom AI:ns bedömningssvängningar (lika bra som det bästa); ${ai}."
 }

@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Go to the next blunder",
  "⚠ 次の悪手": "⚠ Next blunder",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Blunders in this game: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "A loss of about 10+ points counts as a blunder, about 5+ as dubious.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ This was a blunder (about ${loss} points lost)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: about ${loss} points lost",
  "紫の点線がAIのおすすめの置き方です": "The purple dotted square shows the AI's recommended placement",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Agree to the terms and send",
  "この局面は送信済みです。": "You have already sent this position.",
  "送りました": "Sent",
- "送りました。ありがとうございます。": "Sent. Thank you!"
+ "送りました。ありがとうございます。": "Sent. Thank you!",
+ "最善": "Best",
+ "好手": "Excellent",
+ "良い": "Good",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "${c.nc} candidate moves the AI read: ${c.eqn} as good as the best; this move ranks #${c.rank} (allowing for scoring wobble)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Best = within the AI's scoring wobble of the best move; Excellent = under 2 points lost; Good = under 5; dubious = about 5+; blunder = about 10+.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "This move (${who}): about ${a.loss.toFixed(0)} points behind the best move, which is within the AI's scoring wobble (as good as the best); ${ai}."
 }

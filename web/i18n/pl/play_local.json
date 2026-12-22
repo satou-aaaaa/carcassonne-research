@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "W trakcie lekcji nie można cofać",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Podpowiedź: prawie tak dobry jak najlepszy ruch SI. Świetnie. (Różnica poniżej 1 punktu: ${ai})",
  "対局中だけ送れます": "Wysyłać można tylko w trakcie partii",
- "自分の手番で送れます": "Wysyłać można tylko w swoim ruchu"
+ "自分の手番で送れます": "Wysyłać można tylko w swoim ruchu",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Podpowiedź: około ${c.loss.toFixed(0)} pkt za najlepszym ruchem, w granicach wahań oceny SI (tak dobry jak najlepszy); ${ai}."
 }

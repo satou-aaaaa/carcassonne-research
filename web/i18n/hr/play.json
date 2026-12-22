@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Na sljedeću grubu pogrešku",
  "⚠ 次の悪手": "⚠ Sljedeća gruba pogreška",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Grubih pogrešaka u ovoj partiji: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Gubitak od oko 10 bodova ili više je gruba pogreška, od oko 5 ili više sumnjiv potez.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Ovdje je bila gruba pogreška (gubitak oko ${loss} bodova)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Gruba pogreška: gubitak oko ${loss} bodova",
  "紫の点線がAIのおすすめの置き方です": "Ljubičasto iscrtkano polje pokazuje potez koji preporučuje UI",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Prihvati uvjete i pošalji",
  "この局面は送信済みです。": "Ovu si poziciju već poslao/la.",
  "送りました": "Poslano",
- "送りました。ありがとうございます。": "Poslano. Hvala!"
+ "送りました。ありがとうございます。": "Poslano. Hvala!",
+ "最善": "Najbolji",
+ "好手": "Izvrstan",
+ "良い": "Dobar",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "Kandidatskih poteza koje je UI pročitala: ${c.nc}; jednako dobrih kao najbolji: ${c.eqn}; ovaj potez je br. ${c.rank} (uzimajući u obzir kolebanje ocjene)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Najbolji = razlika od najboljeg poteza unutar kolebanja ocjene UI; Izvrstan = gubitak manji od 2 boda; Dobar = manji od 5; sumnjiv = oko 5 ili više; gruba pogreška = oko 10 ili više.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Ovaj potez (${who}): oko ${a.loss.toFixed(0)} bodova iza najboljeg, unutar kolebanja ocjene UI (jednako dobar kao najbolji); ${ai}."
 }
