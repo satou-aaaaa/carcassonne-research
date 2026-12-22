@@ -565,10 +565,10 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (odporúča Sharakussonne)";
+    if (b.by === "deep") return " (hodnotí Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
-    if (b.by === "lite") return " (odporúča Sharakussonne Lite)" + (b.late ? " (koncovka znova neprepočítaná: orientačne)" : b.reread ? " (koncovka znova prepočítaná)" : "");
-    if (b.by === "js") return " (odporúča Koedo-kun)";
+    if (b.by === "lite") return " (hodnotí Sharakussonne Lite)" + (b.late ? " (koncovka znova neprepočítaná: orientačne)" : b.reread ? " (koncovka znova prepočítaná)" : "");
+    if (b.by === "js") return " (hodnotí Koedo-kun)";
     return "";
   }
   function coachText(c) {
@@ -576,13 +576,13 @@
   }
   function coachBody(c) {
     const b = c.best;
-    const ai = `AI by hrala na fialové bodkované pole, ${b.kind ? "figúrka: " + b.kind + "" : "bez figúrky"}`;
-    if (c.loss === null) return `Nápoveda: AI tento ťah takmer nezvažovala; ${ai}.`;
-    // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    const ai = `najlepší ťah: fialovo bodkované (${b.kind ? "figúrka: " + b.kind + "" : "bez figúrky"})`;
+    if (c.loss === null) return `Hodnotenie: AI tento ťah takmer nezvažovala; ${ai}.`;
+    // 最善手と違う手なら、差が小さくても最善手の場所を書く（2026-12-11 satou「おすすめを普通に表示」）
     // 損が1点以上でも、AIの採点の揺れの範囲なら最善と同等とする（gradeMove）
-    if (c.eq && c.loss >= 1) return `Nápoveda: asi o ${c.loss.toFixed(0)} b. za najlepším ťahom, v rámci kolísania hodnotenia AI (rovnako dobrý ako najlepší); ${ai}.`;
-    if (c.loss < 1) return c.same === false ? `Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})` : "Nápoveda: skoro taký dobrý ako najlepší ťah AI. Výborne.";
-    return `Nápoveda: podľa odhadu AI je to asi o ${c.loss.toFixed(0)} bodov horšie než najlepší ťah; ${ai}.`;
+    if (c.eq && c.loss >= 1) return `Hodnotenie: asi o ${c.loss.toFixed(0)} b. za najlepším ťahom, v rámci kolísania hodnotenia AI (rovnako dobrý ako najlepší); ${ai}.`;
+    if (c.loss < 1) return c.same === false ? `Hodnotenie: skoro taký dobrý ako najlepší ťah AI. Výborne. (Rozdiel menší ako 1 bod: ${ai})` : "Hodnotenie: skoro taký dobrý ako najlepší ťah AI. Výborne.";
+    return `Hodnotenie: podľa odhadu AI je to asi o ${c.loss.toFixed(0)} bodov horšie než najlepší ťah; ${ai}.`;
   }
 
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
@@ -736,7 +736,7 @@
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
       this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
-      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss, coach: true });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
     // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null

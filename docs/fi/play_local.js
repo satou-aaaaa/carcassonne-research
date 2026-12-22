@@ -565,10 +565,10 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (Sharakussonnen ehdotus)";
+    if (b.by === "deep") return " (arvioija: Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
-    if (b.by === "lite") return " (Sharakussonne Liten ehdotus)" + (b.late ? " (loppupeliä ei luettu uudelleen: suuntaa antava)" : b.reread ? " (loppupeli luettu uudelleen)" : "");
-    if (b.by === "js") return " (Koedo-kunn ehdotus)";
+    if (b.by === "lite") return " (arvioija: Sharakussonne Lite)" + (b.late ? " (loppupeliä ei luettu uudelleen: suuntaa antava)" : b.reread ? " (loppupeli luettu uudelleen)" : "");
+    if (b.by === "js") return " (arvioija: Koedo-kun)";
     return "";
   }
   function coachText(c) {
@@ -576,13 +576,13 @@
   }
   function coachBody(c) {
     const b = c.best;
-    const ai = `tekoäly laittaisi laatan violetilla pisteviivalla merkittyyn ruutuun, ${b.kind ? "seuraaja: " + b.kind + "" : "ei seuraajaa"}`;
-    if (c.loss === null) return `Vihje: tekoäly tuskin harkitsi tätä siirtoa; ${ai}.`;
-    // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    const ai = `paras siirto: violetti pisteviiva (${b.kind ? "seuraaja: " + b.kind + "" : "ei seuraajaa"})`;
+    if (c.loss === null) return `Arvio: tekoäly tuskin harkitsi tätä siirtoa; ${ai}.`;
+    // 最善手と違う手なら、差が小さくても最善手の場所を書く（2026-12-11 satou「おすすめを普通に表示」）
     // 損が1点以上でも、AIの採点の揺れの範囲なら最善と同等とする（gradeMove）
-    if (c.eq && c.loss >= 1) return `Vihje: noin ${c.loss.toFixed(0)} pistettä parhaan siirron jäljessä, tekoälyn arvion vaihtelun sisällä (yhtä hyvä kuin paras); ${ai}.`;
-    if (c.loss < 1) return c.same === false ? `Vihje: lähes yhtä hyvä kuin tekoälyn paras siirto. Hienoa. (Ero alle 1 piste: ${ai})` : "Vihje: lähes yhtä hyvä kuin tekoälyn paras siirto. Hienoa.";
-    return `Vihje: tekoälyn arvion mukaan tämä menettää noin ${c.loss.toFixed(0)} pistettä parhaaseen siirtoon verrattuna; ${ai}.`;
+    if (c.eq && c.loss >= 1) return `Arvio: noin ${c.loss.toFixed(0)} pistettä parhaan siirron jäljessä, tekoälyn arvion vaihtelun sisällä (yhtä hyvä kuin paras); ${ai}.`;
+    if (c.loss < 1) return c.same === false ? `Arvio: lähes yhtä hyvä kuin tekoälyn paras siirto. Hienoa. (Ero alle 1 piste: ${ai})` : "Arvio: lähes yhtä hyvä kuin tekoälyn paras siirto. Hienoa.";
+    return `Arvio: tekoälyn arvion mukaan tämä menettää noin ${c.loss.toFixed(0)} pistettä parhaaseen siirtoon verrattuna; ${ai}.`;
   }
 
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
@@ -736,7 +736,7 @@
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
       this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
-      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss, coach: true });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
     // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null

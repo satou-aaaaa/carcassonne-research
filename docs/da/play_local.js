@@ -565,10 +565,10 @@
 
   // おすすめの手を出したAIの名前（候補手の by。古い保存の手には無いので空）
   function byText(b) {
-    if (b.by === "deep") return " (foreslået af Sharakussonne)";
+    if (b.by === "deep") return " (bedømt af Sharakussonne)";
     // Lite は終盤（山札の残り4〜6枚）の読み直しを「深く読む」を押したときだけ行う（docs/PLAY_DEEP.md「深く読む」）
-    if (b.by === "lite") return " (foreslået af Sharakussonne Lite)" + (b.late ? " (slutspillet ikke læst igen: vejledende)" : b.reread ? " (slutspillet læst igen)" : "");
-    if (b.by === "js") return " (foreslået af Koedo-kun)";
+    if (b.by === "lite") return " (bedømt af Sharakussonne Lite)" + (b.late ? " (slutspillet ikke læst igen: vejledende)" : b.reread ? " (slutspillet læst igen)" : "");
+    if (b.by === "js") return " (bedømt af Koedo-kun)";
     return "";
   }
   function coachText(c) {
@@ -576,13 +576,13 @@
   }
   function coachBody(c) {
     const b = c.best;
-    const ai = `AI’en ville spille det lilla stiplede felt, ${b.kind ? "følger på " + b.kind + "" : "ingen følger"}`;
-    if (c.loss === null) return `Tip: AI’en overvejede knap dette træk; ${ai}.`;
-    // AIの一番の手と違う手なら、差が小さくてもAIならどこに置いたかを書く（2026-12-11 satou「おすすめを普通に表示」）
+    const ai = `bedste træk: lilla stiplet (${b.kind ? "følger på " + b.kind + "" : "ingen følger"})`;
+    if (c.loss === null) return `Bedømmelse: AI’en overvejede knap dette træk; ${ai}.`;
+    // 最善手と違う手なら、差が小さくても最善手の場所を書く（2026-12-11 satou「おすすめを普通に表示」）
     // 損が1点以上でも、AIの採点の揺れの範囲なら最善と同等とする（gradeMove）
-    if (c.eq && c.loss >= 1) return `Tip: ca. ${c.loss.toFixed(0)} point efter det bedste træk, inden for AI’ens bedømmelsesudsving (lige så godt som det bedste); ${ai}.`;
-    if (c.loss < 1) return c.same === false ? `Tip: næsten lige så godt som AI’ens bedste træk. Flot. (Under 1 points forskel: ${ai})` : "Tip: næsten lige så godt som AI’ens bedste træk. Flot.";
-    return `Tip: ifølge AI’ens vurdering taber dette ca. ${c.loss.toFixed(0)} point i forhold til det bedste træk; ${ai}.`;
+    if (c.eq && c.loss >= 1) return `Bedømmelse: ca. ${c.loss.toFixed(0)} point efter det bedste træk, inden for AI’ens bedømmelsesudsving (lige så godt som det bedste); ${ai}.`;
+    if (c.loss < 1) return c.same === false ? `Bedømmelse: næsten lige så godt som AI’ens bedste træk. Flot. (Under 1 points forskel: ${ai})` : "Bedømmelse: næsten lige så godt som AI’ens bedste træk. Flot.";
+    return `Bedømmelse: ifølge AI’ens vurdering taber dette ca. ${c.loss.toFixed(0)} point i forhold til det bedste træk; ${ai}.`;
   }
 
   // 解析結果の手を画面用の dict にする（webplay._best_dict と同じ）
@@ -736,7 +736,7 @@
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
       this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
-      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
+      this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss, coach: true });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
     // 「深く読む」の対象: 読み直しなしで出したおすすめ（置く前のヒントが先、無ければ直前の手の採点）。無ければ null
