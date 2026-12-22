@@ -578,14 +578,14 @@ def test_grade_move_allows_for_scoring_wobble():
         {"cmd": "grade", "opts": [_opt(0, 900, 10.0), _opt(1, 9, 8.0)], "played": [1, 0, -1]}
     )
     assert few["eq"] and few["dist"][few["me"]] == [2, 3]  # 2·min(1.5, 0.25+4/3)
-    # ただし揺れの幅は小江戸くんで最大3点（疑問手の5点を最善と同等にしない）、シャラクソンヌは揺れが小さく最大1.4点
+    # ただし揺れの幅は小江戸くんで最大3点（疑問手の5点を最善と同等にしない）、シャラクソンヌは揺れが小さく最大2点
     one = run_js(
         {"cmd": "grade", "opts": [_opt(0, 900, 10.0), _opt(1, 1, 6.0)], "played": [1, 0, -1]}
     )
     assert one["loss"] == 4 and not one["eq"]
-    deep = [dict(o, by="deep") for o in (_opt(0, 2400, 10.0), _opt(1, 8, 8.0))]
+    deep = [dict(o, by="deep") for o in (_opt(0, 2400, 10.0), _opt(1, 8, 7.0))]
     got = run_js({"cmd": "grade", "opts": deep, "played": [1, 0, -1]})
-    assert not got["eq"] and got["dist"][got["me"]] == [2, 1.4]
+    assert not got["eq"] and got["dist"][got["me"]] == [3, 2]
     # 読み切った手（exact）は揺れ 0。読んでいない手（opts に無い）は損が出ない
     exact = run_js(
         {
