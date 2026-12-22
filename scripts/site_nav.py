@@ -37,7 +37,10 @@ PAGES_EN = [
 NAV_CSS = """
 nav.site { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 nav.site .home { font-weight: 700; margin-inline-end: 6px; color: var(--ink); text-decoration: none; }
-nav.site .groups { display: contents; }
+nav.site .groups, nav.site .row2 { display: contents; }
+nav.site a.play { order: 2; }
+nav.site details.langs { order: 3; }
+nav.site .sub { order: 4; }
 nav.site a.p { color: var(--muted); text-decoration: none; padding: 3px 10px; border-radius: 999px; }
 nav.site a.p:hover, nav.site a.p:focus-visible { color: var(--ink); background: var(--paper); outline: none; }
 nav.site a.p[aria-current] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -2px 0 var(--field); border-radius: 0; }
@@ -53,6 +56,22 @@ nav.site .sub a[aria-current="page"] { color: var(--paper); background: var(--fi
 @media (max-width: 480px) { nav.site { gap: 4px; } nav.site .home { margin-inline-end: 2px; } nav.site a.p { padding-inline: 6px; } nav.site a.play { padding-inline: 10px; } nav.site a.lang { padding-inline: 8px; font-size: 12.5px; } nav.site .sub { gap: 4px; } nav.site .sub a { padding-inline: 9px; } }
 /* スマホ幅では言語メニューのボタンを 🌐▾ だけにして、上のナビを1段に収める（言語名は aria-label とメニューの中に出る） */
 @media (max-width: 480px) { nav.site details.langs .ln { display: none; } nav.site details.langs > summary { padding-inline: 10px; } }
+/* スマホ幅: 1段目は「サイト名・AIと対戦・🌐」、2段目は「講座・研究｜この部のページ」を1行で横に流す（前は4段・約220px → 2段） */
+@media (max-width: 480px) {
+  nav.site { flex-wrap: wrap; row-gap: 2px; }
+  nav.site .home { flex: 1 1 0; min-width: 0; display: block; min-height: 0; padding-block: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  nav.site a.play, nav.site details.langs { flex: none; white-space: nowrap; }
+  nav.site .row2 { order: 4; flex-basis: 100%; display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    mask-image: linear-gradient(to var(--nav-end, right), #000 calc(100% - 24px), transparent); padding-inline-end: 20px; border-top: 1px dashed var(--line); padding-top: 4px; margin-top: 2px; }
+  [dir="rtl"] nav.site .row2 { --nav-end: left; }
+  /* 横に送ったあとは頭の側もぼかす（半分だけ見える札を隠し、戻せることを示す） */
+  nav.site .row2.s { mask-image: linear-gradient(to var(--nav-end, right), transparent, #000 20px, #000 calc(100% - 24px), transparent); }
+  nav.site .row2::-webkit-scrollbar { display: none; }
+  nav.site .row2 > * { flex: none; }
+  nav.site .row2 a.p { white-space: nowrap; }
+  nav.site .sub { flex-basis: auto; flex-wrap: nowrap; border-top: 0; margin: 0; padding: 0; padding-inline-start: 6px; border-inline-start: 1px dashed var(--line); }
+  nav.site .sub a { white-space: nowrap; }
+}
 /* 共通: 見出しを語の切れ目で折り返す・開閉の見出しを押しやすく */
 h1, h2, h3 { word-break: auto-phrase; overflow-wrap: anywhere; hyphens: auto; }
 code { overflow-wrap: anywhere; }
@@ -156,6 +175,22 @@ def group_of(page: str) -> str | None:
     return None
 
 
+# スマホ幅で2段目（部の切り替え＋この部のページ）を横に流すとき、今のページの札が隠れていれば見える所まで送る（見えていれば動かさない。送るときは部の切り替えの札を半分だけ残さないよう、少なくとも「この部のページ」の頭まで送る）
+_NAV_SCROLL_JS = (
+    "<script>(()=>{const r=document.currentScript.parentElement.querySelector('.row2');if(!r)return;"
+    "const m=()=>r.classList.toggle('s',Math.abs(r.scrollLeft)>2);r.addEventListener('scroll',m,{passive:true});"
+    "const f=()=>{const c=r.querySelector('.sub [aria-current]');if(!c||r.scrollWidth<=r.clientWidth)return;"
+    "const a=r.getBoundingClientRect(),b=c.getBoundingClientRect();"
+    "const s=c.parentElement.getBoundingClientRect();"
+    "if(b.right>a.right-28)r.scrollLeft+=Math.max(b.right-a.right+28,s.left-a.left);"
+    "else if(b.left<a.left+28)r.scrollLeft-=Math.max(a.left+28-b.left,a.right-s.right);m();};"
+    # 札の幅は字体の読み込みなどで後から変わるので、読み込み後と、札の並びの大きさが変わったときにも合わせ直す
+    # （CI の点検で、字体が後から来た言語（ギリシャ語・トルコ語など）の札が隠れた）
+    "f();addEventListener('load',f);if(document.fonts)document.fonts.ready.then(f);"
+    "if(window.ResizeObserver)new ResizeObserver(f).observe(r.querySelector('.sub')||r);})()</script>"
+)
+
+
 def nav_html(current: str, lang: str = "ja") -> str:
     """current はそのページの論理名（例 "rules.html"）。lang は "ja" か "en"。
     リンクは論理名で書く（i18n.relocate が置き場所に合わせて直す）。最後に、もう一方の言語へのリンク。"""
@@ -178,10 +213,13 @@ def nav_html(current: str, lang: str = "ja") -> str:
     return (
         f'<nav class="site" aria-label="{aria}">'
         f'<a class="home" href="index.html">{_home(lang)}</a>'
-        + "".join(links)
         + play
         + lang_link(current, lang, "p lang")
+        + '<div class="row2">'
+        + "".join(links)
         + sub
+        + "</div>"
+        + _NAV_SCROLL_JS
         + "</nav>"
     )
 
