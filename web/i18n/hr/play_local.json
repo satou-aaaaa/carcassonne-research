@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Tijekom lekcije poteze nije moguće vratiti",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Savjet: gotovo jednako dobro kao najbolji potez AI-ja. Bravo. (Razlika manja od 1 boda: ${ai})",
  "対局中だけ送れます": "Slati možeš samo tijekom partije",
- "自分の手番で送れます": "Slati možeš samo kad si na potezu"
+ "自分の手番で送れます": "Slati možeš samo kad si na potezu",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Savjet: oko ${c.loss.toFixed(0)} bodova iza najboljeg poteza, unutar kolebanja ocjene UI (jednako dobar kao najbolji); ${ai}."
 }

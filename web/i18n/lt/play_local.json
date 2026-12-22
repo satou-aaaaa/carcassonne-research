@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Pamokos metu ėjimų atšaukti negalima",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Užuomina: beveik toks pat geras kaip geriausias DI ėjimas. Puiku. (Skirtumas mažesnis nei 1 taškas: ${ai})",
  "対局中だけ送れます": "Siųsti galima tik partijos metu",
- "自分の手番で送れます": "Siųsti galima tik savo ėjimo metu"
+ "自分の手番で送れます": "Siųsti galima tik savo ėjimo metu",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Patarimas: maždaug ${c.loss.toFixed(0)} tšk. atsilieka nuo geriausio ėjimo, DI vertinimo svyravimų ribose (toks pat geras kaip geriausias); ${ai}."
 }

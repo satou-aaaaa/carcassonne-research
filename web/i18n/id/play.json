@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Ke blunder berikutnya",
  "⚠ 次の悪手": "⚠ Blunder berikutnya",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Blunder dalam permainan ini: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Kerugian sekitar 10 poin atau lebih dihitung blunder, sekitar 5 atau lebih dihitung meragukan.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Di sini terjadi blunder (rugi sekitar ${loss} poin)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Blunder: rugi sekitar ${loss} poin",
  "紫の点線がAIのおすすめの置き方です": "Petak bertitik ungu menunjukkan penempatan yang disarankan AI",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Setujui ketentuan dan kirim",
  "この局面は送信済みです。": "Kamu sudah mengirim posisi ini.",
  "送りました": "Terkirim",
- "送りました。ありがとうございます。": "Terkirim. Terima kasih!"
+ "送りました。ありがとうございます。": "Terkirim. Terima kasih!",
+ "最善": "Terbaik",
+ "好手": "Luar biasa",
+ "良い": "Bagus",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "Kandidat langkah yang dibaca AI: ${c.nc}; setara dengan terbaik: ${c.eqn}; langkah ini urutan ke-${c.rank} (dengan memperhitungkan fluktuasi penilaian)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Terbaik = selisih dari langkah terbaik masih dalam fluktuasi penilaian AI; Luar biasa = rugi kurang dari 2 poin; Bagus = kurang dari 5; meragukan = sekitar 5 atau lebih; blunder = sekitar 10 atau lebih.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Langkah ini (${who}): sekitar ${a.loss.toFixed(0)} poin di bawah langkah terbaik, masih dalam fluktuasi penilaian AI (setara dengan terbaik); ${ai}."
 }

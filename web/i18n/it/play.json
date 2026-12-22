@@ -318,7 +318,6 @@
  "次の悪手へ進む": "Vai al prossimo errore grave",
  "⚠ 次の悪手": "⚠ Prossimo errore grave",
  "${badTag(LOSS_JUDGES[0])} この対局の悪手 ${bads.length}回": "${badTag(LOSS_JUDGES[0])} Errori gravi in questa partita: ${bads.length}",
- "損が約10点以上を悪手、約5点以上を疑問手としています。": "Una perdita di circa 10 punti o più è un errore grave, di circa 5 o più una mossa dubbia.",
  "⚠ ここが悪手でした（約${loss}点の損）": "⚠ Qui c’è stato un errore grave (circa ${loss} punti persi)",
  "⚠ 悪手: 約${loss}点の損": "⚠ Errore grave: circa ${loss} punti persi",
  "紫の点線がAIのおすすめの置き方です": "La casella tratteggiata viola mostra il piazzamento consigliato dall’IA",
@@ -537,5 +536,11 @@
  "規約に同意して送る": "Accetto i termini e invio",
  "この局面は送信済みです。": "Hai già inviato questa posizione.",
  "送りました": "Inviato",
- "送りました。ありがとうございます。": "Inviato. Grazie!"
+ "送りました。ありがとうございます。": "Inviato. Grazie!",
+ "最善": "Migliore",
+ "好手": "Eccellente",
+ "良い": "Buona",
+ "AIが読んだ候補${c.nc}手: 最善と同等 ${c.eqn}手・この手は上から${c.rank}番目（採点の揺れを考えた順位）": "${c.nc} mosse candidate lette dall’IA: ${c.eqn} buone quanto la migliore; questa mossa è la n. ${c.rank} (tenendo conto dell’oscillazione della valutazione)",
+ "最善手との差がAIの採点の揺れの範囲なら最善、2点未満を好手、5点未満を良い、約5点以上を疑問手、約10点以上を悪手としています。": "Migliore = scarto dalla mossa migliore entro l’oscillazione della valutazione dell’IA; Eccellente = meno di 2 punti persi; Buona = meno di 5; dubbia = circa 5 o più; errore grave = circa 10 o più.",
+ "この手（${who}）: 最善手との差は約${a.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Questa mossa (${who}): circa ${a.loss.toFixed(0)} punti dietro la migliore, entro l’oscillazione della valutazione dell’IA (buona quanto la migliore); ${ai}."
 }

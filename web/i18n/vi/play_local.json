@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "Không thể đi lại trong lúc học",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Gợi ý: gần tốt bằng nước đi tốt nhất của AI. Hay lắm. (Chênh lệch dưới 1 điểm: ${ai})",
  "対局中だけ送れます": "Chỉ gửi được khi đang chơi",
- "自分の手番で送れます": "Chỉ gửi được vào lượt của bạn"
+ "自分の手番で送れます": "Chỉ gửi được vào lượt của bạn",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Gợi ý: kém nước tốt nhất khoảng ${c.loss.toFixed(0)} điểm, nằm trong dao động chấm điểm của AI (ngang nước tốt nhất); ${ai}."
 }

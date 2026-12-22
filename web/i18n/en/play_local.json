@@ -75,5 +75,6 @@
  "レッスンの途中は戻せません": "You can’t undo during the lesson",
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Hint: almost as good as the AI's best move. Nice. (Less than 1 point apart: ${ai})",
  "対局中だけ送れます": "You can only send during a game",
- "自分の手番で送れます": "You can send on your own turn"
+ "自分の手番で送れます": "You can send on your own turn",
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Hint: about ${c.loss.toFixed(0)} points behind the best move, which is within the AI's scoring wobble (as good as the best); ${ai}."
 }
