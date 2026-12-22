@@ -5,17 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Igraj protiv AI-ja | Uvod u Carcassonne</title>
 <meta name="description" content="Igrajte Carcassonne za dvoje (osnovna igra) protiv jakog AI-ja u pregledniku. Besplatno, bez registracije. U načinu za početnike AI ocjenjuje svaki potez, a nakon partije možete pregledati svoje najskuplje poteze.">
-<script>try { const t = localStorage.getItem("cc_theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) { /* 保存できないブラウザ */ }</script>
 <style>
   .local-only { display:none; }
   :root { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --p0:#d64541; --p1:#2f6fd6; --accent:#2e7d32; --coach:#8e44ad; }
   @media (prefers-color-scheme: dark) {
     :root { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
   }
-  /* Izgled ploče（「Izgled」の窓 #lookDlg で選び cc_theme に覚える。何もなければ端末の明るさに合わせる）。
+  /* Izgled ploče（「Izgled」の窓 #lookDlg で選び cc_theme に覚える）。<html data-look> にデザイン、data-theme に明暗を入れるのは
+     <head> の look_head（scripts/i18n.py）で、何も選んでいなければ端末の明るさで木のテーブル（wood）かNoćni kafić（cafe）。
+     デザインごとの色は web/look/look.css（サイトの全ページと共通）、対戦ページだけの飾りはこの下の [data-look] の決まり。
      Drveni stol・Kameni stolは盤の下地だけ模様（boardFill）、Vaša slika（photo）は盤の下地に選んだ画像（paintBoardBg）で、札や窓はSvijetlo色のまま。プレイヤーのCrveni・PlaviはMjestoの名前（Prvi (crveni)）と結びつくので変えない */
-  :root[data-theme=light], :root[data-theme=wood], :root[data-theme=stone], :root[data-theme=photo] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
+  :root[data-theme=light] { --bg:#f4f1ea; --panel:#fff; --ink:#2b2b2b; --muted:#777; --line:#ddd6c7; --accent:#2e7d32; --coach:#8e44ad; }
   :root[data-theme=dark] { --bg:#1d1f1c; --panel:#2a2d29; --ink:#e8e6df; --muted:#9a9a90; --line:#43463f; --accent:#6fbf73; --coach:#c08ad8; }
+  /* デザインごとの飾り（色は web/look/look.css）。欄は紙・帯に影・ボタンは丸く。タイルの絵は変えない */
+  /* 対戦ページの背景は色だけ（紙の画像は読み込み量を増やすので使わない。画像を使うときは look.css に書く＝言語のページからも読める） */
+  :root[data-look=wood] aside { background:transparent; border-inline-start:0; box-shadow:-6px 0 18px rgba(60,35,10,.22); }
+  :root[data-look=wood] #turnBar { background:linear-gradient(#fffaf0, #f3e9d6); box-shadow:0 3px 10px rgba(60,35,10,.25); border-bottom-color:transparent; }
+  :root[data-look=cafe] aside { background:#241d18; }
+  :root[data-look=cafe] #turnBar { background:linear-gradient(#3a2e25, #2a221c); }
+  :root[data-look=cafe] button.primary { background:linear-gradient(#e0b54a, #b8892a); color:#2a1d10; border-color:#b8892a; }
+  :root[data-look=map] aside { background:transparent; border-inline-start:3px double #8a6a3c; }
+  :root[data-look=map] #turnBar { background:transparent; border-bottom:3px double #8a6a3c; }
+  :root[data-look=map] button { border-radius:3px; }
+  :root[data-look=map] button.primary { color:#f3e8cc; }
+  :root[data-look=light] aside { border-inline-start:0; box-shadow:-4px 0 16px rgba(0,0,0,.08); }
+  :root:is([data-look=wood], [data-look=cafe]) button { border-radius:999px; }
+  :root[data-look=wood] button.primary { background:linear-gradient(#3b8a42, #2a6630); box-shadow:0 2px 0 #1d4a22; }
+  :root:is([data-look=wood], [data-look=cafe], [data-look=map]) :is(h1, h2, h3, h4) { font-family:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Noto Serif CJK JP", serif; }
   #lookDlg { max-width:min(440px, calc(100vw - 24px)); box-sizing:border-box; }
   #lookDlg h4 { margin:12px 0 6px; font-size:14px; }
   /* Raspored ploča（「Izgled」→「Rasporedi」）。ふだんは帯も案内も出さない。帯はドラッグで動かすので touch-action:none（指で動かしても画面が流れない） */
@@ -546,7 +562,7 @@
 // 名前・メールは聞かず、盤の外の個Čovjekの情報は入れない。「Poslano」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"dca671c0"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"f96b922f"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -667,7 +683,7 @@ details.langs .langmenu a[aria-current] { font-weight: 700; background: var(--li
 @media (pointer: coarse), (max-width: 480px) { details.langs > summary, details.langs .langmenu a { min-height: 44px; } }
 html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 </style>
-</head>
+<script>(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('cc_theme')||''}catch(e){}var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function ap(){var v=t||(m&&m.matches?'cafe':'wood');r.setAttribute('data-look',v);r.setAttribute('data-theme',v==='cafe'||v==='dark'?'dark':'light')}ap();if(m&&m.addEventListener)m.addEventListener('change',function(){if(!t){ap();if(window.onLookChange)window.onLookChange()}});window.ccLook=function(n){t=n||'';ap()}})();</script><link rel="stylesheet" href="../look/look.css?v=c5b3473558"></head>
 <body>
 <div id="stage">
   <!-- 手番の帯: 誰の番か・次にやること・SavjetとVrati（Board Game Arena の上の帯と同じ役割） -->
@@ -936,10 +952,12 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
     <p class="note">Boja UI-ja mijenja se da ne bude ista kao vaša.</p>
     <h4>Izgled ploče</h4>
     <div id="themeList" class="themeList" role="radiogroup" aria-label="Izgled ploče">
-      <label><input type="radio" name="theme" value=""><i class="sw" style="background:linear-gradient(135deg,#f4f1ea 50%,#1d1f1c 50%)"></i><span>Zadano (prema uređaju)</span></label>
-      <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f4f1ea"></i><span>Svijetlo</span></label>
+      <label><input type="radio" name="theme" value=""><i class="sw sw-auto"></i><span>Zadano (prema uređaju)</span></label>
+      <label><input type="radio" name="theme" value="wood"><i class="sw sw-wood"></i><span>Drveni stol</span></label>
+      <label><input type="radio" name="theme" value="cafe"><i class="sw sw-cafe"></i><span>Noćni kafić</span></label>
+      <label><input type="radio" name="theme" value="map"><i class="sw sw-map"></i><span>Stara karta</span></label>
+      <label><input type="radio" name="theme" value="light"><i class="sw" style="background:#f6f3ec"></i><span>Svijetlo</span></label>
       <label><input type="radio" name="theme" value="dark"><i class="sw" style="background:#1d1f1c"></i><span>Noć</span></label>
-      <label><input type="radio" name="theme" value="wood"><i class="sw" style="background:repeating-linear-gradient(0deg,#b5834f 0 10px,#a7764a 10px 11px,#bb8a55 11px 17px)"></i><span>Drveni stol</span></label>
       <label><input type="radio" name="theme" value="stone"><i class="sw" style="background:repeating-linear-gradient(90deg,#5f6872 0 22px,#4c545d 22px 24px)"></i><span>Kameni stol</span></label>
       <label><input type="radio" name="theme" value="photo"><i class="sw" id="bgSw" style="background:repeating-conic-gradient(#d8d2c4 0 25%,#f4f1ea 0 50%) 0 0/14px 14px"></i><span>Vaša slika</span></label>
     </div>
@@ -1159,6 +1177,7 @@ function draw() {
   syncBadPop();
   if (!G) return;
   const s = view.s;
+  tileShadows(s);
   const drops = new Map(anims.filter(a => a.type === "drop").map(a => [keyOf(a.x, a.y), a]));
   for (const b of G.board) {
     const d = drops.get(keyOf(b.x, b.y));
@@ -3072,7 +3091,8 @@ const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { 
 // ---------- Izgled（自分のアイコン・駒の色・Izgled ploče。どれもこのブラウザの中にだけ保存し、外には送らない） ----------
 const MYICON_KEY = "cc_my_icon", MYCOL_KEY = "cc_my_color", THEME_KEY = "cc_theme", BGIMG_KEY = "cc_board_img";
 const MY_COLS = {red: "#d64541", blue: "#2f6fd6", yellow: "#e6b000", black: "#333333"};
-const THEMES = ["", "light", "dark", "wood", "stone", "photo"];
+const THEMES = ["", "wood", "cafe", "map", "light", "dark", "stone", "photo"];
+window.onLookChange = () => { boardPat = null; requestDraw(); };  // 端末の明暗が変わった（おまかせのとき）
 function myIcon() { const s = store.get(MYICON_KEY); return s && /^data:image\/(png|jpeg|webp);base64,/.test(s) ? s : null; }
 function myColor() { return MY_COLS[store.get(MYCOL_KEY)] || null; }
 // 自分の色を使うのは、ČovjekがAIと指している対局だけ（AI同士の対局・Pregledは「Prvi (crveni)」などの名前と合うようBoja mjestaのまま）
@@ -3124,8 +3144,14 @@ function loadBg() {
   bgImg = null;
   if (bgSrc) { const im = new Image(); im.onload = requestDraw; im.src = bgSrc; bgImg = im; }
 }
+// 木目などのデザイン（look.css の data-look）では、盤の下地（木目・光・暗がり）は canvas の CSS の背景（web/look/look.css）に描き、
+// canvas は透明に消すだけ（下地を毎回 canvas に塗るとスマホで1回100ms 以上かかった。PR #461 の perf）
 function paintBoardBg(W, H) {
-  if (document.documentElement.dataset.theme === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
+  if (LOOK_CSS.has(lookName())) { ctx.clearRect(0, 0, W, H); return; }
+  paintBoardBgNow(W, H);
+}
+function paintBoardBgNow(W, H) {
+  if (lookName() === "photo" && bgImg && bgImg.complete && bgImg.naturalWidth) {
     // 盤全体を覆うように（はみ出した分は切る）。タイルや置ける場所の印が見えるよう少しだけ白を重ねる
     const iw = bgImg.naturalWidth, ih = bgImg.naturalHeight, k = Math.max(W / iw, H / ih);
     ctx.drawImage(bgImg, (W - iw * k) / 2, (H - ih * k) / 2, iw * k, ih * k);
@@ -3134,13 +3160,26 @@ function paintBoardBg(W, H) {
   }
   ctx.fillStyle = boardFill(); ctx.fillRect(0, 0, W, H);
 }
+// 盤の下地を look.css が描くデザイン
+const LOOK_CSS = new Set(["wood", "cafe", "map", "light"]);
+const lookName = () => document.documentElement.dataset.look || "";
 function boardFill() {
-  const t = document.documentElement.dataset.theme || "";
-  if (t !== "wood" && t !== "stone") return getComputedStyle(document.body).backgroundColor;
+  const t = lookName();
+  if (t !== "stone") return getComputedStyle(document.body).backgroundColor;
   if (!boardPat || boardPat[0] !== t) boardPat = [t, ctx.createPattern(boardTexture(t), "repeat")];
   return boardPat[1];
 }
-// Drveni stol（横向きの板と木目）・Kameni stol（ずらして並べた石板）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
+// タイルの影（置いてある感じ）。ぼかしは使わず、ずらした半透明の四角を2段、全部のタイルをまとめて1回ずつ塗る
+// （shadowBlur や影の画像をタイルごとに貼るとスマホで重かった。PR #461 の perf）
+function tileShadows(s) {
+  if (!LOOK_CSS.has(lookName()) || !G) return;
+  for (const [a, dx, dy] of [[.16, .02, .04], [.12, .05, .09]]) {
+    ctx.beginPath();
+    for (const b of G.board) ctx.rect(cellLeft(b.x) + s * dx, cellTop(b.y) + s * dy, s, s);
+    ctx.fillStyle = `rgba(30,15,0,${a})`; ctx.fill();
+  }
+}
+// Kameni stol（ずらして並べた石板。木のテーブルは web/look/oak.webp）。タイルより目立たないよう暗めで模様は弱く。乱数は固定（毎回同じ模様）
 function boardTexture(t) {
   const N = 256, c = document.createElement("canvas"); c.width = c.height = N;
   const g = c.getContext("2d");
@@ -3171,14 +3210,15 @@ function boardTexture(t) {
 }
 function setTheme(t) {
   if (!THEMES.includes(t)) t = "";
-  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
-  store.set(THEME_KEY, t); boardPat = null; requestDraw();
+  store.set(THEME_KEY, t);
+  if (window.ccLook) window.ccLook(t);  // <html data-look・data-theme>（look_head）
+  boardPat = null; requestDraw();
 }
 function syncLook() {
   const mine = myIcon(), prev = $("myIconPrev");
   if (mine) prev.src = mine; else if (ICONS.human) prev.src = ICONS.human; else prev.removeAttribute("src");
   $("myIconDel").hidden = !mine;
-  const t = document.documentElement.dataset.theme || "", c = store.get(MYCOL_KEY) || "";
+  const t = store.get(THEME_KEY) || "", c = store.get(MYCOL_KEY) || "";
   for (const r of document.querySelectorAll('#themeList input')) r.checked = r.value === t;
   for (const r of document.querySelectorAll('#colorList input')) r.checked = r.value === (MY_COLS[c] ? c : "");
   $("bgDel").hidden = !bgSrc;
@@ -3214,7 +3254,7 @@ $("bgFile").onchange = async e => {
 };
 $("bgDel").onclick = () => {
   try { localStorage.removeItem(BGIMG_KEY); } catch (e) { /* 何もしない */ }
-  loadBg(); if (document.documentElement.dataset.theme === "photo") setTheme(""); syncLook();
+  loadBg(); if (lookName() === "photo") setTheme(""); syncLook();
 };
 loadBg();
 $("colorList").onchange = e => { store.set(MYCOL_KEY, e.target.value); applyColors(); if (G) refresh(); else requestDraw(); };

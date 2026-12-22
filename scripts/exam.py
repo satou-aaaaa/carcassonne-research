@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from i18n import SITE
+from i18n import SITE, look_head
 
 from carcassonne import human_games as hg
 from carcassonne.webplay import tile_library
@@ -160,7 +160,10 @@ def build_page(exam: dict, url: str) -> str:
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         f'<link rel="canonical" href="{url}">\n'
         + head
-        + "</style>\n</head>\n<body>"
+        + "</style>\n"
+        # サイトのほかのページと同じ「見た目」のデザイン（木の机・夜のカフェなど）。ページの <style> より後に読む
+        + look_head("exam/index.html", "ja")
+        + "\n</head>\n<body>"
         + rest
         + "</body>\n</html>\n"
     )

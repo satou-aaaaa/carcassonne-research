@@ -632,10 +632,30 @@ def social_head(page: str, lang: str, html: str) -> str:
     return "".join(f'<meta {k}="{n}" content="{v}">' for k, n, v in tags) + "\n"
 
 
+def look_head(page: str, lang: str) -> str:
+    """<head> に入れる: 「見た目」のデザイン（web/look/、2026-12-12）。対戦ページの「見た目」で選んだ cc_theme を
+    <html data-look> に入れ、data-theme は明暗（light/dark）だけにする（各ページの今までの明暗の色がそのまま効く）。
+    何も選んでいなければ端末の明るさで wood（木のテーブル）か cafe（夜のカフェ）。決まりは web/look/look.css。
+    スクリプトは色を塗る前に動くよう <head> に直接書く（読み込み待ちで一瞬ちがう色が見えないように）。"""
+    css = ROOT / "web" / "look" / "look.css"
+    v = hashlib.sha256(css.read_bytes()).hexdigest()[:10]
+    up = "../" * (ldir(lang) + out_path(page)).count("/")
+    js = (
+        "(function(){var r=document.documentElement,t='';try{t=localStorage.getItem('cc_theme')||''}catch(e){}"
+        "var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');"
+        "function ap(){var v=t||(m&&m.matches?'cafe':'wood');r.setAttribute('data-look',v);"
+        "r.setAttribute('data-theme',v==='cafe'||v==='dark'?'dark':'light')}"
+        "ap();if(m&&m.addEventListener)m.addEventListener('change',function(){if(!t){ap();"
+        "if(window.onLookChange)window.onLookChange()}});"
+        "window.ccLook=function(n){t=n||'';ap()}})();"
+    )
+    return f'<script>{js}</script><link rel="stylesheet" href="{up}look/look.css?v={v}">'
+
+
 def add_head(html: str, page: str, lang: str) -> str:
     if html.count("</head>") != 1:
         raise SystemExit(f"{page}: </head> が1つではありません")
-    head = social_head(page, lang, html) + lang_head(page, lang)
+    head = social_head(page, lang, html) + lang_head(page, lang) + look_head(page, lang)
     if lang in RTL:
         tag = f'<html lang="{lang}">'
         if html.count(tag) != 1:

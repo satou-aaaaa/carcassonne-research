@@ -202,6 +202,20 @@ function inspect(isMobile) {
   if (smallWarn.length)
     warns.push(`スマホで高さ 44px 未満が ${smallWarn.length} 個（例: ${smallWarn.slice(0, 4).join(" / ")}）`);
 
+  // 「見た目」のデザインで本文に紙の欄（body > .wrap の背景）があるとき、中身が紙の外に出ていないか
+  // （みんなの対局の広い一覧が木の上に出ていた、2026-12-22）
+  const paper = document.querySelector("body > .wrap");
+  if (paper && document.documentElement.dataset.look && getComputedStyle(paper).boxShadow !== "none") {
+    const pr = paper.getBoundingClientRect();
+    const out = [];
+    for (const el of paper.querySelectorAll(":scope > *")) {
+      if (!visible(el) || getComputedStyle(el).position === "fixed") continue;
+      const r = el.getBoundingClientRect();
+      if (r.left < pr.left - 2 || r.right > pr.right + 2) out.push(`${desc(el)} ${Math.round(r.left)}〜${Math.round(r.right)}px`);
+    }
+    if (out.length) errors.push(`本文が紙の欄（${Math.round(pr.left)}〜${Math.round(pr.right)}px）の外に出る: ${out.slice(0, 3).join(" / ")}`);
+  }
+
   // スマホ（タッチ・hover なし）でキーボードの操作説明を出さない（クイズで CSS の順番の誤りで出ていた、2026-12-22）
   if (isMobile && matchMedia("(hover: none)").matches) {
     const kbd = [...document.querySelectorAll("kbd")].filter(visible);
