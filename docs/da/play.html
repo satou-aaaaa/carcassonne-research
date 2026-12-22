@@ -546,7 +546,7 @@
 // 名前・メールは聞かず、盤の外の個Menneskeの情報は入れない。「Sendt」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1351bdb7"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"7f4e97a9"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -982,7 +982,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
 <style>.server-only { display: none !important; } .local-only { display: block !important; }</style>
 <script src="play_data.js?v=8df4b0bf19"></script>
 <script src="carcassonne_engine.js?v=8507c046f7"></script>
-<script src="play_local.js?v=ec389d2ab6"></script>
+<script src="play_local.js?v=ac34992580"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1501,7 +1501,7 @@ function distHtml(c) {
   const g = gradeOf(c);
   svg += `<circle cx="${x(me[0])}" cy="${Y}" r="6.5" fill="${g.color}" stroke="#fff" stroke-width="2"/>`;
   svg += [0, 5, 10, 20, 30].filter(t => t <= top).map(t => `<text x="${x(t)}" y="38" text-anchor="middle">${t ? "−" + t : 0}${t === top && c.dist.some(d => d[0] > top) ? "+" : ""}</text>`).join("");
-  const cap = `Kandidattræk som AI'en læste: ${c.nc}; lige så gode som det bedste: ${c.eqn}; dette træk er nr. ${c.rank} (med hensyn til bedømmelsens udsving)`;
+  const cap = `Kandidattræk som AI’en læste: ${c.nc}; lige så gode som det bedste: ${c.eqn}; dette træk er nr. ${c.rank} (med hensyn til bedømmelsens udsving)`;
   return `<div class="dist" dir="ltr"><svg viewBox="0 0 ${W} 41" role="img" aria-label="${cap}">${svg}</svg></div><div class="distCap">${cap}</div>`;
 }
 // 直前の採点（G.last_coach）の判定。再生ではMenneskets trækだけ（AI同士のTrækは両方）
@@ -2661,7 +2661,7 @@ function reviewHtml() {
   const items = top.map(r => { const j = lossJudge(r.loss);
     return `<li${j === LOSS_JUDGES[0] ? ' class="bad"' : ""}>${j ? badTag(j) : ""}<button type="button" class="rvGo" data-ply="${r.ply}">Se træk ${r.ply}</button>Tabte ca. ${r.loss.toFixed(0)} point. AI’en: ${put(r.best)}.</li>`; }).join("");
   const counts = `<div class="rvBad">` + GRADES.map(j => `<span>${badTag(j)} ${scored.filter(r => gradeOf(r) === j).length}</span>`).join("") +
-    `<small>Bedst = forskellen til det bedste træk ligger inden for AI'ens bedømmelsesudsving; Fremragende = under 2 points tab; God = under 5; tvivlsomt = ca. 5 eller mere; bukk = ca. 10 eller mere.</small></div>`;
+    `<small>Bedst = forskellen til det bedste træk ligger inden for AI’ens bedømmelsesudsving; Fremragende = under 2 points tab; God = under 5; tvivlsomt = ca. 5 eller mere; bukk = ca. 10 eller mere.</small></div>`;
   // 損の大きかった手で、AIが勧めた置き方の傾向（2手以上そろったときだけ）
   const kinds = {};
   for (const r of scored.filter(r => r.loss >= 2)) { const k = put(r.best); kinds[k] = (kinds[k] || 0) + 1; }
@@ -3504,7 +3504,7 @@ function replayNote(r) {
   // why: なぜこの手か（play_local.js の moveWhy。AIが比べた候補手との評価の差）
   // スマホでは欄の高さが決まっているので、理由を「どのAIのanbefaletか」より先に出す（後ろは欄の中でスクロール）
   // AIの一番の手と違えば、差が1点未満でもAIならどこに置いたかを書く（盤の紫の点線と合わせる。2026-12-11 satou）
-  if (nearBest(a) && a.loss >= 1) return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point efter det bedste træk, inden for AI'ens bedømmelsesudsving (lige så godt som det bedste); ${ai}.` + by;
+  if (nearBest(a) && a.loss >= 1) return now + `Dette træk (${who}): ca. ${a.loss.toFixed(0)} point efter det bedste træk, inden for AI’ens bedømmelsesudsving (lige så godt som det bedste); ${ai}.` + by;
   if (a.loss < 1) return now + (G.last_coach && G.last_coach.same === false ? `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot. (Under 1 points forskel: ${ai})` : `Dette træk (${who}): omtrent lige så godt som AI’ens bedste. Flot.`) + (a.why ? "\n" + `Hvorfor: ${a.why}` + "\n" : "") + by;
   // AI’ens trækの小さな差は、採点が対局とは別に調べ直す（乱数・時間が違う）ための揺れでも出る（2026-12 satou の質問）
   const wobble = !a.human && !isAva() && a.loss < 5 ? " En forskel på få point kan også opstå, fordi AI’ens svar varierer lidt, hver gang den tjekker igen." : "";

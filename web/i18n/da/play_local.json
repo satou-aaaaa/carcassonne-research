@@ -76,5 +76,5 @@
  "ヒント: AIの最善手とほぼ同じ、いい手です。${ai}（差は1点未満）。": "Tip: næsten lige så godt som AI’ens bedste træk. Flot. (Under 1 points forskel: ${ai})",
  "対局中だけ送れます": "Du kan kun sende under et parti",
  "自分の手番で送れます": "Du kan kun sende i din tur",
- "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Tip: ca. ${c.loss.toFixed(0)} point efter det bedste træk, inden for AI'ens bedømmelsesudsving (lige så godt som det bedste); ${ai}."
+ "ヒント: 最善手との差は約${c.loss.toFixed(0)}点で、AIの採点の揺れの範囲です（最善と同等）。${ai}。": "Tip: ca. ${c.loss.toFixed(0)} point efter det bedste træk, inden for AI’ens bedømmelsesudsving (lige så godt som det bedste); ${ai}."
 }

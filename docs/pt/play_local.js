@@ -624,6 +624,12 @@
       dist: kept.map(c => [round1(c.l), round1(c.b)]), me: kept.indexOf(me), rank, eqn, nc: cands.length,
     };
   }
+  // 保存・棋譜から読んだ採点のうち、形の合う分だけ（壊れた保存で画面が落ちないように）
+  function gradeOk(r) {
+    const ok = typeof r.eq === "boolean" && Array.isArray(r.dist) && r.dist.length <= DIST_MAX && r.dist.every(d => Array.isArray(d) && d.length === 2 && d.every(Number.isFinite))
+      && Number.isInteger(r.me) && r.me >= 0 && r.me < r.dist.length && [r.rank, r.eqn, r.nc].every(Number.isInteger);
+    return ok ? r : typeof r.eq === "boolean" ? { eq: r.eq } : {};
+  }
   // 採点の結果から画面に渡す分（dist などが無い古い保存は eq も無く、画面は損1点未満を「ほぼ同じ」とみなす）
   const GRADE_KEYS = ["eq", "dist", "me", "rank", "eqn", "nc"];
   function withGrade(o, gr) {
@@ -729,7 +735,7 @@
       this.last_coach = withGrade({ best: bestDict((gg, pp) => this.pieceKind(gg, pp), best), loss: gr.loss, ply }, gr);
       this.last_coach.same = sameMove(this.last_coach.best, [cell, g, p]);
       this.reviews = this.reviews.filter(r => r.ply !== ply);  // 「深く読む」で出し直したときは置き換える
-      this.reviews.push({ ply, loss: gr.loss, best: this.last_coach.best, eq: gr.eq });
+      this.reviews.push(withGrade({ ply, loss: gr.loss, best: this.last_coach.best }, gr));  // 帯（dist）も残し、振り返りの再生で出す
       this.events.push({ player: this.human_seat, text: coachText(this.last_coach), x: this.last_coach.best.x, y: this.last_coach.best.y, loss: this.last_coach.loss });  // loss: 棋譜の行に悪手・疑問手の印を付ける
     }
 
@@ -993,7 +999,7 @@
       this.analysis = {};  // 手数 → その手の採点（AIの最善手と何点損したか）
       // 初心者モードで指した対局は、対局中の採点（reviews）をそのまま使う（振り返りの悪手の印がすぐ出る・調べ直さない）
       for (const r of Array.isArray(rec.reviews) ? rec.reviews : []) {
-        if (r && r.best && r.ply >= 1 && r.ply <= this.plays.length && (r.loss === null || typeof r.loss === "number")) this.analysis[r.ply] = { human: true, best: r.best, loss: r.loss, eq: typeof r.eq === "boolean" ? r.eq : undefined };
+        if (r && r.best && r.ply >= 1 && r.ply <= this.plays.length && (r.loss === null || typeof r.loss === "number")) this.analysis[r.ply] = withGrade({ human: true, best: r.best, loss: r.loss }, gradeOk(r));
       }
       this.ply = 0;
       this.goto(0);
