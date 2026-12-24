@@ -13,7 +13,7 @@
 
 例:
     python scripts/theme_puzzles.py --seeds 100-111 --old /tmp/gen1373.npy --out runs/puzzles/r010.jsonl
-    python scripts/theme_puzzles.py --theme close_road --seeds 160-259 --old /tmp/gen1373.npy --out runs/puzzles/r048.jsonl
+    python scripts/theme_puzzles.py --theme close_road --seeds 160-279 --old /tmp/gen1373.npy --out runs/puzzles/r048.jsonl
 """
 
 from __future__ import annotations
