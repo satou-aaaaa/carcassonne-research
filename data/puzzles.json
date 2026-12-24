@@ -13200,6 +13200,392 @@
   }
  },
  {
+  "id": "s178t14",
+  "seed": 178,
+  "gap": 3.84,
+  "gap_old": 2.74,
+  "share": 0.6044,
+  "history": [
+   [
+    0,
+    -1,
+    1,
+    0,
+    1
+   ],
+   [
+    -1,
+    0,
+    22,
+    0,
+    0
+   ],
+   [
+    0,
+    1,
+    15,
+    2,
+    0
+   ],
+   [
+    0,
+    -2,
+    4,
+    1,
+    0
+   ],
+   [
+    1,
+    1,
+    18,
+    1,
+    0
+   ],
+   [
+    1,
+    -2,
+    13,
+    1,
+    2
+   ],
+   [
+    1,
+    -3,
+    14,
+    2,
+    0
+   ],
+   [
+    1,
+    0,
+    0,
+    1,
+    2
+   ],
+   [
+    1,
+    -4,
+    7,
+    3,
+    1
+   ],
+   [
+    -2,
+    0,
+    22,
+    0,
+    1
+   ],
+   [
+    -3,
+    0,
+    0,
+    2,
+    null
+   ],
+   [
+    -3,
+    1,
+    18,
+    0,
+    0
+   ],
+   [
+    0,
+    -4,
+    18,
+    1,
+    null
+   ]
+  ],
+  "board": [
+   {
+    "x": 0,
+    "y": 0,
+    "t": 19,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -1,
+    "t": 1,
+    "v": 0
+   },
+   {
+    "x": -1,
+    "y": 0,
+    "t": 22,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": 1,
+    "t": 15,
+    "v": 2
+   },
+   {
+    "x": 0,
+    "y": -2,
+    "t": 4,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": 1,
+    "t": 18,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": -2,
+    "t": 13,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": -3,
+    "t": 14,
+    "v": 2
+   },
+   {
+    "x": 1,
+    "y": 0,
+    "t": 0,
+    "v": 1
+   },
+   {
+    "x": 1,
+    "y": -4,
+    "t": 7,
+    "v": 3
+   },
+   {
+    "x": -2,
+    "y": 0,
+    "t": 22,
+    "v": 0
+   },
+   {
+    "x": -3,
+    "y": 0,
+    "t": 0,
+    "v": 2
+   },
+   {
+    "x": -3,
+    "y": 1,
+    "t": 18,
+    "v": 0
+   },
+   {
+    "x": 0,
+    "y": -4,
+    "t": 18,
+    "v": 1
+   }
+  ],
+  "meeples": [
+   {
+    "x": 0,
+    "y": -1,
+    "piece": 1,
+    "player": 0
+   },
+   {
+    "x": -1,
+    "y": 0,
+    "piece": 0,
+    "player": 1
+   },
+   {
+    "x": 0,
+    "y": -2,
+    "piece": 0,
+    "player": 1
+   },
+   {
+    "x": 1,
+    "y": 1,
+    "piece": 0,
+    "player": 0
+   },
+   {
+    "x": 1,
+    "y": -2,
+    "piece": 2,
+    "player": 1
+   },
+   {
+    "x": 1,
+    "y": 0,
+    "piece": 2,
+    "player": 1
+   },
+   {
+    "x": 1,
+    "y": -4,
+    "piece": 1,
+    "player": 0
+   },
+   {
+    "x": -2,
+    "y": 0,
+    "piece": 1,
+    "player": 1
+   },
+   {
+    "x": -3,
+    "y": 1,
+    "piece": 0,
+    "player": 1
+   }
+  ],
+  "scores": [
+   10,
+   0
+  ],
+  "projected": [
+   18,
+   19
+  ],
+  "supply": [
+   4,
+   1
+  ],
+  "player": 1,
+  "current": 2,
+  "remaining": [
+   7,
+   3,
+   1,
+   3,
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   2,
+   3,
+   1,
+   1,
+   4,
+   2,
+   2,
+   3,
+   0,
+   3,
+   1,
+   1,
+   6,
+   4
+  ],
+  "deck_left": 57,
+  "turn": 14,
+  "options": [
+   {
+    "move": [
+     -2,
+     1,
+     3,
+     2
+    ],
+    "visits": 0.9907,
+    "diff": 3.76,
+    "diff_old": 2.38,
+    "visits_old": 0.4636,
+    "facts": {
+     "gain_me": 9,
+     "gain_opp": 0,
+     "proj_me": 6,
+     "proj_opp": 0,
+     "meeple": {
+      "kind": "M",
+      "kind_ja": "修道院",
+      "returned": false
+     }
+    },
+    "ai_win": 0.3873
+   },
+   {
+    "move": [
+     -2,
+     1,
+     3,
+     null
+    ],
+    "visits": 0.0018,
+    "diff": -0.08,
+    "diff_old": -0.36,
+    "visits_old": 0.0388,
+    "facts": {
+     "gain_me": 9,
+     "gain_opp": 0,
+     "proj_me": 1,
+     "proj_opp": 0,
+     "meeple": null
+    },
+    "ai_win": 0.3309
+   },
+   {
+    "move": [
+     1,
+     -1,
+     1,
+     2
+    ],
+    "visits": 0.0002,
+    "diff": -0.65,
+    "diff_old": -0.93,
+    "visits_old": 0.0143,
+    "facts": {
+     "gain_me": 0,
+     "gain_opp": 0,
+     "proj_me": 6,
+     "proj_opp": 1,
+     "meeple": {
+      "kind": "M",
+      "kind_ja": "修道院",
+      "returned": false
+     }
+    },
+    "ai_win": 0.2679
+   }
+  ],
+  "title": "道を閉じて、ミープルを取り戻す",
+  "prompt": "あなたは青。序盤（山札の残り57枚）で、0対10と負けていて、手持ちのミープルは1人。青のミープルがいる長い道が、左上の空きマスで閉じられます。引いたタイルは、道の行き止まりに修道院があるタイルです。",
+  "explain": [
+   "正解は、左上の空きマスに置いて道を閉じ、同じタイルの修道院に修道士を置く手です。道は9枚で完成して9点が入り、道にいた青のミープルも手元に戻ります。",
+   "手持ちの1人を修道士にしても、道のミープルが戻るので、手持ちは1人のままです。修道院のまわりはもう4マス埋まっていて、今のままでも5点、囲まれれば9点になります。",
+   "道を閉じて修道士を置かない手は、9点は同じですが修道院の点がありません。右の真ん中の空きマス（赤の修道院の右）に修道士を置く手は、まわりが5マス埋まっていて6点の見込みですが、道は開いたままでミープルも戻らず、手持ちが0人になります。"
+  ],
+  "lesson": "ミープルが少ないときは、自分のミープルがいる道を閉じられないか先に見る。閉じれば点が入ってミープルが戻るので、同じタイルにもう1人置いても手持ちが減らない。",
+  "notes": [
+   "道が9枚で完成して9点、ミープルが戻る。同じタイルの修道院に修道士（今のままなら5点）。",
+   "道が完成して9点、ミープルが戻る。修道院には置かない（手持ち2人）。",
+   "右の真ん中に置いて修道士（6点の見込み）。道は開いたままで、手持ちは0人。"
+  ],
+  "en": {
+   "title": "Close the road and get your meeple back",
+   "prompt": "You are Blue. It is early in the game (57 tiles left), you trail 0 to 10, and you have 1 meeple in hand. A long road with a Blue meeple on it can be closed at the empty square in the upper left. The tile you drew has a monastery at the end of a road.",
+   "explain": [
+    "The answer is to place it in the upper-left empty square to close the road and put a monk on the monastery of the same tile. The road is complete with 9 tiles for 9 points, and Blue's meeple on the road comes back to you.",
+    "Even though your 1 meeple in hand becomes a monk, the road meeple comes back, so you still have 1 in hand. 4 squares around the monastery are already filled, so it is worth 5 points as it stands and 9 once surrounded.",
+    "Closing the road without a monk scores the same 9 points but nothing from the monastery. Putting a monk in the empty square on the middle right (to the right of Red's monastery) projects 6 points with 5 neighbours filled, but the road stays open, its meeple does not come back, and you have 0 meeples left."
+   ],
+   "lesson": "When you are short of meeples, first check whether you can close a road that holds your own meeple. Closing it scores and brings the meeple back, so placing another one on the same tile does not shrink your hand.",
+   "notes": [
+    "Completes the 9-tile road for 9 points and the meeple returns. Monk on the monastery of the same tile (5 points as it stands).",
+    "Completes the road for 9 points and the meeple returns. No monk (2 in hand).",
+    "Placed on the middle right with a monk (6 points projected). The road stays open and you have 0 in hand."
+   ]
+  },
+  "checked_by": {
+   "name": "e9-h384-060000",
+   "date": "2026-12-01"
+  }
+ },
+ {
   "id": "eg_1004_g2_p68",
   "exact": true,
   "source": "rec_1004_g2_p68",

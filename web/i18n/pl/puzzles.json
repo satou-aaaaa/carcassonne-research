@@ -345,5 +345,21 @@
    "Lewy dolny róg, bez podwładnego. 4 punkty za miasto przepadają; średnio −17,2.",
    "Chłop na pustym miejscu po prawej. Średnio −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Zamknij trakt i odzyskaj podwładnego",
+  "prompt": "Jesteś niebieskim. Na początku gry (zostało 57 płytek) przegrywasz 0:10 i masz w ręce 1 podwładnego. Długi trakt z niebieskim podwładnym można zamknąć na pustym polu w lewym górnym rogu. Wylosowana płytka ma klasztor na końcu traktu.",
+  "explain": [
+   "Odpowiedź to położyć ją na pustym polu w lewym górnym rogu, by zamknąć trakt, i postawić mnicha w klasztorze tej samej płytki. Trakt zostaje ukończony z 9 płytek za 9 punktów, a niebieski podwładny z traktu wraca do ręki.",
+   "Choć twój jedyny podwładny zostaje mnichem, podwładny z traktu wraca, więc w ręce nadal masz 1. Wokół klasztoru są już zajęte 4 pola: teraz wart 5 punktów, otoczony 9.",
+   "Zamknięcie traktu bez mnicha daje te same 9 punktów, ale nic z klasztoru. Mnich na pustym polu po prawej pośrodku (na prawo od czerwonego klasztoru) obiecuje 6 punktów przy 5 sąsiadach, ale trakt zostaje otwarty, jego podwładny nie wraca i w ręce nie zostaje ci żaden."
+  ],
+  "lesson": "Gdy masz mało podwładnych, najpierw sprawdź, czy możesz zamknąć trakt ze swoim podwładnym. Zamknięcie daje punkty i zwraca podwładnego, więc kolejny na tej samej płytce nie zmniejsza ręki.",
+  "notes": [
+   "Trakt z 9 płytek ukończony za 9 punktów, podwładny wraca. Mnich w klasztorze tej samej płytki (teraz 5 punktów).",
+   "Trakt ukończony za 9 punktów, podwładny wraca. Bez mnicha (2 w ręce).",
+   "Po prawej pośrodku z mnichem (oczekiwane 6 punktów). Trakt zostaje otwarty, w ręce 0."
+  ]
  }
 }

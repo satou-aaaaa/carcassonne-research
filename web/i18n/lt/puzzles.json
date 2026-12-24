@@ -345,5 +345,21 @@
    "Apačioje kairėje, be žmogeliuko. Prarandami 4 miesto taškai; vidutiniškai −17,2.",
    "Valstietis tuščiame langelyje dešinėje. Vidutiniškai −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Užbaik kelią ir atgauk žmogeliuką",
+  "prompt": "Tu esi mėlynasis. Žaidimo pradžioje (liko 57 plytelės) pralaimi 0:10 ir rankoje turi 1 žmogeliuką. Ilgą kelią su mėlynu žmogeliuku galima užbaigti tuščiame langelyje viršuje kairėje. Ištraukta plytelė turi vienuolyną kelio gale.",
+  "explain": [
+   "Atsakymas – padėti ją tuščiame langelyje viršuje kairėje, kad kelias užsibaigtų, ir į tos pačios plytelės vienuolyną pastatyti vienuolį. Kelias užbaigiamas iš 9 plytelių ir duoda 9 taškus, o mėlynasis žmogeliukas nuo kelio grįžta tau.",
+   "Nors vienintelis tavo žmogeliukas tampa vienuoliu, kelio žmogeliukas grįžta, todėl rankoje lieka 1. Aplink vienuolyną jau užpildyti 4 langeliai: dabar vertas 5 taškų, apsuptas – 9.",
+   "Užbaigus kelią be vienuolio gaunami tie patys 9 taškai, bet nieko iš vienuolyno. Vienuolis tuščiame langelyje dešinėje per vidurį (dešiniau raudonojo vienuolyno) žada 6 taškus su 5 kaimynais, bet kelias lieka neužbaigtas, jo žmogeliukas negrįžta ir rankoje nelieka nė vieno."
+  ],
+  "lesson": "Kai žmogeliukų mažai, pirmiausia pažiūrėk, ar gali užbaigti kelią su savo žmogeliuku. Užbaigimas duoda taškų ir grąžina žmogeliuką, todėl dar vienas ant tos pačios plytelės nesumažina rankos.",
+  "notes": [
+   "9 plytelių kelias užbaigiamas už 9 taškus, žmogeliukas grįžta. Vienuolis tos pačios plytelės vienuolyne (dabar 5 taškai).",
+   "Kelias užbaigiamas už 9 taškus, žmogeliukas grįžta. Be vienuolio (rankoje 2).",
+   "Dešinėje per vidurį su vienuoliu (tikimasi 6 taškų). Kelias lieka neužbaigtas, rankoje 0."
+  ]
  }
 }

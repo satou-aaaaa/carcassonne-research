@@ -345,5 +345,21 @@
    "Embaixo à esquerda, sem meeple. Perdem-se os 4 pontos da cidade; média −17,2.",
    "Camponês no espaço vazio à direita. Média −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Feche a estrada e recupere o meeple",
+  "prompt": "Você é o azul. No início da partida (restam 57 peças) você perde por 0 a 10 e tem 1 meeple na mão. Uma estrada longa com um meeple azul pode ser fechada na casa vazia no canto superior esquerdo. A peça que você tirou tem um mosteiro no fim de uma estrada.",
+  "explain": [
+   "A resposta é colocá-la na casa vazia do canto superior esquerdo para fechar a estrada e pôr um monge no mosteiro da mesma peça. A estrada é completada com 9 peças e vale 9 pontos, e o meeple azul da estrada volta para a sua mão.",
+   "Mesmo que seu único meeple vire monge, o da estrada volta, então você continua com 1 na mão. Ao redor do mosteiro já há 4 casas ocupadas: agora vale 5 pontos e 9 quando cercado.",
+   "Fechar a estrada sem monge dá os mesmos 9 pontos, mas nada do mosteiro. Um monge na casa vazia do meio à direita (à direita do mosteiro vermelho) prevê 6 pontos com 5 vizinhos, mas a estrada continua aberta, o meeple dela não volta e você fica com 0 na mão."
+  ],
+  "lesson": "Quando tiver poucos meeples, veja primeiro se dá para fechar uma estrada com um meeple seu. Fechar dá pontos e devolve o meeple, então pôr outro na mesma peça não diminui a sua mão.",
+  "notes": [
+   "A estrada de 9 peças é completada e vale 9 pontos, o meeple volta. Monge no mosteiro da mesma peça (agora 5 pontos).",
+   "A estrada é completada e vale 9 pontos, o meeple volta. Sem monge (2 na mão).",
+   "No meio à direita com monge (6 pontos previstos). A estrada continua aberta, 0 na mão."
+  ]
  }
 }

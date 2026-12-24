@@ -345,5 +345,21 @@
    "Sol alt, piyonsuz. Şehrin 4 puanı kaybolur; ortalama −17,2.",
    "Sağdaki boş kareye çiftçi. Ortalama −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Yolu kapat, piyonunu geri al",
+  "prompt": "Sen mavisin. Oyunun başında (57 karo kaldı) 0'a 10 gerindesin ve elinde 1 piyon var. Üzerinde mavi piyon olan uzun bir yol, sol üstteki boş karede kapatılabilir. Çektiğin karoda bir yolun ucunda manastır var.",
+  "explain": [
+   "Doğru hamle, karoyu sol üstteki boş kareye koyup yolu kapatmak ve aynı karonun manastırına keşiş koymaktır. Yol 9 karoyla tamamlanır ve 9 puan getirir; yoldaki mavi piyon da eline geri döner.",
+   "Elindeki tek piyon keşiş olsa da yolun piyonu geri döndüğü için elinde yine 1 piyon kalır. Manastırın çevresinde zaten 4 kare dolu: şimdi 5 puan, çevrilince 9 puan değerinde.",
+   "Yolu keşiş koymadan kapatmak aynı 9 puanı verir ama manastırdan puan yoktur. Sağ ortadaki boş kareye (kırmızının manastırının sağına) keşiş koymak 5 komşuyla 6 puan vaat eder; ama yol açık kalır, piyonu geri dönmez ve elinde hiç piyon kalmaz."
+  ],
+  "lesson": "Piyonun azken önce kendi piyonunun olduğu bir yolu kapatıp kapatamayacağına bak. Kapatmak puan getirir ve piyonu geri verir; bu yüzden aynı karoya bir tane daha koymak elini azaltmaz.",
+  "notes": [
+   "9 karoluk yol 9 puanla tamamlanır, piyon geri döner. Aynı karonun manastırına keşiş (şimdi 5 puan).",
+   "Yol 9 puanla tamamlanır, piyon geri döner. Keşiş yok (elde 2).",
+   "Sağ ortada keşişle (beklenen 6 puan). Yol açık kalır, elde 0."
+  ]
  }
 }

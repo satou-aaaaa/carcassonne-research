@@ -345,5 +345,21 @@
    "All vasakul, nuputa. Linna 4 punkti lähevad kaotsi; keskmiselt −17,2.",
    "Talupoeg paremal oleval tühjal ruudul. Keskmiselt −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Sulge tee ja saa nupp tagasi",
+  "prompt": "Sa oled sinine. Mängu alguses (alles 57 klotsi) oled 0 : 10 taga ja sul on käes 1 nupp. Pika tee, millel on sinine nupp, saab sulgeda vasakul üleval tühjal ruudul. Tõmmatud klotsil on tee lõpus klooster.",
+  "explain": [
+   "Õige on panna see vasakule üles tühjale ruudule, et tee sulguks, ja panna sama klotsi kloostrisse munk. Tee saab 9 klotsiga valmis, 9 punkti, ja teel olnud sinine nupp tuleb sulle tagasi.",
+   "Kuigi su ainus nupp saab mungaks, tuleb tee nupp tagasi, nii et käes on ikka 1. Kloostri ümber on juba 4 ruutu täis: praegu 5 punkti, ümbritsetuna 9.",
+   "Tee sulgemine ilma mungata annab samad 9 punkti, aga kloostrist mitte midagi. Munk paremal keskel tühjal ruudul (punase kloostrist paremal) lubab 5 naabriga 6 punkti, kuid tee jääb lahti, selle nupp ei tule tagasi ja käes ei jää ühtegi nuppu."
+  ],
+  "lesson": "Kui nuppe on vähe, vaata kõigepealt, kas saad sulgeda tee, millel on sinu nupp. Sulgemine annab punkte ja toob nupu tagasi, nii et teine nupp samale klotsile ei vähenda kätt.",
+  "notes": [
+   "9-klotsiline tee saab valmis, 9 punkti, nupp tuleb tagasi. Munk sama klotsi kloostrisse (praegu 5 punkti).",
+   "Tee saab valmis, 9 punkti, nupp tuleb tagasi. Mungata (käes 2).",
+   "Paremal keskel mungaga (oodata 6 punkti). Tee jääb lahti, käes 0."
+  ]
  }
 }

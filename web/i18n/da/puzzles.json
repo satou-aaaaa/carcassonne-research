@@ -345,5 +345,21 @@
    "Nederst til venstre, ingen følger. Byens 4 point går tabt; gennemsnit −17,2.",
    "Bonde på det tomme felt til højre. Gennemsnit −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Luk vejen og få din følger tilbage",
+  "prompt": "Du er blå. Tidligt i spillet (57 brikker tilbage) er du bagud 0-10 og har 1 følger på hånden. En lang vej med en blå følger kan lukkes på det tomme felt øverst til venstre. Den brik, du trak, har et kloster for enden af en vej.",
+  "explain": [
+   "Svaret er at lægge den på det tomme felt øverst til venstre, så vejen lukkes, og sætte en munk i klosteret på samme brik. Vejen er færdig med 9 brikker for 9 point, og den blå følger på vejen kommer tilbage til dig.",
+   "Selvom din eneste følger bliver munk, kommer vejens følger tilbage, så du stadig har 1 på hånden. 4 felter omkring klosteret er allerede fyldt, så det er 5 point værd nu og 9, når det er omringet.",
+   "At lukke vejen uden munk giver de samme 9 point, men intet fra klosteret. En munk på det tomme felt i midten til højre (til højre for røds kloster) giver 6 point i udsigt med 5 naboer, men vejen forbliver åben, dens følger kommer ikke tilbage, og du har 0 følgere tilbage."
+  ],
+  "lesson": "Når du har få følgere, så se først, om du kan lukke en vej med din egen følger. Det giver point og følgeren tilbage, så endnu en følger på samme brik gør ikke din hånd mindre.",
+  "notes": [
+   "Vejen på 9 brikker bliver færdig for 9 point, og følgeren kommer tilbage. Munk i klosteret på samme brik (5 point nu).",
+   "Vejen bliver færdig for 9 point, og følgeren kommer tilbage. Ingen munk (2 på hånden).",
+   "I midten til højre med munk (6 point i udsigt). Vejen forbliver åben, og du har 0 på hånden."
+  ]
  }
 }

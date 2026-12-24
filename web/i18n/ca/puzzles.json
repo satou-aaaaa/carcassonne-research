@@ -345,5 +345,21 @@
    "A baix a l’esquerra, sense seguidor. Es perden els 4 punts de la ciutat; mitjana −17,2.",
    "Pagès a la casella buida de la dreta. Mitjana −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Tancar el camí i recuperar el seguidor",
+  "prompt": "Ets el blau. Al principi de la partida (queden 57 peces) perds 0 a 10 i tens 1 seguidor a la mà. Un camí llarg amb un seguidor blau es pot tancar a la casella buida de dalt a l'esquerra. La peça que has tret té un monestir al final d'un camí.",
+  "explain": [
+   "La resposta és posar-la a la casella buida de dalt a l'esquerra per tancar el camí i posar un monjo al monestir de la mateixa peça. El camí es completa amb 9 peces per 9 punts, i el seguidor blau del camí torna a la mà.",
+   "Encara que el teu únic seguidor es converteixi en monjo, el del camí torna, així que continues amb 1 a la mà. Al voltant del monestir ja hi ha 4 caselles plenes: ara val 5 punts i 9 quan quedi envoltat.",
+   "Tancar el camí sense monjo dona els mateixos 9 punts però res del monestir. Posar un monjo a la casella buida del mig a la dreta (a la dreta del monestir vermell) preveu 6 punts amb 5 veïns, però el camí queda obert, el seu seguidor no torna i et quedes amb 0 a la mà."
+  ],
+  "lesson": "Quan tinguis pocs seguidors, mira primer si pots tancar un camí amb un seguidor teu. Tancar-lo dona punts i retorna el seguidor, així que posar-ne un altre a la mateixa peça no et redueix la mà.",
+  "notes": [
+   "Es completa el camí de 9 peces per 9 punts i torna el seguidor. Monjo al monestir de la mateixa peça (ara 5 punts).",
+   "Es completa el camí per 9 punts i torna el seguidor. Sense monjo (2 a la mà).",
+   "Al mig a la dreta amb monjo (6 punts previstos). El camí queda obert i et quedes amb 0."
+  ]
  }
 }

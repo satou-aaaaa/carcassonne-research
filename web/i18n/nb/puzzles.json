@@ -345,5 +345,21 @@
    "Nede til venstre, ingen følgesvenn. Byens 4 poeng går tapt; gjennomsnitt −17,2.",
    "Bonde på den tomme ruten til høyre. Gjennomsnitt −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Lukk veien og få følgesvennen tilbake",
+  "prompt": "Du er blå. Tidlig i spillet (57 brikker igjen) ligger du under 0–10 og har 1 følgesvenn på hånden. En lang vei med en blå følgesvenn kan lukkes på det tomme feltet øverst til venstre. Brikken du trakk har et kloster i enden av en vei.",
+  "explain": [
+   "Svaret er å legge den på det tomme feltet øverst til venstre så veien lukkes, og sette en munk i klosteret på samme brikke. Veien fullføres med 9 brikker for 9 poeng, og den blå følgesvennen på veien kommer tilbake til deg.",
+   "Selv om din eneste følgesvenn blir munk, kommer følgesvennen fra veien tilbake, så du har fortsatt 1 på hånden. 4 felt rundt klosteret er allerede fylt, så det er verdt 5 poeng nå og 9 når det er omringet.",
+   "Å lukke veien uten munk gir de samme 9 poengene, men ingenting fra klosteret. En munk på det tomme feltet midt til høyre (til høyre for røds kloster) gir 6 poeng i vente med 5 naboer, men veien forblir åpen, følgesvennen kommer ikke tilbake, og du har 0 igjen på hånden."
+  ],
+  "lesson": "Når du har få følgesvenner, se først om du kan lukke en vei med din egen følgesvenn. Det gir poeng og følgesvennen tilbake, så enda en på samme brikke gjør ikke hånden din mindre.",
+  "notes": [
+   "Veien på 9 brikker fullføres for 9 poeng, følgesvennen kommer tilbake. Munk i klosteret på samme brikke (5 poeng nå).",
+   "Veien fullføres for 9 poeng, følgesvennen kommer tilbake. Ingen munk (2 på hånden).",
+   "Midt til høyre med munk (6 poeng i vente). Veien forblir åpen, 0 på hånden."
+  ]
  }
 }

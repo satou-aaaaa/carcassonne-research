@@ -345,5 +345,21 @@
    "Vlevo dole, bez figurky. 4 body za město přijdou vniveč; průměrně −17,2.",
    "Sedlák na prázdném poli vpravo. Průměrně −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Uzavři cestu a získej figurku zpět",
+  "prompt": "Jsi modrý. Na začátku hry (zbývá 57 dílků) prohráváš 0 : 10 a máš v zásobě 1 figurku. Dlouhou cestu s modrou figurkou lze uzavřít na prázdném poli vlevo nahoře. Vytažený dílek má klášter na konci cesty.",
+  "explain": [
+   "Správně je položit dílek na prázdné pole vlevo nahoře, uzavřít tím cestu a na klášter téhož dílku postavit mnicha. Cesta je hotová z 9 dílků za 9 bodů a modrá figurka z cesty se ti vrátí.",
+   "I když se tvoje jediná figurka stane mnichem, figurka z cesty se vrátí, takže v zásobě máš dál 1. Kolem kláštera jsou už 4 pole obsazená: teď má hodnotu 5 bodů, obklopený 9.",
+   "Uzavřít cestu bez mnicha dá stejných 9 bodů, ale nic z kláštera. Mnich na prázdném poli vpravo uprostřed (vpravo od červeného kláštera) slibuje 6 bodů s 5 sousedy, ale cesta zůstane otevřená, její figurka se nevrátí a v zásobě ti nezbude žádná."
+  ],
+  "lesson": "Když máš málo figurek, nejdřív se podívej, jestli můžeš uzavřít cestu se svou figurkou. Uzavření přinese body a vrátí figurku, takže další figurka na stejném dílku ti zásobu nezmenší.",
+  "notes": [
+   "Cesta z 9 dílků se uzavře za 9 bodů, figurka se vrátí. Mnich na klášteře téhož dílku (teď 5 bodů).",
+   "Cesta se uzavře za 9 bodů, figurka se vrátí. Bez mnicha (2 v zásobě).",
+   "Vpravo uprostřed s mnichem (očekávaných 6 bodů). Cesta zůstane otevřená, v zásobě 0."
+  ]
  }
 }
