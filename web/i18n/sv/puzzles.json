@@ -345,5 +345,21 @@
    "Nere till vänster, ingen meeple. Stadens 4 poäng går förlorade; i snitt −17,2.",
    "Bonde på den tomma rutan till höger. I snitt −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Avsluta vägen och få tillbaka din meeple",
+  "prompt": "Du är blå. Tidigt i spelet (57 brickor kvar) ligger du under med 0–10 och har 1 meeple på handen. En lång väg med en blå meeple kan avslutas på den tomma rutan uppe till vänster. Brickan du drog har ett kloster i slutet av en väg.",
+  "explain": [
+   "Svaret är att lägga den på den tomma rutan uppe till vänster så att vägen avslutas, och ställa en munk i klostret på samma bricka. Vägen avslutas med 9 brickor för 9 poäng, och den blå meeplen på vägen kommer tillbaka till dig.",
+   "Även om din enda meeple blir munk kommer vägens meeple tillbaka, så du har fortfarande 1 på handen. 4 rutor runt klostret är redan fyllda: värt 5 poäng nu och 9 när det är omringat.",
+   "Att avsluta vägen utan munk ger samma 9 poäng men inget från klostret. En munk på den tomma rutan i mitten till höger (till höger om rödas kloster) ger 6 poäng i sikte med 5 grannar, men vägen förblir öppen, dess meeple kommer inte tillbaka och du har 0 meeples kvar."
+  ],
+  "lesson": "När du har få meeples, se först om du kan avsluta en väg med din egen meeple. Det ger poäng och meeplen tillbaka, så ytterligare en på samma bricka minskar inte din hand.",
+  "notes": [
+   "Vägen på 9 brickor avslutas för 9 poäng och meeplen kommer tillbaka. Munk i klostret på samma bricka (5 poäng nu).",
+   "Vägen avslutas för 9 poäng och meeplen kommer tillbaka. Ingen munk (2 på handen).",
+   "I mitten till höger med munk (6 poäng i sikte). Vägen förblir öppen, 0 på handen."
+  ]
  }
 }

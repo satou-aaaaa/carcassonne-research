@@ -345,5 +345,21 @@
    "In basso a sinistra, senza meeple. Persi i 4 punti della città; media −17,2.",
    "Contadino nella casella vuota a destra. Media −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Chiudi la strada e riprendi il meeple",
+  "prompt": "Sei il blu. All'inizio della partita (restano 57 tessere) sei sotto 0 a 10 e hai 1 meeple in mano. Una lunga strada con un meeple blu si può chiudere nella casella vuota in alto a sinistra. La tessera pescata ha un monastero alla fine di una strada.",
+  "explain": [
+   "La risposta è piazzarla nella casella vuota in alto a sinistra per chiudere la strada e mettere un monaco nel monastero della stessa tessera. La strada è completata con 9 tessere per 9 punti, e il meeple blu sulla strada torna in mano.",
+   "Anche se il tuo unico meeple diventa monaco, quello della strada torna, quindi resti con 1 in mano. Attorno al monastero ci sono già 4 caselle occupate: ora vale 5 punti, circondato 9.",
+   "Chiudere la strada senza monaco dà gli stessi 9 punti, ma niente dal monastero. Un monaco nella casella vuota al centro a destra (a destra del monastero rosso) promette 6 punti con 5 vicini, ma la strada resta aperta, il suo meeple non torna e ti restano 0 meeple."
+  ],
+  "lesson": "Quando hai pochi meeple, guarda prima se puoi chiudere una strada con un tuo meeple. Chiuderla dà punti e restituisce il meeple, quindi metterne un altro sulla stessa tessera non riduce la tua mano.",
+  "notes": [
+   "Completa la strada di 9 tessere per 9 punti, il meeple torna. Monaco nel monastero della stessa tessera (ora 5 punti).",
+   "Completa la strada per 9 punti, il meeple torna. Niente monaco (2 in mano).",
+   "Al centro a destra con monaco (6 punti previsti). La strada resta aperta, 0 in mano."
+  ]
  }
 }

@@ -345,5 +345,21 @@
    "Vasemmalla alhaalla, ei seuraajaa. Kaupungin 4 pistettä menetetään; keskimäärin −17,2.",
    "Talonpoika oikealla olevaan tyhjään ruutuun. Keskimäärin −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Sulje tie ja saa seuraaja takaisin",
+  "prompt": "Olet sininen. Pelin alussa (57 laattaa jäljellä) olet tappiolla 0–10, ja kädessäsi on 1 seuraaja. Pitkä tie, jolla on sininen seuraaja, voidaan sulkea vasemman yläkulman tyhjään ruutuun. Nostamassasi laatassa on luostari tien päässä.",
+  "explain": [
+   "Oikea vastaus on asettaa laatta vasemman yläkulman tyhjään ruutuun, jolloin tie sulkeutuu, ja asettaa munkki saman laatan luostariin. Tie valmistuu 9 laatalla, 9 pistettä, ja tiellä ollut sininen seuraaja palaa sinulle.",
+   "Vaikka ainoa seuraajasi tulee munkiksi, tien seuraaja palaa, joten kädessäsi on yhä 1. Luostarin ympärillä on jo 4 ruutua täynnä: nyt 5 pisteen arvoinen ja ympäröitynä 9.",
+   "Tien sulkeminen ilman munkkia antaa samat 9 pistettä, mutta luostarista ei mitään. Munkki oikean reunan keskellä olevaan tyhjään ruutuun (punaisen luostarin oikealla puolella) lupaa 5 naapurilla 6 pistettä, mutta tie jää auki, sen seuraaja ei palaa ja kätesi jää tyhjäksi."
+  ],
+  "lesson": "Kun seuraajia on vähän, katso ensin, voitko sulkea tien, jolla on oma seuraajasi. Sulkeminen tuo pisteet ja palauttaa seuraajan, joten toinen seuraaja samalle laatalle ei pienennä kättäsi.",
+  "notes": [
+   "9 laatan tie valmistuu, 9 pistettä, seuraaja palaa. Munkki saman laatan luostariin (nyt 5 pistettä).",
+   "Tie valmistuu, 9 pistettä, seuraaja palaa. Ei munkkia (kädessä 2).",
+   "Oikealla keskellä munkin kanssa (odotus 6 pistettä). Tie jää auki, kädessä 0."
+  ]
  }
 }

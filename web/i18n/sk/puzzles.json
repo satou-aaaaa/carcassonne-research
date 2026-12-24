@@ -345,5 +345,21 @@
    "Vľavo dole, bez figúrky. 4 body za mesto prepadnú; priemerne −17,2.",
    "Sedliak na prázdnom poli vpravo. Priemerne −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Uzavri cestu a získaj figúrku späť",
+  "prompt": "Si modrý. Na začiatku hry (zostáva 57 kartičiek) prehrávaš 0 : 10 a v zásobe máš 1 figúrku. Dlhú cestu s modrou figúrkou možno uzavrieť na prázdnom poli vľavo hore. Vytiahnutá kartička má kláštor na konci cesty.",
+  "explain": [
+   "Správne je položiť kartičku na prázdne pole vľavo hore, uzavrieť tak cestu a na kláštor tej istej kartičky postaviť mnícha. Cesta je hotová z 9 kartičiek za 9 bodov a modrá figúrka z cesty sa ti vráti.",
+   "Hoci sa tvoja jediná figúrka stane mníchom, figúrka z cesty sa vráti, takže v zásobe máš stále 1. Okolo kláštora sú už obsadené 4 polia: teraz má hodnotu 5 bodov, obkolesený 9.",
+   "Uzavrieť cestu bez mnícha dá rovnakých 9 bodov, ale nič z kláštora. Mních na prázdnom poli vpravo v strede (vpravo od červeného kláštora) sľubuje 6 bodov s 5 susedmi, ale cesta zostane otvorená, jej figúrka sa nevráti a v zásobe ti nezostane žiadna."
+  ],
+  "lesson": "Keď máš málo figúrok, najprv sa pozri, či môžeš uzavrieť cestu so svojou figúrkou. Uzavretie prinesie body a vráti figúrku, takže ďalšia figúrka na tej istej kartičke ti zásobu nezmenší.",
+  "notes": [
+   "Cesta z 9 kartičiek sa uzavrie za 9 bodov, figúrka sa vráti. Mních na kláštore tej istej kartičky (teraz 5 bodov).",
+   "Cesta sa uzavrie za 9 bodov, figúrka sa vráti. Bez mnícha (2 v zásobe).",
+   "Vpravo v strede s mníchom (očakávaných 6 bodov). Cesta zostane otvorená, v zásobe 0."
+  ]
  }
 }

@@ -345,5 +345,21 @@
    "Kiri bawah, tanpa meeple. 4 poin kota hilang; rata-rata −17,2.",
    "Petani di petak kosong sebelah kanan. Rata-rata −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Tutup jalan dan ambil kembali meeple",
+  "prompt": "Kamu Biru. Di awal permainan (sisa 57 ubin) kamu tertinggal 0 lawan 10 dan punya 1 meeple di tangan. Jalan panjang dengan meeple biru bisa ditutup di kotak kosong kiri atas. Ubin yang kamu ambil punya biara di ujung jalan.",
+  "explain": [
+   "Jawabannya adalah menaruhnya di kotak kosong kiri atas agar jalan tertutup, lalu menaruh biarawan di biara ubin yang sama. Jalan selesai dengan 9 ubin, 9 poin, dan meeple biru di jalan kembali ke tanganmu.",
+   "Walau satu-satunya meeplemu menjadi biarawan, meeple jalan kembali, jadi di tangan tetap ada 1. Di sekitar biara sudah ada 4 kotak terisi: sekarang bernilai 5 poin dan 9 poin bila terkepung.",
+   "Menutup jalan tanpa biarawan memberi 9 poin yang sama, tetapi tidak ada poin biara. Biarawan di kotak kosong tengah kanan (di kanan biara merah) menjanjikan 6 poin dengan 5 tetangga, tetapi jalan tetap terbuka, meeple-nya tidak kembali, dan tidak ada meeple tersisa di tanganmu."
+  ],
+  "lesson": "Saat meeple sedikit, lihat dulu apakah kamu bisa menutup jalan yang berisi meeple-mu. Menutupnya memberi poin dan mengembalikan meeple, jadi menaruh satu lagi di ubin yang sama tidak mengurangi tanganmu.",
+  "notes": [
+   "Jalan 9 ubin selesai, 9 poin, meeple kembali. Biarawan di biara ubin yang sama (sekarang 5 poin).",
+   "Jalan selesai, 9 poin, meeple kembali. Tanpa biarawan (2 di tangan).",
+   "Di tengah kanan dengan biarawan (perkiraan 6 poin). Jalan tetap terbuka, 0 di tangan."
+  ]
  }
 }

@@ -345,5 +345,21 @@
    "Kiri bawah, tiada meeple. 4 mata bandar hilang; purata −17.2.",
    "Petani di petak kosong sebelah kanan. Purata −16.7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Tutup jalan dan dapatkan semula meeple",
+  "prompt": "Anda Biru. Pada awal permainan (tinggal 57 jubin) anda ketinggalan 0 berbanding 10 dan ada 1 meeple di tangan. Jalan panjang yang ada meeple biru boleh ditutup di petak kosong kiri atas. Jubin yang anda cabut ada biara di hujung jalan.",
+  "explain": [
+   "Jawapannya ialah meletakkannya di petak kosong kiri atas supaya jalan tertutup, dan meletakkan rahib di biara jubin yang sama. Jalan lengkap dengan 9 jubin untuk 9 mata, dan meeple biru di jalan kembali ke tangan anda.",
+   "Walaupun satu-satunya meeple anda menjadi rahib, meeple jalan kembali, jadi anda masih ada 1 di tangan. Di sekeliling biara sudah 4 petak terisi: kini bernilai 5 mata dan 9 mata apabila dikepung.",
+   "Menutup jalan tanpa rahib memberi 9 mata yang sama, tetapi tiada mata biara. Rahib di petak kosong tengah kanan (di kanan biara merah) menjangka 6 mata dengan 5 jiran, tetapi jalan kekal terbuka, meeple-nya tidak kembali dan tiada meeple tinggal di tangan anda."
+  ],
+  "lesson": "Apabila meeple sedikit, lihat dahulu sama ada anda boleh menutup jalan yang ada meeple anda. Menutupnya memberi mata dan memulangkan meeple, jadi meletakkan satu lagi pada jubin yang sama tidak mengurangkan tangan anda.",
+  "notes": [
+   "Jalan 9 jubin lengkap untuk 9 mata, meeple kembali. Rahib di biara jubin yang sama (kini 5 mata).",
+   "Jalan lengkap untuk 9 mata, meeple kembali. Tanpa rahib (2 di tangan).",
+   "Di tengah kanan dengan rahib (jangkaan 6 mata). Jalan kekal terbuka, 0 di tangan."
+  ]
  }
 }

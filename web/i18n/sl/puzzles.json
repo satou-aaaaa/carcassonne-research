@@ -345,5 +345,21 @@
    "Spodaj levo, brez možica. 4 točke mesta se izgubijo; povprečno −17,2.",
    "Kmet na praznem polju desno. Povprečno −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Zapri cesto in dobi možica nazaj",
+  "prompt": "Ti si modri. Na začetku igre (ostalo je 57 ploščic) izgubljaš 0 : 10 in imaš v zalogi 1 možica. Dolgo cesto z modrim možicem lahko zapreš na praznem polju levo zgoraj. Izvlečena ploščica ima samostan na koncu ceste.",
+  "explain": [
+   "Pravilno je, da jo položiš na prazno polje levo zgoraj, da se cesta zapre, in na samostan iste ploščice postaviš meniha. Cesta je dokončana z 9 ploščicami za 9 točk, modri možic s ceste pa se ti vrne.",
+   "Čeprav tvoj edini možic postane menih, se možic s ceste vrne, zato imaš v zalogi še vedno 1. Okoli samostana so že zasedena 4 polja: zdaj je vreden 5 točk, obkrožen 9.",
+   "Zaprtje ceste brez meniha da enakih 9 točk, a nič od samostana. Menih na praznem polju desno na sredini (desno od rdečega samostana) obeta 6 točk s 5 sosedi, vendar cesta ostane odprta, njen možic se ne vrne in v zalogi ti ne ostane noben."
+  ],
+  "lesson": "Ko imaš malo možicev, najprej poglej, ali lahko zapreš cesto s svojim možicem. Zaprtje prinese točke in vrne možica, zato še eden na isti ploščici ne zmanjša zaloge.",
+  "notes": [
+   "Cesta iz 9 ploščic je dokončana za 9 točk, možic se vrne. Menih na samostanu iste ploščice (zdaj 5 točk).",
+   "Cesta je dokončana za 9 točk, možic se vrne. Brez meniha (2 v zalogi).",
+   "Desno na sredini z menihom (pričakovanih 6 točk). Cesta ostane odprta, v zalogi 0."
+  ]
  }
 }

@@ -345,5 +345,21 @@
    "Unten links, kein Gefolgsmann. Die 4 Punkte der Stadt fehlen; im Schnitt −17,2.",
    "Bauer auf dem leeren Feld rechts. Im Schnitt −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Straße schließen, Gefolgsmann zurückholen",
+  "prompt": "Du bist Blau. Früh im Spiel (57 Plättchen übrig) liegst du 0 zu 10 hinten und hast 1 Gefolgsmann im Vorrat. Eine lange Straße mit einem blauen Gefolgsmann lässt sich auf dem freien Feld oben links schließen. Dein Plättchen hat ein Kloster am Ende einer Straße.",
+  "explain": [
+   "Richtig ist, es auf das freie Feld oben links zu legen, damit die Straße schließt, und auf das Kloster desselben Plättchens einen Mönch zu setzen. Die Straße ist mit 9 Plättchen fertig und bringt 9 Punkte, und der blaue Gefolgsmann darauf kommt zu dir zurück.",
+   "Auch wenn dein einziger Gefolgsmann zum Mönch wird, kommt der von der Straße zurück, also hast du weiter 1 im Vorrat. Um das Kloster sind schon 4 Felder belegt: jetzt 5 Punkte wert, umschlossen 9.",
+   "Die Straße ohne Mönch zu schließen bringt dieselben 9 Punkte, aber nichts vom Kloster. Ein Mönch auf dem freien Feld rechts in der Mitte (rechts vom roten Kloster) verspricht mit 5 belegten Nachbarn 6 Punkte, doch die Straße bleibt offen, ihr Gefolgsmann kommt nicht zurück, und du hast keinen mehr im Vorrat."
+  ],
+  "lesson": "Wenn du wenige Gefolgsleute hast, prüfe zuerst, ob du eine Straße mit deinem eigenen Gefolgsmann schließen kannst. Das bringt Punkte und den Gefolgsmann zurück, also verkleinert ein weiterer auf demselben Plättchen deinen Vorrat nicht.",
+  "notes": [
+   "Die Straße aus 9 Plättchen wird für 9 Punkte fertig, der Gefolgsmann kommt zurück. Mönch auf dem Kloster desselben Plättchens (jetzt 5 Punkte).",
+   "Die Straße wird für 9 Punkte fertig, der Gefolgsmann kommt zurück. Kein Mönch (2 im Vorrat).",
+   "Rechts in der Mitte mit Mönch (6 Punkte erwartet). Die Straße bleibt offen, 0 im Vorrat."
+  ]
  }
 }

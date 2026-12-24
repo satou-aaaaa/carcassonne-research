@@ -345,5 +345,21 @@
    "Abajo a la izquierda, sin seguidor. Se pierden los 4 puntos de la ciudad; media −17,2.",
    "Granjero en la casilla vacía de la derecha. Media −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Cerrar el camino y recuperar el seguidor",
+  "prompt": "Eres el azul. Al principio de la partida (quedan 57 losetas) pierdes 0 a 10 y tienes 1 seguidor en la mano. Un camino largo con un seguidor azul se puede cerrar en la casilla vacía de arriba a la izquierda. La loseta que has robado tiene un monasterio al final de un camino.",
+  "explain": [
+   "La respuesta es colocarla en la casilla vacía de arriba a la izquierda para cerrar el camino y poner un monje en el monasterio de la misma loseta. El camino se completa con 9 losetas por 9 puntos y el seguidor azul del camino vuelve a tu mano.",
+   "Aunque tu único seguidor se convierta en monje, el del camino vuelve, así que sigues con 1 en la mano. Alrededor del monasterio ya hay 4 casillas ocupadas: ahora vale 5 puntos y 9 cuando quede rodeado.",
+   "Cerrar el camino sin monje da los mismos 9 puntos, pero nada del monasterio. Poner un monje en la casilla vacía del centro a la derecha (a la derecha del monasterio rojo) prevé 6 puntos con 5 vecinos, pero el camino sigue abierto, su seguidor no vuelve y te quedas con 0 en la mano."
+  ],
+  "lesson": "Cuando tengas pocos seguidores, mira primero si puedes cerrar un camino con un seguidor tuyo. Cerrarlo da puntos y devuelve el seguidor, así que poner otro en la misma loseta no reduce tu mano.",
+  "notes": [
+   "Se completa el camino de 9 losetas por 9 puntos y vuelve el seguidor. Monje en el monasterio de la misma loseta (ahora 5 puntos).",
+   "Se completa el camino por 9 puntos y vuelve el seguidor. Sin monje (2 en la mano).",
+   "En el centro a la derecha con monje (6 puntos previstos). El camino sigue abierto y te quedas con 0."
+  ]
  }
 }

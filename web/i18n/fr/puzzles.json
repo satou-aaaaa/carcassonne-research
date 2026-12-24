@@ -345,5 +345,21 @@
    "En bas à gauche, sans meeple. Les 4 points de la ville sont perdus ; −17,2 en moyenne.",
    "Paysan sur la case vide à droite. −16,7 en moyenne."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Fermer la route pour récupérer son meeple",
+  "prompt": "Vous êtes Bleu. En début de partie (57 tuiles restantes), vous êtes mené 0 à 10 et vous avez 1 meeple en main. Une longue route avec un meeple bleu peut être fermée sur la case vide en haut à gauche. La tuile piochée a une abbaye au bout d'une route.",
+  "explain": [
+   "La réponse est de la poser sur la case vide en haut à gauche pour fermer la route, et de mettre un moine dans l'abbaye de la même tuile. La route est complétée avec 9 tuiles pour 9 points, et le meeple bleu de la route revient dans votre main.",
+   "Même si votre seul meeple devient moine, celui de la route revient : il vous en reste donc 1 en main. 4 cases autour de l'abbaye sont déjà occupées : elle vaut 5 points maintenant et 9 une fois entourée.",
+   "Fermer la route sans moine rapporte les mêmes 9 points, mais rien pour une abbaye. Un moine sur la case vide au milieu à droite (à droite de l'abbaye rouge) promet 6 points avec 5 voisines, mais la route reste ouverte, son meeple ne revient pas et il ne vous reste aucun meeple."
+  ],
+  "lesson": "Quand vous manquez de meeples, regardez d'abord si vous pouvez fermer une route qui porte votre meeple. Elle rapporte des points et rend le meeple, donc en poser un autre sur la même tuile ne réduit pas votre main.",
+  "notes": [
+   "Complète la route de 9 tuiles pour 9 points, le meeple revient. Moine dans l'abbaye de la même tuile (5 points maintenant).",
+   "Complète la route pour 9 points, le meeple revient. Pas de moine (2 en main).",
+   "Au milieu à droite avec un moine (6 points prévus). La route reste ouverte, 0 en main."
+  ]
  }
 }

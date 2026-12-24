@@ -345,5 +345,21 @@
    "Apakšā pa kreisi, bez sekotāja. Pilsētas 4 punkti zaudēti; vidēji −17,2.",
    "Zemnieks tukšajā laukā pa labi. Vidēji −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Noslēdz ceļu un atgūsti sekotāju",
+  "prompt": "Tu esi zilais. Spēles sākumā (atlikuši 57 lauciņi) tu zaudē 0 : 10, un rokā tev ir 1 sekotājs. Garo ceļu ar zilo sekotāju var noslēgt tukšajā lauciņā augšā pa kreisi. Izvilktajam lauciņam ceļa galā ir klosteris.",
+  "explain": [
+   "Pareizi ir to nolikt tukšajā lauciņā augšā pa kreisi, lai ceļš noslēgtos, un tā paša lauciņa klosterī nolikt mūku. Ceļš pabeigts ar 9 lauciņiem – 9 punkti, un zilais sekotājs no ceļa atgriežas pie tevis.",
+   "Lai gan tavs vienīgais sekotājs kļūst par mūku, ceļa sekotājs atgriežas, tāpēc rokā joprojām ir 1. Ap klosteri jau aizpildīti 4 lauciņi: tagad 5 punkti, ielenkts – 9.",
+   "Noslēdzot ceļu bez mūka, iegūst tos pašus 9 punktus, bet no klostera neko. Mūks tukšajā lauciņā pa labi vidū (pa labi no sarkanā klostera) sola 6 punktus ar 5 kaimiņiem, taču ceļš paliek atvērts, tā sekotājs neatgriežas un rokā nepaliek neviena."
+  ],
+  "lesson": "Kad sekotāju ir maz, vispirms paskaties, vai vari noslēgt ceļu ar savu sekotāju. Noslēgšana dod punktus un atdod sekotāju, tāpēc vēl viens uz tā paša lauciņa rokas nesamazina.",
+  "notes": [
+   "9 lauciņu ceļš pabeigts – 9 punkti, sekotājs atgriežas. Mūks tā paša lauciņa klosterī (tagad 5 punkti).",
+   "Ceļš pabeigts – 9 punkti, sekotājs atgriežas. Bez mūka (rokā 2).",
+   "Pa labi vidū ar mūku (gaidāmi 6 punkti). Ceļš paliek atvērts, rokā 0."
+  ]
  }
 }

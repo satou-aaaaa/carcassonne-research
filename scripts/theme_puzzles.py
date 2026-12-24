@@ -2,6 +2,8 @@
 
 テーマ close_farmer: 自分の都市を閉じる手番で、同じタイルの草原に農民を置くと
 完成都市が接する草原になる局面（--min-done、閉じた都市を含む）（外した s7t11「都市を閉じたあと、もう一工夫」と同じ学びどころ）。
+テーマ close_road（R-048）: 自分のミープルがいる道を閉じて、そのミープルを手元に戻す手（--max-supply 以下のとき、
+ミープルが足りない局面だけ）。道は点が小さいので後回しにしがちだが、閉じれば次の手番でまた置ける、という学びどころ。
 
 1. 最新チャンピオン（軽い探索）同士で自己対戦し、テーマに当たる局面だけを拾う（探索は当たった局面だけ）。
 2. 当たった局面を、問題を作るときと同じ深い探索（12000回×5・4決定化・10手のロールアウト）で解析する。
@@ -11,6 +13,7 @@
 
 例:
     python scripts/theme_puzzles.py --seeds 100-111 --old /tmp/gen1373.npy --out runs/puzzles/r010.jsonl
+    python scripts/theme_puzzles.py --theme close_road --seeds 160-259 --old /tmp/gen1373.npy --out runs/puzzles/r048.jsonl
 """
 
 from __future__ import annotations
@@ -26,6 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from carcassonne.fast_mcts import FastMCTSAgent
 from carcassonne.puzzles import analyze, move_facts, pick_options, snapshot, track_meeples
 from carcassonne.state import State
+from carcassonne.tiles import ROAD
 from carcassonne.webplay import champion_eval_path
 
 
@@ -46,6 +50,31 @@ def is_theme(facts: dict, min_done: int = 1) -> bool:
         and mp.get("done_cities", 0) >= min_done
         and not mp.get("shared", False)
     )
+
+
+def open_road_meeples(st: State, me: int) -> int:
+    """自分のミープルがいる、まだ閉じていない道のミープルの数。"""
+    roots = {st._find(r) for r in range(len(st.kind)) if st.kind[r] == ROAD}
+    return sum(st.meeples[r][me] for r in roots if st.open_ends[r] > 0)
+
+
+def closes_my_road(st: State, m) -> bool:
+    """この手で、前から自分のミープルがいた道が閉じて、ミープルが手元に戻る。"""
+    me = st.player
+    before = open_road_meeples(st, me)
+    nxt = st.copy()
+    nxt.apply(m)
+    placed = 0
+    if m.piece is not None:
+        r = nxt._find(nxt.tile_nodes[(m.x, m.y)][m.piece])
+        placed = 1 if nxt.kind[r] == ROAD and nxt.meeples[r][me] > 0 else 0
+    return open_road_meeples(nxt, me) - placed < before
+
+
+def close_road_moves(st: State, max_supply: int) -> list:
+    if st.supply[st.player] > max_supply:
+        return []
+    return [m for m in st.legal_moves() if closes_my_road(st, m)]
 
 
 def theme_moves(st: State, min_done: int = 1) -> list:
@@ -93,7 +122,10 @@ def run_seed(seed: int, args) -> list[dict]:
     while not st.over:
         turn = len(st.history) + 1
         if args.min_turn <= turn <= args.max_turn and st.supply[st.player] > 0:
-            tm = theme_moves(st, args.min_done)
+            if args.theme == "close_road":
+                tm = close_road_moves(st, args.max_supply)
+            else:
+                tm = theme_moves(st, args.min_done)
             if tm:
                 dopts = analyze(new, st, seed * 1000 + turn + 500)
                 ch = pick_options(dopts)
@@ -112,6 +144,7 @@ def run_seed(seed: int, args) -> list[dict]:
                             out.append(
                                 {
                                     "id": f"s{seed}t{turn}",
+                                    "theme": args.theme,
                                     "seed": seed,
                                     "gap": round(margin(dn), 2),
                                     "gap_old": round(margin(do), 2),
@@ -154,6 +187,10 @@ def main() -> None:
     ap.add_argument("--play-sims", type=int, default=3000, help="自己対戦で指す手の探索回数")
     ap.add_argument("--old", required=True, help="比べる世代のAIの評価関数（.npy）")
     ap.add_argument("--gap", type=float, default=2.0, help="正解と次点の予想点差の下限（両世代）")
+    ap.add_argument("--theme", choices=["close_farmer", "close_road"], default="close_farmer")
+    ap.add_argument(
+        "--max-supply", type=int, default=3, help="close_road: 手元のミープルがこの数以下の局面だけ"
+    )
     ap.add_argument("--min-done", type=int, default=1, help="農民の草原に接する完成都市の数の下限")
     ap.add_argument("--min-turn", type=int, default=3)
     ap.add_argument("--max-turn", type=int, default=60)

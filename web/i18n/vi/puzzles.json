@@ -345,5 +345,21 @@
    "Dưới bên trái, không có meeple. Mất 4 điểm của thành phố; trung bình −17,2.",
    "Nông dân ở ô trống bên phải. Trung bình −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Khép con đường để lấy lại meeple",
+  "prompt": "Bạn là Xanh. Đầu ván (còn 57 mảnh), bạn đang thua 0–10 và có 1 meeple trong tay. Một con đường dài có meeple xanh có thể khép ở ô trống phía trên bên trái. Mảnh bạn rút có tu viện ở cuối một con đường.",
+  "explain": [
+   "Đáp án là đặt nó vào ô trống phía trên bên trái để khép con đường, rồi đặt tu sĩ vào tu viện của cùng mảnh. Con đường hoàn thành với 9 mảnh, được 9 điểm, và meeple xanh trên đường quay về tay bạn.",
+   "Dù meeple duy nhất của bạn thành tu sĩ, meeple trên đường quay về nên trong tay vẫn còn 1. Quanh tu viện đã có 4 ô được lấp: giờ đáng 5 điểm, khi bị vây kín là 9.",
+   "Khép đường mà không đặt tu sĩ được 9 điểm như nhau nhưng không có điểm tu viện. Đặt tu sĩ ở ô trống giữa bên phải (bên phải tu viện đỏ) dự kiến 6 điểm với 5 ô bên cạnh, nhưng con đường vẫn mở, meeple của nó không quay về và trong tay không còn meeple nào."
+  ],
+  "lesson": "Khi còn ít meeple, trước hết hãy xem có khép được con đường có meeple của mình không. Khép đường cho điểm và trả meeple về, nên đặt thêm một meeple trên cùng mảnh cũng không làm tay bạn vơi đi.",
+  "notes": [
+   "Con đường 9 mảnh hoàn thành, 9 điểm, meeple quay về. Tu sĩ ở tu viện của cùng mảnh (giờ 5 điểm).",
+   "Con đường hoàn thành, 9 điểm, meeple quay về. Không đặt tu sĩ (trong tay 2).",
+   "Giữa bên phải với tu sĩ (dự kiến 6 điểm). Con đường vẫn mở, trong tay 0."
+  ]
  }
 }

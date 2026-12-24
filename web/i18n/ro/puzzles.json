@@ -345,5 +345,21 @@
    "Stânga jos, fără omuleț. Se pierd cele 4 puncte ale orașului; în medie −17,2.",
    "Fermier pe pătratul gol din dreapta. În medie −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Închide drumul și ia-ți omulețul înapoi",
+  "prompt": "Tu ești albastrul. La începutul jocului (au rămas 57 de piese) pierzi cu 0 la 10 și ai 1 omuleț în mână. Un drum lung cu un omuleț albastru poate fi închis pe pătratul gol din stânga sus. Piesa trasă are o mănăstire la capătul unui drum.",
+  "explain": [
+   "Răspunsul este s-o pui pe pătratul gol din stânga sus ca să închizi drumul și să pui un călugăr în mănăstirea aceleiași piese. Drumul e terminat cu 9 piese pentru 9 puncte, iar omulețul albastru de pe drum se întoarce la tine.",
+   "Chiar dacă singurul tău omuleț devine călugăr, cel de pe drum se întoarce, așa că rămâi cu 1 în mână. În jurul mănăstirii sunt deja ocupate 4 pătrate: acum valorează 5 puncte, iar înconjurată 9.",
+   "Închiderea drumului fără călugăr dă aceleași 9 puncte, dar nimic din mănăstire. Un călugăr pe pătratul gol din mijloc dreapta (la dreapta mănăstirii roșii) promite 6 puncte cu 5 vecini, dar drumul rămâne deschis, omulețul lui nu se întoarce și nu-ți mai rămâne niciun omuleț."
+  ],
+  "lesson": "Când ai puțini omuleți, uită-te întâi dacă poți închide un drum cu omulețul tău. Închiderea aduce puncte și îți dă omulețul înapoi, așa că încă unul pe aceeași piesă nu-ți micșorează mâna.",
+  "notes": [
+   "Drumul de 9 piese e terminat pentru 9 puncte, omulețul se întoarce. Călugăr în mănăstirea aceleiași piese (acum 5 puncte).",
+   "Drumul e terminat pentru 9 puncte, omulețul se întoarce. Fără călugăr (2 în mână).",
+   "În mijloc dreapta cu călugăr (6 puncte estimate). Drumul rămâne deschis, 0 în mână."
+  ]
  }
 }

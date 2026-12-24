@@ -345,5 +345,21 @@
    "Bal lent, követő nélkül. A város 4 pontja elvész; átlagosan −17,2.",
    "Földműves a jobb oldali üres mezőn. Átlagosan −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Zárd le az utat, és kapd vissza a követőt",
+  "prompt": "Te vagy a kék. A játék elején (57 lapka van hátra) 0:10-re vesztésre állsz, és 1 követő van a kezedben. Egy hosszú út, amelyen kék követő áll, lezárható a bal felső üres mezőn. A húzott lapkán egy út végén kolostor van.",
+  "explain": [
+   "A helyes lépés a bal felső üres mezőre tenni, hogy lezáródjon az út, és ugyanennek a lapkának a kolostorába szerzetest tenni. Az út 9 lapkával lezárul, 9 pont, és az úton álló kék követő visszajön hozzád.",
+   "Bár az egyetlen követőd szerzetes lesz, az út követője visszajön, így továbbra is 1 marad a kezedben. A kolostor körül már 4 mező foglalt: most 5 pontot ér, körülvéve 9-et.",
+   "Az út lezárása szerzetes nélkül ugyanazt a 9 pontot adja, de a kolostorból semmit. Szerzetes a jobb középső üres mezőn (a piros kolostortól jobbra) 5 szomszéddal 6 pontot ígér, de az út nyitva marad, a követője nem jön vissza, és nem marad követő a kezedben."
+  ],
+  "lesson": "Ha kevés a követőd, előbb nézd meg, lezárhatsz-e egy utat, amelyen a saját követőd áll. A lezárás pontot ad és visszahozza a követőt, így egy újabb követő ugyanarra a lapkára nem fogyasztja a kezed.",
+  "notes": [
+   "A 9 lapkás út lezárul, 9 pont, a követő visszajön. Szerzetes ugyanennek a lapkának a kolostorában (most 5 pont).",
+   "Az út lezárul, 9 pont, a követő visszajön. Szerzetes nélkül (2 a kézben).",
+   "Jobbra középen szerzetessel (várhatóan 6 pont). Az út nyitva marad, 0 a kézben."
+  ]
  }
 }

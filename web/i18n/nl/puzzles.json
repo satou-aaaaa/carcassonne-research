@@ -345,5 +345,21 @@
    "Linksonder, geen meeple. De 4 punten van de stad gaan verloren; gemiddeld −17,2.",
    "Boer op het lege vak rechts. Gemiddeld −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Weg afsluiten en je meeple terugkrijgen",
+  "prompt": "Jij bent blauw. Vroeg in het spel (nog 57 tegels) sta je 0–10 achter en heb je 1 meeple in de hand. Een lange weg met een blauwe meeple kan op het lege vak linksboven worden afgesloten. De getrokken tegel heeft een klooster aan het eind van een weg.",
+  "explain": [
+   "Het antwoord is de tegel op het lege vak linksboven te leggen zodat de weg sluit, en een monnik in het klooster van dezelfde tegel te zetten. De weg is voltooid met 9 tegels voor 9 punten, en de blauwe meeple op de weg komt terug in je hand.",
+   "Ook al wordt je enige meeple een monnik, de meeple van de weg komt terug, dus je houdt 1 in de hand. Rond het klooster zijn al 4 vakken bezet: nu 5 punten waard en 9 als het omringd is.",
+   "De weg afsluiten zonder monnik geeft dezelfde 9 punten, maar niets van het klooster. Een monnik op het lege vak rechts in het midden (rechts van het rode klooster) belooft 6 punten met 5 buren, maar de weg blijft open, zijn meeple komt niet terug en je hebt 0 meeples over."
+  ],
+  "lesson": "Heb je weinig meeples, kijk dan eerst of je een weg met je eigen meeple kunt afsluiten. Dat levert punten op en de meeple komt terug, dus nog een meeple op dezelfde tegel maakt je hand niet kleiner.",
+  "notes": [
+   "De weg van 9 tegels wordt voltooid voor 9 punten, de meeple komt terug. Monnik in het klooster van dezelfde tegel (nu 5 punten).",
+   "De weg wordt voltooid voor 9 punten, de meeple komt terug. Geen monnik (2 in de hand).",
+   "Rechts in het midden met monnik (6 punten verwacht). De weg blijft open, 0 in de hand."
+  ]
  }
 }

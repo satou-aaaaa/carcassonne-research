@@ -345,5 +345,21 @@
    "Dolje lijevo, bez sljedbenika. Gube se 4 boda grada; prosječno −17,2.",
    "Seljak na praznom polju desno. Prosječno −16,7."
   ]
+ },
+ "s178t14": {
+  "src": "34f4d8cb0f5d",
+  "title": "Zatvori cestu i vrati sljedbenika",
+  "prompt": "Ti si plavi. Na početku igre (ostalo je 57 pločica) gubiš 0 : 10 i imaš 1 sljedbenika u ruci. Duga cesta s plavim sljedbenikom može se zatvoriti na praznom polju gore lijevo. Izvučena pločica ima samostan na kraju ceste.",
+  "explain": [
+   "Odgovor je staviti je na prazno polje gore lijevo da se cesta zatvori i postaviti redovnika u samostan iste pločice. Cesta je završena s 9 pločica za 9 bodova, a plavi sljedbenik s ceste vraća ti se.",
+   "Iako tvoj jedini sljedbenik postane redovnik, sljedbenik s ceste se vraća, pa u ruci i dalje imaš 1. Oko samostana su već 4 polja popunjena: sada vrijedi 5 bodova, a okružen 9.",
+   "Zatvaranje ceste bez redovnika daje istih 9 bodova, ali ništa od samostana. Redovnik na praznom polju desno u sredini (desno od crvenog samostana) obećava 6 bodova s 5 susjeda, ali cesta ostaje otvorena, njezin se sljedbenik ne vraća i u ruci ti ne ostaje nijedan."
+  ],
+  "lesson": "Kad imaš malo sljedbenika, prvo pogledaj možeš li zatvoriti cestu na kojoj je tvoj sljedbenik. Zatvaranje donosi bodove i vraća sljedbenika, pa još jedan na istoj pločici ne smanjuje ruku.",
+  "notes": [
+   "Cesta od 9 pločica završena je za 9 bodova, sljedbenik se vraća. Redovnik u samostanu iste pločice (sada 5 bodova).",
+   "Cesta je završena za 9 bodova, sljedbenik se vraća. Bez redovnika (2 u ruci).",
+   "Desno u sredini s redovnikom (očekivano 6 bodova). Cesta ostaje otvorena, u ruci 0."
+  ]
  }
 }
