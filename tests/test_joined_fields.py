@@ -130,7 +130,9 @@ def test_apply_still_rejects_a_farmer_next_to_an_occupied_field():
 
 def test_stored_human_games_still_replay():
     """受け取り済みの人との対局は、直したあとも Python のエンジンと再生ページの両方で最後まで再生できる。
-    2026-12-06 より前の対局には、いまは置けない農民の手を含むものがある（data/human_games.jsonl は足すだけで、直さない）。"""
+    2026-12-06 より前の対局には、いまは置けない農民の手を含むものがある（data/human_games.jsonl は足すだけで、直さない）。
+    投了した対局（2026-12-09〜、"resigned" に投了した席）は終局していない。投了までの手と、その時点の得点が合えばよい
+    （2026-12-25 投了の局が入って落ちた。終局する前提だけで書いていた）。"""
     games = human_games.load(ROOT / "data" / "human_games.jsonl")
     old_rule = 0
     for rec in games:
@@ -139,7 +141,12 @@ def test_stored_human_games_still_replay():
             m = Move(x, y, v, None if p < 0 else p)
             old_rule += m not in st.legal_moves()
             st.apply(m)
-        assert st.over and list(st.scores) == rec["scores"]
+        resigned = rec.get("resigned")
+        if resigned is None:
+            assert st.over  # 投了でない対局は、最後まで指して終わっている
+        else:
+            assert resigned in (0, 1) and not st.over  # 投了は途中で終わる
+        assert list(st.scores) == rec["scores"]
     assert old_rule >= 1  # 実際に、いまは置けない手を含む対局がある
     if NODE is None:
         return
