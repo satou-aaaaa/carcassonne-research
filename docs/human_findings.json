@@ -1,14 +1,14 @@
 {
- "games": 134,
- "human_moves": 4765,
+ "games": 135,
+ "human_moves": 4800,
  "human_wins": 59,
  "mean_loss": 1.0,
- "loss_bad_per_game": 16.8,
+ "loss_bad_per_game": 16.7,
  "loss_small_per_game": 19.3,
- "bad_moves": 475,
+ "bad_moves": 476,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 263,
+  "no_meeple": 264,
   "extra_meeple": 24,
   "other_feature": 82,
   "placement": 106,
@@ -17,15 +17,15 @@
  "by_phase": {
   "early": {
    "bad": 35,
-   "moves": 1608
+   "moves": 1620
   },
   "middle": {
-   "bad": 160,
-   "moves": 1605
+   "bad": 161,
+   "moves": 1617
   },
   "late": {
    "bad": 280,
-   "moves": 1552
+   "moves": 1563
   }
  },
  "worst": [
@@ -121,36 +121,36 @@
   "trend": true
  },
  "clean": {
-  "games": 133,
+  "games": 134,
   "quarter": 33,
   "loss": [
-   23.3,
+   23.2,
    52.6
   ],
   "phase": {
    "early": [
-    6.4,
+    6.2,
     7.0
    ],
    "middle": [
-    8.2,
+    8.4,
     17.0
    ],
    "late": [
-    8.8,
+    8.6,
     28.7
    ]
   },
   "no_meeple_late": [
-   4.2,
+   4.0,
    16.2
   ],
   "dubious": [
-   0.1,
+   0.0,
    1.8
   ],
   "late_put": [
-   5.3,
+   5.4,
    4.7
   ],
   "early_farm": [
@@ -179,7 +179,7 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "luck": {
   "games": 56,
   "human_wins": 19,
@@ -338,38 +338,38 @@
    ]
   },
   "clean_losses": {
-   "losses": 34,
-   "half": 17,
-   "wins": 13,
+   "losses": 36,
+   "half": 18,
+   "wins": 20,
    "coach_loss": [
-    28.6,
-    45.3,
-    29.3
+    28.0,
+    44.8,
+    31.9
    ],
    "margin": [
-    -17.6,
-    -19.2,
-    17.8
+    -17.0,
+    -20.2,
+    17.2
    ],
    "luck": [
-    -13.8,
-    -14.5,
-    67.3
+    -14.1,
+    -13.6,
+    62.7
    ],
    "human_moves": [
-    -32.0,
-    -37.0,
-    -27.0
+    -32.6,
+    -36.4,
+    -18.7
    ],
    "ai_moves": [
-    -3.1,
-    1.9,
-    2.5
+    -0.9,
+    -0.1,
+    0.1
    ],
    "start": [
-    48.8,
-    49.6,
-    53.3
+    47.6,
+    50.0,
+    53.4
    ],
    "close": [
     5,
@@ -379,7 +379,7 @@
     7,
     5
    ],
-   "below_win_median": 5
+   "below_win_median": 13
   }
  }
 }

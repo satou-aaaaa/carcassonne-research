@@ -171,38 +171,38 @@
     ]
    },
    "clean_losses": {
-    "losses": 34,
-    "half": 17,
-    "wins": 13,
+    "losses": 36,
+    "half": 18,
+    "wins": 20,
     "coach_loss": [
-     28.6,
-     45.3,
-     29.3
+     28.0,
+     44.8,
+     31.9
     ],
     "margin": [
-     -17.6,
-     -19.2,
-     17.8
+     -17.0,
+     -20.2,
+     17.2
     ],
     "luck": [
-     -13.8,
-     -14.5,
-     67.3
+     -14.1,
+     -13.6,
+     62.7
     ],
     "human_moves": [
-     -32.0,
-     -37.0,
-     -27.0
+     -32.6,
+     -36.4,
+     -18.7
     ],
     "ai_moves": [
-     -3.1,
-     1.9,
-     2.5
+     -0.9,
+     -0.1,
+     0.1
     ],
     "start": [
-     48.8,
-     49.6,
-     53.3
+     47.6,
+     50.0,
+     53.4
     ],
     "close": [
      5,
@@ -212,7 +212,7 @@
      7,
      5
     ],
-    "below_win_median": 5
+    "below_win_median": 13
    }
   },
   "strong_standard": {
@@ -5606,7 +5606,7 @@
    ],
    "peak_ai": 62.6,
    "no": 113,
-   "coach_loss": null,
+   "coach_loss": 38.1,
    "swings": [],
    "ai_slips": []
   },
@@ -5627,7 +5627,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 114,
-   "coach_loss": null,
+   "coach_loss": 32.6,
    "ai_slips": []
   },
   {
@@ -5656,7 +5656,7 @@
    ],
    "peak_ai": 100.0,
    "no": 115,
-   "coach_loss": null,
+   "coach_loss": 21.6,
    "ai_slips": []
   },
   {
@@ -5694,7 +5694,7 @@
    ],
    "peak_ai": 75.9,
    "no": 116,
-   "coach_loss": null,
+   "coach_loss": 20.3,
    "swings": [
     {
      "ply": 63,
@@ -5739,7 +5739,7 @@
    ],
    "peak_ai": 49.1,
    "no": 117,
-   "coach_loss": null,
+   "coach_loss": 54.0,
    "swings": [
     {
      "ply": 61,
@@ -5787,7 +5787,7 @@
    ],
    "peak_ai": 50.6,
    "no": 118,
-   "coach_loss": null,
+   "coach_loss": 33.7,
    "swings": [
     {
      "ply": 59,
@@ -5841,7 +5841,7 @@
    ],
    "peak_ai": 78.6,
    "no": 119,
-   "coach_loss": null,
+   "coach_loss": 21.2,
    "swings": [
     {
      "ply": 54,
@@ -5900,7 +5900,7 @@
    "luck_big": [],
    "peak_ai": 44.6,
    "no": 120,
-   "coach_loss": null,
+   "coach_loss": 27.2,
    "swings": [
     {
      "ply": 18,
@@ -5939,7 +5939,7 @@
    ],
    "peak_ai": 65.5,
    "no": 121,
-   "coach_loss": null,
+   "coach_loss": 74.0,
    "swings": [
     {
      "ply": 55,
@@ -6004,7 +6004,7 @@
    ],
    "peak_ai": 70.2,
    "no": 122,
-   "coach_loss": null,
+   "coach_loss": 36.1,
    "swings": [
     {
      "ply": 59,
@@ -6068,7 +6068,7 @@
    ],
    "peak_ai": 78.4,
    "no": 123,
-   "coach_loss": null,
+   "coach_loss": 35.2,
    "swings": [
     {
      "ply": 66,
@@ -6112,7 +6112,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 124,
-   "coach_loss": null
+   "coach_loss": 39.8
   },
   {
    "gid": "f91fdb8718ac08dd",
@@ -6131,7 +6131,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 125,
-   "coach_loss": null
+   "coach_loss": 36.1
   },
   {
    "gid": "bc98963099edfee7",
@@ -6150,7 +6150,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 126,
-   "coach_loss": null
+   "coach_loss": 21.4
   },
   {
    "gid": "d7eb5b33ebee8e45",
@@ -6186,7 +6186,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 127,
-   "coach_loss": null
+   "coach_loss": 13.0
   },
   {
    "gid": "a1c36d906d22b464",
@@ -6214,7 +6214,7 @@
    ],
    "peak_ai": 63.9,
    "no": 128,
-   "coach_loss": null,
+   "coach_loss": 21.4,
    "swings": [
     {
      "ply": 53,
@@ -6267,7 +6267,7 @@
    ],
    "peak_ai": 85.4,
    "no": 129,
-   "coach_loss": null,
+   "coach_loss": 31.7,
    "swings": [
     {
      "ply": 54,
@@ -6337,7 +6337,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 130,
-   "coach_loss": null
+   "coach_loss": 43.7
   },
   {
    "gid": "3cb3cfae548af07f",
@@ -6369,7 +6369,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 131,
-   "coach_loss": null
+   "coach_loss": 41.3
   },
   {
    "gid": "22de5049de0b79d2",
@@ -6405,7 +6405,7 @@
    ],
    "peak_ai": 100.0,
    "no": 132,
-   "coach_loss": null
+   "coach_loss": 22.3
   },
   {
    "gid": "22443b7c822bdc19",
@@ -6429,7 +6429,7 @@
    "luck_big": [],
    "peak_ai": 68.8,
    "no": 133,
-   "coach_loss": null,
+   "coach_loss": 31.0,
    "swings": [
     {
      "ply": 27,
@@ -6441,6 +6441,35 @@
      ]
     }
    ]
+  },
+  {
+   "gid": "27f07411e7f10326",
+   "ai": "d1b-h256-060000",
+   "level": "lite",
+   "human_seat": 1,
+   "margin": -3,
+   "start": 48.2,
+   "luck": 38.4,
+   "human_moves": -141.9,
+   "ai_moves": 55.3,
+   "skill": -86.6,
+   "doubt": 6,
+   "turned": 1,
+   "ai_big": [
+    {
+     "ply": 67,
+     "pp": 13.4
+    }
+   ],
+   "luck_big": [
+    {
+     "ply": 48,
+     "pp": 18.4
+    }
+   ],
+   "peak_ai": 100.0,
+   "no": 134,
+   "coach_loss": null
   }
  ]
 }
