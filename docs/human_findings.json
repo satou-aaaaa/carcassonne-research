@@ -1,31 +1,31 @@
 {
- "games": 135,
- "human_moves": 4800,
- "human_wins": 59,
+ "games": 136,
+ "human_moves": 4835,
+ "human_wins": 60,
  "mean_loss": 1.0,
  "loss_bad_per_game": 16.7,
- "loss_small_per_game": 19.3,
- "bad_moves": 476,
+ "loss_small_per_game": 19.2,
+ "bad_moves": 480,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 264,
+  "no_meeple": 267,
   "extra_meeple": 24,
   "other_feature": 82,
-  "placement": 106,
+  "placement": 107,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 35,
-   "moves": 1620
+   "moves": 1632
   },
   "middle": {
-   "bad": 161,
-   "moves": 1617
+   "bad": 162,
+   "moves": 1629
   },
   "late": {
-   "bad": 280,
-   "moves": 1563
+   "bad": 283,
+   "moves": 1574
   }
  },
  "worst": [
@@ -90,25 +90,25 @@
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 56,
-  "human_wins": 20,
-  "margin": -5.8,
+  "games": 57,
+  "human_wins": 21,
+  "margin": -5.6,
   "points": {
    "C": [
-    42.0,
+    42.2,
     40.4
    ],
    "R": [
     17.3,
-    19.7
+    19.8
    ],
    "F": [
     14.6,
-    19.4
+    19.7
    ],
    "M": [
-    15.6,
-    15.8
+    15.7,
+    15.5
    ]
   },
   "gap_kind": "F",
@@ -121,7 +121,7 @@
   "trend": true
  },
  "clean": {
-  "games": 134,
+  "games": 135,
   "quarter": 33,
   "loss": [
    23.2,
@@ -159,9 +159,9 @@
   ],
   "win_vs": {
    "level": "deep",
-   "games": 56,
+   "games": 57,
    "pct": [
-    46,
+    50,
     25
    ]
   }
@@ -179,28 +179,28 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-26",
+ "updated": "2026-12-29",
  "luck": {
-  "games": 56,
-  "human_wins": 19,
+  "games": 57,
+  "human_wins": 20,
   "draws": 1,
   "win_kinds": {
-   "luck": 15,
+   "luck": 16,
    "skill": 5
   },
-  "turned_win": 55,
+  "turned_win": 54,
   "turned_loss": 14,
   "slips": {
-   "ai_moves": 1984,
-   "count": 29,
-   "games": 16,
+   "ai_moves": 2020,
+   "count": 30,
+   "games": 17,
    "phase": {
     "late": 28,
-    "mid": 1
+    "mid": 2
    },
-   "first_ply": 48,
+   "first_ply": 39,
    "tags": {
-    "見送り": 19,
+    "見送り": 20,
     "合流:草原": 5,
     "完成:道": 5,
     "完成:都市": 4,
@@ -213,7 +213,7 @@
    },
    "result": {
     "loss": 11,
-    "win": 17,
+    "win": 18,
     "draw": 1
    },
    "checked": 15,
@@ -228,7 +228,7 @@
     3.2,
     3.8
    ],
-   "no_meeple": 19,
+   "no_meeple": 20,
    "farm": 8,
    "list": [
     {
