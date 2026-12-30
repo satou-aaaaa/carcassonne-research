@@ -1377,6 +1377,14 @@ async function exerciseManyGames(ctx, base, file, isMobile) {
       if (!m.mark) problems.push(`再生の${m.ply}手目で、今の手の枠が盤に出ない`);
       if (!m.who) problems.push(`再生の${m.ply}手目で、誰の手か（#rpWho）が出ない`);
       if (isMobile && m.under) problems.push(`再生の${m.ply}手目で、今の手のマスが盤の右下のボタンの下に隠れる`);
+      // 次に置くタイルが、▶ を押す前に見えること（札の中、PC幅は再生の欄にも。前は一度進めて戻らないと分からなかった、2026-12-30 satou）
+      const nt = await page.evaluate(() => {
+        const vis = (el) => !!el && !el.closest("[hidden]") && el.offsetWidth > 0;
+        const box = document.getElementById("curBox"), mover = document.getElementById(G.player === G.human_seat ? "boxMe" : "boxAi");
+        return { cur: G.current, inBox: vis(box) && mover.contains(box), bar: vis(document.getElementById("rpTile")) };
+      });
+      if (nt.cur !== null && !nt.inBox) problems.push(`再生の${m.ply}手目で、次に置くタイルが次の人の札に出ない`);
+      if (nt.cur !== null && !isMobile && !nt.bar) problems.push(`再生の${m.ply}手目で、PC幅の再生の欄に次に置くタイルが出ない`);
     }
     // AIのおすすめ: 途中の手でも、採点が済めば必ず出る（損の小さい手も。前は損1点以上の手だけで、多くの手で何も出ず
     // 「一度最後まで進めて戻らないと見られない」ように見えた、2026-12-11 satou）。次の手は前もって採点しておき、▶ ですぐ出る
