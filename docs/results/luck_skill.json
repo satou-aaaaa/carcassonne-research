@@ -1,14 +1,14 @@
 {
  "summary": {
   "deep": {
-   "games": 57,
-   "human_wins": 20,
+   "games": 59,
+   "human_wins": 22,
    "draws": 1,
    "win": {
-    "luck": 62.7,
-    "skill": -17.9,
-    "human_moves": -17.0,
-    "ai_moves": -0.9
+    "luck": 63.5,
+    "skill": -18.2,
+    "human_moves": -16.1,
+    "ai_moves": -2.1
    },
    "loss": {
     "luck": -13.8,
@@ -17,14 +17,14 @@
     "ai_moves": -0.5
    },
    "win_kinds": {
-    "luck": 16,
+    "luck": 18,
     "skill": 5
    },
-   "win_after_ai_80": 4,
-   "turned_win": 54,
+   "win_after_ai_80": 5,
+   "turned_win": 55,
    "turned_loss": 14,
    "slips": {
-    "ai_moves": 2020,
+    "ai_moves": 2091,
     "count": 30,
     "games": 17,
     "phase": {
@@ -173,7 +173,7 @@
    "clean_losses": {
     "losses": 36,
     "half": 18,
-    "wins": 20,
+    "wins": 21,
     "coach_loss": [
      28.0,
      44.8,
@@ -182,7 +182,7 @@
     "margin": [
      -17.0,
      -20.2,
-     17.2
+     16.6
     ],
     "luck": [
      -14.1,
@@ -192,17 +192,17 @@
     "human_moves": [
      -32.6,
      -36.4,
-     -18.7
+     -17.0
     ],
     "ai_moves": [
      -0.9,
      -0.1,
-     0.1
+     -0.9
     ],
     "start": [
      47.6,
      50.0,
-     53.4
+     52.8
     ],
     "close": [
      5,
@@ -212,7 +212,7 @@
      7,
      5
     ],
-    "below_win_median": 13
+    "below_win_median": 12
    }
   },
   "strong_standard": {
@@ -261,20 +261,20 @@
     }
    },
    "human": {
-    "count": 21,
+    "count": 25,
     "phase": {
      "mid": 5,
-     "late": 16
+     "late": 20
     },
     "tags": {
-     "見送り": 10,
-     "合流:草原": 9,
-     "置く:都市": 4,
+     "見送り": 11,
+     "合流:草原": 11,
+     "置く:都市": 6,
      "完成:道": 4,
+     "置く:修道院": 3,
      "置く:道": 3,
-     "置く:修道院": 2,
+     "完成:都市": 3,
      "置く:草原": 2,
-     "完成:都市": 1,
      "合流:都市": 1
     }
    }
@@ -6518,7 +6518,7 @@
    ],
    "peak_ai": 88.3,
    "no": 135,
-   "coach_loss": null,
+   "coach_loss": 30.9,
    "swings": [
     {
      "ply": 39,
@@ -6563,6 +6563,100 @@
      "margin": 4
     }
    ]
+  },
+  {
+   "gid": "ee2ad27380ee61b5",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 24,
+   "start": 59.0,
+   "luck": 79.9,
+   "human_moves": -25.2,
+   "ai_moves": -13.7,
+   "skill": -38.9,
+   "doubt": 1,
+   "turned": 1,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 59,
+     "pp": 22.7
+    }
+   ],
+   "peak_ai": 60.3,
+   "no": 136,
+   "coach_loss": null,
+   "swings": [
+    {
+     "ply": 55,
+     "who": "human",
+     "pp": 9.0,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:都市"
+     ]
+    },
+    {
+     "ply": 57,
+     "who": "human",
+     "pp": 9.9,
+     "phase": "late",
+     "tags": [
+      "完成:都市",
+      "置く:都市"
+     ]
+    }
+   ],
+   "ai_slips": []
+  },
+  {
+   "gid": "2864576838cfb739",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": 22,
+   "start": 41.9,
+   "luck": 62.4,
+   "human_moves": 11.6,
+   "ai_moves": -15.9,
+   "skill": -4.3,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 66,
+     "pp": 22.9
+    }
+   ],
+   "peak_ai": 83.9,
+   "no": 137,
+   "coach_loss": null,
+   "swings": [
+    {
+     "ply": 58,
+     "who": "human",
+     "pp": 14.8,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "見送り"
+     ]
+    },
+    {
+     "ply": 62,
+     "who": "human",
+     "pp": 13.3,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "置く:修道院"
+     ]
+    }
+   ],
+   "ai_slips": []
   }
  ]
 }

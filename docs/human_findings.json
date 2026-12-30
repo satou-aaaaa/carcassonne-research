@@ -1,31 +1,31 @@
 {
- "games": 136,
- "human_moves": 4835,
- "human_wins": 60,
+ "games": 138,
+ "human_moves": 4906,
+ "human_wins": 62,
  "mean_loss": 1.0,
- "loss_bad_per_game": 16.7,
+ "loss_bad_per_game": 16.8,
  "loss_small_per_game": 19.2,
- "bad_moves": 480,
+ "bad_moves": 488,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 267,
+  "no_meeple": 272,
   "extra_meeple": 24,
-  "other_feature": 82,
-  "placement": 107,
+  "other_feature": 84,
+  "placement": 108,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 35,
-   "moves": 1632
+   "moves": 1656
   },
   "middle": {
-   "bad": 162,
-   "moves": 1629
+   "bad": 164,
+   "moves": 1653
   },
   "late": {
-   "bad": 283,
-   "moves": 1574
+   "bad": 289,
+   "moves": 1597
   }
  },
  "worst": [
@@ -77,76 +77,76 @@
    "drop": 47.9
   },
   {
-   "game": 33,
-   "ply": 69,
-   "drop": 26.0
+   "game": 138,
+   "ply": 62,
+   "drop": 28.6
   },
   {
-   "game": 123,
-   "ply": 62,
+   "game": 33,
+   "ply": 69,
    "drop": 26.0
   }
  ],
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 57,
-  "human_wins": 21,
-  "margin": -5.6,
+  "games": 59,
+  "human_wins": 23,
+  "margin": -4.7,
   "points": {
    "C": [
-    42.2,
-    40.4
+    42.4,
+    40.3
    ],
    "R": [
-    17.3,
+    17.2,
     19.8
    ],
    "F": [
-    14.6,
-    19.7
+    14.9,
+    19.3
    ],
    "M": [
-    15.7,
-    15.5
+    15.8,
+    15.6
    ]
   },
   "gap_kind": "F",
   "bad_rate": {
    "early": 2,
    "middle": 9,
-   "late": 18
+   "late": 19
   },
   "top_cat": "no_meeple",
   "trend": true
  },
  "clean": {
-  "games": 135,
-  "quarter": 33,
+  "games": 137,
+  "quarter": 34,
   "loss": [
-   23.2,
-   52.6
+   23.4,
+   52.4
   ],
   "phase": {
    "early": [
-    6.2,
+    6.3,
     7.0
    ],
    "middle": [
     8.4,
-    17.0
+    16.9
    ],
    "late": [
     8.6,
-    28.7
+    28.5
    ]
   },
   "no_meeple_late": [
-   4.0,
-   16.2
+   4.1,
+   16.3
   ],
   "dubious": [
-   0.0,
+   0.1,
    1.8
   ],
   "late_put": [
@@ -159,10 +159,10 @@
   ],
   "win_vs": {
    "level": "deep",
-   "games": 57,
+   "games": 59,
    "pct": [
-    50,
-    25
+    48,
+    28
    ]
   }
  },
@@ -179,19 +179,19 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "luck": {
-  "games": 57,
-  "human_wins": 20,
+  "games": 59,
+  "human_wins": 22,
   "draws": 1,
   "win_kinds": {
-   "luck": 16,
+   "luck": 18,
    "skill": 5
   },
-  "turned_win": 54,
+  "turned_win": 55,
   "turned_loss": 14,
   "slips": {
-   "ai_moves": 2020,
+   "ai_moves": 2091,
    "count": 30,
    "games": 17,
    "phase": {
@@ -340,7 +340,7 @@
   "clean_losses": {
    "losses": 36,
    "half": 18,
-   "wins": 20,
+   "wins": 21,
    "coach_loss": [
     28.0,
     44.8,
@@ -349,7 +349,7 @@
    "margin": [
     -17.0,
     -20.2,
-    17.2
+    16.6
    ],
    "luck": [
     -14.1,
@@ -359,17 +359,17 @@
    "human_moves": [
     -32.6,
     -36.4,
-    -18.7
+    -17.0
    ],
    "ai_moves": [
     -0.9,
     -0.1,
-    0.1
+    -0.9
    ],
    "start": [
     47.6,
     50.0,
-    53.4
+    52.8
    ],
    "close": [
     5,
@@ -379,7 +379,7 @@
     7,
     5
    ],
-   "below_win_median": 13
+   "below_win_median": 12
   }
  }
 }
