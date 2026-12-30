@@ -2,20 +2,22 @@
 
 対戦ページから送ってもらった棋譜（data/human_games.jsonl）の集計。`python scripts/human_games.py report` で作り直す。
 
-受け取った対局: 136局
+受け取った対局: 138局
 
 | AIの強さ | 局数 | 人の勝ち（同点は後手の勝ち） | うち同点 | 人から見た平均得点差 | うちヒント等あり |
 |---|---:|---:|---:|---:|---:|
 | strong | 51 | 24 | 1 | -2.5 | 48 |
 | standard | 13 | 8 | 1 | +0.4 | 9 |
 | greedy | 2 | 2 | 0 | +22.5 | 2 |
-| deep | 58 | 21 | 1 | -5.7 | 44 |
+| deep | 60 | 23 | 1 | -4.7 | 45 |
 | lite | 12 | 5 | 0 | -2.0 | 11 |
 
 ## 対局の一覧（押すと一手ずつ再生）
 
 新しい50局だけ。全部は [みんなの対局](https://satou-aaaaa.github.io/carcassonne-research/research/games.html) で見られる。
 
+- [138局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=138): 人（後手）103 − AI 81（deep、71手）
+- [137局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=137): 人（先手）111 − AI 87（deep、71手）
 - [136局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=136): 人（後手）107 − AI 103（deep、71手）
 - [135局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=135): 人（後手）96 − AI 99（lite、71手）
 - [134局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=134): 人（後手）111 − AI 96（standard、71手）
@@ -64,8 +66,6 @@
 - [91局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=91): 人（先手）88 − AI 90（deep、71手）
 - [90局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=90): 人（先手）85 − AI 102（deep、71手）
 - [89局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=89): 人（先手）112 − AI 93（deep、71手）
-- [88局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=88): 人（先手）82 − AI 98（deep、71手）
-- [87局目](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=87): 人（先手）98 − AI 82（strong、71手）
 
 ## AIの読みが外れた人の手（AIの見積もりが大きく下がった順）
 
@@ -76,6 +76,7 @@ AI視点の評価（最新チャンピオンの線形評価、単位は得点差
 | 対局 | 手数 | 置いた場所 (x, y) | 下がり幅 |
 |---:|---:|---|---:|
 | [118](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=118&ply=66) | 67 | (0, 3) | +47.9 |
+| [138](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=138&ply=61) | 62 | (-4, 0) | +28.6 |
 | [33](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=33&ply=68) | 69 | (6, -2) | +26.0 |
 | [123](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=123&ply=61) | 62 | (-2, 7) | +26.0 |
 | [35](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=35&ply=58) | 59 | (-1, 7) | +24.8 |
@@ -84,4 +85,3 @@ AI視点の評価（最新チャンピオンの線形評価、単位は得点差
 | [16](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=16&ply=68) | 69 | (2, -3) | +22.5 |
 | [31](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=31&ply=66) | 67 | (-1, -3) | +20.6 |
 | [12](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=12&ply=52) | 53 | (4, 2) | +20.4 |
-| [65](https://satou-aaaaa.github.io/carcassonne-research/play.html#replay=65&ply=66) | 67 | (-6, -3) | +20.4 |
