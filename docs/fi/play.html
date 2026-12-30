@@ -132,6 +132,9 @@
   #curBox { position:relative; flex:none; line-height:0; }
   #curWait { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; line-height:1.3; font-size:12px; font-weight:600; color:var(--who, var(--muted)); border:2px dashed var(--who, var(--line)); border-radius:6px; text-align:center; }
   #curWait[hidden] { display:none; }
+  /* Uusinta: 次に置くタイルを、次に置くIhminenの札に出す（置く前に「どこに置くか」を考えられるように。置いた場所は ▶ まで出さない） */
+  #curNext small { position:absolute; left:50%; top:-15px; transform:translateX(-50%); line-height:1.2; font-size:12px; font-weight:600; color:var(--who, var(--muted)); white-space:nowrap; }
+  #curNext[hidden] { display:none; }
   #remainSec > summary { font-size:13px; font-weight:600; color:var(--muted); }
   #remainSec[open] > summary { margin-bottom:4px; }
   .score { display:flex; gap:8px; }
@@ -287,6 +290,11 @@
   #rpWho { font-size:12px; font-weight:600; }
   #rpWho:empty { display:none; }
   #rpPlayRow { gap:8px; }
+  /* 次に置くタイル（PC幅だけ。札が下に隠れるため。スマホは盤のすぐ下の札の中に出る） */
+  #rpTileBox { display:flex; align-items:center; gap:4px; flex:none; line-height:1.2; font-size:12px; font-weight:600; color:var(--who, var(--muted)); }
+  #rpTileBox[hidden] { display:none; }
+  #rpTile { width:48px; height:48px; border-radius:4px; outline:2px solid var(--who, var(--line)); outline-offset:1px; }
+  @media (max-width: 760px) { #rpTileBox { display:none !important; } }
   #rpPlay { flex:none; white-space:nowrap; }
   #rpPlay[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
   #rpRange { width:100%; flex:1; min-width:0; }
@@ -567,7 +575,7 @@
 // 名前・メールは聞かず、盤の外の個Ihminenの情報は入れない。「Lähetetty」は POST が終わってから出す（satou の決まり）。
 // フォームの欄は scripts/site_nav.py の FEEDBACK_*、版（build）は scripts/build_play_page.py が下の null の所に入れる。
 (function () {
-  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"1d39d2d0"};
+  const FORM = {"post":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/formResponse","open":"https://docs.google.com/forms/d/e/1FAIpQLSftS0o3joZDdMLIBL_czoEonBo2tu9_ilndrUc89b2Waktmvw/viewform?usp=pp_url","fields":"entry.443796210=%E3%82%AB%E3%83%AB%E3%82%AB%E3%82%BD%E3%83%B3%E3%83%8C","kind":"entry.241861188","kinds":{"bug":"%E4%B8%8D%E5%85%B7%E5%90%88%EF%BC%88%E5%8B%95%E3%81%8B%E3%81%AA%E3%81%84%E3%83%BB%E8%A1%A8%E7%A4%BA%E3%81%8C%E3%81%8A%E3%81%8B%E3%81%97%E3%81%84%EF%BC%89","opinion":"%E6%84%9F%E6%83%B3","request":"%E8%A6%81%E6%9C%9B"},"text":"entry.1894161961","info":"entry.1094269478","build":"c2859e5e"};
   const errs = [], seen = new Set(), MAX = 5;
   let bar = null, dlg = null, barClosed = false;
   const el = id => document.getElementById(id);
@@ -730,7 +738,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
       <button type="button" id="rpNext" aria-label="Yksi siirto eteenpäin" title="Yksi siirto eteenpäin (→)">▶</button>
       <button type="button" id="rpLast" aria-label="Loppuun" title="Loppuun">▶|</button>
     </div>
-    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Käy siirrot läpi automaattisesti (välilyönti)">⏵ Automaattinen</button><button type="button" id="rpBad" hidden title="Seuraavaan virheeseen">⚠ Seuraava virhe</button><button type="button" id="rpRetry" hidden>✎ Yritä uudelleen</button><input id="rpRange" type="range" min="0" value="0" aria-label="Näytettävä siirto"></div>
+    <div class="row" id="rpPlayRow"><button type="button" id="rpPlay" aria-pressed="false" title="Käy siirrot läpi automaattisesti (välilyönti)">⏵ Automaattinen</button><button type="button" id="rpBad" hidden title="Seuraavaan virheeseen">⚠ Seuraava virhe</button><button type="button" id="rpRetry" hidden>✎ Yritä uudelleen</button><span id="rpTileBox" hidden><span class="cap"><small>Seuraava</small></span><canvas id="rpTile" width="96" height="96" aria-hidden="true"></canvas></span><input id="rpRange" type="range" min="0" value="0" aria-label="Näytettävä siirto"></div>
     <div id="rpGraphBox"><div class="cap">Tilanne: ihmisen ennustettu pisteero (jos peli päättyisi nyt). Napauta siirtyäksesi siihen siirtoon</div><div id="rpGraphWrap"><svg id="rpGraph" viewBox="0 0 300 60" preserveAspectRatio="none" role="img" aria-label="Tilannekaavio"></svg><span class="lead up" id="rpLeadUp">▲ Ihminen johtaa</span><span class="lead dn" id="rpLeadDn">▼ Tekoäly johtaa</span></div></div>
     <label class="chk" id="rpEvalLbl"><input type="checkbox" id="rpEval" checked> Tekoäly arvioi jokaisen siirron (menetetyt pisteet parhaaseen siirtoon verrattuna)</label>
     <div id="rpNote" aria-live="polite"></div>
@@ -789,7 +797,7 @@ html[dir="rtl"] svg, html[dir="rtl"] canvas { direction: ltr; }
   <div id="tileSec">
     <h2><span id="tileWho">Nostettu laatta</span><span class="deck"> (<span id="deckLeft">-</span> pussissa jäljellä)</span></h2>
     <div id="tilebox">
-      <div id="curBox"><canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas><span id="curWait" hidden>Miettii…</span></div>
+      <div id="curBox"><canvas id="cur" width="192" height="192" style="width:96px;height:96px"></canvas><span id="curWait" hidden>Miettii…</span><span id="curNext" hidden><small>Seuraava</small></span></div>
       <div id="tileCtl">
         <div class="row dupctl">
           <button id="btnRot">Käännä<kbd class="kbd-only">R</kbd></button>
@@ -2507,7 +2515,7 @@ function refresh() {
   // Nostettu laatta（仮置き中はその向き、そうでなければ次に置くときの向き）
   const cc = $("cur").getContext("2d"); cc.clearRect(0, 0, 192, 192);
   const tileShown = G.current !== null && !inflight;
-  if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : selV), 0, 0, 192, 192);
+  if (tileShown) cc.drawImage(tileCanvas(G.current, pending ? pending.v : G.replay ? 0 : selV), 0, 0, 192, 192);
   const mine = myTurn();
   // 誰のタイルか（自分の番＝自分の色で「Sinun laattasi」、Tekoälyn vuoro＝AIの色で「Tekoälyn laatta」。AIが置くタイルも同じ場所に出るので、色と見出しで見分ける）
   const who = G.over || G.replay ? null : G.retry ? (G.current === null ? null : h) : G.edit ? G.player : mine && !inflight ? h : a;
@@ -2517,8 +2525,15 @@ function refresh() {
   $("tileWho").textContent = who === null || G.edit ? "Nostettu laatta" : who === h ? "Sinun laattasi" : "Tekoälyn laatta";
   $("curWait").hidden = who !== a || tileShown || !!G.edit;  // Tekoälyn laattaがまだ見えないときだけ「Miettii…」
   // Nostettu laattaは手番のIhminenの札の中に出す。盤の上の帯にも誰の番かを出す
-  const curB = $("curBox"), box = $(who === a ? "boxAi" : "boxMe");
-  curB.hidden = who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
+  // Uusintaでは、次に置くタイルを次に置くIhminenの札に出す（普通の対局と同じ場所。▶ を押す前に置き場所を考えられる、2026-12-30 satou）
+  const nextP = G.replay && G.current !== null ? G.player : null;
+  const curB = $("curBox"), box = $((G.replay ? nextP : who) === a ? "boxAi" : "boxMe");
+  curB.hidden = G.replay ? nextP === null : who === null || (!!G.edit && G.current === null);  // 入力中にタイルを選ぶ前は空の枠を出さない
+  $("curNext").hidden = $("rpTileBox").hidden = nextP === null;
+  for (const el of [curB, $("rpTileBox")]) if (nextP !== null) el.style.setProperty("--who", PCOL[nextP]); else el.style.removeProperty("--who");
+  if (nextP !== null) {
+    const rc = $("rpTile").getContext("2d"); rc.clearRect(0, 0, 96, 96); rc.drawImage(tileCanvas(G.current, 0), 0, 0, 96, 96);
+  }
   if (curB.parentElement !== box) box.appendChild(curB);
   const tag = $("turnTag"), st = $("stage");
   tag.hidden = !G.replay && !G.retry && who === null && !G.over;
