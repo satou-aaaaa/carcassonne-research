@@ -1,7 +1,7 @@
 {
  "summary": {
   "deep": {
-   "games": 59,
+   "games": 60,
    "human_wins": 22,
    "draws": 1,
    "win": {
@@ -11,10 +11,10 @@
     "ai_moves": -2.1
    },
    "loss": {
-    "luck": -13.8,
-    "skill": -35.0,
-    "human_moves": -34.5,
-    "ai_moves": -0.5
+    "luck": -14.2,
+    "skill": -34.6,
+    "human_moves": -34.3,
+    "ai_moves": -0.3
    },
    "win_kinds": {
     "luck": 18,
@@ -24,7 +24,7 @@
    "turned_win": 55,
    "turned_loss": 14,
    "slips": {
-    "ai_moves": 2091,
+    "ai_moves": 2127,
     "count": 30,
     "games": 17,
     "phase": {
@@ -6680,7 +6680,51 @@
    ],
    "peak_ai": 100.0,
    "no": 138,
+   "coach_loss": 33.3
+  },
+  {
+   "gid": "c234764e67f42d25",
+   "ai": "d1b-h256-060000",
+   "level": "lite",
+   "human_seat": 0,
+   "margin": -5,
+   "start": 52.8,
+   "luck": 22.3,
+   "human_moves": -50.5,
+   "ai_moves": -24.6,
+   "skill": -75.1,
+   "doubt": 1,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [],
+   "peak_ai": 100.0,
+   "no": 139,
    "coach_loss": null
+  },
+  {
+   "gid": "911792627c511112",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 1,
+   "margin": -9,
+   "start": 47.2,
+   "luck": -28.2,
+   "human_moves": -25.5,
+   "ai_moves": 6.5,
+   "skill": -19.0,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 41,
+     "pp": -22.1
+    }
+   ],
+   "peak_ai": 100.0,
+   "no": 140,
+   "coach_loss": null,
+   "ai_slips": []
   }
  ]
 }
