@@ -1,31 +1,31 @@
 {
- "games": 139,
- "human_moves": 4942,
+ "games": 141,
+ "human_moves": 5013,
  "human_wins": 62,
  "mean_loss": 1.0,
- "loss_bad_per_game": 16.7,
- "loss_small_per_game": 19.2,
- "bad_moves": 491,
+ "loss_bad_per_game": 16.6,
+ "loss_small_per_game": 19.3,
+ "bad_moves": 496,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 274,
+  "no_meeple": 278,
   "extra_meeple": 24,
-  "other_feature": 85,
+  "other_feature": 86,
   "placement": 108,
   "unexplored": 0
  },
  "by_phase": {
   "early": {
    "bad": 35,
-   "moves": 1668
+   "moves": 1692
   },
   "middle": {
-   "bad": 165,
-   "moves": 1665
+   "bad": 168,
+   "moves": 1689
   },
   "late": {
-   "bad": 291,
-   "moves": 1609
+   "bad": 293,
+   "moves": 1632
   }
  },
  "worst": [
@@ -90,59 +90,59 @@
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 59,
+  "games": 60,
   "human_wins": 23,
   "margin": -4.7,
   "points": {
    "C": [
-    42.4,
-    40.3
+    42.7,
+    40.6
    ],
    "R": [
-    17.2,
+    17.1,
     19.8
    ],
    "F": [
-    14.9,
-    19.3
+    14.8,
+    19.4
    ],
    "M": [
-    15.8,
-    15.6
+    15.9,
+    15.5
    ]
   },
   "gap_kind": "F",
   "bad_rate": {
    "early": 2,
-   "middle": 9,
-   "late": 19
+   "middle": 10,
+   "late": 18
   },
   "top_cat": "no_meeple",
   "trend": true
  },
  "clean": {
-  "games": 138,
-  "quarter": 34,
+  "games": 140,
+  "quarter": 35,
   "loss": [
-   23.4,
-   52.4
+   23.5,
+   52.1
   ],
   "phase": {
    "early": [
     6.3,
-    7.0
+    7.1
    ],
    "middle": [
-    8.4,
-    16.9
+    8.5,
+    16.7
    ],
    "late": [
-    8.6,
-    28.5
+    8.7,
+    28.3
    ]
   },
   "no_meeple_late": [
-   4.1,
+   4.3,
    16.3
   ],
   "dubious": [
@@ -150,7 +150,7 @@
    1.8
   ],
   "late_put": [
-   5.4,
+   5.3,
    4.7
   ],
   "early_farm": [
@@ -159,10 +159,10 @@
   ],
   "win_vs": {
    "level": "deep",
-   "games": 59,
+   "games": 60,
    "pct": [
-    48,
-    28
+    50,
+    27
    ]
   }
  },
@@ -179,9 +179,9 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "luck": {
-  "games": 59,
+  "games": 60,
   "human_wins": 22,
   "draws": 1,
   "win_kinds": {
@@ -191,7 +191,7 @@
   "turned_win": 55,
   "turned_loss": 14,
   "slips": {
-   "ai_moves": 2091,
+   "ai_moves": 2127,
    "count": 30,
    "games": 17,
    "phase": {
