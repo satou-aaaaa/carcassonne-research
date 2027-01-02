@@ -1,14 +1,14 @@
 {
  "summary": {
   "deep": {
-   "games": 60,
-   "human_wins": 22,
+   "games": 61,
+   "human_wins": 23,
    "draws": 1,
    "win": {
-    "luck": 63.5,
-    "skill": -18.2,
-    "human_moves": -16.1,
-    "ai_moves": -2.1
+    "luck": 61.8,
+    "skill": -16.8,
+    "human_moves": -13.6,
+    "ai_moves": -3.2
    },
    "loss": {
     "luck": -14.2,
@@ -17,14 +17,14 @@
     "ai_moves": -0.3
    },
    "win_kinds": {
-    "luck": 18,
+    "luck": 19,
     "skill": 5
    },
    "win_after_ai_80": 5,
    "turned_win": 55,
    "turned_loss": 14,
    "slips": {
-    "ai_moves": 2127,
+    "ai_moves": 2162,
     "count": 30,
     "games": 17,
     "phase": {
@@ -171,21 +171,21 @@
     ]
    },
    "clean_losses": {
-    "losses": 36,
+    "losses": 37,
     "half": 18,
     "wins": 23,
     "coach_loss": [
-     28.0,
+     27.9,
      44.8,
      32.5
     ],
     "margin": [
-     -17.0,
+     -16.2,
      -20.2,
      17.2
     ],
     "luck": [
-     -14.1,
+     -13.8,
      -13.6,
      63.5
     ],
@@ -195,17 +195,17 @@
      -16.1
     ],
     "ai_moves": [
-     -0.9,
+     -1.5,
      -0.1,
      -2.1
     ],
     "start": [
-     47.6,
+     47.9,
      50.0,
      52.6
     ],
     "close": [
-     5,
+     6,
      4
     ],
     "by_luck": [
@@ -261,20 +261,20 @@
     }
    },
    "human": {
-    "count": 25,
+    "count": 26,
     "phase": {
      "mid": 5,
-     "late": 20
+     "late": 21
     },
     "tags": {
+     "合流:草原": 12,
      "見送り": 11,
-     "合流:草原": 11,
      "置く:都市": 6,
      "完成:道": 4,
      "置く:修道院": 3,
      "置く:道": 3,
      "完成:都市": 3,
-     "置く:草原": 2,
+     "置く:草原": 3,
      "合流:都市": 1
     }
    }
@@ -6699,7 +6699,7 @@
    "luck_big": [],
    "peak_ai": 100.0,
    "no": 139,
-   "coach_loss": null
+   "coach_loss": 35.5
   },
   {
    "gid": "911792627c511112",
@@ -6723,7 +6723,44 @@
    ],
    "peak_ai": 100.0,
    "no": 140,
+   "coach_loss": 32.9,
+   "ai_slips": []
+  },
+  {
+   "gid": "1ca1b0ba4713b654",
+   "ai": "e12-h384-060000",
+   "level": "deep",
+   "human_seat": 0,
+   "margin": 18,
+   "start": 59.0,
+   "luck": 23.7,
+   "human_moves": 44.7,
+   "ai_moves": -27.4,
+   "skill": 17.3,
+   "doubt": 0,
+   "turned": 0,
+   "ai_big": [],
+   "luck_big": [
+    {
+     "ply": 29,
+     "pp": 15.9
+    }
+   ],
+   "peak_ai": 79.9,
+   "no": 141,
    "coach_loss": null,
+   "swings": [
+    {
+     "ply": 55,
+     "who": "human",
+     "pp": 15.2,
+     "phase": "late",
+     "tags": [
+      "合流:草原",
+      "置く:草原"
+     ]
+    }
+   ],
    "ai_slips": []
   }
  ]

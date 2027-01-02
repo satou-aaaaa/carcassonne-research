@@ -1,14 +1,14 @@
 {
- "games": 141,
- "human_moves": 5013,
- "human_wins": 62,
+ "games": 142,
+ "human_moves": 5049,
+ "human_wins": 63,
  "mean_loss": 1.0,
  "loss_bad_per_game": 16.6,
  "loss_small_per_game": 19.3,
- "bad_moves": 496,
+ "bad_moves": 500,
  "bad_per_game": 3.5,
  "by_cat": {
-  "no_meeple": 278,
+  "no_meeple": 282,
   "extra_meeple": 24,
   "other_feature": 86,
   "placement": 108,
@@ -17,15 +17,15 @@
  "by_phase": {
   "early": {
    "bad": 35,
-   "moves": 1692
+   "moves": 1704
   },
   "middle": {
    "bad": 168,
-   "moves": 1689
+   "moves": 1701
   },
   "late": {
-   "bad": 293,
-   "moves": 1632
+   "bad": 297,
+   "moves": 1644
   }
  },
  "worst": [
@@ -90,38 +90,38 @@
  "trend": true,
  "deep": {
   "level": "deep",
-  "games": 60,
-  "human_wins": 23,
-  "margin": -4.7,
+  "games": 61,
+  "human_wins": 24,
+  "margin": -4.4,
   "points": {
    "C": [
-    42.7,
+    42.8,
     40.6
    ],
    "R": [
     17.1,
-    19.8
+    20.0
    ],
    "F": [
-    14.8,
-    19.4
+    15.0,
+    19.5
    ],
    "M": [
-    15.9,
-    15.5
+    16.0,
+    15.2
    ]
   },
   "gap_kind": "F",
   "bad_rate": {
    "early": 2,
-   "middle": 10,
-   "late": 18
+   "middle": 9,
+   "late": 19
   },
   "top_cat": "no_meeple",
   "trend": true
  },
  "clean": {
-  "games": 140,
+  "games": 141,
   "quarter": 35,
   "loss": [
    23.5,
@@ -159,10 +159,10 @@
   ],
   "win_vs": {
    "level": "deep",
-   "games": 60,
+   "games": 61,
    "pct": [
     50,
-    27
+    30
    ]
   }
  },
@@ -179,19 +179,19 @@
   "gen1518",
   "gen1726"
  ],
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "luck": {
-  "games": 60,
-  "human_wins": 22,
+  "games": 61,
+  "human_wins": 23,
   "draws": 1,
   "win_kinds": {
-   "luck": 18,
+   "luck": 19,
    "skill": 5
   },
   "turned_win": 55,
   "turned_loss": 14,
   "slips": {
-   "ai_moves": 2127,
+   "ai_moves": 2162,
    "count": 30,
    "games": 17,
    "phase": {
@@ -338,21 +338,21 @@
    ]
   },
   "clean_losses": {
-   "losses": 36,
+   "losses": 37,
    "half": 18,
    "wins": 23,
    "coach_loss": [
-    28.0,
+    27.9,
     44.8,
     32.5
    ],
    "margin": [
-    -17.0,
+    -16.2,
     -20.2,
     17.2
    ],
    "luck": [
-    -14.1,
+    -13.8,
     -13.6,
     63.5
    ],
@@ -362,17 +362,17 @@
     -16.1
    ],
    "ai_moves": [
-    -0.9,
+    -1.5,
     -0.1,
     -2.1
    ],
    "start": [
-    47.6,
+    47.9,
     50.0,
     52.6
    ],
    "close": [
-    5,
+    6,
     4
    ],
    "by_luck": [
